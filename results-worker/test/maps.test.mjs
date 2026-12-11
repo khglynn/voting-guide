@@ -57,8 +57,7 @@ for (const [id, routes] of Object.entries(FEEDS)) {
     assert.equal(Object.keys(slices).length, map.contests.length);
     const byId = new Map(read.contests.map((c) => [c.feed_id, c]));
     for (const mc of map.contests) for (const ch of byId.get(mc.feed_id)?.choices || []) assert.ok(ch.name in mc.choices, `${mc.feed_name}: ${ch.name}`);
-    // A name in `unmatched` is only one the map lists as not in the guide (null), like Wayne Raasch in Texas's District 27.
-    for (const [item, s] of Object.entries(slices)) for (const n of s.unmatched || []) assert.equal(map.contests.find((c) => c.item === item).choices[n], null, `${item}: ${n} is listed as not in the guide`);
+    for (const s of Object.values(slices)) assert.equal(s.unmatched, undefined, 'no feed choice left unlisted');
     for (const s of Object.values(slices)) if (s.measure) assert.equal(s.measure.threshold, 50, 'every measure carries its threshold (simple majority tonight)');
     const f = buildStateFile({ state: 'TX', maps: [map], srcs: { [id]: { record: { read, fetched: '2026-11-03T22:00:00.000Z' }, checked: false, sched: {} } }, mode: 'preview', now: '2026-11-03T22:00:00.000Z' });
     assert.deepEqual(checkFile(f), []);

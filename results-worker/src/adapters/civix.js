@@ -13,7 +13,8 @@
    ("YOLANDA R.  PRINCE" is "YOLANDA R. PRINCE" in its canvass report too). Two races under one name get their race id
    added, so a map paired to the bare name finds nothing rather than the wrong race.
    Official needs all three things the office shows once it has canvassed: `O` "Y", every county reporting, and the
-   Official Canvass Report posted. On Dec 11, 2026 every race total in election 53815 matched that report's PDF.
+   Official Canvass Report posted. On Dec 11, 2026 every race the guide reads matched that report's PDF, candidate by
+   candidate; of the other races, all but one judge race the PDF's layout kept a script from reading matched in total.
    The files are sent no-store with no Last-Modified, so each poll reads both; `Version` with the flags is the token,
    and once official the schedule stops the source. */
 import { get } from '../fetch.js';

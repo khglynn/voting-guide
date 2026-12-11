@@ -25659,7 +25659,7 @@ export const MAPS = [
         "choices": {
           "MICHAEL CLOUD (I)": "Michael Cloud",
           "TANYA LLOYD": "Tanya Lloyd",
-          "WAYNE RAASCH": null
+          "WAYNE RAASCH": "__other"
         },
         "reaches": [
           "Texas"

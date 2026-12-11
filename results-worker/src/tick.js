@@ -307,14 +307,18 @@ export async function runTick({ fetch, store, archive, maps, now = new Date().to
       log(JSON.stringify({ source: m.id, refusal_cleared: 'its map changed' }));
       unstuck = true;
     }
-    // A source stopped as past certification under an older, shorter rule (three days until Nov 20) reads again while
-    // the current rule still has it read: a deploy never leaves a finished count short of its certified numbers. The
-    // Air's sources are the Air's to restart, never the cron's.
+    // A source stopped as past certification reads again while the current rule still has it read (a stop under the
+    // older three-day rule, until Nov 20), or once its map changes, which means a person pointed it somewhere new (Texas
+    // moved to the SOS's Civix canvass on Dec 11): a deploy never leaves a finished count short of its certified
+    // numbers. One read, then the usual rule stops it again unless it changed. The Air's sources are the Air's to
+    // restart, never the cron's.
     for (const m of live) {
       const e = sched.sources[m.id];
-      if (e?.stopped !== 'past certification' || AIR_SOURCES.includes(m.id) || Date.parse(now) > certifiedStopAt(m)) continue;
+      if (e?.stopped !== 'past certification' || AIR_SOURCES.includes(m.id)) continue;
+      const remapped = !!e.map_hash && e.map_hash !== (await mapHash(m));
+      if (!remapped && Date.parse(now) > certifiedStopAt(m)) continue;
       delete e.stopped; e.next_due = null;
-      log(JSON.stringify({ source: m.id, certification_stop_lifted: `reads until ${new Date(certifiedStopAt(m)).toISOString()}` }));
+      log(JSON.stringify({ source: m.id, certification_stop_lifted: remapped ? 'its map changed' : `reads until ${new Date(certifiedStopAt(m)).toISOString()}` }));
       unstuck = true;
     }
   }

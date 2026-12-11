@@ -6,12 +6,12 @@
   "scope": "state",
   "election": {
     "date": "2026-11-03",
-    "feed_election_id": "2026 NOVEMBER GENERAL ELECTION",
+    "feed_election_id": "53815",
     "feed_name": "2026 NOVEMBER GENERAL ELECTION"
   },
   "guide": {
-    "fingerprint": "9a46ae8545c2901d",
-    "made_from": "vote.kevinhg.com/data, read 2026-11-04T03:14:24.819Z",
+    "fingerprint": "2e2d7f4747ee7d8a",
+    "made_from": "vote.kevinhg.com/data, read 2026-12-11T18:16:37.585Z",
     "places": [
       "state-TX",
       "allen-tx",
@@ -27,12 +27,13 @@
     ]
   },
   "feed": {
-    "adapter": "tx_sos",
-    "base": "https://electionresults.sos.state.tx.us",
-    "results_url": "https://electionresults.sos.state.tx.us/results.html",
+    "adapter": "civix",
+    "base": "https://goelect.txelections.civixapps.com/api-ivis-system/api/s3/enr",
+    "results_url": "https://goelect.txelections.civixapps.com/ivis-enr-ui/races",
+    "results_url_note": "The page opens on the 2025 constitutional amendment; choose 2026, then 2026 NOVEMBER GENERAL ELECTION. It takes no address for one election.",
     "identity": "named",
-    "identity_note": "Answered our named User-Agent on Nov 3, 9:00 PM CT (coordinator) and 9:02 PM (builder): 200, Last-Modified 02:58 GMT.",
-    "election_id_from": "The page's own heading, \"2026 NOVEMBER GENERAL ELECTION\", under \"Election Results - Tuesday, November 3, 2026\". The page has no election id or contest ids; race headings are the feed ids.",
+    "identity_note": "Answered our named User-Agent on Dec 11, 2026, 12:08 PM CT: 200 on both files, no bot check (Cloudflare in front, sent no-store).",
+    "election_id_from": "electionConstants lists the election as ID 53815, \"2026 NOVEMBER GENERAL ELECTION\". Race names are the feed ids, as on the old page (electionresults.sos.state.tx.us, adapter tx_sos, frozen at Nov 4's count), except Supreme Court Place 2, which Civix names \"... - UNEXPIRED TERM\". Switched Dec 11, 2026; to go back, revert this map.",
     "tz": "America/Chicago"
   },
   "polls_close": "2026-11-04T01:00:00Z",
@@ -282,8 +283,8 @@
       "whole": true
     },
     {
-      "feed_id": "JUSTICE, SUPREME COURT, PLACE 2",
-      "feed_name": "JUSTICE, SUPREME COURT, PLACE 2",
+      "feed_id": "JUSTICE, SUPREME COURT, PLACE 2 - UNEXPIRED TERM",
+      "feed_name": "JUSTICE, SUPREME COURT, PLACE 2 - UNEXPIRED TERM",
       "item": "tx-supreme-court-place-2",
       "kind": "plurality",
       "seats": 1,
@@ -596,13 +597,13 @@
       "seats": 1,
       "choices": {
         "PATRICK DAVID GILLESPIE": "Patrick David Gillespie",
-        "COLIN ALLRED": "Colin Allred"
+        "COLIN ALLRED": "Colin Allred",
+        "MICHELLE CRAIG": "Michelle Craig"
       },
       "reaches": [
         "Texas"
       ],
       "item_url": null,
-      "note": "Write-in candidates are not listed on the Secretary of State's page, so they have no number of their own here.",
       "whole": true
     },
     {
@@ -630,6 +631,22 @@
       "choices": {
         "BRIAN BABIN (I)": "Brian Babin",
         "RHONDA HART": "Rhonda Hart"
+      },
+      "reaches": [
+        "Texas"
+      ],
+      "item_url": null,
+      "whole": true
+    },
+    {
+      "feed_id": "U. S. REPRESENTATIVE DISTRICT 37",
+      "feed_name": "U. S. REPRESENTATIVE DISTRICT 37",
+      "item": "tx-us-house-37",
+      "kind": "plurality",
+      "seats": 1,
+      "choices": {
+        "GREG CASAR": "Greg Casar",
+        "LAUREN B. PEÑA": "Lauren B. Peña"
       },
       "reaches": [
         "Texas"
@@ -747,7 +764,7 @@
         "TED BROWN": "Ted Brown",
         "AVERY AYERS": "Avery Ayers",
         "JADE SIMMONS": "Jade Simmons",
-        "BRADFORD 'BRAD' HALL": "Bradford 'Brad' Hall",
+        "BRADFORD \"BRAD\" HALL": "Bradford 'Brad' Hall",
         "ZUL MOHAMED": "Zul Mohamed"
       },
       "reaches": [
@@ -757,13 +774,7 @@
       "whole": true
     }
   ],
-  "unmatched_feed": [
-    {
-      "feed_id": "U. S. REPRESENTATIVE DISTRICT 37",
-      "feed_name": "U. S. REPRESENTATIVE DISTRICT 37",
-      "why": "the SOS page lists no candidates for it at 9:12 PM; Travis's count stands for it"
-    }
-  ],
+  "unmatched_feed": [],
   "unmatched_guide": [],
   "not_here": []
 }

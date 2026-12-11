@@ -196,6 +196,68 @@ test('tx_sos: the SOS page parses; a race cut off mid-table (Nov 3, 8:58 PM) is 
   assert.ok(!p.contests.some((c) => c.feed_id.endsWith('DISTRICT 9')));
 });
 
+/* The Texas SOS's Civix system, read Dec 11, 2026 and trimmed to the Texas map's races plus District 1. The numbers are
+   the official canvass: they match the SOS's Official Canvass Report PDF race for race. */
+test('civix: the Texas canvass reads as official, with the canvass numbers, names closed up and the UTC update time', async () => {
+  const civix = await import('../src/adapters/civix.js');
+  const routes = { '/electionConstants': 'civix-tx.electionConstants.json', '/election/53815': 'civix-tx.election-53815.json' };
+  const f = fakeFetch(routes);
+  const map = mapFor('results-TX');
+  const r = await civix.read({ fetch: f, map });
+  assert.equal(r.verdict, 'ok');
+  assert.deepEqual(f.calls.map((c) => c.url), [`${map.feed.base}/electionConstants`, `${map.feed.base}/election/53815`]);
+  assert.equal(f.calls[0].headers['User-Agent'], NAMED_UA);
+  assert.deepEqual(r.election, { id: '53815', name: '2026 NOVEMBER GENERAL ELECTION', date: '2026-11-03' });
+  assert.equal(r.official, true);
+  assert.equal(r.source_updated, '2026-12-08T20:22:55.000Z', "the page's 2:22:55 PM CST");
+  assert.equal(r.reporting, '254 of 254 counties reporting');
+  assert.equal(r.changed_token, 'enr/53815/118/|Y|canvass');
+  const sen = r.contests.find((c) => c.feed_id === 'U. S. SENATOR');
+  assert.equal(sen.total, 9930553);
+  assert.deepEqual(sen.choices.filter((c) => c.votes > 1e6).map((c) => [c.name, c.votes]), [['KEN PAXTON', 4264317], ['JAMES TALARICO', 5469631]]);
+  assert.ok(sen.choices.some((c) => c.name === 'BRADFORD "BRAD" HALL'));
+  assert.ok(r.contests.find((c) => c.feed_id === 'U. S. REPRESENTATIVE DISTRICT 1').choices.some((c) => c.name === 'YOLANDA R. PRINCE'), 'two spaces in the feed close up');
+  assert.ok(r.contests.find((c) => c.feed_id === 'U. S. REPRESENTATIVE DISTRICT 37').choices.some((c) => c.name === 'LAUREN B. PEÑA'), 'read as UTF-8');
+  // Unchanged: same Version and flags.
+  const again = await civix.read({ fetch: fakeFetch(routes), map, prevToken: r.changed_token });
+  assert.deepEqual(again, { verdict: 'ok', unchanged: true, changed_token: r.changed_token });
+});
+
+test('civix: official only with all three marks; a new Version is a change; bad data is an error, never a guess', async () => {
+  const civix = await import('../src/adapters/civix.js');
+  const { fixture } = await import('./helpers.mjs');
+  const map = mapFor('results-TX');
+  const pack = (v) => Buffer.from(JSON.stringify(v), 'utf8').toString('base64');
+  const consts = civix.unpack(JSON.parse(fixture('civix-tx.electionConstants.json')).upload);
+  const file = JSON.parse(fixture('civix-tx.election-53815.json'));
+  const run = async ({ o = 'Y', cr = 254, view = true, version = file.Version, body = null, constsBody = null } = {}) => {
+    const c = structuredClone(consts);
+    c.electionInfo['2026'].GE['53815'].O = o;
+    const home = { ...civix.unpack(file.Home), CountiesReporting: { CR: cr, CT: 254 } };
+    const reports = { ...civix.unpack(file.ReportList), OfficialCanvassReport: { view, fileTypes: ['pdf'] } };
+    const e = body ?? JSON.stringify({ ...file, Version: version, Home: pack(home), ReportList: pack(reports) });
+    return civix.read({ map, fetch: fakeFetch({ '/electionConstants': { status: 200, body: constsBody ?? JSON.stringify({ upload: pack(c) }) }, '/election/53815': { status: 200, body: e } }) });
+  };
+  assert.equal((await run()).official, true);
+  assert.equal((await run({ o: 'N' })).official, false, "the page's banner still says Unofficial");
+  assert.equal((await run({ cr: 253 })).official, false, 'a county still out');
+  assert.equal((await run({ view: false })).official, false, 'no canvass report posted');
+  const first = await run({ o: 'N' });
+  const flipped = await civix.read({ map, prevToken: first.changed_token, fetch: fakeFetch({ '/electionConstants': 'civix-tx.electionConstants.json', '/election/53815': 'civix-tx.election-53815.json' }) });
+  assert.equal(flipped.unchanged, undefined, 'the official flag turning on is a change even under the same Version');
+  assert.equal((await run({ version: 'enr/53815/119/' })).changed_token, 'enr/53815/119/|Y|canvass');
+  assert.equal((await run({ body: '{"Version":"x","Home":"not base64 json"}' })).verdict, 'error');
+  assert.equal((await run({ constsBody: JSON.stringify({ upload: pack({ electionInfo: {} }) }) })).error, "election 53815 isn't in electionConstants");
+  assert.equal((await run({ body: '<html><title>Just a moment...</title></html>' })).verdict, 'refused');
+});
+
+test('civix: two races under one name are never read as each other', async () => {
+  const { contestsOf } = await import('../src/adapters/civix.js');
+  const race = (id, n) => ({ id, N: n, T: 3, Candidates: [{ N: 'A', P: 'REP', V: 3 }] });
+  const out = contestsOf({ Districted: { OffType: 'DISTRICT OFFICES', Races: [race(1, 'DISTRICT JUDGE, 498TH JUDICIAL DISTRICT'), race(2, 'DISTRICT JUDGE, 498TH JUDICIAL DISTRICT '), race(3, 'COUNTY JUDGE')] } });
+  assert.deepEqual(out.map((c) => c.feed_id), ['DISTRICT JUDGE, 498TH JUDICIAL DISTRICT (race 1)', 'DISTRICT JUDGE, 498TH JUDICIAL DISTRICT (race 2)', 'COUNTY JUDGE']);
+});
+
 test('clarity: no progress words when no precinct has reported but votes are in', async () => {
   const { fixture } = await import('./helpers.mjs');
   const sum = JSON.parse(fixture('clarity-bexar.summary.json'));

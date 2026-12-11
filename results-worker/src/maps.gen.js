@@ -24701,12 +24701,12 @@ export const MAPS = [
     "scope": "state",
     "election": {
       "date": "2026-11-03",
-      "feed_election_id": "2026 NOVEMBER GENERAL ELECTION",
+      "feed_election_id": "53815",
       "feed_name": "2026 NOVEMBER GENERAL ELECTION"
     },
     "guide": {
-      "fingerprint": "9a46ae8545c2901d",
-      "made_from": "vote.kevinhg.com/data, read 2026-11-04T03:14:24.819Z",
+      "fingerprint": "b955868034b6cbd1",
+      "made_from": "vote.kevinhg.com/data, read 2026-12-11T18:27:51.512Z",
       "places": [
         "state-TX",
         "allen-tx",
@@ -24722,12 +24722,13 @@ export const MAPS = [
       ]
     },
     "feed": {
-      "adapter": "tx_sos",
-      "base": "https://electionresults.sos.state.tx.us",
-      "results_url": "https://electionresults.sos.state.tx.us/results.html",
+      "adapter": "civix",
+      "base": "https://goelect.txelections.civixapps.com/api-ivis-system/api/s3/enr",
+      "results_url": "https://goelect.txelections.civixapps.com/ivis-enr-ui/races",
+      "results_url_note": "The page opens on the 2025 constitutional amendment; choose 2026, then 2026 NOVEMBER GENERAL ELECTION. It takes no address for one election.",
       "identity": "named",
-      "identity_note": "Answered our named User-Agent on Nov 3, 9:00 PM CT (coordinator) and 9:02 PM (builder): 200, Last-Modified 02:58 GMT.",
-      "election_id_from": "The page's own heading, \"2026 NOVEMBER GENERAL ELECTION\", under \"Election Results - Tuesday, November 3, 2026\". The page has no election id or contest ids; race headings are the feed ids.",
+      "identity_note": "Answered our named User-Agent on Dec 11, 2026, 12:08 PM CT: 200 on both files, no bot check (Cloudflare in front, sent no-store).",
+      "election_id_from": "electionConstants lists the election as ID 53815, \"2026 NOVEMBER GENERAL ELECTION\". Race names are the feed ids, as on the old page (electionresults.sos.state.tx.us, adapter tx_sos, frozen at Nov 4's count), except Supreme Court Place 2, which Civix names \"... - UNEXPIRED TERM\". Switched Dec 11, 2026; to go back, revert this map.",
       "tz": "America/Chicago"
     },
     "polls_close": "2026-11-04T01:00:00Z",
@@ -24736,6 +24737,38 @@ export const MAPS = [
     "certify_by": "2026-12-07",
     "official": null,
     "contests": [
+      {
+        "feed_id": "CHIEF JUSTICE, 14TH COURT OF APPEALS DISTRICT",
+        "feed_name": "CHIEF JUSTICE, 14TH COURT OF APPEALS DISTRICT",
+        "item": "tx-14th-coa-chief",
+        "kind": "plurality",
+        "seats": 1,
+        "choices": {
+          "KEVIN JEWELL": "Kevin Jewell",
+          "SARAH BETH LANDAU": "Sarah Beth Landau"
+        },
+        "reaches": [
+          "Texas"
+        ],
+        "item_url": null,
+        "whole": true
+      },
+      {
+        "feed_id": "JUSTICE, 14TH COURT OF APPEALS DISTRICT, PLACE 7",
+        "feed_name": "JUSTICE, 14TH COURT OF APPEALS DISTRICT, PLACE 7",
+        "item": "tx-14th-coa-place-7",
+        "kind": "plurality",
+        "seats": 1,
+        "choices": {
+          "WILLIAM DEMOND": "William Demond",
+          "KEN WISE (I)": "Ken Wise"
+        },
+        "reaches": [
+          "Texas"
+        ],
+        "item_url": null,
+        "whole": true
+      },
       {
         "feed_id": "CHIEF JUSTICE, 15TH COURT OF APPEALS DISTRICT",
         "feed_name": "CHIEF JUSTICE, 15TH COURT OF APPEALS DISTRICT",
@@ -24777,6 +24810,134 @@ export const MAPS = [
         "choices": {
           "APRIL FARRIS (I)": "April Farris",
           "MARC M. MEYER": "Marc M. Meyer"
+        },
+        "reaches": [
+          "Texas"
+        ],
+        "item_url": null,
+        "whole": true
+      },
+      {
+        "feed_id": "JUSTICE, 1ST COURT OF APPEALS DISTRICT, PLACE 3",
+        "feed_name": "JUSTICE, 1ST COURT OF APPEALS DISTRICT, PLACE 3",
+        "item": "tx-1st-coa-place-3",
+        "kind": "plurality",
+        "seats": 1,
+        "choices": {
+          "TODD FRANKFORT": "Todd Frankfort",
+          "VERONICA RIVAS-MOLLOY (I)": "Veronica Rivas-Molloy"
+        },
+        "reaches": [
+          "Texas"
+        ],
+        "item_url": null,
+        "whole": true
+      },
+      {
+        "feed_id": "JUSTICE, 1ST COURT OF APPEALS DISTRICT, PLACE 4 - UNEXPIRED TERM",
+        "feed_name": "JUSTICE, 1ST COURT OF APPEALS DISTRICT, PLACE 4 - UNEXPIRED TERM",
+        "item": "tx-1st-coa-place-4",
+        "kind": "plurality",
+        "seats": 1,
+        "choices": {
+          "JULIE COUNTISS": "Julie Countiss",
+          "DAVID GUNN (I)": "David Gunn"
+        },
+        "reaches": [
+          "Texas"
+        ],
+        "item_url": null,
+        "whole": true
+      },
+      {
+        "feed_id": "JUSTICE, 1ST COURT OF APPEALS DISTRICT, PLACE 5",
+        "feed_name": "JUSTICE, 1ST COURT OF APPEALS DISTRICT, PLACE 5",
+        "item": "tx-1st-coa-place-5",
+        "kind": "plurality",
+        "seats": 1,
+        "choices": {
+          "JESSICA CAIRD": "Jessica Caird",
+          "AMY GUERRA (I)": "Amy Guerra"
+        },
+        "reaches": [
+          "Texas"
+        ],
+        "item_url": null,
+        "whole": true
+      },
+      {
+        "feed_id": "CHIEF JUSTICE, 3RD COURT OF APPEALS DISTRICT",
+        "feed_name": "CHIEF JUSTICE, 3RD COURT OF APPEALS DISTRICT",
+        "item": "tx-3rd-coa-chief",
+        "kind": "plurality",
+        "seats": 1,
+        "choices": {
+          "DARLENE BYRNE (I)": "Darlene Byrne",
+          "CORY LIU": "Cory Liu"
+        },
+        "reaches": [
+          "Texas"
+        ],
+        "item_url": null,
+        "whole": true
+      },
+      {
+        "feed_id": "CHIEF JUSTICE, 4TH COURT OF APPEALS DISTRICT",
+        "feed_name": "CHIEF JUSTICE, 4TH COURT OF APPEALS DISTRICT",
+        "item": "tx-4th-coa-chief",
+        "kind": "plurality",
+        "seats": 1,
+        "choices": {
+          "ANTONIA \"TONI\" ARTEAGA": "Antonia \"Toni\" Arteaga",
+          "BERT RICHARDSON": "Bert Richardson"
+        },
+        "reaches": [
+          "Texas"
+        ],
+        "item_url": null,
+        "whole": true
+      },
+      {
+        "feed_id": "JUSTICE, 5TH COURT OF APPEALS DISTRICT, PLACE 3",
+        "feed_name": "JUSTICE, 5TH COURT OF APPEALS DISTRICT, PLACE 3",
+        "item": "tx-5th-coa-place-3",
+        "kind": "plurality",
+        "seats": 1,
+        "choices": {
+          "MATTHEW KOLODOSKI": "Matthew Kolodoski",
+          "AMANDA REICHEK": "Amanda Reichek"
+        },
+        "reaches": [
+          "Texas"
+        ],
+        "item_url": null,
+        "whole": true
+      },
+      {
+        "feed_id": "JUSTICE, 5TH COURT OF APPEALS DISTRICT, PLACE 6",
+        "feed_name": "JUSTICE, 5TH COURT OF APPEALS DISTRICT, PLACE 6",
+        "item": "tx-5th-coa-place-6",
+        "kind": "plurality",
+        "seats": 1,
+        "choices": {
+          "MONICA PURDY": "Monica Purdy",
+          "BEN SMITH": "Ben Smith"
+        },
+        "reaches": [
+          "Texas"
+        ],
+        "item_url": null,
+        "whole": true
+      },
+      {
+        "feed_id": "JUSTICE, 5TH COURT OF APPEALS DISTRICT, PLACE 8",
+        "feed_name": "JUSTICE, 5TH COURT OF APPEALS DISTRICT, PLACE 8",
+        "item": "tx-5th-coa-place-8",
+        "kind": "plurality",
+        "seats": 1,
+        "choices": {
+          "ANDREA D. PLUMLEE": "Andrea D. Plumlee",
+          "ASHLEY WYSOCKI": "Ashley Wysocki"
         },
         "reaches": [
           "Texas"
@@ -24907,6 +25068,38 @@ export const MAPS = [
         "whole": true
       },
       {
+        "feed_id": "STATE REPRESENTATIVE DISTRICT 121",
+        "feed_name": "STATE REPRESENTATIVE DISTRICT 121",
+        "item": "tx-house-121",
+        "kind": "plurality",
+        "seats": 1,
+        "choices": {
+          "ZACK DUNN": "Zack Dunn",
+          "MARC LAHOOD (I)": "Marc Lahood"
+        },
+        "reaches": [
+          "Texas"
+        ],
+        "item_url": null,
+        "whole": true
+      },
+      {
+        "feed_id": "STATE REPRESENTATIVE DISTRICT 19",
+        "feed_name": "STATE REPRESENTATIVE DISTRICT 19",
+        "item": "tx-house-19",
+        "kind": "plurality",
+        "seats": 1,
+        "choices": {
+          "TOM LUCK": "Tom Luck",
+          "ELLEN TROXCLAIR (I)": "Ellen Troxclair"
+        },
+        "reaches": [
+          "Texas"
+        ],
+        "item_url": null,
+        "whole": true
+      },
+      {
         "feed_id": "COMMISSIONER OF THE GENERAL LAND OFFICE",
         "feed_name": "COMMISSIONER OF THE GENERAL LAND OFFICE",
         "item": "tx-land-commissioner",
@@ -24961,6 +25154,278 @@ export const MAPS = [
         "whole": true
       },
       {
+        "feed_id": "MEMBER, STATE BOARD OF EDUCATION, DISTRICT 13",
+        "feed_name": "MEMBER, STATE BOARD OF EDUCATION, DISTRICT 13",
+        "item": "tx-sboe-13",
+        "kind": "plurality",
+        "seats": 1,
+        "choices": {
+          "TIFFANY CLARK (I)": "Tiffany Clark",
+          "CARLOS (CHARLIE) GARZA": "Carlos (Charlie) Garza"
+        },
+        "reaches": [
+          "Texas"
+        ],
+        "item_url": null,
+        "whole": true
+      },
+      {
+        "feed_id": "MEMBER, STATE BOARD OF EDUCATION, DISTRICT 14",
+        "feed_name": "MEMBER, STATE BOARD OF EDUCATION, DISTRICT 14",
+        "item": "tx-sboe-14",
+        "kind": "plurality",
+        "seats": 1,
+        "choices": {
+          "MINDY BUMGARNER": "Mindy Bumgarner",
+          "AMY TAYLOR": "Amy Taylor"
+        },
+        "reaches": [
+          "Texas"
+        ],
+        "item_url": null,
+        "whole": true
+      },
+      {
+        "feed_id": "MEMBER, STATE BOARD OF EDUCATION, DISTRICT 4 - UNEXPIRED TERM",
+        "feed_name": "MEMBER, STATE BOARD OF EDUCATION, DISTRICT 4 - UNEXPIRED TERM",
+        "item": "tx-sboe-4",
+        "kind": "plurality",
+        "seats": 1,
+        "choices": {
+          "CORETTA MALLET-FONTENOT": "Coretta Mallet-Fontenot",
+          "TAMMIE NIELSEN": "Tammie Nielsen"
+        },
+        "reaches": [
+          "Texas"
+        ],
+        "item_url": null,
+        "whole": true
+      },
+      {
+        "feed_id": "MEMBER, STATE BOARD OF EDUCATION, DISTRICT 5",
+        "feed_name": "MEMBER, STATE BOARD OF EDUCATION, DISTRICT 5",
+        "item": "tx-sboe-5",
+        "kind": "plurality",
+        "seats": 1,
+        "choices": {
+          "MICA ARELLANO": "Mica Arellano",
+          "ALLISON BUSH": "Allison Bush"
+        },
+        "reaches": [
+          "Texas"
+        ],
+        "item_url": null,
+        "whole": true
+      },
+      {
+        "feed_id": "MEMBER, STATE BOARD OF EDUCATION, DISTRICT 6",
+        "feed_name": "MEMBER, STATE BOARD OF EDUCATION, DISTRICT 6",
+        "item": "tx-sboe-6",
+        "kind": "plurality",
+        "seats": 1,
+        "choices": {
+          "MARGO JORDAN": "Margo Jordan",
+          "TIFFANY NELSON": "Tiffany Nelson",
+          "MICHELLE PALMER": "Michelle Palmer"
+        },
+        "reaches": [
+          "Texas"
+        ],
+        "item_url": null,
+        "whole": true
+      },
+      {
+        "feed_id": "MEMBER, STATE BOARD OF EDUCATION, DISTRICT 7",
+        "feed_name": "MEMBER, STATE BOARD OF EDUCATION, DISTRICT 7",
+        "item": "tx-sboe-7",
+        "kind": "plurality",
+        "seats": 1,
+        "choices": {
+          "TIFFANY PERKINZ": "Tiffany Perkinz",
+          "JULIE PICKREN (I)": "Julie Pickren"
+        },
+        "reaches": [
+          "Texas"
+        ],
+        "item_url": null,
+        "whole": true
+      },
+      {
+        "feed_id": "MEMBER, STATE BOARD OF EDUCATION, DISTRICT 8",
+        "feed_name": "MEMBER, STATE BOARD OF EDUCATION, DISTRICT 8",
+        "item": "tx-sboe-8",
+        "kind": "plurality",
+        "seats": 1,
+        "choices": {
+          "DANA VAN DE WALKER": "Dana Van De Walker",
+          "AUDREY G. YOUNG (I)": "Audrey G. Young"
+        },
+        "reaches": [
+          "Texas"
+        ],
+        "item_url": null,
+        "whole": true
+      },
+      {
+        "feed_id": "MEMBER, STATE BOARD OF EDUCATION, DISTRICT 9",
+        "feed_name": "MEMBER, STATE BOARD OF EDUCATION, DISTRICT 9",
+        "item": "tx-sboe-9",
+        "kind": "plurality",
+        "seats": 1,
+        "choices": {
+          "KASON HUDDLESTON": "Kason Huddleston",
+          "ERICKA LEDFERD": "Ericka Ledferd"
+        },
+        "reaches": [
+          "Texas"
+        ],
+        "item_url": null,
+        "whole": true
+      },
+      {
+        "feed_id": "STATE SENATOR, DISTRICT 11",
+        "feed_name": "STATE SENATOR, DISTRICT 11",
+        "item": "tx-senate-11",
+        "kind": "plurality",
+        "seats": 1,
+        "choices": {
+          "SHANNON DICELY": "Shannon Dicely",
+          "DENNIS PAUL": "Dennis Paul"
+        },
+        "reaches": [
+          "Texas"
+        ],
+        "item_url": null,
+        "whole": true
+      },
+      {
+        "feed_id": "STATE SENATOR, DISTRICT 13",
+        "feed_name": "STATE SENATOR, DISTRICT 13",
+        "item": "tx-senate-13",
+        "kind": "plurality",
+        "seats": 1,
+        "choices": {
+          "BORRIS L. MILES (I)": "Borris L. Miles"
+        },
+        "reaches": [
+          "Texas"
+        ],
+        "item_url": null,
+        "whole": true
+      },
+      {
+        "feed_id": "STATE SENATOR, DISTRICT 18",
+        "feed_name": "STATE SENATOR, DISTRICT 18",
+        "item": "tx-senate-18",
+        "kind": "plurality",
+        "seats": 1,
+        "choices": {
+          "ERICA GILLUM": "Erica Gillum",
+          "LOIS W. KOLKHORST (I)": "Lois W. Kolkhorst"
+        },
+        "reaches": [
+          "Texas"
+        ],
+        "item_url": null,
+        "whole": true
+      },
+      {
+        "feed_id": "STATE SENATOR, DISTRICT 19",
+        "feed_name": "STATE SENATOR, DISTRICT 19",
+        "item": "tx-senate-19",
+        "kind": "plurality",
+        "seats": 1,
+        "choices": {
+          "MARCUS CARDENAS": "Marcus Cardenas",
+          "ROLAND GUTIERREZ (I)": "Roland Gutierrez"
+        },
+        "reaches": [
+          "Texas"
+        ],
+        "item_url": null,
+        "whole": true
+      },
+      {
+        "feed_id": "STATE SENATOR, DISTRICT 2",
+        "feed_name": "STATE SENATOR, DISTRICT 2",
+        "item": "tx-senate-2",
+        "kind": "plurality",
+        "seats": 1,
+        "choices": {
+          "KEENEN COLBERT": "Keenen Colbert",
+          "BOB HALL (I)": "Bob Hall"
+        },
+        "reaches": [
+          "Texas"
+        ],
+        "item_url": null,
+        "whole": true
+      },
+      {
+        "feed_id": "STATE SENATOR, DISTRICT 21",
+        "feed_name": "STATE SENATOR, DISTRICT 21",
+        "item": "tx-senate-21",
+        "kind": "plurality",
+        "seats": 1,
+        "choices": {
+          "JULIE DAHLBERG": "Julie Dahlberg",
+          "JUDITH ZAFFIRINI (I)": "Judith Zaffirini"
+        },
+        "reaches": [
+          "Texas"
+        ],
+        "item_url": null,
+        "whole": true
+      },
+      {
+        "feed_id": "STATE SENATOR, DISTRICT 24",
+        "feed_name": "STATE SENATOR, DISTRICT 24",
+        "item": "tx-senate-24",
+        "kind": "plurality",
+        "seats": 1,
+        "choices": {
+          "PETE FLORES (I)": "Pete Flores",
+          "JOE PAZ HERRERA": "Joe Paz Herrera"
+        },
+        "reaches": [
+          "Texas"
+        ],
+        "item_url": null,
+        "whole": true
+      },
+      {
+        "feed_id": "STATE SENATOR, DISTRICT 4",
+        "feed_name": "STATE SENATOR, DISTRICT 4",
+        "item": "tx-senate-4",
+        "kind": "plurality",
+        "seats": 1,
+        "choices": {
+          "RON C. ANGELETTI": "Ron C. Angeletti",
+          "BRETT W. LIGON (I)": "Brett W. Ligon"
+        },
+        "reaches": [
+          "Texas"
+        ],
+        "item_url": null,
+        "whole": true
+      },
+      {
+        "feed_id": "STATE SENATOR, DISTRICT 5",
+        "feed_name": "STATE SENATOR, DISTRICT 5",
+        "item": "tx-senate-5",
+        "kind": "plurality",
+        "seats": 1,
+        "choices": {
+          "CHARLES SCHWERTNER (I)": "Charles Schwertner",
+          "PAUL THOMASSON": "Paul Thomasson"
+        },
+        "reaches": [
+          "Texas"
+        ],
+        "item_url": null,
+        "whole": true
+      },
+      {
         "feed_id": "CHIEF JUSTICE, SUPREME COURT",
         "feed_name": "CHIEF JUSTICE, SUPREME COURT",
         "item": "tx-supreme-court-chief",
@@ -24977,8 +25442,8 @@ export const MAPS = [
         "whole": true
       },
       {
-        "feed_id": "JUSTICE, SUPREME COURT, PLACE 2",
-        "feed_name": "JUSTICE, SUPREME COURT, PLACE 2",
+        "feed_id": "JUSTICE, SUPREME COURT, PLACE 2 - UNEXPIRED TERM",
+        "feed_name": "JUSTICE, SUPREME COURT, PLACE 2 - UNEXPIRED TERM",
         "item": "tx-supreme-court-place-2",
         "kind": "plurality",
         "seats": 1,
@@ -25194,7 +25659,7 @@ export const MAPS = [
         "choices": {
           "MICHAEL CLOUD (I)": "Michael Cloud",
           "TANYA LLOYD": "Tanya Lloyd",
-          "WAYNE RAASCH": null
+          "WAYNE RAASCH": "__other"
         },
         "reaches": [
           "Texas"
@@ -25291,13 +25756,13 @@ export const MAPS = [
         "seats": 1,
         "choices": {
           "PATRICK DAVID GILLESPIE": "Patrick David Gillespie",
-          "COLIN ALLRED": "Colin Allred"
+          "COLIN ALLRED": "Colin Allred",
+          "MICHELLE CRAIG": "Michelle Craig"
         },
         "reaches": [
           "Texas"
         ],
         "item_url": null,
-        "note": "Write-in candidates are not listed on the Secretary of State's page, so they have no number of their own here.",
         "whole": true
       },
       {
@@ -25325,6 +25790,22 @@ export const MAPS = [
         "choices": {
           "BRIAN BABIN (I)": "Brian Babin",
           "RHONDA HART": "Rhonda Hart"
+        },
+        "reaches": [
+          "Texas"
+        ],
+        "item_url": null,
+        "whole": true
+      },
+      {
+        "feed_id": "U. S. REPRESENTATIVE DISTRICT 37",
+        "feed_name": "U. S. REPRESENTATIVE DISTRICT 37",
+        "item": "tx-us-house-37",
+        "kind": "plurality",
+        "seats": 1,
+        "choices": {
+          "GREG CASAR": "Greg Casar",
+          "LAUREN B. PEÑA": "Lauren B. Peña"
         },
         "reaches": [
           "Texas"
@@ -25442,7 +25923,7 @@ export const MAPS = [
           "TED BROWN": "Ted Brown",
           "AVERY AYERS": "Avery Ayers",
           "JADE SIMMONS": "Jade Simmons",
-          "BRADFORD 'BRAD' HALL": "Bradford 'Brad' Hall",
+          "BRADFORD \"BRAD\" HALL": "Bradford 'Brad' Hall",
           "ZUL MOHAMED": "Zul Mohamed"
         },
         "reaches": [
@@ -25452,13 +25933,7 @@ export const MAPS = [
         "whole": true
       }
     ],
-    "unmatched_feed": [
-      {
-        "feed_id": "U. S. REPRESENTATIVE DISTRICT 37",
-        "feed_name": "U. S. REPRESENTATIVE DISTRICT 37",
-        "why": "the SOS page lists no candidates for it at 9:12 PM; Travis's count stands for it"
-      }
-    ],
+    "unmatched_feed": [],
     "unmatched_guide": [],
     "not_here": []
   },

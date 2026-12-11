@@ -99,9 +99,16 @@ export function settle(r: ItemResult): ItemResult {
   if (!spans(r)) return pastCert(r.source) ? { ...out, status: 'posted' } : out;
   const sl = slices || [];
   const missing = r.missing || [];
+  // Missing counties: every county we hold must be past its own date too, whatever its word (one that marked its count
+  // complete early on election night doesn't settle a race whose other counties we can't see; review, PR #159).
   const done = sl.length > 0 && sl.every((s) => SETTLED.has(s.status))
-    && (missing.length ? !missing.some(stillPosting) : sl.some((s) => s.status === 'posted'));
+    && (missing.length ? sl.every((s) => datePassed(s.source)) && !missing.some(stillPosting) : sl.some((s) => s.status === 'posted'));
   return done ? { ...out, status: 'posted' } : out;
+}
+/* An office's certification date has passed, on the date alone (pastCert also needs it still counting and reachable). */
+function datePassed(id: string): boolean {
+  const s = R.file?.sources.find((x) => x.id === id);
+  return !!s && /^\d{4}-\d{2}-\d{2}$/.test(s.certify_by || '') && todayISO() > s.certify_by!;
 }
 /* A last posted count that leaves out counties this guide never reads, or whose offices have nothing more to post. */
 export const partOnly = (r: ItemResult): boolean => r.status === 'posted' && (r.missing || []).length > 0;
@@ -896,7 +903,7 @@ export function figure(sel: CmpSel | null = cmpSel()): Figure | null {
   // One short sentence under the status word, and nothing else: offices and times are in the bar and the menu.
   const explain = !posted ? (links && !pending ? 'Results for these races are on the election offices’ own sites.' : 'No numbers posted yet. Offices post as they count.')
     : word === 'Counting' ? (done + lastPosted === posted ? 'These results are unofficial. Other races may still be counting.' : 'Offices are still counting. Numbers may change.')
-    : word === 'Last posted counts' ? `These are the offices’ last posted counts. Their certification dates have passed, and this guide hasn’t seen every office mark its count official.${part ? ' Races that reach counties this guide doesn’t read show the counties it does.' : ''}`
+    : word === 'Last posted counts' ? `These are the offices’ last posted counts. Their certification dates have passed, and this guide hasn’t seen every office mark its count official.${part ? ' Some races show only the counties this guide has for them.' : ''}`
     : word === 'Unofficial' ? 'Offices marked their counts complete. They become official later.'
     : 'Offices made these counts official.';
   // Why a pick with numbers reads "can't tell yet", one short line each, only for what this ballot has.

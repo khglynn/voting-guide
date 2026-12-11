@@ -1891,6 +1891,34 @@ function roundTrip(name, stCode, places, mutate) {
         && accBoth === 'Walker 56% last posted count Travis votes only' && /Travis County: [^.]*\(unofficial\)/.test(accBothOpen) && /Williamson County: [^.]*\(last posted count\)/.test(accBothOpen)
         && /^Last posted count\. In Travis County’s count, Walker is ahead\. The certification dates have passed, and this guide hasn’t seen the offices mark these counts official\./.test(accBothOpen),
         `${accOne} | ${accBoth} | ${accBothOpen.slice(0, 300)}`);
+      // Kevin, Dec 11 ("61 yes"): a race reaching a county this guide never reads (Hays for Austin's Prop A) settles once
+      // every county we read is past its date, as the count from the counties we read; a missing county we do read
+      // (nothing posted for the race) still keeps it counting.
+      const pa = st.S.ballot.byId.get('tx-austin-prop-a');
+      const paOpen = () => txt(op.resultsHTML(pa, rm.resultOf(pa)));
+      const paOne = col('tx-austin-prop-a');
+      rm.R.file = { ...dated, sources: dated.sources.map((x) => (x.id === 'williamson-tx' ? { ...x, certify_by: '2026-11-17' } : x)) };
+      const paBoth = col('tx-austin-prop-a'), paBothOpen = paOpen(), paV = rm.resultOf(pa);
+      // Williamson read but with nothing for the race: it holds the race back while its office could still post, and
+      // not once its date has passed (nothing more is coming from it).
+      const noWilco = (f) => { const x = JSON.parse(JSON.stringify(f)); x.items['tx-austin-prop-a'].slices = x.items['tx-austin-prop-a'].slices.filter((s) => s.county !== 'Williamson'); x.items['tx-austin-prop-a'].missing = ['Hays', 'Williamson']; return x; };
+      rm.R.file = noWilco(dated);
+      const paWilcoOut = col('tx-austin-prop-a');
+      rm.R.file = noWilco({ ...dated, sources: dated.sources.map((x) => (x.id === 'williamson-tx' ? { ...x, certify_by: '2026-11-17' } : x)) });
+      const paWilcoDone = col('tx-austin-prop-a');
+      // Every county we hold marked its count complete, but neither date has passed: it keeps counting (review, PR #159).
+      const early = JSON.parse(JSON.stringify(dated));
+      early.sources = early.sources.map((x) => (x.id === 'travis-tx' || x.id === 'williamson-tx' ? { ...x, certify_by: '2026-12-31' } : x));
+      early.items['tx-austin-prop-a'].slices.forEach((s) => { s.status = 'complete'; });
+      rm.R.file = early;
+      const paEarly = col('tx-austin-prop-a');
+      rm.R.file = dated;
+      check('results, past certification: a race reaching a county we never read settles once every county we read is past its date, and says it is those counties’ count; a missing county whose office could still post keeps it counting',
+        paOne === 'Yes 56% counting Travis votes only Your pick' && paV.status === 'posted' && rm.partOnly(paV) && paBoth === 'Yes 56% last posted count Travis votes only Your pick'
+        && /^Last posted count\. In Travis County’s count, yes is ahead\. This is the count from the counties this guide has for this race, and their certification dates have passed\. The rest of the race isn’t in this guide’s results\./.test(paBothOpen)
+        && /Hays County: not in this guide’s results/.test(paBothOpen) && !/\bpassed\.|It passed|Official\./.test(paBothOpen.replace('dates have passed.', ''))
+        && paWilcoOut === 'Yes 56% counting Travis votes only Your pick' && paWilcoDone === 'Yes 56% last posted count Travis votes only Your pick' && paEarly === 'Yes 56% counting Travis votes only Your pick',
+        `${paOne} | ${paBoth} | ${paWilcoOut} | ${paWilcoDone} | ${paEarly} | ${paBothOpen.slice(0, 300)}`);
       check('results, past certification: the figure never says more than its weakest race (links and counts still out keep it "Counting")', rm.figure().word === 'Counting', rm.figure().word);
       // An office we can't reach: its numbers are our last read, not its last post, so it stays counting.
       rm.R.file = { ...dated, sources: dated.sources.map((x) => (x.id === 'travis-tx' ? { ...x, failing_since: '2026-11-20T00:00:00Z' } : x)) };

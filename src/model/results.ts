@@ -22,7 +22,7 @@ import { lineup, agreed } from './tally';
 import { chipMembers, CHIPS, type ChipKey } from './lens';
 import { pickShort } from './labels';
 import { todayISO } from '../util';
-import { afterPolls, countyKey } from './plan';
+import { afterPolls, countOver, countyKey } from './plan';
 
 /* ---------- the file in memory ---------- */
 export interface ResultsStore {
@@ -898,12 +898,18 @@ export function figure(sel: CmpSel | null = cmpSel()): Figure | null {
   // "Unofficial" and "Official" only when every race on the ballot has a count here marked so; a race that links out or
   // isn't in the file may still be counting (adversarial pass, Nov 3).
   // "Last posted counts" when every race is settled and some only by its office's date passing (settle): never a word
-  // stronger than the weakest count on the ballot.
-  const word: Figure['word'] = total && done === total ? (official === total ? 'Official' : 'Unofficial') : total && done + lastPosted === total ? 'Last posted counts' : 'Counting';
+  // stronger than the weakest count on the ballot. Once every sure date on the ballot has passed (plan.countOver, the
+  // strip's "Counting is over."), a race that links out or has nothing posted here isn't still counting: nothing more
+  // is coming, and its office's own page has it, so it never holds the word at "Counting" under that head (review,
+  // PR #160). A count the file still calls counting (an office we can't reach) still does, and the strip follows it.
+  const over = countOver(b.howto);
+  const open = links + pending;
+  const word: Figure['word'] = total && done === total ? (official === total ? 'Official' : 'Unofficial')
+    : total && posted && done + lastPosted + (over ? open : 0) === total && (lastPosted || over) ? 'Last posted counts' : 'Counting';
   // One short sentence under the status word, and nothing else: offices and times are in the bar and the menu.
   const explain = !posted ? (links && !pending ? 'Results for these races are on the election offices’ own sites.' : 'No numbers posted yet. Offices post as they count.')
     : word === 'Counting' ? (done + lastPosted === posted ? 'These results are unofficial. Other races may still be counting.' : 'Offices are still counting. Numbers may change.')
-    : word === 'Last posted counts' ? `These are the offices’ last posted counts. Their certification dates have passed, and this guide hasn’t seen every office mark its count official.${part ? ' Some races show only the counties this guide has for them.' : ''}`
+    : word === 'Last posted counts' ? `These are the offices’ last posted counts. Their certification dates have passed, and this guide hasn’t seen every office mark its count official.${part ? ' Some races show only the counties this guide has for them.' : ''}${over && open ? ' Races with no count here are on the offices’ own pages.' : ''}`
     : word === 'Unofficial' ? 'Offices marked their counts complete. They become official later.'
     : 'Offices made these counts official.';
   // Why a pick with numbers reads "can't tell yet", one short line each, only for what this ballot has.
@@ -919,7 +925,7 @@ export function figure(sel: CmpSel | null = cmpSel()): Figure | null {
   if (why.has('edge')) notes.push('A measure right at its bar to pass: we can’t tell yet.');
   if (why.has('rule')) notes.push('A measure whose rule to pass is more than a share of yes and no: we can’t tell here.');
   if (why.has('block')) notes.push('A block vote elects everyone either way, so we count it as neither.');
-  return { word, explain, rows, picks: Object.values(counts).reduce((a, n) => a + n, 0), counts, others, othersKinds: kinds, posted, total, links, allLinks: !posted && !pending && links > 0, questions: { n: qn, first }, notes, sel, splits };
+  return { word, explain, rows, picks: Object.values(counts).reduce((a, n) => a + n, 0), counts, others, othersKinds: kinds, posted, total, links, allLinks: !posted && (over ? open > 0 : !pending && links > 0), questions: { n: qn, first }, notes, sel, splits };
 }
 /* The card's headline once something is chosen: "Your 16 picks: 8 winning · 3 losing · 1 can’t tell yet · 4 not posted
    here", "Picks from progressive groups in 16 races: ..." (true whether one source or several weighed in; PR #139

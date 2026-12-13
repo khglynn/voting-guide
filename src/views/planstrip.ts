@@ -6,12 +6,12 @@
 import type { HowTo, HelpAction, OfficeLine, PlaceEarly } from '../types';
 import { S } from '../state';
 import { esc, fmtDate, todayISO, host, hash } from '../util';
-import { nextStep, registrationAlert, registerAction, isMailState, applyDated, countyKey, apStateURL, officialLines, type Step } from '../model/plan';
+import { nextStep, registrationAlert, registerAction, isMailState, applyDated, countyKey, apStateURL, officialLines, COUNTING_HEAD, COUNTING_SUB, DONE_HEAD, DONE_SUB, DONE_OFFICIAL, type Step } from '../model/plan';
 import { ext, isOpen, bulletsHTML, leadBulletsHTML, escP, srcLink, sentences, telHTML, wordCount, deshout } from './common';
 import { queryOf, textOf, best, type Item } from '../model/search';
 import { nearNow, fmtMiles, directionsURL, type NearNow } from '../model/sites';
 import { allLinksNow } from './figure';
-import { R, resultsOn, checkedLine, ballotSources, sourceDown, fmtTime } from '../model/results';
+import { R, resultsOn, checkedLine, ballotSources, sourceDown, fmtTime, figure } from '../model/results';
 
 /* What the strip last showed, so main.ts can repaint it when the step changes while the page
    sits open (the polls close, midnight passes). */
@@ -22,11 +22,30 @@ export const stepKey = (h: HowTo): string => { const s = nextStep(h); return `${
 export let nearKey = '';
 const keyOfNear = (n: NearNow | null): string => (n ? `${n.county}|${n.rows.map((r) => r.site.name).join('|')}` : '');
 export const nearKeyNow = (h: HowTo): string => { try { return S.ui.addrPoint ? keyOfNear(nearNow(h, nextStep(h))) : ''; } catch { return ''; } };
+/* After Election Day the strip and the results summary under it say the same thing (Dec 13; review, PR #160). With
+   counts from the results file on the ballot, the strip follows the summary's word: "Official" (every race's office
+   marked its count official) is "Counting is over. These are the official results.", whatever the dates say;
+   "Last posted counts" (every race settled, its office past its date) is "Counting is over." and the dates line, even
+   where the guide's own dates aren't sure (Portland, Philadelphia: the summary already says their dates passed); and
+   "Counting" keeps the strip counting, even past every date (an office we can't reach, whose numbers are our last
+   read). Without counts, the step's own dates decide (plan.countOver). The key main.ts compares stays nextStep's, so
+   the minute tick doesn't repaint for this; the file's arrival repaints the strip itself (results.ts). */
+export function doneStep(h: HowTo, step: Step): Step {
+  if (!RESULTS_PHASES.includes(step.phase) || todayISO() <= h.election_date) return step;
+  const f = figure(null);
+  if (!f || !f.posted) return step;
+  const done = (sub: string): Step => ({ ...step, phase: 'results_done', head: [[DONE_HEAD, false]], sub: [sub], notes: [] });
+  if (f.word === 'Official') return done(DONE_OFFICIAL);
+  if (f.word === 'Last posted counts') return done(DONE_SUB);
+  if (f.word === 'Counting') return { ...step, phase: 'results_counting', head: [[COUNTING_HEAD, false]], sub: [COUNTING_SUB] };
+  return step;
+}
 export function planHTML(): string {
   const b = S.ballot!;
   const h = b.howto;
-  const step = nextStep(h);
-  planKey = `${step.phase}|${step.head.map((p) => p[0]).join('')}`;
+  const first = nextStep(h);
+  planKey = `${first.phase}|${first.head.map((p) => p[0]).join('')}`;
+  const step = doneStep(h, first);
   const head = step.head.map(([t, em]) => (em ? `<span class="d">${esc(t)}</span>` : esc(t))).join('');
   // Once the polls close, no "register and vote today" under the results (review, Nov 3).
   const reg = RESULTS_PHASES.includes(step.phase) ? null : registrationAlert(h);
@@ -316,7 +335,7 @@ const CHEV = '<svg class="chev" viewBox="0 0 14 14" aria-hidden="true"><path d="
    (Pflugerville: Travis and Williamson), a county with no page of its own tonight (Atlanta's Fulton) getting the
    state's, labeled as the state's. Then "Track your mail ballot", then AP's race calls for the state (Kevin chose AP
    only), said plainly to be AP's. No registration check, no registration alert, no "I already voted": that's past. */
-export const RESULTS_PHASES: Step['phase'][] = ['results_counting', 'results_official'];
+export const RESULTS_PHASES: Step['phase'][] = ['results_counting', 'results_done'];
 function resultsActs(h: HowTo, step: Step): string {
   if (!RESULTS_PHASES.includes(step.phase)) return '';
   const a = (url: string, text: string, cls: string, attrs = ''): string => `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener"${attrs}>${esc(text)}</a>`;

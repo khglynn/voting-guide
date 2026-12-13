@@ -289,7 +289,7 @@ export function nextStep(h: HowTo, t = todayISO(), absolute = false, now: number
   const track = mb.tracking_url ? { label: 'Track your mail ballot', url: mb.tracking_url } : null;
   if (t > h.election_date) {
     if (countOver(h, t)) return { phase: 'results_done', head: [[DONE_HEAD, false]], sub: [DONE_SUB], notes: [], primary: results || track, secondary: results ? track : null };
-    return { phase: 'results_counting', head: [['Results are still coming in.', false]], sub: ['Counting can take days, especially for mail ballots.'], notes: resultsNotes(h, t), primary: results || track, secondary: results ? track : null };
+    return { phase: 'results_counting', head: [[COUNTING_HEAD, false]], sub: [COUNTING_SUB], notes: resultsNotes(h, t), primary: results || track, secondary: results ? track : null };
   }
   if (t === h.election_date) {
     const closesAt = clockMinutes(ed.polls_close);
@@ -400,6 +400,8 @@ export function countOver(h: HowTo, t = todayISO()): boolean {
   const rs = h.results?.sources || [];
   return t > h.election_date && rs.length > 0 && rs.every((r) => sureBy(r) && t > r.official_by!);
 }
+export const COUNTING_HEAD = 'Results are still coming in.';
+export const COUNTING_SUB = 'Counting can take days, especially for mail ballots.';
 export const DONE_HEAD = 'Counting is over.';
 export const DONE_SUB = 'Each election office’s date to make its results official has passed.';
 export const DONE_OFFICIAL = 'These are the official results.';

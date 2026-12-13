@@ -1942,11 +1942,21 @@ function roundTrip(name, stCode, places, mutate) {
       // counting is over, and that the dates passed, never "official" on a date alone; only when every race on the
       // ballot has a count its office marked official does it say these are the official results.
       const stripOf = () => { const p = views.planstrip.planHTML(); return `${txt((p.match(/<p class="plan-h"[^>]*>[\s\S]*?<\/p>/) || [''])[0])} | ${txt((p.match(/<p class="plan-sub">[\s\S]*?<\/p>/) || [''])[0])}`; };
-      rm.R.file = dated;
+      // Both counties' offices past their dates, as the live file has them; the fixture's links and its one race with
+      // nothing posted stay as they are.
+      const bothDated = { ...dated, sources: dated.sources.map((x) => (x.id === 'williamson-tx' ? { ...x, certify_by: '2026-11-17' } : x)) };
+      rm.R.file = bothDated;
       at('?today=2026-12-07&now=12:00');
-      const onTexasDate = stripOf();
+      const onTexasDate = stripOf(), wordOnDate = rm.figure(null).word;
       at('?today=2026-12-08&now=12:00');
-      const pastAll = stripOf();
+      const pastAll = stripOf(), fig = rm.figure(null);
+      // An office we can't reach keeps a count open: the summary says Counting, and the strip says so with it.
+      rm.R.file = { ...bothDated, sources: bothDated.sources.map((x) => (x.id === 'travis-tx' ? { ...x, failing_since: '2026-11-20T00:00:00Z' } : x)) };
+      const unreachable = stripOf(), unreachableWord = rm.figure(null).word;
+      check('strip, counting over: past every date the summary under it says "Last posted counts", links and races with nothing posted included, never "Counting"; an office we can’t reach keeps both counting',
+        wordOnDate === 'Counting' && fig.word === 'Last posted counts' && fig.links > 0 && /Races with no count here are on the offices’ own pages\.$/.test(fig.explain)
+        && unreachableWord === 'Counting' && unreachable === 'Results are still coming in. | Counting can take days, especially for mail ballots.',
+        `${wordOnDate} | ${fig.word}: ${fig.explain} | ${unreachableWord} ${unreachable}`);
       const allOfficial = JSON.parse(JSON.stringify(dated));
       allOfficial.sources = allOfficial.sources.map((x) => ({ ...x, status: 'official' }));
       for (const x of bl.pageWalk()) if (!x.question && !x.folded) allOfficial.items[x.key] = { source: 'travis-tx', status: 'official', reporting: null, updated: null, url: 'https://example.org/', final: null, measure: { yes: 2, no: 1 } };
@@ -1954,12 +1964,21 @@ function roundTrip(name, stCode, places, mutate) {
       const official = stripOf(), officialWord = rm.figure(null).word;
       at('?today=2026-11-20&now=12:00');
       const officialEarly = stripOf();
+      // Every race settled as its office's last posted count before the guide's own Texas date (Dec 7): the summary says
+      // "Last posted counts", so the strip says counting is over with it.
+      const allPosted = JSON.parse(JSON.stringify(allOfficial));
+      allPosted.sources = dated.sources.map((x) => ({ ...x, certify_by: '2026-11-17' }));
+      for (const r of Object.values(allPosted.items)) if (r.source === 'travis-tx') r.status = 'counting';
+      rm.R.file = allPosted;
+      at('?today=2026-11-21&now=12:00');
+      const postedEarly = stripOf(), postedWord = rm.figure(null).word;
       rm.R.file = dated;
-      check('strip, counting over: on Texas’s Dec 7 date still coming in; past it "Counting is over." and the dates passed, never "official"; every race official says so, even before the dates',
+      check('strip, counting over: on Texas’s Dec 7 date still coming in; past it "Counting is over." and the dates passed, never "official"; every race official says so, and every race a last posted count says counting is over, even before the guide’s dates',
         onTexasDate === 'Results are still coming in. | Counting can take days, especially for mail ballots.'
         && pastAll === 'Counting is over. | Each election office’s date to make its results official has passed.' && !/official\.|final/i.test(pastAll.split('|')[0])
-        && officialWord === 'Official' && official === 'Counting is over. | These are the official results.' && officialEarly === official,
-        `${onTexasDate} || ${pastAll} || ${officialWord} ${official} || ${officialEarly}`);
+        && officialWord === 'Official' && official === 'Counting is over. | These are the official results.' && officialEarly === official
+        && postedWord === 'Last posted counts' && postedEarly === pastAll,
+        `${onTexasDate} || ${pastAll} || ${officialWord} ${official} || ${officialEarly} || ${postedWord} ${postedEarly}`);
       rm.R.file = keepF;
       at('?today=2026-11-03&now=21:42');
     }

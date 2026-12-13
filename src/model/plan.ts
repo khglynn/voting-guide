@@ -494,9 +494,13 @@ export function resultsLead(states: Index['states'] | null | undefined, t = toda
   if (!rows.some((r) => r.shut)) return null;
   const after = rows.every((r) => r.shut);
   const today = rows.some((r) => r.voting);
+  // Every covered state past the last of its offices' sure dates (the index's results_final_by, the dates a ballot's
+  // strip uses): counting is over, said the strip's way (Dec 13). A state with any date not sure keeps it coming in.
+  const over = !today && sts.every(([, s]) => !!s.results_final_by && t > s.results_final_by);
+  if (over) return { after, head: DONE_HEAD, sub: ['Official results for each state are below.', DONE_SUB], rows: rows.map(({ row }) => row).sort((a, b) => a.name.localeCompare(b.name)) };
   return {
     after,
-    head: today ? 'Results are rolling in.' : 'Results are still coming in.',
+    head: today ? 'Results are rolling in.' : COUNTING_HEAD,
     // While a covered state is still voting, its voters read this too, so nothing here says their polls are past
     // (review, Nov 3: a California voter at 4:05 PM Pacific read "Already in line?").
     sub: ['Official results for each state are below.', !today ? 'Counting can take days, especially for mail ballots.' : after ? 'Already in line? Stay in line. You still get to vote.' : 'Polls are still open in some states. In line when yours close? Stay in line. You still get to vote.'],

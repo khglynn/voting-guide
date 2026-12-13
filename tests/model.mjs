@@ -1629,6 +1629,13 @@ function roundTrip(name, stCode, places, mutate) {
     check('results: 8:05 PM Pacific: every state links its results, and its mail-ballot tracker', a.after && a.rows.every((r) => r.url && r.track) && a.head === 'Results are rolling in.', JSON.stringify(a.rows.filter((r) => !r.url || !r.track)));
     const n = plan.resultsLead(INDEX.states, '2026-11-04', new RealDate(I.next));
     check('results: Nov 4: "still coming in", counting takes days', n.after && n.head === 'Results are still coming in.' && n.sub.join(' ') === 'Official results for each state are below. Counting can take days, especially for mail ballots.');
+    // Dec 13 close-out: once every covered state is past the last of its offices' sure dates (the index's
+    // results_final_by, California's Dec 11 the last), the first page says counting is over, the strip's way.
+    const finals = Object.values(INDEX.states).map((s) => s.results_final_by);
+    const d11 = plan.resultsLead(INDEX.states, '2026-12-11', new RealDate(I.next)), d12 = plan.resultsLead(INDEX.states, '2026-12-12', new RealDate(I.next));
+    check('results: every state has a final date; Dec 11 still coming in, Dec 12 "Counting is over." with the dates passed and each state’s results', finals.every((x) => /^\d{4}-\d{2}-\d{2}$/.test(x || '')) && finals.sort().pop() === '2026-12-11'
+      && d11.head === 'Results are still coming in.' && d12.after && d12.head === 'Counting is over.' && d12.sub.join(' ') === 'Official results for each state are below. Each election office’s date to make its results official has passed.' && d12.rows.every((r) => r.url),
+      `${finals} | ${d11.head} | ${d12.head} ${d12.sub}`);
     check('results: race calls are AP only (Kevin, Nov 3), https', plan.RACE_CALLS.map((d) => d.name).join('|') === 'AP' && plan.RACE_CALLS.every((d) => /^https:\/\//.test(d.url)));
     check('results: AP’s state page for every covered state, from the registry’s template (DC is district-of-columbia)', plan.apStateURL('TX', 'Texas') === 'https://apnews.com/projects/elections-2026/texas-results/' && plan.apStateURL('DC', 'Washington, DC') === 'https://apnews.com/projects/elections-2026/district-of-columbia-results/' && plan.apStateURL('NY', 'New York') === 'https://apnews.com/projects/elections-2026/new-york-results/' && (() => { at('?today=2026-11-03&now=21:05'); open('DC', ['dc-ward-1']); return ps.planHTML().includes('href="https://apnews.com/projects/elections-2026/district-of-columbia-results/"'); })());
 
@@ -1743,18 +1750,22 @@ function roundTrip(name, stCode, places, mutate) {
       && sx.primary.label === 'Official results'
       && JSON.stringify(plan.officialLines(b.howto, '2026-12-08')) === JSON.stringify(['Official results: check your election office.']), JSON.stringify(sx));
     {
-      // Every Texas ballot the guide has is past its dates by Dec 13 (Austin across its three counties, Dallas, San
-      // Antonio); a ballot with a date the registry isn't sure of (Georgia, Pennsylvania, Oregon's state) never is.
-      const over = (stc, ids, zip) => { const x = open(stc, ids); if (zip) bl.localize(x, zip, null); return plan.nextStep(x.howto, '2026-12-13').phase; };
+      // Every ballot is past its dates by Dec 13 (Dec 13 close-out: each office's date sure, from its certification or
+      // the law's deadline); on Dec 8, Oregon's Dec 10 date keeps Portland counting while Atlanta's (Nov 20) has passed.
+      const over = (stc, ids, zip, t = '2026-12-13') => { const x = open(stc, ids); if (zip) bl.localize(x, zip, null); return plan.nextStep(x.howto, t).phase; };
       const tx13 = [over('TX', ['austin-tx']), over('TX', ['austin-tx'], '78702'), over('TX', ['dallas-tx']), over('TX', ['san-antonio-tx']), over('TX', [])];
-      const unsure = [over('GA', ['atlanta-ga']), over('PA', []), over('OR', ['portland-or'])];
-      check('phase: Dec 13: Austin, Dallas, San Antonio and statewide Texas say counting is over; Atlanta, Pennsylvania and Portland keep counting', tx13.every((p) => p === 'results_done') && unsure.every((p) => p === 'results_counting'), `${tx13} | ${unsure}`);
+      const rest = [over('GA', ['atlanta-ga']), over('PA', []), over('OR', ['portland-or']), over('IL', ['chicago-il']), over('TN', ['nashville-tn'])];
+      const dec8 = [over('GA', ['atlanta-ga'], null, '2026-12-08'), over('OR', ['portland-or'], null, '2026-12-08')];
+      check('phase: Dec 13: Austin, Dallas, San Antonio, statewide Texas, Atlanta, Pennsylvania, Portland, Chicago and Nashville say counting is over; on Dec 8 Portland still counts', tx13.every((p) => p === 'results_done') && rest.every((p) => p === 'results_done') && dec8.join() === 'results_done,results_counting', `${tx13} | ${rest} | ${dec8}`);
     }
+    // A date the registry isn't sure of names no date and never ends the count (every office's date is sure since Dec
+    // 13, so the check makes Georgia's unsure).
     const ga = open('GA', ['atlanta-ga']);
     bl.localize(ga, '30306', null);
-    check('phase: a ballot whose dates the registry isn’t sure of (Georgia) names no date', plan.nextStep(ga.howto, '2027-01-15').phase === 'results_counting' && plan.officialLines(ga.howto, '2026-11-04').join(' ') === 'Counts can change until the election office makes results official.', plan.officialLines(ga.howto, '2026-11-04').join(' '));
+    ga.howto.results.sources = ga.howto.results.sources.map((r) => ({ ...r, official_by_sure: false }));
+    check('phase: a ballot whose dates the registry isn’t sure of names no date', plan.nextStep(ga.howto, '2027-01-15').phase === 'results_counting' && plan.officialLines(ga.howto, '2026-11-04').join(' ') === 'Counts can change until the election office makes results official.', plan.officialLines(ga.howto, '2026-11-04').join(' '));
     const pdx = open('OR', ['portland-or']);
-    check('phase: Portland: Multnomah’s sure date only, Oregon has none', plan.officialLines(pdx.howto, '2026-11-04').join(' ') === 'Multnomah County makes its results official by Nov 30.', plan.officialLines(pdx.howto, '2026-11-04').join(' '));
+    check('phase: Portland: Multnomah’s date and Oregon’s', plan.officialLines(pdx.howto, '2026-11-04').join(' ') === 'Multnomah County makes its results official by Nov 30. Oregon makes statewide results official by Dec 10.', plan.officialLines(pdx.howto, '2026-11-04').join(' '));
     const txs = open('TX', []);
     const txRow = txs.howto.results.sources[0];
     check('phase: statewide Texas: the state’s wait line and its own date', JSON.stringify(plan.nextStep(txs.howto, '2026-11-03', false, 21 * 60).notes) === JSON.stringify([txRow.wait_line]) && plan.officialLines(txs.howto, '2026-11-04').join(' ') === 'Texas makes results official by Dec 7.', plan.officialLines(txs.howto, '2026-11-04').join(' '));
@@ -1877,7 +1888,8 @@ function roundTrip(name, stCode, places, mutate) {
       // a race reads as its last posted count: no "counting" weeks on, no winner, and the office's own mark still wins.
       const keepF = rm.R.file;
       const dated = JSON.parse(JSON.stringify(keepF));
-      dated.sources = dated.sources.map((x) => (x.id === 'travis-tx' ? { ...x, certify_by: '2026-11-17' } : x));
+      // Williamson's date set late on purpose: with none in the file, the guide's own sure date (Nov 14) would stand in.
+      dated.sources = dated.sources.map((x) => (x.id === 'travis-tx' ? { ...x, certify_by: '2026-11-17' } : x.id === 'williamson-tx' ? { ...x, certify_by: '2026-12-31' } : x));
       rm.R.file = dated;
       const before = col('tx-us-house-37');
       at('?today=2026-11-17&now=12:00');
@@ -1933,9 +1945,38 @@ function roundTrip(name, stCode, places, mutate) {
         && paWilcoOut === 'Yes 56% counting Travis votes only Your pick' && paWilcoDone === 'Yes 56% last posted count Travis votes only Your pick' && paEarly === 'Yes 56% counting Travis votes only Your pick',
         `${paOne} | ${paBoth} | ${paWilcoOut} | ${paWilcoDone} | ${paEarly} | ${paBothOpen.slice(0, 300)}`);
       check('results, past certification: the figure never says more than its weakest race (links and counts still out keep it "Counting")', rm.figure().word === 'Counting', rm.figure().word);
-      // An office we can't reach: its numbers are our last read, not its last post, so it stays counting.
-      rm.R.file = { ...dated, sources: dated.sources.map((x) => (x.id === 'travis-tx' ? { ...x, failing_since: '2026-11-20T00:00:00Z' } : x)) };
-      check('results, past certification: never for an office we can’t reach', col('tx-us-house-37') === 'Casar 71% counting Your pick: Peña', col('tx-us-house-37'));
+      // An office we can't reach: its numbers are our last read, not its last post, so it is never a last posted count.
+      // Before its date it stays counting; past it (Dec 13: Florida's state file, NYC's old site), the race is a link to
+      // the office's own page, and the office's line says where the official results are.
+      rm.R.file = { ...dated, sources: dated.sources.map((x) => (x.id === 'travis-tx' ? { ...x, failing_since: '2026-11-10T00:00:00Z' } : x)) };
+      at('?today=2026-11-16&now=12:00');
+      const darkBefore = col('tx-us-house-37');
+      at('?today=2026-11-21&now=12:00');
+      const darkAfter = led.resColOf(st.S.ballot.byId.get('tx-us-house-37'));
+      const darkLine = rm.sourceLines(rm.R.file.sources.filter((x) => x.id === 'travis-tx')).join(' ');
+      check('results, past certification: never a last posted count for an office we can’t reach; counting before its date, its own page past it',
+        darkBefore === 'Casar 71% counting Your pick: Peña' && darkAfter.kind === 'link' && darkAfter.main === 'Travis County results' && /^https:\/\//.test(darkAfter.url)
+        && rm.resultOf(st.S.ballot.byId.get('tx-us-house-37')).status === 'link_only' && darkLine === 'Travis County’s certification date has passed. Its official results are on its own page.',
+        `${darkBefore} | ${JSON.stringify(darkAfter)} | ${darkLine}`);
+      {
+        // An office the file gives no date (the Worker's Fulton map has none): the guide's own sure date stands in
+        // (Dec 13: Atlanta's Fulton races said "counting" a month after Fulton certified on Nov 9).
+        const keepB = st.S.ballot, keepBS = st.S.b, keepSt = rm.R.st, keepFile = rm.R.file;
+        const atl = open('GA', ['atlanta-ga']);
+        const race = atl.items.find((x) => x.kind === 'contest' && x.candidates.length >= 2 && !bl.isMultiJudge(x) && !bl.isRCV(x) && !bl.isMultiSeat(x));
+        const [a, z] = race.candidates;
+        rm.resetResults('GA');
+        rm.R.file = { state: 'GA', election: '2026-11-03', generated: '2026-11-10T00:00:00Z', sources: [{ id: 'fulton-ga', name: 'Fulton County', status: 'counting', certify_by: null, failing_since: null, updated: null, fetched: null, reporting: null, labels: [] }],
+          items: { [race.id]: { source: 'fulton-ga', status: 'counting', reporting: null, updated: null, url: 'https://www.fultonelections.com', final: null, candidates: [{ name: a.name, votes: 60, pct: 60 }, { name: z.name, votes: 40, pct: 40 }], total_votes: 100 } } };
+        at('?today=2026-11-09&now=12:00');
+        const onDate = rm.resultOf(race)?.status;
+        at('?today=2026-11-10&now=12:00');
+        const after = rm.resultOf(race)?.status;
+        const guide = atl.howto.results.sources.find((x) => x.id === 'fulton-ga');
+        check('results, past certification: with no date in the file, the guide’s own sure date for the office settles it (Fulton, Nov 9)', guide?.official_by === '2026-11-09' && guide.official_by_sure && onDate === 'counting' && after === 'posted', `${onDate} | ${after} | ${JSON.stringify(guide)}`);
+        st.S.ballot = keepB; st.S.b = keepBS; rm.R.st = keepSt; rm.R.file = keepFile;
+        at('?today=2026-11-21&now=12:00');
+      }
       // A file can't claim the page's own word.
       check('results, past certification: "posted" is the page’s word, never a file’s', !rm.readable({ ...tx, items: { x: { ...tx.items['tx-us-house-37'], status: 'posted' } } }, 'TX'));
       // The strip's head (Dec 13, decision 2026-12-11-results-strip-head): past every sure date on the ballot it says

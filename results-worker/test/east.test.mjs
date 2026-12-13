@@ -1,86 +1,75 @@
-/* The east family (Nov 3, 2026): New York City's election night site and Maryland's SBE pages. Fixtures are the
-   live pages read at 10:19 to 10:25 PM CT, trimmed (NYC's bar graphs and styles, Maryland's site menus removed). */
+/* The east family (Nov 3, 2026): New York City's board and Maryland's SBE pages. NYC's fixtures are the board's
+   certified Statement and Return Report CSVs read Dec 13, 2026, trimmed to each file's first rows and its total block
+   (the rows the count comes from); Maryland's are its live pages read at 10:19 to 10:25 PM CT
+   on Nov 3, trimmed (site menus removed). */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { fakeFetch, fixture, mapFor } from './helpers.mjs';
-import * as nyc from '../src/adapters/nyc_enr.js';
+import * as nyc from '../src/adapters/nyc_cert.js';
 import * as md from '../src/adapters/md_sbe.js';
 import { NAMED_UA } from '../src/fetch.js';
 
-const nycRoutes = () => {
-  const r = { '/index.html': 'nyc.index.html' };
-  for (const p of mapFor('results-NY-nyc').feed.pages) r[`/${p}`] = `nyc.${p}`;
-  return r;
-};
+// Five of the map's 140 files, each with its trimmed fixture; the map's own file list keeps only these.
+const NYC_FIX = { 'Assembly 23rd': 'ad23', 'Congress 3rd ': 'cd3', 'Congress 7th': 'cd7', 'City Council 3rd': 'council3', '00050100000': 'prop1' };
+const fileOf = (map, k) => map.feed.files.find((f) => f.includes(k));
+const nycMap = () => { const m = mapFor('results-NY-nyc'); return { ...m, feed: { ...m.feed, files: m.feed.files.filter((f) => Object.keys(NYC_FIX).some((k) => f.includes(k))) } }; };
+const nycRoutes = () => Object.fromEntries(Object.entries(NYC_FIX).map(([k, name]) => [encodeURIComponent(fileOf(nycMap(), k)), { status: 200, body: fixture(`nyc-cert.${name}.csv`), headers: { 'last-modified': 'Wed, 02 Dec 2026 14:16:20 GMT' } }]));
 const mdRoutes = (id) => Object.fromEntries(mapFor(id).feed.pages.map((p) => [`/${p}`, `md.${p}`]));
 
-test('nyc_enr: the board site reads as the Nov 3 election, 140 contests, its own words and times', async () => {
+test('nyc_cert: the board’s certified statements read as the Nov 3 election, official, one person’s party lines summed', async () => {
+  const map = nycMap();
   const f = fakeFetch(nycRoutes());
-  const r = await nyc.read({ fetch: f, map: mapFor('results-NY-nyc') });
+  const r = await nyc.read({ fetch: f, map });
   assert.equal(r.verdict, 'ok');
-  assert.deepEqual(r.election, { id: 'SPECIAL NOVEMBER 3, 2026', name: 'SPECIAL NOVEMBER 3, 2026', date: '2026-11-03' });
-  assert.equal(r.official, false);
-  assert.deepEqual(r.labels, ['Unofficial election night results']);
-  assert.equal(r.contests.length, 140);
+  assert.deepEqual(r.election, { id: 'General Election 2026 - 11/03/2026', name: 'General Election 2026 - 11/03/2026', date: '2026-11-03' });
+  assert.equal(r.official, true, 'every file carries the board’s certification, Dec 1');
+  assert.deepEqual(r.labels, ['Certified results']);
   assert.equal(r.dropped, 0);
-  assert.equal(r.reporting, 'Percentage of Scanners Reported: 96.10 %'); // Proposal 1, citywide
-  assert.equal(r.source_updated, '2026-11-04T04:15:04.000Z'); // "Information As Of: 2026-11-03 23:15:04 EST"
-  assert.ok(!r.contests.some((c) => /Governor|Comptroller|Attorney General/.test(c.feed_id)), 'statewide offices are not read');
+  assert.equal(r.contests.length, 5);
+  assert.equal(r.source_updated, '2026-12-02T14:16:20.000Z', 'the newest Last-Modified among the files');
   assert.ok(f.calls.every((c) => c.headers['User-Agent'] === NAMED_UA), 'every request names us');
-  assert.equal(f.calls.length, 14);
+  assert.equal(f.calls.length, 5, 'one request per file');
 
-  const ny3 = r.contests.find((c) => c.feed_id === 'Representative in Congress 3rd Congressional District');
-  assert.equal(ny3.category, nyc.PORTION, "the board's asterisk: the City of New York portion only");
-  assert.deepEqual(ny3.choices, [{ name: 'Thomas R. Suozzi', votes: 30732 }, { name: 'Michael J. LiPetri Jr.', votes: 20267 }, { name: 'WRITE-IN', votes: 200 }]);
-  assert.equal(ny3.reporting, 'Percentage of Scanners Reported: 96.38 %');
-  assert.equal(ny3.updated, '2026-11-04T04:15:02.000Z');
-  assert.equal(r.contests.find((c) => c.feed_id === 'Representative in Congress 5th Congressional District').category, null);
-
-  // A person on several party lines: the board's own "Totals by Candidate" rows, one per person.
-  const jd2 = r.contests.find((c) => c.feed_id === 'Justice of the Supreme Court 2nd Judicial District');
-  assert.equal(jd2.vote_for, 4);
-  assert.deepEqual(jd2.choices.map((c) => c.name), ['Betsey Jean-Jacques', 'Hemalee J. Patel', 'Sherveal Mimes', 'Lola Waterman', 'William D. Spain Jr.', 'WRITE-IN']);
-  assert.equal(jd2.choices[0].votes, 539937);
-  assert.equal(jd2.total, 2060945);
-  // No board total (one line each): the rows themselves.
-  const jd1 = r.contests.find((c) => c.feed_id === 'Justice of the Supreme Court 1st Judicial District');
-  assert.equal(jd1.vote_for, 6);
-  assert.equal(jd1.choices.length, 12);
-
-  const prop1 = r.contests.find((c) => c.feed_id === 'Proposal Number 1');
-  assert.match(prop1.feed_name, /Revocable Consent to Use Public Space/);
-  assert.deepEqual(prop1.choices, [{ name: 'YES', votes: 1091701 }, { name: 'NO', votes: 631566 }]);
-  const cc3 = r.contests.find((c) => c.feed_id === 'Member of the City Council 3rd Council District');
-  assert.deepEqual(cc3.choices.map((c) => c.name), ['Carl Wilson', 'Haris Bhatti', 'WRITE-IN']);
-  assert.equal(r.contests.find((c) => c.feed_id === 'Surrogate New York').choices[0].name, 'Rita Mella');
+  // A contest inside one borough: the borough's file. Write-ins are each a name marked (Write-In): one "Write-in" line.
+  const ad23 = r.contests.find((c) => c.feed_id === 'Member of the Assembly 23rd Assembly District');
+  assert.deepEqual(ad23.choices, [{ name: 'Pesach Osina', votes: 18695 }, { name: 'Thomas P. Sullivan', votes: 16841 }, { name: 'Write-in', votes: 49 }]);
+  assert.equal(ad23.total, 35585, 'the board’s own Total Votes');
+  // Across boroughs: only the board's "Total for" block, never a borough's (Valdez: 112,297 Democratic + 39,140 Working Families).
+  const cd7 = r.contests.find((c) => c.feed_id === 'Representative in Congress 7th Congressional District');
+  assert.deepEqual(cd7.choices[0], { name: 'Claire Valdez', votes: 151437 });
+  assert.equal(cd7.total, 180896);
+  // Across the city line: the City of New York's part only, as the map says.
+  const cd3 = r.contests.find((c) => c.feed_id === 'Representative in Congress 3rd Congressional District');
+  assert.equal(cd3.category, nyc.PORTION);
+  assert.equal(cd3.portion, true);
+  assert.equal(r.contests.find((c) => c.feed_id === 'Member of the City Council 3rd Council District').category, null);
+  const prop1 = r.contests.find((c) => /^Proposed Charter Amendment: Speed Up Process/.test(c.feed_id));
+  assert.deepEqual(prop1.choices, [{ name: 'Yes', votes: 1168181 }, { name: 'No', votes: 668409 }]);
 });
 
-test('nyc_enr: an unchanged index costs one conditional request', async () => {
-  const first = await nyc.read({ fetch: fakeFetch(nycRoutes()), map: mapFor('results-NY-nyc') });
-  const f = fakeFetch({ '/index.html': (url, opts) => (opts.headers['If-Modified-Since'] ? { status: 304, body: '' } : { status: 200, body: fixture('nyc.index.html') }) });
-  const r = await nyc.read({ fetch: f, map: mapFor('results-NY-nyc'), prevToken: `Wed, 04 Nov 2026 04:16:58 GMT|${first.changed_token.split('|')[1]}` });
-  assert.equal(r.unchanged, true);
-  assert.equal(f.calls.length, 1);
+test('nyc_cert: one person spelled two ways on two lines is one choice; lines that miss the printed total, or several areas with no total, drop the contest', () => {
+  const ad23 = fixture('nyc-cert.ad23.csv');
+  const p = nyc.parseFile(ad23.replace(/"Thomas P\. Sullivan \(Conservative\)"/g, '"Thomas P Sullivan (Conservative)"'));
+  assert.deepEqual(p.choices.map((c) => c.name), ['Pesach Osina', 'Thomas P. Sullivan', 'Write-in']);
+  assert.equal(p.choices[1].votes, 16841);
+  assert.match(nyc.parseFile(ad23.replace(/"18,116"/g, '"18,115"')).error, /add to 35584, not the board's 35585/);
+  assert.equal(nyc.parseFile(ad23.replace(/"Total for [^"]*"/g, '"Assembly District 99"')).error, 'several areas and no total');
+  assert.equal(nyc.parseFile('<html><title>Not found</title></html>').error, 'not a Statement and Return Report');
 });
 
-test('nyc_enr: a repeated name with no board total, or rows that miss the printed total, drop the contest', () => {
-  const page = fixture('nyc.OFA10CY0PY1.html'); // Surrogate New York and Bronx, one line each
-  const twice = page.replace('>WRITE-IN&nbsp;', '>Rita Mella&nbsp;'); // Surrogate New York's first block only
-  assert.deepEqual(nyc.parsePage(twice).contests.map((c) => c.feed_id), ['Surrogate Bronx']);
-  assert.equal(nyc.parsePage(twice).dropped, 1);
-  const short = page.replace('&nbsp;382483<', '&nbsp;382480<');
-  const p = nyc.parsePage(short);
-  assert.deepEqual(p.contests.map((c) => c.feed_id), ['Surrogate Bronx']);
-  assert.equal(p.dropped, 1);
-});
-
-test('nyc_enr: a refusal or a challenge page is never read as results', async () => {
-  let r = await nyc.read({ fetch: fakeFetch({ '/index.html': { status: 403, body: 'Just a moment...' } }), map: mapFor('results-NY-nyc') });
+test('nyc_cert: a file that isn’t certified, a refusal or a bot check is never read as official results', async () => {
+  const map = nycMap();
+  const routes = nycRoutes();
+  const uncert = fixture('nyc-cert.ad23.csv').replace(/"We certify this statement[^"]*"/g, '""');
+  let r = await nyc.read({ fetch: fakeFetch({ ...routes, [encodeURIComponent(fileOf(map, 'Assembly 23rd'))]: { status: 200, body: uncert } }), map });
+  assert.equal(r.verdict, 'ok');
+  assert.equal(r.official, false, 'one file with no certification keeps the source unofficial');
+  r = await nyc.read({ fetch: fakeFetch({ ...routes, [encodeURIComponent(fileOf(map, 'Assembly 23rd'))]: { status: 403, body: 'Just a moment...' } }), map });
   assert.equal(r.verdict, 'refused');
-  r = await nyc.read({ fetch: fakeFetch({ '/index.html': { status: 200, body: '<html><title>Just a moment...</title></html>' } }), map: mapFor('results-NY-nyc') });
-  assert.equal(r.verdict, 'refused', 'a challenge page stops the source, never retried (overnight review fix 6)');
-  r = await nyc.read({ fetch: fakeFetch({ '/index.html': { status: 302, body: '', headers: { location: 'https://vote.nyc/' } } }), map: mapFor('results-NY-nyc') });
+  r = await nyc.read({ fetch: fakeFetch({ ...routes, [encodeURIComponent(fileOf(map, 'Assembly 23rd'))]: { status: 200, body: '<!doctype html><html><title>Just a moment...</title></html>' } }), map });
   assert.equal(r.verdict, 'refused');
+  r = await nyc.read({ fetch: fakeFetch({ ...routes, [encodeURIComponent(fileOf(map, 'Congress 7th'))]: { status: 404, body: 'gone' } }), map });
+  assert.equal(r.verdict, 'error', 'a missing file fails the read, so the last good counts stay');
 });
 
 test('md_sbe: the state pages read whole-race counts with each page its own refresh time', async () => {

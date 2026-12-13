@@ -1953,10 +1953,10 @@ function roundTrip(name, stCode, places, mutate) {
       const darkBefore = col('tx-us-house-37');
       at('?today=2026-11-21&now=12:00');
       const darkAfter = led.resColOf(st.S.ballot.byId.get('tx-us-house-37'));
-      const darkLine = rm.sourceLines(rm.R.file.sources.filter((x) => x.id === 'travis-tx')).join(' ');
+      const darkLine = rm.ballotSources().some((x) => x.id === 'travis-tx') || /Couldn’t reach/.test(views.planstrip.planHTML()) ? 'still named' : '';
       check('results, past certification: never a last posted count for an office we can’t reach; counting before its date, its own page past it',
         darkBefore === 'Casar 71% counting Your pick: Peña' && darkAfter.kind === 'link' && darkAfter.main === 'Travis County results' && /^https:\/\//.test(darkAfter.url)
-        && rm.resultOf(st.S.ballot.byId.get('tx-us-house-37')).status === 'link_only' && darkLine === 'Travis County’s certification date has passed. Its official results are on its own page.',
+        && rm.resultOf(st.S.ballot.byId.get('tx-us-house-37')).status === 'link_only' && darkLine === '',
         `${darkBefore} | ${JSON.stringify(darkAfter)} | ${darkLine}`);
       {
         // An office the file gives no date (the Worker's Fulton map has none): the guide's own sure date stands in

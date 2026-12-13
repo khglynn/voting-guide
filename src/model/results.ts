@@ -632,7 +632,9 @@ export function ballotSources(): ResultsSourceEntry[] {
     ids.add(v.source);
     for (const s of v.slices || []) ids.add(s.source);
   }
-  return R.file!.sources.filter((s) => ids.has(s.id));
+  // An office gone dark past its date shows no numbers here (its rows link its own page), so it is no office of this
+  // page's counts: no "Couldn't reach" line, and its old read never sets "We checked" (Dec 13, Florida's state file).
+  return R.file!.sources.filter((s) => ids.has(s.id) && !goneDark(s.id));
 }
 /* A source we couldn't reach. A link-only source (not checked yet, a link by design) is never "down" here: its rows are
    links, and its fetch failing says nothing about numbers we show. */
@@ -682,7 +684,6 @@ export function checkedLine(srcs = ballotSources()): string {
    "Couldn't reach Travis County. Showing its 9:12 PM CT numbers." */
 export function sourceLines(srcs = ballotSources()): string[] {
   return srcs.filter((s) => s.status !== 'link_only').map((s) => {
-    if (goneDark(s.id)) return `${s.name}’s certification date has passed. Its official results are on its own page.`;
     if (sourceDown(s)) return `Couldn’t reach ${s.name}. Showing its ${s.updated ? `${fmtTime(s.updated)} ` : 'last '}numbers.`;
     if (s.status === 'refused') return `${s.name} isn’t letting us read its results. See its own page.`;
     const when = s.updated ? `${s.name} last posted ${fmtTime(s.updated)}.` : `${s.name}: source update time unavailable.`;

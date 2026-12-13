@@ -6,12 +6,12 @@
 import type { HowTo, HelpAction, OfficeLine, PlaceEarly } from '../types';
 import { S } from '../state';
 import { esc, fmtDate, todayISO, host, hash } from '../util';
-import { nextStep, registrationAlert, registerAction, isMailState, applyDated, countyKey, apStateURL, officialLines, type Step } from '../model/plan';
+import { nextStep, registrationAlert, registerAction, isMailState, applyDated, countyKey, apStateURL, officialLines, DONE_HEAD, DONE_OFFICIAL, type Step } from '../model/plan';
 import { ext, isOpen, bulletsHTML, leadBulletsHTML, escP, srcLink, sentences, telHTML, wordCount, deshout } from './common';
 import { queryOf, textOf, best, type Item } from '../model/search';
 import { nearNow, fmtMiles, directionsURL, type NearNow } from '../model/sites';
 import { allLinksNow } from './figure';
-import { R, resultsOn, checkedLine, ballotSources, sourceDown, fmtTime } from '../model/results';
+import { R, resultsOn, checkedLine, ballotSources, sourceDown, fmtTime, figure } from '../model/results';
 
 /* What the strip last showed, so main.ts can repaint it when the step changes while the page
    sits open (the polls close, midnight passes). */
@@ -22,11 +22,22 @@ export const stepKey = (h: HowTo): string => { const s = nextStep(h); return `${
 export let nearKey = '';
 const keyOfNear = (n: NearNow | null): string => (n ? `${n.county}|${n.rows.map((r) => r.site.name).join('|')}` : '');
 export const nearKeyNow = (h: HowTo): string => { try { return S.ui.addrPoint ? keyOfNear(nearNow(h, nextStep(h))) : ''; } catch { return ''; } };
+/* After Election Day, the offices' own word (Dec 13): when every race on this ballot has a count in the results file
+   that its office marked official (the figure's "Official"), counting is over and these are the official results,
+   whatever the dates say (Georgia's aren't sure). Past every date (plan.countOver) without that word, the step's own
+   line stands: the dates passed, never "official". The key main.ts compares stays nextStep's, so the minute tick
+   doesn't repaint for this; the file's arrival repaints the strip itself (results.ts). */
+export function doneStep(h: HowTo, step: Step): Step {
+  if (!RESULTS_PHASES.includes(step.phase) || todayISO() <= h.election_date) return step;
+  if (figure(null)?.word !== 'Official') return step;
+  return { ...step, phase: 'results_done', head: [[DONE_HEAD, false]], sub: [DONE_OFFICIAL], notes: [] };
+}
 export function planHTML(): string {
   const b = S.ballot!;
   const h = b.howto;
-  const step = nextStep(h);
-  planKey = `${step.phase}|${step.head.map((p) => p[0]).join('')}`;
+  const first = nextStep(h);
+  planKey = `${first.phase}|${first.head.map((p) => p[0]).join('')}`;
+  const step = doneStep(h, first);
   const head = step.head.map(([t, em]) => (em ? `<span class="d">${esc(t)}</span>` : esc(t))).join('');
   // Once the polls close, no "register and vote today" under the results (review, Nov 3).
   const reg = RESULTS_PHASES.includes(step.phase) ? null : registrationAlert(h);
@@ -316,7 +327,7 @@ const CHEV = '<svg class="chev" viewBox="0 0 14 14" aria-hidden="true"><path d="
    (Pflugerville: Travis and Williamson), a county with no page of its own tonight (Atlanta's Fulton) getting the
    state's, labeled as the state's. Then "Track your mail ballot", then AP's race calls for the state (Kevin chose AP
    only), said plainly to be AP's. No registration check, no registration alert, no "I already voted": that's past. */
-export const RESULTS_PHASES: Step['phase'][] = ['results_counting', 'results_official'];
+export const RESULTS_PHASES: Step['phase'][] = ['results_counting', 'results_done'];
 function resultsActs(h: HowTo, step: Step): string {
   if (!RESULTS_PHASES.includes(step.phase)) return '';
   const a = (url: string, text: string, cls: string, attrs = ''): string => `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener"${attrs}>${esc(text)}</a>`;

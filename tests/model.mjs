@@ -1735,8 +1735,21 @@ function roundTrip(name, stCode, places, mutate) {
     sx = sAt('2026-11-04');
     check('phase: Nov 4: still counting, "Results are still coming in.", no "tonight" wait lines', sx.phase === 'results_counting' && sx.head[0][0] === 'Results are still coming in.' && JSON.stringify(sx.notes) === '[]', JSON.stringify(sx.notes));
     check('phase: Nov 20, past Travis’s deadline: still counting, and "check your election office" in its place', sAt('2026-11-20').phase === 'results_counting' && JSON.stringify(plan.officialLines(b.howto, '2026-11-20')) === JSON.stringify(['Texas makes statewide results official by Dec 7.', 'Official results: check your election office.']), JSON.stringify(plan.officialLines(b.howto, '2026-11-20')));
+    sx = sAt('2026-12-07');
+    check('phase: Dec 7, Texas’s own date: still counting', sx.phase === 'results_counting' && sx.head[0][0] === 'Results are still coming in.', sx.phase);
     sx = sAt('2026-12-08');
-    check('phase: Dec 8, past every deadline: never "official" from a passed date; it says to check the election office', sx.phase === 'results_counting' && !/official\./i.test(sx.head[0][0]) && JSON.stringify(plan.officialLines(b.howto, '2026-12-08')) === JSON.stringify(['Official results: check your election office.']), JSON.stringify(plan.officialLines(b.howto, '2026-12-08')));
+    check('phase: Dec 8, past every sure date: "Counting is over.", the dates passed, never "official" from a passed date; the button is still the official results, and the fold says to check the election office',
+      sx.phase === 'results_done' && sx.head[0][0] === 'Counting is over.' && JSON.stringify(sx.sub) === JSON.stringify(['Each election office’s date to make its results official has passed.']) && !/official\./i.test(sx.head[0][0])
+      && sx.primary.label === 'Official results'
+      && JSON.stringify(plan.officialLines(b.howto, '2026-12-08')) === JSON.stringify(['Official results: check your election office.']), JSON.stringify(sx));
+    {
+      // Every Texas ballot the guide has is past its dates by Dec 13 (Austin across its three counties, Dallas, San
+      // Antonio); a ballot with a date the registry isn't sure of (Georgia, Pennsylvania, Oregon's state) never is.
+      const over = (stc, ids, zip) => { const x = open(stc, ids); if (zip) bl.localize(x, zip, null); return plan.nextStep(x.howto, '2026-12-13').phase; };
+      const tx13 = [over('TX', ['austin-tx']), over('TX', ['austin-tx'], '78702'), over('TX', ['dallas-tx']), over('TX', ['san-antonio-tx']), over('TX', [])];
+      const unsure = [over('GA', ['atlanta-ga']), over('PA', []), over('OR', ['portland-or'])];
+      check('phase: Dec 13: Austin, Dallas, San Antonio and statewide Texas say counting is over; Atlanta, Pennsylvania and Portland keep counting', tx13.every((p) => p === 'results_done') && unsure.every((p) => p === 'results_counting'), `${tx13} | ${unsure}`);
+    }
     const ga = open('GA', ['atlanta-ga']);
     bl.localize(ga, '30306', null);
     check('phase: a ballot whose dates the registry isn’t sure of (Georgia) names no date', plan.nextStep(ga.howto, '2027-01-15').phase === 'results_counting' && plan.officialLines(ga.howto, '2026-11-04').join(' ') === 'Counts can change until the election office makes results official.', plan.officialLines(ga.howto, '2026-11-04').join(' '));
@@ -1925,6 +1938,28 @@ function roundTrip(name, stCode, places, mutate) {
       check('results, past certification: never for an office we can’t reach', col('tx-us-house-37') === 'Casar 71% counting Your pick: Peña', col('tx-us-house-37'));
       // A file can't claim the page's own word.
       check('results, past certification: "posted" is the page’s word, never a file’s', !rm.readable({ ...tx, items: { x: { ...tx.items['tx-us-house-37'], status: 'posted' } } }, 'TX'));
+      // The strip's head (Dec 13, decision 2026-12-11-results-strip-head): past every sure date on the ballot it says
+      // counting is over, and that the dates passed, never "official" on a date alone; only when every race on the
+      // ballot has a count its office marked official does it say these are the official results.
+      const stripOf = () => { const p = views.planstrip.planHTML(); return `${txt((p.match(/<p class="plan-h"[^>]*>[\s\S]*?<\/p>/) || [''])[0])} | ${txt((p.match(/<p class="plan-sub">[\s\S]*?<\/p>/) || [''])[0])}`; };
+      rm.R.file = dated;
+      at('?today=2026-12-07&now=12:00');
+      const onTexasDate = stripOf();
+      at('?today=2026-12-08&now=12:00');
+      const pastAll = stripOf();
+      const allOfficial = JSON.parse(JSON.stringify(dated));
+      allOfficial.sources = allOfficial.sources.map((x) => ({ ...x, status: 'official' }));
+      for (const x of bl.pageWalk()) if (!x.question && !x.folded) allOfficial.items[x.key] = { source: 'travis-tx', status: 'official', reporting: null, updated: null, url: 'https://example.org/', final: null, measure: { yes: 2, no: 1 } };
+      rm.R.file = allOfficial;
+      const official = stripOf(), officialWord = rm.figure(null).word;
+      at('?today=2026-11-20&now=12:00');
+      const officialEarly = stripOf();
+      rm.R.file = dated;
+      check('strip, counting over: on Texas’s Dec 7 date still coming in; past it "Counting is over." and the dates passed, never "official"; every race official says so, even before the dates',
+        onTexasDate === 'Results are still coming in. | Counting can take days, especially for mail ballots.'
+        && pastAll === 'Counting is over. | Each election office’s date to make its results official has passed.' && !/official\.|final/i.test(pastAll.split('|')[0])
+        && officialWord === 'Official' && official === 'Counting is over. | These are the official results.' && officialEarly === official,
+        `${onTexasDate} || ${pastAll} || ${officialWord} ${official} || ${officialEarly}`);
       rm.R.file = keepF;
       at('?today=2026-11-03&now=21:42');
     }

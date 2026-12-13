@@ -1953,13 +1953,13 @@ function roundTrip(name, stCode, places, mutate) {
       const darkBefore = col('tx-us-house-37');
       at('?today=2026-11-21&now=12:00');
       const darkAfter = led.resColOf(st.S.ballot.byId.get('tx-us-house-37'));
-      const darkLine = rm.ballotSources().some((x) => x.id === 'travis-tx') || /Couldn’t reach/.test(views.planstrip.planHTML()) ? 'still named' : '';
+      const darkLine = rm.ballotSources().some((x) => x.id === 'travis-tx') || /Couldn’t reach/.test(views.planstrip.planHTML() + views.ledger.menuHTML('toc')) ? 'still named' : '';
       check('results, past certification: never a last posted count for an office we can’t reach; counting before its date, its own page past it',
         darkBefore === 'Casar 71% counting Your pick: Peña' && darkAfter.kind === 'link' && darkAfter.main === 'Travis County results' && /^https:\/\//.test(darkAfter.url)
         && rm.resultOf(st.S.ballot.byId.get('tx-us-house-37')).status === 'link_only' && darkLine === '',
         `${darkBefore} | ${JSON.stringify(darkAfter)} | ${darkLine}`);
       {
-        // An office the file gives no date (the Worker's Fulton map has none): the guide's own sure date stands in
+        // An office the file gives no date (Georgia's file, last built Nov 20, carries none): the guide's own sure date stands in
         // (Dec 13: Atlanta's Fulton races said "counting" a month after Fulton certified on Nov 9).
         const keepB = st.S.ballot, keepBS = st.S.b, keepSt = rm.R.st, keepFile = rm.R.file;
         const atl = open('GA', ['atlanta-ga']);

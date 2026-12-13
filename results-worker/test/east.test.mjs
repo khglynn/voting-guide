@@ -52,9 +52,15 @@ test('nyc_cert: one person spelled two ways on two lines is one choice; lines th
   const p = nyc.parseFile(ad23.replace(/"Thomas P\. Sullivan \(Conservative\)"/g, '"Thomas P Sullivan (Conservative)"'));
   assert.deepEqual(p.choices.map((c) => c.name), ['Pesach Osina', 'Thomas P. Sullivan', 'Write-in']);
   assert.equal(p.choices[1].votes, 16841);
-  assert.match(nyc.parseFile(ad23.replace(/"18,116"/g, '"18,115"')).error, /add to 35584, not the board's 35585/);
-  assert.equal(nyc.parseFile(ad23.replace(/"Total for [^"]*"/g, '"Assembly District 99"')).error, 'several areas and no total');
-  assert.equal(nyc.parseFile('<html><title>Not found</title></html>').error, 'not a Statement and Return Report');
+  // Read through a map that spells the person the other way: the map's spelling wins, whichever line comes first.
+  const base = nycMap();
+  const respelled = { ...base, contests: base.contests.map((c) => (c.item === 'ny-ad-23' ? { ...c, choices: { 'Pesach Osina': 'Pesach Osina', 'Thomas P Sullivan': 'Thomas P. Sullivan', 'Write-in': '__other' } } : c)) };
+  return nyc.read({ fetch: fakeFetch(nycRoutes()), map: respelled }).then((r) => {
+    assert.deepEqual(r.contests.find((c) => c.feed_id === 'Member of the Assembly 23rd Assembly District').choices.map((c) => c.name), ['Pesach Osina', 'Thomas P Sullivan', 'Write-in']);
+    assert.match(nyc.parseFile(ad23.replace(/"18,116"/g, '"18,115"')).error, /add to 35584, not the board's 35585/);
+    assert.equal(nyc.parseFile(ad23.replace(/"Total for [^"]*"/g, '"Assembly District 99"')).error, 'several areas and no total');
+    assert.equal(nyc.parseFile('<html><title>Not found</title></html>').error, 'not a Statement and Return Report');
+  });
 });
 
 test('nyc_cert: a file that isn’t certified, a refusal or a bot check is never read as official results', async () => {

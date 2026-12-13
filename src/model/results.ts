@@ -75,9 +75,11 @@ export function resultOf(it: Item): ItemResult | null {
   const v = viewFor(it, r);
   return v ? settle(v) : v;
 }
-/* An office's certification date: the file's `certify_by`, else the guide's own sure date for that office (Dec 13: the
-   Worker's Fulton map has none, so Atlanta's Fulton races said "counting" a month after Fulton certified on Nov 9; the
-   guide's dates in data/results-sources.json each cite the office's certification or the law's deadline). */
+/* An office's certification date: the file's `certify_by`, else the guide's own sure date for that office (data/
+   results-sources.json, each citing the office's certification or the law's deadline). Dec 13: Georgia's file was last
+   built Nov 20, before the Worker copied its maps' dates into files, and every Georgia source has stopped since, so it
+   carries none and Atlanta's Fulton races said "counting" a month after Fulton certified on Nov 9. A safety net for any
+   file built without dates. */
 function certBy(id: string): string | null {
   const s = R.file?.sources.find((x) => x.id === id);
   if (s && /^\d{4}-\d{2}-\d{2}$/.test(s.certify_by || '')) return s.certify_by!;

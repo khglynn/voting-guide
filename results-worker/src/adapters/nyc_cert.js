@@ -47,6 +47,8 @@ export function rowsOf(s, keep = () => true) {
 }
 
 const num = (s) => (/^\(?[\d,]+\)?$/.test(s) ? Number(s.replace(/[(),]/g, '')) : NaN);
+/* A name with case, spaces and punctuation aside: "Betsey Jean-Jacques" and "Betsey Jean Jacques" are one key. */
+const nameKey = (s) => String(s).toUpperCase().replace(/[^A-Z0-9]/g, '');
 
 /* "Statement and Return Report for Certification General Election 2026 - 11/03/2026 Queens County - All Parties and
    Independent Bodies Member of the Assembly 23rd Assembly District Vote for 1" to its parts. */
@@ -86,7 +88,7 @@ export function parseFile(text) {
     const name = m && /^write-in$/i.test(m[2]) ? WRITE_IN : (m ? m[1] : r[4]);
     const v = num(r[5]);
     if (!name || !Number.isFinite(v)) return { error: `an unreadable line: ${r[4]}` };
-    const key = name.toUpperCase().replace(/[^A-Z0-9]/g, '');
+    const key = nameKey(name);
     const had = by.get(key);
     by.set(key, { name: had ? had.name : name, votes: (had ? had.votes : 0) + v });
   }
@@ -122,6 +124,7 @@ export async function read({ fetch, map }) {
   });
   const bad = got.find((g) => g.r.verdict !== 'ok');
   if (bad) return { verdict: bad.r.verdict, error: bad.r.error, status: bad.r.status, url: bad.url };
+  const spelled = new Map((map.contests || []).map((mc) => [mc.feed_id, new Map(Object.keys(mc.choices || {}).map((k) => [nameKey(k), k]))]));
   const raw = {}, contests = [];
   let dropped = 0, election = null;
   const certified = new Set();
@@ -140,7 +143,8 @@ export async function read({ fetch, map }) {
       category: portion.has(p.contest) ? PORTION : null,
       ...(portion.has(p.contest) ? { portion: true } : {}),
       vote_for: p.voteFor,
-      choices: p.choices,
+      // A person printed two ways takes the map's spelling, whichever line the file prints first (review, PR #161).
+      choices: p.choices.map((c) => ({ ...c, name: spelled.get(p.contest)?.get(nameKey(c.name)) || c.name })),
       total: p.total,
       reporting: null,
       updated: at, // the file's own Last-Modified: the report gives a certification date, never a time

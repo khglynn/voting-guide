@@ -75,12 +75,31 @@ export function resultOf(it: Item): ItemResult | null {
   const v = viewFor(it, r);
   return v ? settle(v) : v;
 }
-/* Past an office's certification date (the file's `certify_by`, against the page's own day, so ?today= checks it), a
-   count the office still calls neither official nor complete is its last posted count: never "counting" weeks on, never
-   "official" or a winner on our word. Not for an office we can't reach: its numbers are our last read, not its last post. */
+/* An office's certification date: the file's `certify_by`, else the guide's own sure date for that office (data/
+   results-sources.json, each citing the office's certification or the law's deadline). Dec 13: Georgia's file was last
+   built Nov 20, before the Worker copied its maps' dates into files, and every Georgia source has stopped since, so it
+   carries none and Atlanta's Fulton races said "counting" a month after Fulton certified on Nov 9. A safety net for any
+   file built without dates. */
+function certBy(id: string): string | null {
+  const s = R.file?.sources.find((x) => x.id === id);
+  if (s && /^\d{4}-\d{2}-\d{2}$/.test(s.certify_by || '')) return s.certify_by!;
+  const g = (S.ballot?.howto.results?.sources || []).find((x) => x.id === id);
+  return g && g.official_by && g.official_by_sure ? g.official_by : null;
+}
+const pastDate = (id: string): boolean => { const d = certBy(id); return !!d && todayISO() > d; };
+/* Past an office's certification date (certBy, against the page's own day, so ?today= checks it), a count the office
+   still calls neither official nor complete is its last posted count: never "counting" weeks on, never "official" or a
+   winner on our word. Not for an office we can't reach: its numbers are our last read, not its last post (goneDark). */
 export function pastCert(id: string): boolean {
   const s = R.file?.sources.find((x) => x.id === id);
-  return !!s && s.status === 'counting' && !sourceDown(s) && /^\d{4}-\d{2}-\d{2}$/.test(s.certify_by || '') && todayISO() > s.certify_by!;
+  return !!s && s.status === 'counting' && !sourceDown(s) && pastDate(id);
+}
+/* An office we can't reach whose certification date has passed (Dec 13: Florida's state file since Nov 9, its host's
+   certificate broken; NYC's election night site since Dec 2): its numbers are a read from before it certified, so its
+   race is a link to its own page, never a count left "counting" for good. */
+export function goneDark(id: string): boolean {
+  const s = R.file?.sources.find((x) => x.id === id);
+  return !!s && sourceDown(s) && pastDate(id);
 }
 /* A counting result (and each counting slice) whose office is past its date becomes `posted`. A race across counties
    is judged by its counties' own words once mapped: settled when every county we hold is posted, complete or official
@@ -96,6 +115,11 @@ export function settle(r: ItemResult): ItemResult {
   const slices = r.slices?.map((s) => (s.status === 'counting' && pastCert(s.source) ? { ...s, status: 'posted' as const } : s));
   const out = slices ? { ...r, slices } : r;
   if (r.status !== 'counting') return out;
+  if (!spans(r) && goneDark(r.source)) {
+    // The guide's own page for the office first (its final results), else the one the file names.
+    const url = [rowFor(r.source)?.results_url, r.url].find(httpsOK);
+    if (url) return { source: r.source, status: 'link_only', reporting: null, updated: null, url, final: null };
+  }
   if (!spans(r)) return pastCert(r.source) ? { ...out, status: 'posted' } : out;
   const sl = slices || [];
   const missing = r.missing || [];
@@ -106,10 +130,7 @@ export function settle(r: ItemResult): ItemResult {
   return done ? { ...out, status: 'posted' } : out;
 }
 /* An office's certification date has passed, on the date alone (pastCert also needs it still counting and reachable). */
-function datePassed(id: string): boolean {
-  const s = R.file?.sources.find((x) => x.id === id);
-  return !!s && /^\d{4}-\d{2}-\d{2}$/.test(s.certify_by || '') && todayISO() > s.certify_by!;
-}
+const datePassed = (id: string): boolean => !!R.file?.sources.some((x) => x.id === id) && pastDate(id);
 /* A last posted count that leaves out counties this guide never reads, or whose offices have nothing more to post. */
 export const partOnly = (r: ItemResult): boolean => r.status === 'posted' && (r.missing || []).length > 0;
 /* A county whose office this file reads and that could still post: neither finished, official nor past its date. */
@@ -613,7 +634,9 @@ export function ballotSources(): ResultsSourceEntry[] {
     ids.add(v.source);
     for (const s of v.slices || []) ids.add(s.source);
   }
-  return R.file!.sources.filter((s) => ids.has(s.id));
+  // An office gone dark past its date shows no numbers here (its rows link its own page), so it is no office of this
+  // page's counts: no "Couldn't reach" line, and its old read never sets "We checked" (Dec 13, Florida's state file).
+  return R.file!.sources.filter((s) => ids.has(s.id) && !goneDark(s.id));
 }
 /* A source we couldn't reach. A link-only source (not checked yet, a link by design) is never "down" here: its rows are
    links, and its fetch failing says nothing about numbers we show. */

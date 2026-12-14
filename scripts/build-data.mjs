@@ -1082,6 +1082,13 @@ else {
   }
 }
 const resultsOfState = (st) => resultsRows.filter((r) => r.state === st && r.kind === 'state');
+/* The last of a state's sure dates to make results official, across its own office and every county office the guide
+   reads there; null while any has no sure date. The first page says counting is over once each state's has passed
+   (plan.resultsLead, Dec 13), by the same dates a ballot's strip uses (plan.countOver). */
+const finalBy = (st) => {
+  const rs = resultsRows.filter((r) => r.state === st);
+  return rs.length && rs.every((r) => r.official_by_sure) ? rs.map((r) => r.official_by).sort().pop() : null;
+};
 const resultsOfPlace = (p) => {
   const ks = new Set((p.counties || []).map(cKey));
   return resultsRows.filter((r) => r.state === p.state && r.kind === 'county' && r.counties.some((c) => ks.has(cKey(c))));
@@ -1163,7 +1170,7 @@ for (const [st, s] of states) {
     // The first page's results lead (Nov 3): when each state's polls close, its official results page, and its
     // mail-ballot tracker (shown once every state has closed).
     polls_close: s.election_day.polls_close,
-    ...optional({ results_url: s.results_url, results_source: s.results_source, mail_tracking_url: safeUrl(s.mail_ballot && s.mail_ballot.tracking_url) }),
+    ...optional({ results_url: s.results_url, results_source: s.results_source, mail_tracking_url: safeUrl(s.mail_ballot && s.mail_ballot.tracking_url), results_final_by: finalBy(st) }),
     ...coverageOf(bundle, []),
   };
 }

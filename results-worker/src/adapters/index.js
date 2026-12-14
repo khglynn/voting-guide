@@ -12,7 +12,7 @@ import * as lvt from './lvt.js';
 import * as ca_sos from './ca_sos.js';
 import * as fl_dos from './fl_dos.js';
 import * as vr_enr from './vr_enr.js';
-import * as nyc_enr from './nyc_enr.js';
+import * as nyc_cert from './nyc_cert.js';
 import * as md_sbe from './md_sbe.js';
 import * as pa_dos from './pa_dos.js';
 import * as philadelphia from './philadelphia.js';
@@ -23,4 +23,4 @@ import * as or_sos from './or_sos.js';
 import * as multco from './multco.js';
 import * as civix from './civix.js';
 
-export const ADAPTERS = { clarity, harris, tx_sos, civix, dc, enhanced_voting, la_county, lvt, ca_sos, fl_dos, vr_enr, nyc_enr, md_sbe, pa_dos, philadelphia, denver, boulder, stlouis_csv, or_sos, multco };
+export const ADAPTERS = { clarity, harris, tx_sos, civix, dc, enhanced_voting, la_county, lvt, ca_sos, fl_dos, vr_enr, nyc_cert, md_sbe, pa_dos, philadelphia, denver, boulder, stlouis_csv, or_sos, multco };

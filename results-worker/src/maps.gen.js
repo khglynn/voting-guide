@@ -20221,8 +20221,8 @@ export const MAPS = [
     "scope": "county",
     "election": {
       "date": "2026-11-03",
-      "feed_election_id": "SPECIAL NOVEMBER 3, 2026",
-      "feed_name": "SPECIAL NOVEMBER 3, 2026"
+      "feed_election_id": "General Election 2026 - 11/03/2026",
+      "feed_name": "General Election 2026 - 11/03/2026"
     },
     "guide": {
       "fingerprint": "be93fae94ff389c6",
@@ -20236,30 +20236,162 @@ export const MAPS = [
       ]
     },
     "feed": {
-      "adapter": "nyc_enr",
-      "base": "https://enr.boenyc.gov",
-      "results_url": "https://enr.boenyc.gov/index.html",
+      "adapter": "nyc_cert",
+      "base": "https://vote.nyc/sites/default/files/pdf/election_results/2026/20261103General%20Election",
+      "results_url": "https://vote.nyc/page/election-results-summary",
       "identity": "named",
-      "identity_note": "Answered our named User-Agent on Nov 3, 10:19 to 10:23 PM CT (src-east builder): 200s from Cloudflare, Last-Modified on every page, no challenge.",
-      "election_id_from": "index.html's own heading, \"SPECIAL<BR>NOVEMBER 3, 2026\", above \"UNOFFICIAL ELECTION NIGHT RESULTS\" (the board's wording; the ballot is the Nov 3 general). The site has no election id.",
-      "token_page": "index.html",
-      "pages": [
-        "OFA3CY0PY3.html",
-        "OFA7CY0PY1.html",
-        "OFA8CY0PY15.html",
-        "OFA9CY0PY1.html",
-        "OFA10CY0PY1.html",
-        "OFA16CY0PY1.html",
-        "OFA17CY0PY1.html",
-        "OF18CY0PY1.html",
-        "OF10080CY0PY0.html",
-        "OF10081CY0PY0.html",
-        "OF10082CY0PY0.html",
-        "OF10083CY0PY0.html",
-        "OF10084CY0PY0.html"
+      "identity_note": "vote.nyc served every file to a plain request on Dec 13, 2026 (no challenge). The election night site, enr.boenyc.gov, has redirected to vote.nyc since the board certified on Dec 1.",
+      "election_id_from": "Each file's own heading, \"General Election 2026 - 11/03/2026\", in the board's Statement and Return Report for Certification.",
+      "files": [
+        "00401900023Queens Member of the Assembly 23rd Assembly District Recap.csv",
+        "00401900024Queens Member of the Assembly 24th Assembly District Recap.csv",
+        "00401900025Queens Member of the Assembly 25th Assembly District Recap.csv",
+        "00401900026Queens Member of the Assembly 26th Assembly District Recap.csv",
+        "00401900027Queens Member of the Assembly 27th Assembly District Recap.csv",
+        "00401900028Queens Member of the Assembly 28th Assembly District Recap.csv",
+        "00401900029Queens Member of the Assembly 29th Assembly District Recap.csv",
+        "00401900030Queens Member of the Assembly 30th Assembly District Recap.csv",
+        "00401900031Queens Member of the Assembly 31st Assembly District Recap.csv",
+        "00401900032Queens Member of the Assembly 32nd Assembly District Recap.csv",
+        "00401900033Queens Member of the Assembly 33rd Assembly District Recap.csv",
+        "00401900034Queens Member of the Assembly 34th Assembly District Recap.csv",
+        "00401900035Queens Member of the Assembly 35th Assembly District Recap.csv",
+        "00401900036Queens Member of the Assembly 36th Assembly District Recap.csv",
+        "00001900037Crossover Member of the Assembly 37th Assembly District Recap.csv",
+        "00401900038Queens Member of the Assembly 38th Assembly District Recap.csv",
+        "00401900039Queens Member of the Assembly 39th Assembly District Recap.csv",
+        "00401900040Queens Member of the Assembly 40th Assembly District Recap.csv",
+        "00301900041Kings Member of the Assembly 41st Assembly District Recap.csv",
+        "00301900042Kings Member of the Assembly 42nd Assembly District Recap.csv",
+        "00301900043Kings Member of the Assembly 43rd Assembly District Recap.csv",
+        "00301900044Kings Member of the Assembly 44th Assembly District Recap.csv",
+        "00301900045Kings Member of the Assembly 45th Assembly District Recap.csv",
+        "00301900046Kings Member of the Assembly 46th Assembly District Recap.csv",
+        "00301900047Kings Member of the Assembly 47th Assembly District Recap.csv",
+        "00301900048Kings Member of the Assembly 48th Assembly District Recap.csv",
+        "00301900049Kings Member of the Assembly 49th Assembly District Recap.csv",
+        "00301900050Kings Member of the Assembly 50th Assembly District Recap.csv",
+        "00301900051Kings Member of the Assembly 51st Assembly District Recap.csv",
+        "00301900052Kings Member of the Assembly 52nd Assembly District Recap.csv",
+        "00301900053Kings Member of the Assembly 53rd Assembly District Recap.csv",
+        "00301900054Kings Member of the Assembly 54th Assembly District Recap.csv",
+        "00301900055Kings Member of the Assembly 55th Assembly District Recap.csv",
+        "00301900056Kings Member of the Assembly 56th Assembly District Recap.csv",
+        "00301900057Kings Member of the Assembly 57th Assembly District Recap.csv",
+        "00301900058Kings Member of the Assembly 58th Assembly District Recap.csv",
+        "00301900059Kings Member of the Assembly 59th Assembly District Recap.csv",
+        "00301900060Kings Member of the Assembly 60th Assembly District Recap.csv",
+        "00001900061Crossover Member of the Assembly 61st Assembly District Recap.csv",
+        "00501900062Richmond Member of the Assembly 62nd Assembly District Recap.csv",
+        "00501900063Richmond Member of the Assembly 63rd Assembly District Recap.csv",
+        "00001900064Crossover Member of the Assembly 64th Assembly District Recap.csv",
+        "00101900065New York Member of the Assembly 65th Assembly District Recap.csv",
+        "00101900066New York Member of the Assembly 66th Assembly District Recap.csv",
+        "00101900067New York Member of the Assembly 67th Assembly District Recap.csv",
+        "00101900068New York Member of the Assembly 68th Assembly District Recap.csv",
+        "00101900069New York Member of the Assembly 69th Assembly District Recap.csv",
+        "00101900070New York Member of the Assembly 70th Assembly District Recap.csv",
+        "00101900071New York Member of the Assembly 71st Assembly District Recap.csv",
+        "00101900072New York Member of the Assembly 72nd Assembly District Recap.csv",
+        "00101900073New York Member of the Assembly 73rd Assembly District Recap.csv",
+        "00101900074New York Member of the Assembly 74th Assembly District Recap.csv",
+        "00101900075New York Member of the Assembly 75th Assembly District Recap.csv",
+        "00101900076New York Member of the Assembly 76th Assembly District Recap.csv",
+        "00201900077Bronx Member of the Assembly 77th Assembly District Recap.csv",
+        "00201900078Bronx Member of the Assembly 78th Assembly District Recap.csv",
+        "00201900079Bronx Member of the Assembly 79th Assembly District Recap.csv",
+        "00201900080Bronx Member of the Assembly 80th Assembly District Recap.csv",
+        "00201900081Bronx Member of the Assembly 81st Assembly District Recap.csv",
+        "00201900082Bronx Member of the Assembly 82nd Assembly District Recap.csv",
+        "00201900083Bronx Member of the Assembly 83rd Assembly District Recap.csv",
+        "00201900084Bronx Member of the Assembly 84th Assembly District Recap.csv",
+        "00201900085Bronx Member of the Assembly 85th Assembly District Recap.csv",
+        "00201900086Bronx Member of the Assembly 86th Assembly District Recap.csv",
+        "00201900087Bronx Member of the Assembly 87th Assembly District Recap.csv",
+        "00401700010Queens State Senator 10th Senatorial District Recap.csv",
+        "00001700011Crossover State Senator 11th Senatorial District Recap.csv",
+        "00001700012Crossover State Senator 12th Senatorial District Recap.csv",
+        "00401700013Queens State Senator 13th Senatorial District Recap.csv",
+        "00401700014Queens State Senator 14th Senatorial District Recap.csv",
+        "00001700015Crossover State Senator 15th Senatorial District Recap.csv",
+        "00401700016Queens State Senator 16th Senatorial District Recap.csv",
+        "00301700017Kings State Senator 17th Senatorial District Recap.csv",
+        "00001700018Crossover State Senator 18th Senatorial District Recap.csv",
+        "00001700019Crossover State Senator 19th Senatorial District Recap.csv",
+        "00301700020Kings State Senator 20th Senatorial District Recap.csv",
+        "00301700021Kings State Senator 21st Senatorial District Recap.csv",
+        "00301700022Kings State Senator 22nd Senatorial District Recap.csv",
+        "00001700023Crossover State Senator 23rd Senatorial District Recap.csv",
+        "00501700024Richmond State Senator 24th Senatorial District Recap.csv",
+        "00301700025Kings State Senator 25th Senatorial District Recap.csv",
+        "00001700026Crossover State Senator 26th Senatorial District Recap.csv",
+        "00101700027New York State Senator 27th Senatorial District Recap.csv",
+        "00101700028New York State Senator 28th Senatorial District Recap.csv",
+        "00001700029Crossover State Senator 29th Senatorial District Recap.csv",
+        "00101700030New York State Senator 30th Senatorial District Recap.csv",
+        "00001700031Crossover State Senator 31st Senatorial District Recap.csv",
+        "00201700032Bronx State Senator 32nd Senatorial District Recap.csv",
+        "00201700033Bronx State Senator 33rd Senatorial District Recap.csv",
+        "00201700034Bronx State Senator 34th Senatorial District Recap.csv",
+        "00201700036Bronx State Senator 36th Senatorial District Recap.csv",
+        "00101700047New York State Senator 47th Senatorial District Recap.csv",
+        "00001700059Crossover State Senator 59th Senatorial District Recap.csv",
+        "00100900001New York Justice of the Supreme Court 1st Judicial District Recap.csv",
+        "00400900011Queens Justice of the Supreme Court 11th Judicial District Recap.csv",
+        "00200900012Bronx Justice of the Supreme Court 12th Judicial District Recap.csv",
+        "00500900013Richmond Justice of the Supreme Court 13th Judicial District Recap.csv",
+        "00300900002Kings Justice of the Supreme Court 2nd Judicial District Recap.csv",
+        "00001600010Crossover Representative in Congress 10th Congressional District Recap.csv",
+        "00001600011Crossover Representative in Congress 11th Congressional District Recap.csv",
+        "00101600012New York Representative in Congress 12th Congressional District Recap.csv",
+        "00001600013Crossover Representative in Congress 13th Congressional District Recap.csv",
+        "00001600014Crossover Representative in Congress 14th Congressional District Recap.csv",
+        "00201600015Bronx Representative in Congress 15th Congressional District Recap.csv",
+        "00201600016Bronx Representative in Congress 16th Congressional District Recap.csv",
+        "00401600003Queens Representative in Congress 3rd Congressional District Recap.csv",
+        "00401600005Queens Representative in Congress 5th Congressional District Recap.csv",
+        "00401600006Queens Representative in Congress 6th Congressional District Recap.csv",
+        "00001600007Crossover Representative in Congress 7th Congressional District Recap.csv",
+        "00301600008Kings Representative in Congress 8th Congressional District Recap.csv",
+        "00301600009Kings Representative in Congress 9th Congressional District Recap.csv",
+        "00202101101Bronx Judge of the Civil Court - District 1st Municipal Court District - Bronx Recap.csv",
+        "00202101102Bronx Judge of the Civil Court - District 2nd Municipal Court District - Bronx Recap.csv",
+        "00301200012Kings Judge of the Civil Court - County Kings Recap.csv",
+        "00302101202Kings Judge of the Civil Court - District 2nd Municipal Court District - Kings Recap.csv",
+        "00302101203Kings Judge of the Civil Court - District 3rd Municipal Court District - Kings Recap.csv",
+        "00302101204Kings Judge of the Civil Court - District 4th Municipal Court District - Kings Recap.csv",
+        "00302101206Kings Judge of the Civil Court - District 6th Municipal Court District - Kings Recap.csv",
+        "00302101207Kings Judge of the Civil Court - District 7th Municipal Court District - Kings Recap.csv",
+        "00302101208Kings Judge of the Civil Court - District 8th Municipal Court District - Kings Recap.csv",
+        "00101200010New York Judge of the Civil Court - County New York Recap.csv",
+        "00102101001New York Judge of the Civil Court - District 1st Municipal Court District - New York Recap.csv",
+        "00102101003New York Judge of the Civil Court - District 3rd Municipal Court District - New York Recap.csv",
+        "00102101004New York Judge of the Civil Court - District 4th Municipal Court District - New York Recap.csv",
+        "00102101007New York Judge of the Civil Court - District 7th Municipal Court District - New York Recap.csv",
+        "00102101009New York Judge of the Civil Court - District 9th Municipal Court District - New York Recap.csv",
+        "00401200013Queens Judge of the Civil Court - County Queens Recap.csv",
+        "00402101302Queens Judge of the Civil Court - District 2nd Municipal Court District - Queens Recap.csv",
+        "00402101303Queens Judge of the Civil Court - District 3rd Municipal Court District - Queens Recap.csv",
+        "00402101304Queens Judge of the Civil Court - District 4th Municipal Court District - Queens Recap.csv",
+        "00501200014Richmond Judge of the Civil Court - County Richmond Recap.csv",
+        "00502101401Richmond Judge of the Civil Court - District 1st Municipal Court District - Richmond Recap.csv",
+        "00101800003New York Member of the City Council 3rd Council District Recap.csv",
+        "00050100000Citywide Proposed Charter Amendment Speed Up Process for Granting a Revocable Consent to Use Public Space Citywide Recap.csv",
+        "00050200000Citywide Proposed Charter Amendment Reduce City Contractor Paperwork; Require Regular Meetings of Procurement Policy Board Citywide Recap.csv",
+        "00050300000Citywide Proposed Charter Amendment Speed Up Street Safety Projects, Disposition of Unused City Property, Office Leasing Citywide Recap.csv",
+        "00050400000Citywide Proposed Charter Amendment Simplify Building Permitting and Move Waterfront Permitting to Department of Buildings Citywide Recap.csv",
+        "00050500000Citywide Proposed Charter Amendment Set Contribution Targets for Rainy Day Fund to Promote Sufficient Budgetary Reserves Citywide Recap.csv",
+        "00200800011Bronx Surrogate Bronx Recap.csv",
+        "00100800010New York Surrogate New York Recap.csv"
       ],
-      "pages_note": "Each office's Expand List page (every district on one page) plus the single-contest pages for the City Council special and Proposals 1 to 5. Governor, Comptroller and Attorney General (OF4, OF52, OF53) are left out: statewide items come only from a state source, and New York State's own site refuses scripts.",
-      "reporting_contest": "Proposal Number 1",
+      "files_note": "Each contest's certified Recap CSV, as listed on https://vote.nyc/page/election-results-summary on Dec 13, 2026: the borough's file for a contest inside one borough, the Crossover or Citywide file (the board's own total across boroughs) for one across boroughs. Governor, Comptroller and Attorney General are left out, as on election night: statewide items come only from a state source.",
+      "portion": [
+        "State Senator 34th Senatorial District",
+        "State Senator 36th Senatorial District",
+        "Representative in Congress 16th Congressional District",
+        "Representative in Congress 3rd Congressional District"
+      ],
+      "portion_note": "Contests that cross the city line: the files hold the City of New York portion only (the old site marked them with an asterisk).",
       "tz": "America/New_York"
     },
     "polls_close": "2026-11-04T02:00:00Z",
@@ -20277,13 +20409,13 @@ export const MAPS = [
         "choices": {
           "Pesach Osina": "Pesach Osina",
           "Thomas P. Sullivan": "Thomas P. Sullivan",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the Assembly 24th Assembly District",
@@ -20294,13 +20426,13 @@ export const MAPS = [
         "choices": {
           "David I. Weprin": "David I. Weprin",
           "Welson Chang": "Welson Chang",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the Assembly 25th Assembly District",
@@ -20310,13 +20442,13 @@ export const MAPS = [
         "seats": 1,
         "choices": {
           "Nily D. Rozic": "Nily D. Rozic",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the Assembly 26th Assembly District",
@@ -20327,13 +20459,13 @@ export const MAPS = [
         "choices": {
           "Edward C. Braunstein": "Edward C. Braunstein",
           "Robert J. Speranza": "Robert J. Speranza",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the Assembly 27th Assembly District",
@@ -20343,13 +20475,13 @@ export const MAPS = [
         "seats": 1,
         "choices": {
           "Sam Berger": "Sam Berger",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the Assembly 28th Assembly District",
@@ -20361,13 +20493,13 @@ export const MAPS = [
           "Andrew D. Hevesi": "Andrew D. Hevesi",
           "Jonathan Rinaldi": "Jonathan Rinaldi",
           "David J. Kemp": "David J. Kemp",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the Assembly 29th Assembly District",
@@ -20377,13 +20509,13 @@ export const MAPS = [
         "seats": 1,
         "choices": {
           "Alicia L. Hyndman": "Alicia L. Hyndman",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the Assembly 30th Assembly District",
@@ -20394,13 +20526,13 @@ export const MAPS = [
         "choices": {
           "Patrick Martinez": "Patrick Martinez",
           "Brandon P. Castro": "Brandon P. Castro",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the Assembly 31st Assembly District",
@@ -20410,13 +20542,13 @@ export const MAPS = [
         "seats": 1,
         "choices": {
           "Khaleel M. Anderson": "Khaleel M. Anderson",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the Assembly 32nd Assembly District",
@@ -20427,13 +20559,13 @@ export const MAPS = [
         "choices": {
           "Nathaniel Hezekiah III": "Nathaniel Hezekiah III",
           "Paul Nichols": "Paul Nichols",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the Assembly 33rd Assembly District",
@@ -20444,13 +20576,13 @@ export const MAPS = [
         "choices": {
           "Clyde Vanel": "Clyde Vanel",
           "Oster Bryan": "Oster Bryan",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the Assembly 34th Assembly District",
@@ -20460,13 +20592,13 @@ export const MAPS = [
         "seats": 1,
         "choices": {
           "Brian Romero": "Brian Romero",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the Assembly 35th Assembly District",
@@ -20476,13 +20608,13 @@ export const MAPS = [
         "seats": 1,
         "choices": {
           "Larinda C. Hooks": "Larinda C. Hooks",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the Assembly 36th Assembly District",
@@ -20493,13 +20625,13 @@ export const MAPS = [
         "choices": {
           "Diana C. Moreno": "Diana C. Moreno",
           "Edward Lee": "Edward Lee",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the Assembly 37th Assembly District",
@@ -20509,13 +20641,13 @@ export const MAPS = [
         "seats": 1,
         "choices": {
           "Samantha Kattan": "Samantha Kattan",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the Assembly 38th Assembly District",
@@ -20526,13 +20658,13 @@ export const MAPS = [
         "choices": {
           "David Orkin": "David Orkin",
           "Ruben D. Cruz II": "Ruben D. Cruz II",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the Assembly 39th Assembly District",
@@ -20543,13 +20675,13 @@ export const MAPS = [
         "choices": {
           "Catalina Cruz": "Catalina Cruz",
           "Ramses S. Frias": "Ramses S. Frias",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the Assembly 40th Assembly District",
@@ -20559,13 +20691,13 @@ export const MAPS = [
         "seats": 1,
         "choices": {
           "Ron Kim": "Ron Kim",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the Assembly 41st Assembly District",
@@ -20575,13 +20707,13 @@ export const MAPS = [
         "seats": 1,
         "choices": {
           "Kalman Yeger": "Kalman Yeger",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the Assembly 42nd Assembly District",
@@ -20592,13 +20724,13 @@ export const MAPS = [
         "choices": {
           "Rodneyse Bichotte": "Rodneyse Bichotte",
           "Herman G. Hall": "Herman G. Hall",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the Assembly 43rd Assembly District",
@@ -20609,13 +20741,13 @@ export const MAPS = [
         "choices": {
           "Brian-Christopher A. Cunningham": "Brian-Christopher A. Cunningham",
           "Anna Shpilkovskaya": "Anna Shpilkovskaya",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the Assembly 44th Assembly District",
@@ -20626,13 +20758,13 @@ export const MAPS = [
         "choices": {
           "Robert C. Carroll": "Robert C. Carroll",
           "Glenn Nocera": "Glenn Nocera",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the Assembly 45th Assembly District",
@@ -20643,13 +20775,13 @@ export const MAPS = [
         "choices": {
           "Joey Cohen-Saban": "Joey Cohen-Saban",
           "Michael Novakhov": "Michael Novakhov",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the Assembly 46th Assembly District",
@@ -20660,13 +20792,13 @@ export const MAPS = [
         "choices": {
           "Chris McCreight": "Chris McCreight",
           "Alec Brook-Krasny": "Alec Brook-Krasny",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the Assembly 47th Assembly District",
@@ -20677,13 +20809,13 @@ export const MAPS = [
         "choices": {
           "William Colton": "William Colton",
           "John J. Ricottone": "John J. Ricottone",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the Assembly 48th Assembly District",
@@ -20693,13 +20825,13 @@ export const MAPS = [
         "seats": 1,
         "choices": {
           "Simcha Eichenstein": "Simcha Eichenstein",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the Assembly 49th Assembly District",
@@ -20710,13 +20842,13 @@ export const MAPS = [
         "choices": {
           "Joyce Xiaoqiong Xie": "Joyce Xiaoqiong Xie",
           "Lester Chang": "Lester Chang",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the Assembly 50th Assembly District",
@@ -20726,13 +20858,13 @@ export const MAPS = [
         "seats": 1,
         "choices": {
           "Emily Gallagher": "Emily Gallagher",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the Assembly 51st Assembly District",
@@ -20743,13 +20875,13 @@ export const MAPS = [
         "choices": {
           "Marcela Mitaynes": "Marcela Mitaynes",
           "Carla Danielson": "Carla Danielson",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the Assembly 52nd Assembly District",
@@ -20760,13 +20892,13 @@ export const MAPS = [
         "choices": {
           "Jo Anne Simon": "Jo Anne Simon",
           "Brett Wynkoop": "Brett Wynkoop",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the Assembly 53rd Assembly District",
@@ -20776,13 +20908,13 @@ export const MAPS = [
         "seats": 1,
         "choices": {
           "Maritza Davila": "Maritza Davila",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the Assembly 54th Assembly District",
@@ -20792,13 +20924,13 @@ export const MAPS = [
         "seats": 1,
         "choices": {
           "Christian Celeste Tate": "Christian Celeste Tate",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the Assembly 55th Assembly District",
@@ -20808,13 +20940,13 @@ export const MAPS = [
         "seats": 1,
         "choices": {
           "Latrice M. Walker": "Latrice M. Walker",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the Assembly 56th Assembly District",
@@ -20824,13 +20956,13 @@ export const MAPS = [
         "seats": 1,
         "choices": {
           "Eon Huntley": "Eon Huntley",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the Assembly 57th Assembly District",
@@ -20841,13 +20973,13 @@ export const MAPS = [
         "choices": {
           "Phara Souffrant Forrest": "Phara Souffrant Forrest",
           "Yolanda Allison": "Yolanda Allison",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the Assembly 58th Assembly District",
@@ -20857,13 +20989,13 @@ export const MAPS = [
         "seats": 1,
         "choices": {
           "Monique Chandler-Waterman": "Monique Chandler-Waterman",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the Assembly 59th Assembly District",
@@ -20874,13 +21006,13 @@ export const MAPS = [
         "choices": {
           "Jaime R. Williams": "Jaime R. Williams",
           "Jibreel Jalloh": "Jibreel Jalloh",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the Assembly 60th Assembly District",
@@ -20891,13 +21023,13 @@ export const MAPS = [
         "choices": {
           "Nikki Lucas": "Nikki Lucas",
           "Norman H. Ramsay": "Norman H. Ramsay",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the Assembly 61st Assembly District",
@@ -20908,13 +21040,13 @@ export const MAPS = [
         "choices": {
           "Charles D. Fall": "Charles D. Fall",
           "Casey Marie O'Connor-Manasia": "Casey Marie O'Connor-Manasia",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the Assembly 62nd Assembly District",
@@ -20924,13 +21056,13 @@ export const MAPS = [
         "seats": 1,
         "choices": {
           "Michael W. Reilly Jr.": "Michael W. Reilly Jr.",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the Assembly 63rd Assembly District",
@@ -20941,13 +21073,13 @@ export const MAPS = [
         "choices": {
           "Matthew Mobilia": "Matthew Mobilia",
           "Sam T. Pirozzolo": "Sam T. Pirozzolo",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the Assembly 64th Assembly District",
@@ -20958,13 +21090,13 @@ export const MAPS = [
         "choices": {
           "Tim Qorraj": "Tim Qorraj",
           "Michael Tannousis": "Michael Tannousis",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the Assembly 65th Assembly District",
@@ -20975,13 +21107,13 @@ export const MAPS = [
         "choices": {
           "Illapa Sairitupac": "Illapa Sairitupac",
           "Helen Qiu": "Helen Qiu",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the Assembly 66th Assembly District",
@@ -20991,13 +21123,13 @@ export const MAPS = [
         "seats": 1,
         "choices": {
           "David Siffert": "David Siffert",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the Assembly 67th Assembly District",
@@ -21007,13 +21139,13 @@ export const MAPS = [
         "seats": 1,
         "choices": {
           "Linda B. Rosenthal": "Linda B. Rosenthal",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the Assembly 68th Assembly District",
@@ -21023,13 +21155,13 @@ export const MAPS = [
         "seats": 1,
         "choices": {
           "Diana I. Ayala": "Diana I. Ayala",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the Assembly 69th Assembly District",
@@ -21039,13 +21171,13 @@ export const MAPS = [
         "seats": 1,
         "choices": {
           "Eli Northrup": "Eli Northrup",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the Assembly 70th Assembly District",
@@ -21055,13 +21187,13 @@ export const MAPS = [
         "seats": 1,
         "choices": {
           "Jordan J.G. Wright": "Jordan J.G. Wright",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the Assembly 71st Assembly District",
@@ -21071,13 +21203,13 @@ export const MAPS = [
         "seats": 1,
         "choices": {
           "Al Taylor": "Al Taylor",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the Assembly 72nd Assembly District",
@@ -21087,13 +21219,13 @@ export const MAPS = [
         "seats": 1,
         "choices": {
           "Manny De Los Santos": "Manny De Los Santos",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the Assembly 73rd Assembly District",
@@ -21103,13 +21235,13 @@ export const MAPS = [
         "seats": 1,
         "choices": {
           "Vanessa Aronson": "Vanessa Aronson",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the Assembly 74th Assembly District",
@@ -21120,13 +21252,13 @@ export const MAPS = [
         "choices": {
           "Keith Powers": "Keith Powers",
           "Veronica I. Gonzalez": "Veronica I. Gonzalez",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the Assembly 75th Assembly District",
@@ -21137,13 +21269,13 @@ export const MAPS = [
         "choices": {
           "Tony Simone": "Tony Simone",
           "Cristina Fontanelli": "Cristina Fontanelli",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the Assembly 76th Assembly District",
@@ -21154,13 +21286,13 @@ export const MAPS = [
         "choices": {
           "Rebecca A. Seawright": "Rebecca A. Seawright",
           "Louis Puliafito": "Louis Puliafito",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the Assembly 77th Assembly District",
@@ -21170,13 +21302,13 @@ export const MAPS = [
         "seats": 1,
         "choices": {
           "Landon C. Dais": "Landon C. Dais",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the Assembly 78th Assembly District",
@@ -21186,13 +21318,13 @@ export const MAPS = [
         "seats": 1,
         "choices": {
           "George A. Alvarez": "George A. Alvarez",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the Assembly 79th Assembly District",
@@ -21203,13 +21335,13 @@ export const MAPS = [
         "choices": {
           "Chantel Jackson": "Chantel Jackson",
           "Emmanuel A. Findlay Jr.": "Emmanuel A. Findlay Jr.",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the Assembly 80th Assembly District",
@@ -21220,13 +21352,13 @@ export const MAPS = [
         "choices": {
           "John Zaccaro Jr.": "John Zaccaro Jr.",
           "Denise Smith": "Denise Smith",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the Assembly 81st Assembly District",
@@ -21236,13 +21368,13 @@ export const MAPS = [
         "seats": 1,
         "choices": {
           "Jeffrey Dinowitz": "Jeffrey Dinowitz",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the Assembly 82nd Assembly District",
@@ -21253,13 +21385,13 @@ export const MAPS = [
         "choices": {
           "Michael R. Benedetto": "Michael R. Benedetto",
           "Irene Guanill": "Irene Guanill",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the Assembly 83rd Assembly District",
@@ -21270,13 +21402,13 @@ export const MAPS = [
         "choices": {
           "Carl E. Heastie": "Carl E. Heastie",
           "James Washington-Ward": "James Washington-Ward",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the Assembly 84th Assembly District",
@@ -21287,13 +21419,13 @@ export const MAPS = [
         "choices": {
           "Amanda N. Septimo": "Amanda N. Septimo",
           "Tyreek Goodman": "Tyreek Goodman",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the Assembly 85th Assembly District",
@@ -21303,13 +21435,13 @@ export const MAPS = [
         "seats": 1,
         "choices": {
           "Emerita Torres": "Emerita Torres",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the Assembly 86th Assembly District",
@@ -21321,13 +21453,13 @@ export const MAPS = [
           "Yudelka Tapia": "Yudelka Tapia",
           "Maria Diaz": "Maria Diaz",
           "Shery A. Olivo": "Shery A. Olivo",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the Assembly 87th Assembly District",
@@ -21339,13 +21471,13 @@ export const MAPS = [
           "Karines Reyes": "Karines Reyes",
           "Zenobia Merced-Bonilla": "Zenobia Merced-Bonilla",
           "Zakir Choudhury": "Zakir Choudhury",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "State Senator 10th Senatorial District",
@@ -21355,13 +21487,13 @@ export const MAPS = [
         "seats": 1,
         "choices": {
           "James Sanders Jr.": "James Sanders Jr.",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "State Senator 11th Senatorial District",
@@ -21372,13 +21504,13 @@ export const MAPS = [
         "choices": {
           "Toby Ann Stavisky": "Toby Ann Stavisky",
           "Pamela H. Michos": "Pamela H. Michos",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "State Senator 12th Senatorial District",
@@ -21389,13 +21521,13 @@ export const MAPS = [
         "choices": {
           "Aber Kawas": "Aber Kawas",
           "Han-Khon To": "Han-Khon To",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "State Senator 13th Senatorial District",
@@ -21406,13 +21538,13 @@ export const MAPS = [
         "choices": {
           "Jessica Gonzalez-Rojas": "Jessica Gonzalez-Rojas",
           "John Patrick Healy": "John Patrick Healy",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "State Senator 14th Senatorial District",
@@ -21422,13 +21554,13 @@ export const MAPS = [
         "seats": 1,
         "choices": {
           "Leroy G. Comrie Jr.": "Leroy G. Comrie Jr.",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "State Senator 15th Senatorial District",
@@ -21439,13 +21571,13 @@ export const MAPS = [
         "choices": {
           "Joseph P. Addabbo Jr.": "Joseph P. Addabbo Jr.",
           "Danniel S. Maio": "Danniel S. Maio",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "State Senator 16th Senatorial District",
@@ -21455,13 +21587,13 @@ export const MAPS = [
         "seats": 1,
         "choices": {
           "John C. Liu": "John C. Liu",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "State Senator 17th Senatorial District",
@@ -21472,13 +21604,13 @@ export const MAPS = [
         "choices": {
           "Larry He": "Larry He",
           "Steve Chan": "Steve Chan",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "State Senator 18th Senatorial District",
@@ -21488,13 +21620,13 @@ export const MAPS = [
         "seats": 1,
         "choices": {
           "Julia Salazar": "Julia Salazar",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "State Senator 19th Senatorial District",
@@ -21504,13 +21636,13 @@ export const MAPS = [
         "seats": 1,
         "choices": {
           "Roxanne J. Persaud": "Roxanne J. Persaud",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "State Senator 20th Senatorial District",
@@ -21520,13 +21652,13 @@ export const MAPS = [
         "seats": 1,
         "choices": {
           "Zellnor Y. Myrie": "Zellnor Y. Myrie",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "State Senator 21st Senatorial District",
@@ -21537,13 +21669,13 @@ export const MAPS = [
         "choices": {
           "Kevin S. Parker": "Kevin S. Parker",
           "Ronald Seifert": "Ronald Seifert",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "State Senator 22nd Senatorial District",
@@ -21554,13 +21686,13 @@ export const MAPS = [
         "choices": {
           "Sam Sutton": "Sam Sutton",
           "Nachman Carl Caller": "Nachman Carl Caller",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "State Senator 23rd Senatorial District",
@@ -21571,13 +21703,13 @@ export const MAPS = [
         "choices": {
           "Jessica Scarcella-Spanton": "Jessica Scarcella-Spanton",
           "Ruslan Shamal": "Ruslan Shamal",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "State Senator 24th Senatorial District",
@@ -21588,13 +21720,13 @@ export const MAPS = [
         "choices": {
           "Alexis Rodriguez": "Alexis Rodriguez",
           "Andrew J. Lanza": "Andrew J. Lanza",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "State Senator 25th Senatorial District",
@@ -21604,13 +21736,13 @@ export const MAPS = [
         "seats": 1,
         "choices": {
           "Jabari Brisport": "Jabari Brisport",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "State Senator 26th Senatorial District",
@@ -21621,13 +21753,13 @@ export const MAPS = [
         "choices": {
           "Andrew S. Gounardes": "Andrew S. Gounardes",
           "Tom Stanten": "Tom Stanten",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "State Senator 27th Senatorial District",
@@ -21638,13 +21770,13 @@ export const MAPS = [
         "choices": {
           "Grace Lee": "Grace Lee",
           "Jason C. Murillo": "Jason C. Murillo",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "State Senator 28th Senatorial District",
@@ -21655,13 +21787,13 @@ export const MAPS = [
         "choices": {
           "Liz Krueger": "Liz Krueger",
           "Alina Bonsell": "Alina Bonsell",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "State Senator 29th Senatorial District",
@@ -21671,13 +21803,13 @@ export const MAPS = [
         "seats": 1,
         "choices": {
           "Jose M. Serrano": "Jose M. Serrano",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "State Senator 30th Senatorial District",
@@ -21687,13 +21819,13 @@ export const MAPS = [
         "seats": 1,
         "choices": {
           "Cordell Cleare": "Cordell Cleare",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "State Senator 31st Senatorial District",
@@ -21703,13 +21835,13 @@ export const MAPS = [
         "seats": 1,
         "choices": {
           "Robert Jackson": "Robert Jackson",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "State Senator 32nd Senatorial District",
@@ -21719,13 +21851,13 @@ export const MAPS = [
         "seats": 1,
         "choices": {
           "Luis R. Sepulveda": "Luis R. Sepulveda",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "State Senator 33rd Senatorial District",
@@ -21735,13 +21867,13 @@ export const MAPS = [
         "seats": 1,
         "choices": {
           "J. Gustavo Rivera": "J. Gustavo Rivera",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "State Senator 34th Senatorial District",
@@ -21752,7 +21884,7 @@ export const MAPS = [
         "choices": {
           "Nathalia Fernandez": "Nathalia Fernandez",
           "Adrian Romero": "Adrian Romero",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City",
@@ -21770,7 +21902,7 @@ export const MAPS = [
         "choices": {
           "Jamaal T. Bailey": "Jamaal T. Bailey",
           "Grace Marrero": "Grace Marrero",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City",
@@ -21788,13 +21920,13 @@ export const MAPS = [
         "choices": {
           "Erik D. Bottcher": "Erik D. Bottcher",
           "Charlotte Friedman": "Charlotte Friedman",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "State Senator 59th Senatorial District",
@@ -21804,13 +21936,13 @@ export const MAPS = [
         "seats": 1,
         "choices": {
           "Kristen Gonzalez": "Kristen Gonzalez",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Justice of the Supreme Court 1st Judicial District",
@@ -21830,13 +21962,13 @@ export const MAPS = [
           "Sienna M. Fontaine": "Sienna M. Fontaine",
           "Bob Cohen": "Bob Cohen",
           "Jeffrey W. Rizzo": "Jeffrey W. Rizzo",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Justice of the Supreme Court 11th Judicial District",
@@ -21850,13 +21982,13 @@ export const MAPS = [
           "Gail A. Adams": "Gail A. Adams",
           "Gary Muraca": "Gary Muraca",
           "David A. Bellon": "David A. Bellon",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Justice of the Supreme Court 12th Judicial District",
@@ -21866,13 +21998,13 @@ export const MAPS = [
         "seats": 1,
         "choices": {
           "Alvin M. Yearwood": "Alvin M. Yearwood",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Justice of the Supreme Court 13th Judicial District",
@@ -21883,13 +22015,13 @@ export const MAPS = [
         "choices": {
           "Kelvin Richards": "Kelvin Richards",
           "Michael J. Pinto": "Michael J. Pinto",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Justice of the Supreme Court 2nd Judicial District",
@@ -21898,18 +22030,18 @@ export const MAPS = [
         "kind": "multi",
         "seats": 4,
         "choices": {
-          "Betsey Jean-Jacques": "Betsey Jean Jacques",
+          "Betsey Jean Jacques": "Betsey Jean Jacques",
           "Hemalee J. Patel": "Hemalee J. Patel",
           "Sherveal Mimes": "Sherveal Mimes",
           "Lola Waterman": "Lola Waterman",
           "William D. Spain Jr.": "William D. Spain Jr.",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Representative in Congress 10th Congressional District",
@@ -21920,13 +22052,13 @@ export const MAPS = [
         "choices": {
           "Brad Lander": "Brad Lander",
           "Jennifer E. Moore": "Jennifer E. Moore",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Representative in Congress 11th Congressional District",
@@ -21937,13 +22069,13 @@ export const MAPS = [
         "choices": {
           "Mike DeCillis": "Mike DeCillis",
           "Nicole Malliotakis": "Nicole Malliotakis",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Representative in Congress 12th Congressional District",
@@ -21956,13 +22088,13 @@ export const MAPS = [
           "Caroline Shinkle": "Caroline Shinkle",
           "Wilneida Negron": "Wilneida Negron",
           "Karen Ortiz": "Karen Ortiz",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Representative in Congress 13th Congressional District",
@@ -21973,13 +22105,13 @@ export const MAPS = [
         "choices": {
           "Darializa Avila Chevalier": "Darializa Avila Chevalier",
           "Jomo M. Williams": "Jomo M. Williams",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Representative in Congress 14th Congressional District",
@@ -21990,13 +22122,13 @@ export const MAPS = [
         "choices": {
           "Alexandria Ocasio-Cortez": "Alexandria Ocasio-Cortez",
           "Diamant Hysenaj": "Diamant Hysenaj",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Representative in Congress 15th Congressional District",
@@ -22010,13 +22142,13 @@ export const MAPS = [
           "Gonzalo Duran": "Gonzalo Duran",
           "Andre Easton": "Andre Easton",
           "Jose Vega": "Jose Vega",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Representative in Congress 16th Congressional District",
@@ -22027,7 +22159,7 @@ export const MAPS = [
         "choices": {
           "George S. Latimer": "George S. Latimer",
           "Joseph J. Cinquemani": "Joseph J. Cinquemani",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City",
@@ -22045,7 +22177,7 @@ export const MAPS = [
         "choices": {
           "Thomas R. Suozzi": "Thomas R. Suozzi",
           "Michael J. LiPetri Jr.": "Michael J. LiPetri Jr.",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City",
@@ -22063,13 +22195,13 @@ export const MAPS = [
         "choices": {
           "Gregory W. Meeks": "Gregory W. Meeks",
           "George Marsh": "George Marsh",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Representative in Congress 6th Congressional District",
@@ -22080,13 +22212,13 @@ export const MAPS = [
         "choices": {
           "Grace Meng": "Grace Meng",
           "Joseph Chou": "Joseph Chou",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Representative in Congress 7th Congressional District",
@@ -22098,13 +22230,13 @@ export const MAPS = [
           "Claire Valdez": "Claire Valdez",
           "Melvin Rivera": "Melvin Rivera",
           "Priscilla Ghaznavi": "Priscilla Ghaznavi",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Representative in Congress 8th Congressional District",
@@ -22115,13 +22247,13 @@ export const MAPS = [
         "choices": {
           "Hakeem S. Jeffries": "Hakeem S. Jeffries",
           "Lewis Mizrahi": "Lewis Mizrahi",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Representative in Congress 9th Congressional District",
@@ -22132,13 +22264,13 @@ export const MAPS = [
         "choices": {
           "Yvette D. Clarke": "Yvette D. Clarke",
           "Joel Azumah": "Joel Azumah",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Judge of the Civil Court - District 1st Municipal Court District - Bronx",
@@ -22148,13 +22280,13 @@ export const MAPS = [
         "seats": 1,
         "choices": {
           "Jodi L. Morales": "Jodi L. Morales",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Judge of the Civil Court - District 2nd Municipal Court District - Bronx",
@@ -22164,13 +22296,13 @@ export const MAPS = [
         "seats": 1,
         "choices": {
           "Sara A. Collins-Sedey": "Sara A. Collins-Sedey",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Judge of the Civil Court - County Kings",
@@ -22183,13 +22315,13 @@ export const MAPS = [
           "Linda Lo Cascio": "Linda Lo Cascio",
           "Celeste Felix": "Celeste Felix",
           "Christine G. Ortiz": "Christine G. Ortiz",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Judge of the Civil Court - District 2nd Municipal Court District - Kings",
@@ -22199,13 +22331,13 @@ export const MAPS = [
         "seats": 1,
         "choices": {
           "Lauren J. Brown-Akowe": "Lauren J. Brown-Akowe",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Judge of the Civil Court - District 3rd Municipal Court District - Kings",
@@ -22215,13 +22347,13 @@ export const MAPS = [
         "seats": 1,
         "choices": {
           "Tamara Ortiz": "Tamara Ortiz",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Judge of the Civil Court - District 4th Municipal Court District - Kings",
@@ -22233,13 +22365,13 @@ export const MAPS = [
           "Anthony W. Vaughn Jr.": "Anthony W. Vaughn Jr.",
           "Xavier Carr": "Xavier Carr",
           "Aaron Franklin": "Aaron Franklin",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Judge of the Civil Court - District 6th Municipal Court District - Kings",
@@ -22250,13 +22382,13 @@ export const MAPS = [
         "choices": {
           "Janice P. Purvis": "Janice P. Purvis",
           "Michelle DeSouza-Forte": "Michelle DeSouza-Forte",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Judge of the Civil Court - District 7th Municipal Court District - Kings",
@@ -22266,13 +22398,13 @@ export const MAPS = [
         "seats": 1,
         "choices": {
           "Bridget Hamblin": "Bridget Hamblin",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Judge of the Civil Court - District 8th Municipal Court District - Kings",
@@ -22283,13 +22415,13 @@ export const MAPS = [
         "choices": {
           "Susan A. Liebman": "Susan A. Liebman",
           "Etan C. Harris": "Etan C. Harris",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Judge of the Civil Court - County New York",
@@ -22301,13 +22433,13 @@ export const MAPS = [
           "Josh E. Hanshaft": "Josh E. Hanshaft",
           "Emily Morales-Minerva": "Emily Morales-Minerva",
           "Vlad Frants": "Vlad Frants",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Judge of the Civil Court - District 1st Municipal Court District - New York",
@@ -22317,13 +22449,13 @@ export const MAPS = [
         "seats": 1,
         "choices": {
           "Eric Flores": "Eric Flores",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Judge of the Civil Court - District 3rd Municipal Court District - New York",
@@ -22333,13 +22465,13 @@ export const MAPS = [
         "seats": 1,
         "choices": {
           "Steven Benathen": "Steven Benathen",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Judge of the Civil Court - District 4th Municipal Court District - New York",
@@ -22349,13 +22481,13 @@ export const MAPS = [
         "seats": 1,
         "choices": {
           "Faith Bondy": "Faith Bondy",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Judge of the Civil Court - District 7th Municipal Court District - New York",
@@ -22368,13 +22500,13 @@ export const MAPS = [
           "Matthew Levy": "Matthew Levy",
           "Karen Cortes-Tower": "Karen Cortes-Tower",
           "Aija Tingling": "Aija Tingling",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Judge of the Civil Court - District 9th Municipal Court District - New York",
@@ -22385,13 +22517,13 @@ export const MAPS = [
         "choices": {
           "Jennifer Frankola-Crawford": "Jennifer Frankola-Crawford",
           "Brian J. Krist": "Brian J. Krist",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Judge of the Civil Court - County Queens",
@@ -22405,13 +22537,13 @@ export const MAPS = [
           "Jasmine I. Valle-Bueno": "Jasmine I. Valle-Bueno",
           "Thomas D. Barra": "Thomas D. Barra",
           "Michael Mossa": "Michael Mossa",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Judge of the Civil Court - District 2nd Municipal Court District - Queens",
@@ -22422,13 +22554,13 @@ export const MAPS = [
         "choices": {
           "Janet Ellen Keller": "Janet Ellen Keller",
           "Stephen C. Dachtera": "Stephen C. Dachtera",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Judge of the Civil Court - District 3rd Municipal Court District - Queens",
@@ -22439,13 +22571,13 @@ export const MAPS = [
         "choices": {
           "Michelle Ann McSweeney-Ortiz": "Michelle Ann McSweeney-Ortiz",
           "William David Shanahan": "William David Shanahan",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Judge of the Civil Court - District 4th Municipal Court District - Queens",
@@ -22455,13 +22587,13 @@ export const MAPS = [
         "seats": 1,
         "choices": {
           "Edward Irizarry": "Edward Irizarry",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Judge of the Civil Court - County Richmond",
@@ -22472,13 +22604,13 @@ export const MAPS = [
         "choices": {
           "Tashanna Golden": "Tashanna Golden",
           "Glenn A. Yost": "Glenn A. Yost",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Judge of the Civil Court - District 1st Municipal Court District - Richmond",
@@ -22489,13 +22621,13 @@ export const MAPS = [
         "choices": {
           "John A. Vitucci": "John A. Vitucci",
           "Carrie Ann Low": "Carrie Ann Low",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Member of the City Council 3rd Council District",
@@ -22506,98 +22638,98 @@ export const MAPS = [
         "choices": {
           "Carl Wilson": "Carl Wilson",
           "Haris Bhatti": "Haris Bhatti",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
-        "feed_id": "Proposal Number 1",
-        "feed_name": "Proposal Number 1, a Question: Proposed Charter Amendment: Speed Up Process for Granting a Revocable Consent to Use Public Space",
+        "feed_id": "Proposed Charter Amendment: Speed Up Process for Granting a Revocable Consent to Use Public Space Citywide",
+        "feed_name": "Proposed Charter Amendment: Speed Up Process for Granting a Revocable Consent to Use Public Space Citywide",
         "item": "nyc-proposal-1",
         "kind": "measure",
         "seats": 1,
         "choices": {
-          "YES": "yes",
-          "NO": "no"
+          "Yes": "yes",
+          "No": "no"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
         "pass_threshold": "Simple majority of NYC voters who vote on the question. Each proposal passes or fails on its own.",
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
-        "feed_id": "Proposal Number 2",
-        "feed_name": "Proposal Number 2, a Question: Proposed Charter Amendment: Reduce City Contractor Paperwork; Require Regular Meetings of Procurement Policy Board",
+        "feed_id": "Proposed Charter Amendment: Reduce City Contractor Paperwork; Require Regular Meetings of Procurement Policy Board Citywide",
+        "feed_name": "Proposed Charter Amendment: Reduce City Contractor Paperwork; Require Regular Meetings of Procurement Policy Board Citywide",
         "item": "nyc-proposal-2",
         "kind": "measure",
         "seats": 1,
         "choices": {
-          "YES": "yes",
-          "NO": "no"
+          "Yes": "yes",
+          "No": "no"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
         "pass_threshold": "Simple majority of NYC voters who vote on the question. Each proposal passes or fails on its own.",
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
-        "feed_id": "Proposal Number 3",
-        "feed_name": "Proposal Number 3, a Question: Proposed Charter Amendment: Speed Up Street Safety Projects, Disposition of Unused City Property, Office Leasing",
+        "feed_id": "Proposed Charter Amendment: Speed Up Street Safety Projects, Disposition of Unused City Property, Office Leasing Citywide",
+        "feed_name": "Proposed Charter Amendment: Speed Up Street Safety Projects, Disposition of Unused City Property, Office Leasing Citywide",
         "item": "nyc-proposal-3",
         "kind": "measure",
         "seats": 1,
         "choices": {
-          "YES": "yes",
-          "NO": "no"
+          "Yes": "yes",
+          "No": "no"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
         "pass_threshold": "Simple majority of NYC voters who vote on the question. Each proposal passes or fails on its own.",
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
-        "feed_id": "Proposal Number 4",
-        "feed_name": "Proposal Number 4, a Question: Proposed Charter Amendment: Simplify Building Permitting and Move Waterfront Permitting to Department of Buildings",
+        "feed_id": "Proposed Charter Amendment: Simplify Building Permitting and Move Waterfront Permitting to Department of Buildings Citywide",
+        "feed_name": "Proposed Charter Amendment: Simplify Building Permitting and Move Waterfront Permitting to Department of Buildings Citywide",
         "item": "nyc-proposal-4",
         "kind": "measure",
         "seats": 1,
         "choices": {
-          "YES": "yes",
-          "NO": "no"
+          "Yes": "yes",
+          "No": "no"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
         "pass_threshold": "Simple majority of NYC voters who vote on the question. Each proposal passes or fails on its own.",
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
-        "feed_id": "Proposal Number 5",
-        "feed_name": "Proposal Number 5, a Question: Proposed Charter Amendment: Set Contribution Targets for Rainy Day Fund to Promote Sufficient Budgetary Reserves",
+        "feed_id": "Proposed Charter Amendment: Set Contribution Targets for Rainy Day Fund to Promote Sufficient Budgetary Reserves Citywide",
+        "feed_name": "Proposed Charter Amendment: Set Contribution Targets for Rainy Day Fund to Promote Sufficient Budgetary Reserves Citywide",
         "item": "nyc-proposal-5",
         "kind": "measure",
         "seats": 1,
         "choices": {
-          "YES": "yes",
-          "NO": "no"
+          "Yes": "yes",
+          "No": "no"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
         "pass_threshold": "Simple majority of NYC voters who vote on the question. Each proposal passes or fails on its own.",
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Surrogate Bronx",
@@ -22607,13 +22739,13 @@ export const MAPS = [
         "seats": 1,
         "choices": {
           "Nelida Malave Gonzalez": "Nelida Malave Gonzalez",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       },
       {
         "feed_id": "Surrogate New York",
@@ -22623,13 +22755,13 @@ export const MAPS = [
         "seats": 1,
         "choices": {
           "Rita Mella": "Rita Mella",
-          "WRITE-IN": "__other"
+          "Write-in": "__other"
         },
         "reaches": [
           "New York City"
         ],
         "item_url": null,
-        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026); this one has none, so its count is the whole race."
+        "reaches_source": "The Board marks a contest that crosses the city line with an asterisk, \"the City of New York portion of the contests only\" (enr.boenyc.gov, Nov 3, 2026; the certified files keep the same contests); this one has none, so its count is the whole race."
       }
     ],
     "unmatched_feed": [],

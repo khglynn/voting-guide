@@ -10,6 +10,7 @@
    po w ln), [data-act="fig-row"] (a row's chevron, its list .vz-list), [data-act="fig-hide"], .vz-sum, .vz-src. */
 import { S } from '../state';
 import { esc, load, save } from '../util';
+import { countOver } from '../model/plan';
 import { rowTitle } from '../model/labels';
 import { figure, countLine, splitLine, dotLine, checkedLine, sourceLines, R, resultsMode, resultsWaiting, anyPick, anyChoice, selName, viewFor, type Dot, type Figure, type CmpSel } from '../model/results';
 import { CHIPS, emptyNote, partiesOnBallot, chipMembers } from '../model/lens';
@@ -47,7 +48,11 @@ export function figureHTML(forPrint = false): string {
     // No file for this state (California tonight), or the first read failed: one line and the offices' own pages, so a
     // friend's city still reads as results, not as a guide from before the polls closed.
     if (resultsMode() && !resultsWaiting() && (R.none || R.failed)) {
-      return `<section class="vz vz-links" id="vz"><p class="vz-ex">${esc(R.failed && !R.none ? 'Couldn’t check the election offices just now. Their own pages have the counts:' : 'This guide has no counts for these races yet. The election offices’ own pages have them:')}</p>${officesHTML()}</section>`;
+      // Once every office on the ballot is past its certification date (countOver), nothing more is coming: no "yet".
+      const line = R.failed && !R.none ? 'Couldn’t check the election offices just now. Their own pages have the counts:'
+        : countOver(S.ballot!.howto) ? 'This guide doesn’t have counts for these races. The election offices’ own pages have the official results:'
+        : 'This guide has no counts for these races yet. The election offices’ own pages have them:';
+      return `<section class="vz vz-links" id="vz"><p class="vz-ex">${esc(line)}</p>${officesHTML()}</section>`;
     }
     return '<div id="vz" hidden></div>';
   }

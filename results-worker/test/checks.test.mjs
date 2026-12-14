@@ -363,6 +363,16 @@ test('tick: a source stopped as past certification under the old three-day rule 
   out = await runTick({ fetch: fakeFetch(good), store, archive: null, maps: [map], now: '2026-11-28T12:00:00.000Z', log: () => {} });
   assert.equal(out.ran.length, 0);
   assert.equal(JSON.parse(await store.get('sched:2026-11-03')).sources['bexar-tx'].stopped, 'past certification');
+  // ...unless its map changed since it stopped (a deploy pointed it somewhere new): one read, then the rule again
+  const stale = { sources: { 'bexar-tx': { stopped: 'past certification', next_due: null, map_hash: 'an-older-map' } }, meta: {} };
+  store = memStore({ 'sched:2026-11-03': JSON.stringify(stale) });
+  lines.length = 0;
+  out = await runTick({ fetch: fakeFetch(good), store, archive: null, maps: [map], now: '2026-11-28T12:00:00.000Z', log: (l) => lines.push(l) });
+  assert.equal(out.ran.length, 1, 'read once under its new map');
+  assert.ok(lines.some((l) => /"certification_stop_lifted":"its map changed"/.test(l)));
+  out = await runTick({ fetch: fakeFetch(good), store, archive: null, maps: [map], now: '2026-11-28T12:05:00.000Z', log: () => {} });
+  out = await runTick({ fetch: fakeFetch(good), store, archive: null, maps: [map], now: '2026-11-28T12:10:00.000Z', log: () => {} });
+  assert.equal(JSON.parse(await store.get('sched:2026-11-03')).sources['bexar-tx'].stopped, 'past certification', 'an unchanged read under the same map stops it again');
   // an official stop always stands
   store = memStore({ 'sched:2026-11-03': JSON.stringify({ sources: { 'bexar-tx': { stopped: 'official', next_due: null } }, meta: {} }) });
   out = await runTick({ fetch: fakeFetch(good), store, archive: null, maps: [map], now: '2026-11-21T12:00:00.000Z', log: () => {} });

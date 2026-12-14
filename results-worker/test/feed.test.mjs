@@ -7,8 +7,8 @@ import { mapFor } from './helpers.mjs';
 const T = Date.parse('2026-11-13T18:00:00.000Z');
 const H = 3_600_000;
 
-test('the reader names the eight sources that refuse the Worker, and leaves time to finish a run', () => {
-  assert.equal(SOURCES.length, 8);
+test('the reader names the nine sources that refuse the Worker, and leaves time to finish a run', () => {
+  assert.equal(SOURCES.length, 9);
   for (const id of SOURCES) assert.equal(mapFor(id).id, id);
   assert.ok(START_BY_MS > 60_000);
 });

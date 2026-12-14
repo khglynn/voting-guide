@@ -9,8 +9,10 @@
    same order. Portable: no Buffer, so it runs under node and in the Worker alike. */
 
 /* The sources the Air reads (bin/feed.mjs), and the only ones POST /results/feed takes, so a mistaken list on the Air
-   can never take a source the Worker reads fine off its schedule. */
-export const AIR_SOURCES = ['results-CA', 'los-angeles-county-ca', 'orange-county-ca', 'san-diego-county-ca', 'results-OR', 'results-OR-multnomah', 'denver-co', 'results-PA'];
+   can never take a source the Worker reads fine off its schedule. Colorado's state site joined Dec 13: its Clarity feed
+   has answered the Worker with a bot check since Nov 25 (its 26 statewide races were links on every Colorado ballot),
+   and answered the Air with its Dec 2 numbers, after the state certified on Nov 27. */
+export const AIR_SOURCES = ['results-CA', 'los-angeles-county-ca', 'orange-county-ca', 'san-diego-county-ca', 'results-OR', 'results-OR-multnomah', 'denver-co', 'results-PA', 'results-CO'];
 
 /* What `get` (fetch.js) reads from a response's headers, and nothing else. */
 const KEEP = ['last-modified', 'etag', 'location', 'content-type', 'x-amzn-waf-action', 'cf-mitigated', 'server', 'x-cache'];

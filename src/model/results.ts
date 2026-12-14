@@ -3,7 +3,10 @@
    over the file in memory (`R`, which src/results.ts fills); nothing here fetches, and nothing from results is saved.
 
    The honesty rules (the workbench's claude-plans/2026-11-03-results/DESIGN.md, section 6) are built in:
-   1. Three status words: counting, unofficial (the source itself marked the count complete), official.
+   1. Three status words: counting, unofficial (the source itself marked the count complete), official. A fourth, last
+      posted count, once the office's certification date has passed and its page still never says official or
+      complete (Kevin, Nov 21: "51 yes"; Dallas and Bexar finished but kept "Unofficial Results"; NYC's page is election
+      night's for good). It names no winner, and the office's own Official or complete mark always wins over it.
    2. No outcome word ("Passed", "won") unless the file carries `final`, which the Worker sets only from the source's
       own complete or official mark. "won" is kept to the open row and the figure.
    3. Progress is the source's own words, quoted. We never compute a percent of precincts.
@@ -19,7 +22,7 @@ import { lineup, agreed } from './tally';
 import { chipMembers, CHIPS, type ChipKey } from './lens';
 import { pickShort } from './labels';
 import { todayISO } from '../util';
-import { afterPolls, countyKey } from './plan';
+import { afterPolls, countOver, countyKey } from './plan';
 
 /* ---------- the file in memory ---------- */
 export interface ResultsStore {
@@ -69,7 +72,91 @@ export function resultOf(it: Item): ItemResult | null {
   const r = R.file!.items[it.id];
   // A multi-judge row is one item in the guide and several questions on the ballot: the file has no single answer.
   if (!r || (it.kind === 'contest' && isMultiJudge(it))) return null;
-  return viewFor(it, r);
+  const v = viewFor(it, r);
+  return v ? settle(v) : v;
+}
+/* An office's certification date: the file's `certify_by`, else the guide's own sure date for that office (data/
+   results-sources.json, each citing the office's certification or the law's deadline). Dec 13: Georgia's file was last
+   built Nov 20, before the Worker copied its maps' dates into files, and every Georgia source has stopped since, so it
+   carries none and Atlanta's Fulton races said "counting" a month after Fulton certified on Nov 9. A safety net for any
+   file built without dates. */
+function certBy(id: string): string | null {
+  const s = R.file?.sources.find((x) => x.id === id);
+  if (s && /^\d{4}-\d{2}-\d{2}$/.test(s.certify_by || '')) return s.certify_by!;
+  const g = (S.ballot?.howto.results?.sources || []).find((x) => x.id === id);
+  return g && g.official_by && g.official_by_sure ? g.official_by : null;
+}
+const pastDate = (id: string): boolean => { const d = certBy(id); return !!d && todayISO() > d; };
+/* Past an office's certification date (certBy, against the page's own day, so ?today= checks it), a count the office
+   still calls neither official nor complete is its last posted count: never "counting" weeks on, never "official" or a
+   winner on our word. Not for an office we can't reach: its numbers are our last read, not its last post (goneDark). */
+export function pastCert(id: string): boolean {
+  const s = R.file?.sources.find((x) => x.id === id);
+  return !!s && s.status === 'counting' && !sourceDown(s) && pastDate(id);
+}
+/* An office we can't reach whose certification date has passed (Dec 13: Florida's state file since Nov 9, its host's
+   certificate broken; NYC's election night site since Dec 2): its numbers are a read from before it certified, so its
+   race is a link to its own page, never a count left "counting" for good. */
+export function goneDark(id: string): boolean {
+  const s = R.file?.sources.find((x) => x.id === id);
+  return !!s && sourceDown(s) && pastDate(id);
+}
+/* A counting result (and each counting slice) whose office is past its date becomes `posted`. A race across counties
+   is judged by its counties' own words once mapped: settled when every county we hold is posted, complete or official
+   (a county that finished never holds back the others); one still counting keeps it counting. A county it reaches that
+   this guide never reads (Collin for Dallas's court of appeals, Hays for Austin's props, "other counties") never holds
+   it back either (Kevin, Dec 11, "61 yes"): it settles as the last posted count of the counties we read, and says so
+   (partOnly). A missing county whose office we read holds it back only while that office could still post: still
+   counting before its date, or unreachable (election night: nothing posted for the race yet). Past its date, finished,
+   or official, nothing more is coming from it (Bexar's office for SBOE 5, a race its map never carried). With no county
+   missing, at least one must be posted: all complete or official is the Worker's own word. */
+const SETTLED = new Set(['posted', 'complete', 'official']);
+export function settle(r: ItemResult): ItemResult {
+  const slices = r.slices?.map((s) => (s.status === 'counting' && pastCert(s.source) ? { ...s, status: 'posted' as const } : s));
+  const out = slices ? { ...r, slices } : r;
+  if (r.status !== 'counting') return out;
+  if (!spans(r) && goneDark(r.source)) {
+    // The guide's own page for the office first (its final results), else the one the file names.
+    const url = [rowFor(r.source)?.results_url, r.url].find(httpsOK);
+    if (url) return { source: r.source, status: 'link_only', reporting: null, updated: null, url, final: null };
+  }
+  if (!spans(r)) return pastCert(r.source) ? { ...out, status: 'posted' } : out;
+  const sl = slices || [];
+  const missing = r.missing || [];
+  // Missing counties: every county we hold must be past its own date too, whatever its word (one that marked its count
+  // complete early on election night doesn't settle a race whose other counties we can't see; review, PR #159).
+  const done = sl.length > 0 && sl.every((s) => SETTLED.has(s.status))
+    && (missing.length ? sl.every((s) => datePassed(s.source)) && !missing.some(stillPosting) : sl.some((s) => s.status === 'posted'));
+  return done ? { ...out, status: 'posted' } : out;
+}
+/* An office's certification date has passed, on the date alone (pastCert also needs it still counting and reachable). */
+const datePassed = (id: string): boolean => !!R.file?.sources.some((x) => x.id === id) && pastDate(id);
+/* A last posted count that leaves out counties this guide never reads, or whose offices have nothing more to post. */
+export const partOnly = (r: ItemResult): boolean => r.status === 'posted' && (r.missing || []).length > 0;
+/* A county whose office this file reads and that could still post: neither finished, official nor past its date. */
+function stillPosting(county: string): boolean {
+  const ids = officesOf().get(countyKey(bare(county)));
+  return !!ids && [...ids].some((id) => {
+    const s = R.file!.sources.find((x) => x.id === id);
+    return !!s && s.status !== 'complete' && s.status !== 'official' && !pastCert(id);
+  });
+}
+/* Each county this state's file reads, to its offices: from every slice (its county and source), and every source
+   named for a county. Once per file. */
+const OFFICES = new WeakMap<object, Map<string, Set<string>>>();
+function officesOf(): Map<string, Set<string>> {
+  const f = R.file;
+  if (!f) return new Map();
+  let out = OFFICES.get(f);
+  if (!out) {
+    const m = new Map<string, Set<string>>();
+    const add = (c: string, id: string): void => { const k = countyKey(bare(c)); if (!m.has(k)) m.set(k, new Set()); m.get(k)!.add(id); };
+    for (const r of Object.values(f.items)) for (const s of r?.slices || []) add(s.county, s.source);
+    for (const s of f.sources) if (/\scounty$/i.test(s.name.trim())) add(s.name, s.id);
+    OFFICES.set(f, m);
+    out = m;
+  }
+  return out;
 }
 /* Still waiting on the first read of this state's file (nothing to say yet, not even "not posted"). */
 export const resultsWaiting = (): boolean => resultsMode() && !!(S.ballot!.howto.results?.sources || []).length
@@ -84,7 +171,7 @@ export const hasNumbers = (r: ItemResult | null): r is ItemResult => !!r && r.st
 export const isLink = (r: ItemResult | null): boolean => !!r && r.status === 'link_only';
 /* A race whose voters span counties: its numbers are one county's. */
 export const spans = (r: ItemResult): boolean => (r.slices || []).length > 1 || (r.missing || []).length > 0;
-export const statusWord = (s: ItemResult['status']): string => (s === 'complete' ? 'unofficial' : s === 'official' ? 'official' : s === 'counting' ? 'counting' : '');
+export const statusWord = (s: ItemResult['status']): string => (s === 'complete' ? 'unofficial' : s === 'official' ? 'official' : s === 'counting' ? 'counting' : s === 'posted' ? 'last posted count' : '');
 /* "Travis County" from a slice's "Travis". */
 export const countyLabel = (c: string): string => {
   const t = c.trim();
@@ -437,10 +524,25 @@ export interface ResOpen {
   unmatched: string[];
 }
 const isWriteIn = (it: Item, name: string): boolean => it.kind === 'contest' && !!it.candidates.find((k) => k.name === name && (k.parties.includes('Write-in') || /^write-?in$/i.test(k.party || '')));
-const WORD: Record<string, string> = { counting: 'Counting.', complete: 'Unofficial.', official: 'Official.' };
+const WORD: Record<string, string> = { counting: 'Counting.', complete: 'Unofficial.', official: 'Official.', posted: 'Last posted count.' };
+/* Why a count reads "Last posted count.", after whatever the open row says about it: what this guide has seen, never a
+   claim about the office's page (several readers can't see an official mark at all: St. Louis County's file has none). */
+export const POSTED_WHY = 'The certification date has passed, and this guide hasn’t seen the office mark this count official.';
+const POSTED_WHY_MANY = 'The certification dates have passed, and this guide hasn’t seen the offices mark these counts official.';
+/* A race settled without the counties we never read (settle): whose count it is, before anything else. */
+export const POSTED_PART = 'This is the count from the counties this guide has for this race, and their certification dates have passed. The rest of the race isn’t in this guide’s results.';
 export function resOpen(it: Item, r: ItemResult): ResOpen {
+  const o = openLines(it, r);
+  if (r.status === 'posted') o.line = `${o.line} ${partOnly(r) ? POSTED_PART : spans(r) ? POSTED_WHY_MANY : POSTED_WHY}`.trim();
+  return o;
+}
+function openLines(it: Item, r: ItemResult): ResOpen {
   const word = WORD[r.status] || '';
   const county = shownCounty(r);
+  // Still moving, in the voter's words: "so far" while counting; a last posted count is done moving, so "in it".
+  const live = r.status === 'counting' || r.status === 'posted' || !!county;
+  // A county's last posted count is already named by the lead ("In Travis County’s count, "), so nothing more.
+  const sf = r.status !== 'posted' ? ' so far' : county ? '' : ' in it';
   // A race across counties speaks for one county's count only, and says so first (rule 9).
   const lead = county ? `In ${county}’s count, ` : '';
   const low = (t: string): string => (lead ? t.charAt(0).toLowerCase() + t.slice(1) : t);
@@ -456,11 +558,11 @@ export function resOpen(it: Item, r: ItemResult): ResOpen {
     const bar = !b ? ' Passing takes more than a share of yes and no. See the office’s results.' : !plainBar(b) ? ` It needs ${pct0(b.pct)} yes to ${judge ? 'stay' : 'pass'}.` : '';
     const Y = judge ? 'keep' : 'yes', N = judge ? 'remove' : 'no';
     // Against a bar above half, the sentence is about yes and its bar, never "no is ahead" while yes leads no.
-    const where = at === null ? `${Y} has ${pct0(y)} so far.`
-      : !plainBar(b) ? (at === 'at' ? `${Y} is right at the ${pct0(b!.pct)} it needs so far.` : at === 'yes' ? `${Y} is above the ${pct0(b!.pct)} it needs so far.` : `${Y} is short of the ${pct0(b!.pct)} it needs so far.`)
-      : at === 'at' ? `${Y} and ${N} are even so far.` : at === 'yes' ? `${Y} is ahead so far.` : `${N} is ahead so far.`;
+    const where = at === null ? `${Y} has ${pct0(y)}${sf}.`
+      : !plainBar(b) ? (at === 'at' ? `${Y} is right at the ${pct0(b!.pct)} it needs${sf}.` : at === 'yes' ? `${Y} is above the ${pct0(b!.pct)} it needs${sf}.` : `${Y} is short of the ${pct0(b!.pct)} it needs${sf}.`)
+      : at === 'at' ? `${Y} and ${N} are even${sf}.` : at === 'yes' ? `${Y} is ahead${sf}.` : `${N} is ahead${sf}.`;
     if (pass !== null && !county) out.line = `${judge ? (pass ? 'The judge stays.' : 'The judge does not stay.') : pass ? 'It passed.' : 'It did not pass.'}${b && !plainBar(b) ? ` It needed ${pct0(b.pct)} yes.` : ''}`;
-    else if (r.status === 'counting' || county) out.line = `${lead}${where}${b && !plainBar(b) ? '' : bar}`.replace(/^([a-z])/, (m) => m.toUpperCase());
+    else if (live) out.line = `${lead}${where}${b && !plainBar(b) ? '' : bar}`.replace(/^([a-z])/, (m) => m.toUpperCase());
     else out.line = `The office marks the count complete.${bar}`;
     return out;
   }
@@ -482,15 +584,15 @@ export function resOpen(it: Item, r: ItemResult): ResOpen {
     return out;
   }
   if (!w && unknownLead(r)) { out.line = `${lead}A name in the office’s count isn’t in this guide, so we don’t say who’s ahead. See the office’s results.`.replace(/^In (.*?), A/, 'In $1, a'); return out; }
-  if (blockVote(it) && top.length === 1) { out.line = `${lead}${shortOf(it, top[0].name)} has ${pct0(top[0].pct)} so far.`; return out; }
+  if (blockVote(it) && top.length === 1) { out.line = `${lead}${shortOf(it, top[0].name)} has ${pct0(top[0].pct)}${sf}.`; return out; }
   if (w && !county) { out.line = `${w.map((n) => shortOf(it, n)).join(', ').replace(/, ([^,]*)$/, ' and $1')} won.`; return out; }
   if (isMultiSeat(c)) {
     const n = r.seats || c.winners || c.vote_for;
-    out.line = `Fills ${n} seats. ${lead}${low(r.status === 'counting' || county ? `The top ${n} so far` : `The top ${n}`)}: ${cs.slice(0, n).map((k) => shortOf(it, k.name)).join(', ')}.`;
+    out.line = `Fills ${n} seats. ${lead}${low(live && r.status !== 'posted' ? `The top ${n}${sf}` : `The top ${n}`)}: ${cs.slice(0, n).map((k) => shortOf(it, k.name)).join(', ')}.`;
     return out;
   }
-  if (top.length > 1) out.line = `${lead}${top.map((k) => shortOf(it, k.name)).join(' and ')} are tied${r.status === 'counting' || county ? ' so far' : ''}.`;
-  else if (r.status === 'counting' || county) out.line = `${lead}${shortOf(it, top[0].name)} is ahead so far.`;
+  if (top.length > 1) out.line = `${lead}${top.map((k) => shortOf(it, k.name)).join(' and ')} are tied${live ? sf : ''}.`;
+  else if (live) out.line = `${lead}${shortOf(it, top[0].name)} is ahead${sf}.`;
   else out.line = `${shortOf(it, top[0].name)} has the most votes. The office marks the count complete.`;
   return out;
 }
@@ -532,7 +634,9 @@ export function ballotSources(): ResultsSourceEntry[] {
     ids.add(v.source);
     for (const s of v.slices || []) ids.add(s.source);
   }
-  return R.file!.sources.filter((s) => ids.has(s.id));
+  // An office gone dark past its date shows no numbers here (its rows link its own page), so it is no office of this
+  // page's counts: no "Couldn't reach" line, and its old read never sets "We checked" (Dec 13, Florida's state file).
+  return R.file!.sources.filter((s) => ids.has(s.id) && !goneDark(s.id));
 }
 /* A source we couldn't reach. A link-only source (not checked yet, a link by design) is never "down" here: its rows are
    links, and its fetch failing says nothing about numbers we show. */
@@ -665,7 +769,8 @@ export function footInfo(): FootInfo | null {
   // The office's own time: its day whenever it isn't today where the polls are, and its zone whenever the viewer is in
   // another one, so an old update never reads as today's (PR #139 review). fitFoot never drops it.
   const at = m.updated ? footTime(m.updated) : '';
-  return { ...base, word: f.word, who: shortCounty(officeShort(m.id)), prog: p ? shortProgress(p) : '', progShort: p ? shortProgress(p, true) : '', at, down };
+  // The bar's one line is short: "Last posted" beside the office's own time says the rest.
+  return { ...base, word: f.word === 'Last posted counts' ? 'Last posted' : f.word, who: shortCounty(officeShort(m.id)), prog: p ? shortProgress(p) : '', progShort: p ? shortProgress(p, true) : '', at, down };
 }
 /* "Hide races I've decided" only before the close (Opus review, Nov 4): after it, every row carries its count, so the
    switch (still saved as it was) hides nothing. */
@@ -750,7 +855,7 @@ export const selName = (sel: CmpSel): string => (sel.kind === 'mine' ? 'Your pic
 export type DotKind = 'up' | 'down' | 'wq' | 'wp' | 'po' | 'w' | 'ln';
 export interface Dot { id: string; sec: SectionKey; pick: boolean; cmp: Cmp; kind: DotKind; posted: boolean; why: '' | 'rcv' | 'multi' | 'span' | 'main' | 'part' | 'tie' | 'rule' | 'edge' | 'partial' | 'unknown' | 'block' }
 export interface Figure {
-  word: 'Counting' | 'Unofficial' | 'Official';
+  word: 'Counting' | 'Unofficial' | 'Official' | 'Last posted counts';
   explain: string;
   rows: { sec: SectionKey; dots: Dot[] }[];
   picks: number;
@@ -773,7 +878,7 @@ export function figure(sel: CmpSel | null = cmpSel()): Figure | null {
   const rows: Figure['rows'] = [];
   const counts: Record<Cmp, number> = { won: 0, lost: 0, ahead: 0, behind: 0, nc: 0 };
   const why = new Set<string>();
-  let others = 0, posted = 0, total = 0, links = 0, pending = 0, done = 0, official = 0, splits = 0;
+  let others = 0, posted = 0, total = 0, links = 0, pending = 0, done = 0, official = 0, lastPosted = 0, splits = 0, part = 0;
   const kinds = { races: 0, measures: 0 };
   let qn = 0; let first: string | null = null;
   for (const x of walk) {
@@ -790,7 +895,7 @@ export function figure(sel: CmpSel | null = cmpSel()): Figure | null {
     // A row the file has nothing for is a link to its office now (noResCol), so it counts as one.
     const link = isLink(r) || (!r && !!officeFor(it));
     total++;
-    if (num) { posted++; if (r!.status === 'complete' || r!.status === 'official') done++; if (r!.status === 'official') official++; }
+    if (num) { posted++; if (r!.status === 'complete' || r!.status === 'official') done++; if (r!.status === 'official') official++; if (r!.status === 'posted') lastPosted++; if (partOnly(r!)) part++; }
     else if (link) links++;
     else pending++;
     let w: Dot['why'] = '';
@@ -815,10 +920,19 @@ export function figure(sel: CmpSel | null = cmpSel()): Figure | null {
   if (sel && Object.values(counts).some((n) => n > 0)) for (const row of rows) for (const d of row.dots) if (!d.pick) d.kind = 'po';
   // "Unofficial" and "Official" only when every race on the ballot has a count here marked so; a race that links out or
   // isn't in the file may still be counting (adversarial pass, Nov 3).
-  const word: Figure['word'] = total && done === total ? (official === total ? 'Official' : 'Unofficial') : 'Counting';
+  // "Last posted counts" when every race is settled and some only by its office's date passing (settle): never a word
+  // stronger than the weakest count on the ballot. Once every sure date on the ballot has passed (plan.countOver, the
+  // strip's "Counting is over."), a race that links out or has nothing posted here isn't still counting: nothing more
+  // is coming, and its office's own page has it, so it never holds the word at "Counting" under that head (review,
+  // PR #160). A count the file still calls counting (an office we can't reach) still does, and the strip follows it.
+  const over = countOver(b.howto);
+  const open = links + pending;
+  const word: Figure['word'] = total && done === total ? (official === total ? 'Official' : 'Unofficial')
+    : total && posted && done + lastPosted + (over ? open : 0) === total && (lastPosted || over) ? 'Last posted counts' : 'Counting';
   // One short sentence under the status word, and nothing else: offices and times are in the bar and the menu.
   const explain = !posted ? (links && !pending ? 'Results for these races are on the election offices’ own sites.' : 'No numbers posted yet. Offices post as they count.')
-    : word === 'Counting' ? (done === posted ? 'These results are unofficial. Other races may still be counting.' : 'Offices are still counting. Numbers may change.')
+    : word === 'Counting' ? (done + lastPosted === posted ? 'These results are unofficial. Other races may still be counting.' : 'Offices are still counting. Numbers may change.')
+    : word === 'Last posted counts' ? `These are the offices’ last posted counts. Their certification dates have passed, and this guide hasn’t seen every office mark its count official.${part ? ' Some races show only the counties this guide has for them.' : ''}${over && open ? ' Races with no count here are on the offices’ own pages.' : ''}`
     : word === 'Unofficial' ? 'Offices marked their counts complete. They become official later.'
     : 'Offices made these counts official.';
   // Why a pick with numbers reads "can't tell yet", one short line each, only for what this ballot has.
@@ -834,7 +948,7 @@ export function figure(sel: CmpSel | null = cmpSel()): Figure | null {
   if (why.has('edge')) notes.push('A measure right at its bar to pass: we can’t tell yet.');
   if (why.has('rule')) notes.push('A measure whose rule to pass is more than a share of yes and no: we can’t tell here.');
   if (why.has('block')) notes.push('A block vote elects everyone either way, so we count it as neither.');
-  return { word, explain, rows, picks: Object.values(counts).reduce((a, n) => a + n, 0), counts, others, othersKinds: kinds, posted, total, links, allLinks: !posted && !pending && links > 0, questions: { n: qn, first }, notes, sel, splits };
+  return { word, explain, rows, picks: Object.values(counts).reduce((a, n) => a + n, 0), counts, others, othersKinds: kinds, posted, total, links, allLinks: !posted && (over ? open > 0 : !pending && links > 0), questions: { n: qn, first }, notes, sel, splits };
 }
 /* The card's headline once something is chosen: "Your 16 picks: 8 winning · 3 losing · 1 can’t tell yet · 4 not posted
    here", "Picks from progressive groups in 16 races: ..." (true whether one source or several weighed in; PR #139

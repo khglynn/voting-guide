@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { fakeFetch, fixture, mapFor, memStore, caApiMap } from './helpers.mjs';
 import * as clarity from '../src/adapters/clarity.js';
-import * as nyc from '../src/adapters/nyc_enr.js';
+import * as nyc from '../src/adapters/nyc_cert.js';
 import * as multco from '../src/adapters/multco.js';
 import * as ca_sos from '../src/adapters/ca_sos.js';
 import * as lvt from '../src/adapters/lvt.js';
@@ -57,20 +57,20 @@ test('state behind note: a county\'s write-in, over and under lines the state le
   assert.equal(y.note, "The state's count is behind Philadelphia County's own count, which already has more votes.", 'a county truly ahead on candidate votes still says so');
 });
 
-const nycRoutes = () => {
-  const r = { '/index.html': 'nyc.index.html' };
-  for (const p of mapFor('results-NY-nyc').feed.pages) r[`/${p}`] = `nyc.${p}`;
-  return r;
-};
+// Five of the NYC map's 140 certified files (test/east.test.mjs has the same five), each with its trimmed fixture.
+const NYC_FIX = { 'Assembly 23rd': 'ad23', 'Congress 3rd ': 'cd3', 'Congress 7th': 'cd7', 'City Council 3rd': 'council3', '00050100000': 'prop1' };
+const nycMap = (base = mapFor('results-NY-nyc')) => ({ ...base, feed: { ...base.feed, files: base.feed.files.filter((f) => Object.keys(NYC_FIX).some((k) => f.includes(k))) } });
+const nycRoutes = () => Object.fromEntries(Object.entries(NYC_FIX).map(([k, name]) => [encodeURIComponent(nycMap().feed.files.find((f) => f.includes(k))), `nyc-cert.${name}.csv`]));
 
 test('NYC: a race wholly inside the city is the whole race (no borough "missing") and can become official; a city portion stays a slice', async () => {
-  const map = mapFor('results-NY-nyc');
+  const map = nycMap();
   const r = await nyc.read({ fetch: fakeFetch(nycRoutes()), map });
-  const { raw, ...read } = r;
+  const { raw, ...certified } = r;
   for (const official of [false, true]) {
-    const f = buildStateFile({ state: 'NY', maps: [{ ...map, official: official ? { at: '2026-11-28' } : null }], srcs: { [map.id]: { record: { read, fetched: '2026-11-04T04:30:00.000Z' }, checked: true, sched: {} } }, mode: 'public', now: '2026-11-04T05:00:00.000Z' });
+    const read = { ...certified, official };
+    const f = buildStateFile({ state: 'NY', maps: [{ ...map, official: null }], srcs: { [map.id]: { record: { read, fetched: '2026-12-13T22:30:00.000Z' }, checked: true, sched: {} } }, mode: 'public', now: '2026-12-13T23:00:00.000Z' });
     assert.deepEqual(checkFile(f), []);
-    for (const id of ['ny-ad-23', 'ny-us-house-12', 'nyc-council-3', 'nyc-proposal-1']) {
+    for (const id of ['ny-ad-23', 'ny-us-house-7', 'nyc-council-3', 'nyc-proposal-1']) {
       const x = f.items[id];
       assert.equal(x.missing, undefined, id);
       assert.equal(x.slices, undefined, id);
@@ -84,10 +84,10 @@ test('NYC: a race wholly inside the city is the whole race (no borough "missing"
 });
 
 test('NYC: a contest the board marks as the city portion is never the whole race, even if a map says it is', async () => {
-  const base = mapFor('results-NY-nyc');
+  const base = nycMap();
   const map = { ...base, contests: base.contests.map((c) => (c.item === 'ny-us-house-3' ? { ...c, reaches: ['New York City'] } : c)) };
   const { raw, ...read } = await nyc.read({ fetch: fakeFetch(nycRoutes()), map });
-  const f = buildStateFile({ state: 'NY', maps: [{ ...map, official: { at: '2026-11-28' } }], srcs: { [map.id]: { record: { read, fetched: '2026-11-04T04:30:00.000Z' }, checked: true, sched: {} } }, mode: 'public', now: '2026-11-04T05:00:00.000Z' });
+  const f = buildStateFile({ state: 'NY', maps: [{ ...map, official: { at: '2026-12-01' } }], srcs: { [map.id]: { record: { read, fetched: '2026-12-13T22:30:00.000Z' }, checked: true, sched: {} } }, mode: 'public', now: '2026-12-13T23:00:00.000Z' });
   assert.deepEqual(f.items['ny-us-house-3'].missing, ['other counties']);
   assert.equal(f.items['ny-us-house-3'].final, null);
 });
@@ -167,15 +167,6 @@ test('CA SOS: a House race or measure that changes while the governor\'s line st
   const r = await ca_sos.read({ fetch: fakeFetch(routes), map: caApiMap(), prevToken: first.changed_token });
   assert.equal(r.unchanged, undefined);
   assert.notEqual(r.changed_token, first.changed_token);
-});
-
-test('NYC: "Uncertified" is never official; only a label made of official words is', async () => {
-  for (const s of ['UNCERTIFIED RESULTS', 'UNOFFICIAL ELECTION NIGHT RESULTS', 'UNOFFICIAL RESULTS', 'NOT CERTIFIED', 'CERTIFICATION PENDING', 'PRELIMINARY OFFICIAL RESULTS', '']) assert.equal(nyc.isOfficial(s), false, s);
-  for (const s of ['CERTIFIED RESULTS', 'OFFICIAL RESULTS', 'OFFICIAL ELECTION RESULTS', 'Certified Results', 'FINAL CERTIFIED RESULTS']) assert.equal(nyc.isOfficial(s), true, s);
-  const routes = (label) => ({ ...nycRoutes(), '/index.html': { status: 200, body: fixture('nyc.index.html').replace('UNOFFICIAL ELECTION NIGHT RESULTS', label) } });
-  assert.equal((await nyc.read({ fetch: fakeFetch(routes('UNCERTIFIED RESULTS')), map: mapFor('results-NY-nyc') })).official, false);
-  assert.equal((await nyc.read({ fetch: fakeFetch(routes('CERTIFIED RESULTS')), map: mapFor('results-NY-nyc') })).official, true);
-  assert.equal((await nyc.read({ fetch: fakeFetch(nycRoutes()), map: mapFor('results-NY-nyc') })).official, false, "tonight's own label");
 });
 
 test('LVT: a summary file read mid-upload (no closing </NewDataSet>) is an error, never a race with its first candidates only', async () => {
@@ -282,7 +273,7 @@ test('tick: a source that hangs holds back only its own state; its fetches are c
   const at = {};
   store.put = async (k, v) => { at[k] ??= Date.now(); return put(k, v); };
   const t0 = Date.now();
-  const out = await runTick({ fetch: hangFor('boenyc.gov', fakeFetch(DC_OK)), store, archive: null, maps: [dc, nycMap], now: '2026-11-04T05:00:00.000Z', deadlineMs: 400, log: () => {} });
+  const out = await runTick({ fetch: hangFor('vote.nyc', fakeFetch(DC_OK)), store, archive: null, maps: [dc, nycMap], now: '2026-11-04T05:00:00.000Z', deadlineMs: 400, log: () => {} });
   const took = Date.now() - t0;
   assert.ok(took < 2000, `the tick ends soon after its deadline (${took} ms)`);
   assert.ok(at['preview:DC'] - t0 < 300, 'DC went out before the NYC read was cut');
@@ -301,7 +292,7 @@ test('tick: no source starts after the budget; it stays due and goes first next 
   const store = memStore();
   // One worker: NYC first (earlier next_due), hanging past the 100 ms budget, so DC never starts this tick.
   await store.put('sched:2026-11-03', JSON.stringify({ sources: { [nycMap.id]: { next_due: '2026-11-04T04:00:00.000Z' }, [dc.id]: { next_due: '2026-11-04T04:30:00.000Z' } }, meta: {} }));
-  const out = await runTick({ fetch: hangFor('boenyc.gov', fakeFetch(DC_OK)), store, archive: null, maps: [dc, nycMap], now: '2026-11-04T05:00:00.000Z', workers: 1, budgetMs: 100, deadlineMs: 300, log: () => {} });
+  const out = await runTick({ fetch: hangFor('vote.nyc', fakeFetch(DC_OK)), store, archive: null, maps: [dc, nycMap], now: '2026-11-04T05:00:00.000Z', workers: 1, budgetMs: 100, deadlineMs: 300, log: () => {} });
   assert.deepEqual(out.skipped, [dc.id]);
   assert.deepEqual(out.ran.map((r) => r.id), [nycMap.id]);
   const sched = JSON.parse(await store.get('sched:2026-11-03'));

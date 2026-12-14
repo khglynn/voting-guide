@@ -18,8 +18,8 @@ export interface Step {
      data/results-sources.json, shown as the data says them. */
   notes?: string[];
   /* `results_counting` from the moment the ballot's polls have closed in every zone it spans until every results
-     source on it has passed its sure official-by date; then `results_official`. */
-  phase: 'results_counting' | 'results_official' | 'election_day' | 'mail' | 'early_before' | 'early_open' | 'election_day_next';
+     source on it has passed its sure official-by date (countOver); then `results_done`. */
+  phase: 'results_counting' | 'results_done' | 'election_day' | 'mail' | 'early_before' | 'early_open' | 'election_day_next';
 }
 
 export const isMailState = (h: HowTo): boolean => h.voting_model === 'all_mail' || h.voting_model === 'mail_to_all_plus_in_person';
@@ -288,7 +288,8 @@ export function nextStep(h: HowTo, t = todayISO(), absolute = false, now: number
   const results = h.results_url ? { label: 'Official results', url: h.results_url, look: 'results' as const } : null;
   const track = mb.tracking_url ? { label: 'Track your mail ballot', url: mb.tracking_url } : null;
   if (t > h.election_date) {
-    return { phase: 'results_counting', head: [['Results are still coming in.', false]], sub: ['Counting can take days, especially for mail ballots.'], notes: resultsNotes(h, t), primary: results || track, secondary: results ? track : null };
+    if (countOver(h, t)) return { phase: 'results_done', head: [[DONE_HEAD, false]], sub: [DONE_SUB], notes: [], primary: results || track, secondary: results ? track : null };
+    return { phase: 'results_counting', head: [[COUNTING_HEAD, false]], sub: [COUNTING_SUB], notes: resultsNotes(h, t), primary: results || track, secondary: results ? track : null };
   }
   if (t === h.election_date) {
     const closesAt = clockMinutes(ed.polls_close);
@@ -385,12 +386,25 @@ export function nextStep(h: HowTo, t = todayISO(), absolute = false, now: number
 }
 /* Whether a ballot's polls have closed and the page is about results now (Nov 3): the strip's phase, which the bar,
    the endcap, My plan (retitled What's next) and step 5 (Share the guide) all follow. */
-export const afterPolls = (h: HowTo | null | undefined): boolean => { if (!h) return false; const p = nextStep(h).phase; return p === 'results_counting' || p === 'results_official'; };
-/* Results are never called official in Phase 0 (GPT copy pass, Nov 3): a deadline passing proves nothing, so the strip
-   keeps counting and the dates read as deadlines (officialLines). `results_official` waits for a source's own word. */
-export function officialNow(_h: HowTo, _t = todayISO()): boolean {
-  return false;
+export const afterPolls = (h: HowTo | null | undefined): boolean => { if (!h) return false; const p = nextStep(h).phase; return p === 'results_counting' || p === 'results_done'; };
+/* Counting is over (Dec 13; Gabby's call on decision 2026-12-11-results-strip-head, under Kevin's "move those forward
+   on your call"): every results source on the ballot (the county offices of its places, and the state) has a sure
+   date to make its results official, and each has passed. The dates are the guide's own (data/results-sources.json,
+   each sure one with its certification source), the same ones the strip's "Dates and ballot help" and What's next
+   show (officialLines); the results Worker's `certify_by` is its fetch schedule, set late on purpose where a date
+   wasn't found, so it never decides this. A ballot with no sources, or one whose dates aren't all sure, keeps
+   counting. A passed date still never makes a count official (GPT copy pass, Nov 3): the line under the head says
+   the dates passed, and only the offices' own word, in the results file, says "official" (planstrip.ts doneStep). */
+const sureBy = (r: ResultsSource): boolean => !!r.official_by && r.official_by_sure;
+export function countOver(h: HowTo, t = todayISO()): boolean {
+  const rs = h.results?.sources || [];
+  return t > h.election_date && rs.length > 0 && rs.every((r) => sureBy(r) && t > r.official_by!);
 }
+export const COUNTING_HEAD = 'Results are still coming in.';
+export const COUNTING_SUB = 'Counting can take days, especially for mail ballots.';
+export const DONE_HEAD = 'Counting is over.';
+export const DONE_SUB = 'Each election office’s date to make its results official has passed.';
+export const DONE_OFFICIAL = 'These are the official results.';
 /* The one line under the strip's head on Election Day (Nov 3): the county's own line about when it posts, or on a
    statewide-only ballot the state's. A ballot across counties whose county isn't known shows none (each county's
    button names its office). After Election Day, none: most say "tonight". */
@@ -411,15 +425,14 @@ export function officialLines(h: HowTo, t = todayISO()): string[] {
   const county = rs.filter((r) => r.kind === 'county');
   const state = rs.find((r) => r.kind === 'state');
   const d = (x: string): string => fmtDate(x, { weekday: false });
-  const sure = (r: ResultsSource): boolean => !!r.official_by && r.official_by_sure;
   const out: string[] = [];
   let passed = false;
-  if (county.length && county.every(sure)) {
+  if (county.length && county.every(sureBy)) {
     const last = county.map((r) => r.official_by!).sort().pop()!;
     if (t > last) passed = true;
     else out.push(county.length === 1 ? `${county[0].label || county[0].name} makes its results official by ${d(last)}.` : `Each county makes its results official by ${d(last)} at the latest.`);
   }
-  if (state && sure(state)) {
+  if (state && sureBy(state)) {
     if (t > state.official_by!) passed = true;
     else out.push(`${state.label || 'The state'} makes ${county.length ? 'statewide ' : ''}results official by ${d(state.official_by!)}.`);
   }
@@ -481,9 +494,13 @@ export function resultsLead(states: Index['states'] | null | undefined, t = toda
   if (!rows.some((r) => r.shut)) return null;
   const after = rows.every((r) => r.shut);
   const today = rows.some((r) => r.voting);
+  // Every covered state past the last of its offices' sure dates (the index's results_final_by, the dates a ballot's
+  // strip uses): counting is over, said the strip's way (Dec 13). A state with any date not sure keeps it coming in.
+  const over = !today && sts.every(([, s]) => !!s.results_final_by && t > s.results_final_by);
+  if (over) return { after, head: DONE_HEAD, sub: ['Official results for each state are below.', DONE_SUB], rows: rows.map(({ row }) => row).sort((a, b) => a.name.localeCompare(b.name)) };
   return {
     after,
-    head: today ? 'Results are rolling in.' : 'Results are still coming in.',
+    head: today ? 'Results are rolling in.' : COUNTING_HEAD,
     // While a covered state is still voting, its voters read this too, so nothing here says their polls are past
     // (review, Nov 3: a California voter at 4:05 PM Pacific read "Already in line?").
     sub: ['Official results for each state are below.', !today ? 'Counting can take days, especially for mail ballots.' : after ? 'Already in line? Stay in line. You still get to vote.' : 'Polls are still open in some states. In line when yours close? Stay in line. You still get to vote.'],

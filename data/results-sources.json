@@ -8,8 +8,8 @@
       "state": "TX",
       "kind": "state",
       "name": "Texas Secretary of State (statewide election night results)",
-      "results_url": "https://electionresults.sos.state.tx.us/results.html",
-      "results_url_status": "prior_election_pattern",
+      "results_url": "https://goelect.txelections.civixapps.com/ivis-enr-ui/races",
+      "results_url_status": "final_results",
       "format": "Custom Angular single-page app; data loaded by script, no visible feed",
       "adapter_guess": "link_only",
       "endpoints": [],
@@ -356,8 +356,8 @@
       "first_post": "Not found; Colorado pattern is after 7 PM MT",
       "cadence": "Not found",
       "count_window": "Not found; state pattern about 3 days, cures through Nov 12",
-      "certification_date": "2026-11-25 (state deadline; county date not found)",
-      "certification_source": "https://www.clerkandrecorder.org/2026-general-election (state deadline only)",
+      "certification_date": "The canvass board certified the official abstract Nov 20, 2026 (deadline Nov 25) (checked Dec 13, 2026)",
+      "certification_source": "https://files.arapahoeco.gov/Clerk%20and%20Recorder/ArapahoeVotes/Canvass%20Docs/2026/Canvass%20Board%20Certification%20of%20Election_20261120.pdf",
       "wait_line": "Arapahoe County hasn't said when it posts. Colorado counties usually start after 7 PM Mountain.",
       "confidence": "unverified",
       "verify_tonight": [
@@ -369,8 +369,8 @@
       "counties": [
         "Arapahoe"
       ],
-      "official_by": "2026-11-25",
-      "official_by_sure": false,
+      "official_by": "2026-11-20",
+      "official_by_sure": true,
       "label": "Arapahoe County"
     },
     {
@@ -390,8 +390,8 @@
       "first_post": "After 7 PM MT per county elections page",
       "cadence": "Not stated",
       "count_window": "Not stated by Adams; cures and military/overseas through Nov 12",
-      "certification_date": "2026-11-24 (tentative)",
-      "certification_source": "https://adamscountyco.gov/our-county/elected-officials/clerk-recorder/adams-county-elections/2026-elections/important-dates/",
+      "certification_date": "The canvass board certified Nov 24, 2026 (checked Dec 13, 2026)",
+      "certification_source": "https://adamscountyco.gov/wp-content/uploads/2026/11/Adams-2026-Canvass-certificate.pdf",
       "wait_line": "Adams County posts after 7 PM Mountain. No update schedule announced.",
       "confidence": "verified",
       "verify_tonight": [
@@ -403,7 +403,7 @@
         "Adams"
       ],
       "official_by": "2026-11-24",
-      "official_by_sure": false,
+      "official_by_sure": true,
       "label": "Adams County"
     },
     {
@@ -676,8 +676,8 @@
       "state": "NY",
       "kind": "state",
       "name": "New York State Board of Elections",
-      "results_url": "https://nyenr.elections.ny.gov/",
-      "results_url_status": "live_for_nov3_2026",
+      "results_url": "https://elections.ny.gov/certified-november-3-2026-general-election-results",
+      "results_url_status": "final_results",
       "format": "Custom ASP.NET HTML tables with Auto Refresh; no-JS version at HomeNoJS.aspx",
       "adapter_guess": "html_table",
       "endpoints": [
@@ -688,8 +688,8 @@
       "first_post": "Some time after the 9 PM ET close; each county uploads on its own schedule. First-batch contents not stated.",
       "cadence": "Auto Refresh as counties upload; actual pace not stated.",
       "count_window": "Mail ballots postmarked Nov 3 count if received by Nov 10; military/overseas by Nov 16; counting usually done within 25 days.",
-      "certification_date": "Recanvass Nov 18, 2026; counties certify by Nov 28, 2026; State Board of Canvassers by Dec 15, 2026 (Protect Democracy lists Dec 3)",
-      "certification_source": "https://elections.ny.gov/2026-political-calendar",
+      "certification_date": "The State Board of Elections certified the results Dec 9, 2026 (legal limit Dec 15) (checked Dec 13, 2026)",
+      "certification_source": "https://elections.ny.gov/certified-november-3-2026-general-election-results",
       "wait_line": "New York counties post one by one after 9 PM Eastern. Mail ballots arriving by Nov 10 still count.",
       "confidence": "verified",
       "verify_tonight": [
@@ -698,7 +698,7 @@
         "Check HomeNoJS.aspx and network calls for a cleaner feed before scraping",
         "Read the certification page once past the bot check and confirm Nov 18 / Nov 28 / Dec 15"
       ],
-      "official_by": "2026-12-15",
+      "official_by": "2026-12-09",
       "official_by_sure": true,
       "label": "New York State"
     },
@@ -788,8 +788,8 @@
       "first_post": "Unknown. Likely early and mail totals soon after 7 PM CT (inference)",
       "cadence": "Unknown",
       "count_window": "Mail ballots postmarked by Nov 3 count if received by Nov 19 per Capitol News Illinois; 14 days would be Nov 17. Conflict unresolved",
-      "certification_date": "2026-12-04 (statewide proclamation of official results)",
-      "certification_source": "https://capitolnewsillinois.com/elections/election-guide/ (secondary)",
+      "certification_date": "The State Board of Elections certified the results Dec 4, 2026 (checked Dec 13, 2026)",
+      "certification_source": "https://www.facebook.com/illinoissbe/posts/%EF%B8%8F-election-results-officially-certifiedthe-illinois-state-board-of-elections-has/1610971207737889/",
       "wait_line": "Illinois counts mail ballots that arrive into mid-November, so close statewide races may take weeks.",
       "confidence": "unverified",
       "verify_tonight": [
@@ -799,7 +799,7 @@
         "Confirm the mail receipt date (Nov 17 or Nov 19) and the Dec 4 proclamation on an ISBE page"
       ],
       "official_by": "2026-12-04",
-      "official_by_sure": false,
+      "official_by_sure": true,
       "label": "Illinois"
     },
     {
@@ -818,8 +818,8 @@
       "first_post": "Unverified. Likely early and mail totals soon after 7 PM CT, then precincts",
       "cadence": "Unknown; not stated on the office site",
       "count_window": "242,230 mail ballots requested and 109,215 returned as of Nov 2 evening; postmarked ballots accepted through Nov 17 or Nov 19 (conflict); provisional materials due Nov 10 (unpinned)",
-      "certification_date": "Chicago date not found; statewide proclamation 2026-12-04",
-      "certification_source": "https://capitolnewsillinois.com/elections/election-guide/ ; proclamation PDF pattern https://cboeprod.blob.core.usgovcloudapi.net/prod/2024-11/Proclamation%20of%20Official%20Results%20-%20November%205,%202024.pdf",
+      "certification_date": "The Board proclaimed the official results Nov 24, 2026 (checked Dec 13, 2026)",
+      "certification_source": "https://chicagoelections.gov/news/chicago-board-election-commissioners-proclaim-official-results-2026-midterm-general-election",
       "wait_line": "Chicago will likely post early and mail votes first after 7 PM Central. Mail ballots arriving into mid-November still count.",
       "confidence": "sourced",
       "verify_tonight": [
@@ -833,8 +833,8 @@
       "counties": [
         "Cook"
       ],
-      "official_by": null,
-      "official_by_sure": false,
+      "official_by": "2026-11-24",
+      "official_by_sure": true,
       "label": "Chicago"
     },
     {
@@ -842,8 +842,8 @@
       "state": "MO",
       "kind": "state",
       "name": "Missouri Secretary of State, Elections Division",
-      "results_url": "https://www.sos.mo.gov/elections/results",
-      "results_url_status": "live entry page; no Nov 3, 2026 block yet (newest listed is the Aug 4, 2026 primary). enr.sos.mo.gov 307-redirects here",
+      "results_url": "https://enr.sos.mo.gov/",
+      "results_url_status": "final_results",
       "format": "Custom SOS Election Night Reporting page linking PDFs (Grand Totals, Results by County); live view possibly an Angular app",
       "adapter_guess": "link_only",
       "endpoints": [
@@ -854,8 +854,8 @@
       "first_post": "Not stated; trails county reports after the 7 PM CT close (unverified)",
       "cadence": "Not stated; page says it automatically displays current-election results",
       "count_window": "Mail and absentee ballots must arrive by 7 PM Election Day; provisionals verified in the local canvass",
-      "certification_date": "2026-12-08 (state canvassers by second Tuesday in December; calculated)",
-      "certification_source": "https://ballotpedia.org/Election_results_certification_dates,_2024",
+      "certification_date": "The Board of State Canvassers certified the results Dec 4, 2026 (Secretary of State release; legal limit Dec 8, RSMo 115.511) (checked Dec 13, 2026)",
+      "certification_source": "https://www.sos.mo.gov/default.aspx?PageId=10693",
       "wait_line": "Missouri's statewide totals build as counties report after 7 PM Central. Check your county for local races.",
       "confidence": "sourced",
       "verify_tonight": [
@@ -864,8 +864,8 @@
         "Check PDF names against the predicted pattern",
         "Look for a last-updated timestamp"
       ],
-      "official_by": "2026-12-08",
-      "official_by_sure": false,
+      "official_by": "2026-12-04",
+      "official_by_sure": true,
       "label": "Missouri"
     },
     {
@@ -886,7 +886,7 @@
       "first_post": "Not stated; likely absentee totals soon after 7 PM CT (inference)",
       "cadence": "As new tabulations are reported; CSV carries Polls Reporting n/N",
       "count_window": "Mail must arrive by 7 PM Election Day; provisionals verified before canvass",
-      "certification_date": "2026-11-17 (calculated from RSMo 115.507)",
+      "certification_date": "Local results are due by the second Tuesday after the election, Nov 17, 2026 (RSMo 115.507); the county's report is headed \"Official Results\", run Nov 17 (checked Dec 13, 2026)",
       "certification_source": "https://revisor.mo.gov/main/OneSection.aspx?section=115.507",
       "wait_line": "St. Louis County posts mail votes soon after 7 PM Central, then voting areas through the night.",
       "confidence": "sourced",
@@ -900,7 +900,7 @@
         "St. Louis County"
       ],
       "official_by": "2026-11-17",
-      "official_by_sure": false,
+      "official_by_sure": true,
       "label": "St. Louis County"
     },
     {
@@ -917,7 +917,7 @@
       "first_post": "Absentee results as soon as possible after 7 PM CT (stated on official page)",
       "cadence": "Periodic through the evening as ward materials arrive; no set interval",
       "count_window": "Mail must arrive by 7 PM Election Day; provisionals verified in canvass",
-      "certification_date": "2026-11-17 (calculated from RSMo 115.507; city date not found)",
+      "certification_date": "Local results are due by the second Tuesday after the election, Nov 17, 2026 (RSMo 115.507); the Board posted \"Final Official Results\" by Nov 16 (checked Dec 13, 2026)",
       "certification_source": "https://revisor.mo.gov/main/OneSection.aspx?section=115.507",
       "wait_line": "St. Louis City posts absentee votes soon after 7 PM Central, then ward results through the evening.",
       "confidence": "sourced",
@@ -931,7 +931,7 @@
         "St. Louis City"
       ],
       "official_by": "2026-11-17",
-      "official_by_sure": false,
+      "official_by_sure": true,
       "label": "St. Louis City"
     },
     {
@@ -985,8 +985,8 @@
       "first_post": "Not stated. Inferred soon after 8 PM ET with early and pre-processed mail votes, then Election Day precincts.",
       "cadence": "Not stated. Last refreshed stamp on page; measure tonight.",
       "count_window": "Mail canvass Nov 5; provisional canvass Nov 12; late postmarked mail until Nov 13 10 AM.",
-      "certification_date": "Local certification begins Nov 13, 2026; local recount petitions due Nov 16; statewide certification by Dec 3, 2026",
-      "certification_source": "https://elections.maryland.gov/elections/2026/2026_Election_Calendar.pdf",
+      "certification_date": "The Board of Canvassers certified the results Nov 18, 2026 (checked Dec 13, 2026)",
+      "certification_source": "https://www.baltimorecity.gov/boe/news/notice-of-certification-of-the-november-3-2026-general-election-results-0",
       "wait_line": "Baltimore City results post on the state site after 8 PM Eastern. Mail and provisional ballots count through Nov 13.",
       "confidence": "sourced",
       "verify_tonight": [
@@ -998,8 +998,8 @@
       "counties": [
         "Baltimore City"
       ],
-      "official_by": null,
-      "official_by_sure": false,
+      "official_by": "2026-11-18",
+      "official_by_sure": true,
       "label": "Baltimore City"
     },
     {
@@ -1165,8 +1165,8 @@
       "first_post": "Not published for tonight. June 2026 primary precedent: election-night unofficial results showing ranked choice races as first-rank only (PoPville quoting DCBOE).",
       "cadence": "Not published. Primary precedent: unofficial results election night, round-by-round ranked choice results about five days later.",
       "count_window": "All 144 precincts expected election night. Special and challenged ballot proof by Nov 10, hearings Nov 12 to 13, mail received by Nov 13, cures by Nov 19, tentative final count Nov 20.",
-      "certification_date": "2026-12-02 (tentative)",
-      "certification_source": "https://dcboe.org/getContentAsset/4d04f4a1-fb2a-4f8a-809f-d3f708f232df/5ebbd046-860b-4ee1-81c8-43d0e3bc446e/2026-General-Election-Calendar-Version-09292026.pdf?language=en",
+      "certification_date": "Certified Dec 2, 2026: the Board's results page reads \"Certified Results\", last updated Dec 2 (checked Dec 13, 2026)",
+      "certification_source": "https://electionresults.dcboe.org/election_results/2026-General-Election",
       "wait_line": "DC posts first choices after 8 PM Eastern. Ranked choice results come days later; mail ballots count until about Nov 20.",
       "confidence": "sourced",
       "verify_tonight": [
@@ -1177,7 +1177,7 @@
         "Read the results page note on when round-by-round RCV results post"
       ],
       "official_by": "2026-12-02",
-      "official_by_sure": false,
+      "official_by_sure": true,
       "label": "DC"
     },
     {
@@ -1197,8 +1197,8 @@
       "first_post": "Polls close 7 PM ET; advance and mail votes often post within minutes, before precincts (North Atlanta Star, secondary). Not on an SOS page.",
       "cadence": "Not stated; feed has nextUpdateAt (null today) and lastUpdated. Unverified until tonight.",
       "count_window": "Absentee must arrive by 7 PM Nov 3; UOCAVA postmarked by Nov 3 and provisional ID or ballot cures until 5 PM Fri Nov 6 (secondary)",
-      "certification_date": "2026-11-20 (state, secondary; conflicting WJCL report says about Nov 13); counties by 2026-11-09",
-      "certification_source": "https://northatlantastar.com/georgia-election-night-results-final-count-2026/ (secondary; O.C.G.A. 21-2-493/499 from memory)",
+      "certification_date": "The Secretary of State certified the results Nov 20, 2026, the legal deadline (checked Dec 13, 2026)",
+      "certification_source": "https://sos.ga.gov/sites/default/files/forms/2026%20Calendar.pdf",
       "wait_line": "Georgia posts early and mail votes soon after 7 PM Eastern, then precincts (voting areas) through the night. Runoffs are Dec 1.",
       "confidence": "sourced",
       "verify_tonight": [
@@ -1208,7 +1208,7 @@
         "Confirm Nov 9, Nov 20 and Dec 1 dates on SOS calendar if bot check allows"
       ],
       "official_by": "2026-11-20",
-      "official_by_sure": false,
+      "official_by_sure": true,
       "label": "Georgia"
     },
     {
@@ -1229,8 +1229,8 @@
       "first_post": "Tabulation begins 7 PM ET (county notice); advance and absentee likely first (inference)",
       "cadence": "Not stated; Clarity current_ver.txt changes per upload",
       "count_window": "Mail by 7 PM Nov 3; overseas and military postmarked Nov 3 count through Fri Nov 6 (county key dates); a proposed rescan of 1,069 advance ballots goes to a 6:30 PM board vote",
-      "certification_date": "2026-11-09 (county, statute memory, unverified); audit Nov 13-17",
-      "certification_source": "https://fultoncountyga.gov/inside-fulton-county/fulton-county-departments/registration-and-elections/election-key-dates",
+      "certification_date": "Certified Nov 9, 2026: county boards certify by 5 PM the Monday after the election (O.C.G.A. 21-2-493(k), the Secretary of State's 2026 calendar); Fulton's board certified that day (checked Dec 13, 2026)",
+      "certification_source": "https://sos.ga.gov/sites/default/files/forms/2026%20Calendar.pdf",
       "wait_line": "Fulton County's results link should appear tonight after 7 PM Eastern. Late overseas ballots count through Nov 6.",
       "confidence": "sourced",
       "verify_tonight": [
@@ -1244,7 +1244,7 @@
         "Fulton"
       ],
       "official_by": "2026-11-09",
-      "official_by_sure": false,
+      "official_by_sure": true,
       "label": "Fulton County"
     },
     {
@@ -1264,8 +1264,8 @@
       "first_post": "Computation starts 7 PM ET; mail processed early Oct 19 to Nov 3, so early and mail totals likely first",
       "cadence": "Page claims auto-refresh in real time; untested (last updated 4:28 AM)",
       "count_window": "Unofficial and incomplete pending provisionals and timely absentees; moves until about Fri Nov 6",
-      "certification_date": "2026-11-09 (statute memory, unverified); meeting dates not yet announced",
-      "certification_source": "https://dekalbcountyga.gov/sites/default/files/2026-10/2026_11-03_General-Special%20Election_Computation%20and%20Canvassing%20Notice_FINAL.pdf",
+      "certification_date": "Certified Nov 9, 2026 at the board's special called meeting; its results now read \"Official and Complete\" (checked Dec 13, 2026)",
+      "certification_source": "https://dekalbcountyga.gov/sites/default/files/2026-11/Board%20Materials%202026-11-09_0.pdf",
       "wait_line": "DeKalb County posts early and mail votes first, after 7 PM Eastern.",
       "confidence": "sourced",
       "verify_tonight": [
@@ -1279,7 +1279,7 @@
         "DeKalb"
       ],
       "official_by": "2026-11-09",
-      "official_by_sure": false,
+      "official_by_sure": true,
       "label": "DeKalb County"
     },
     {
@@ -1300,8 +1300,8 @@
       "first_post": "Follows counties after 8 PM PT polls close; state site's own first-post time not stated.",
       "cadence": "Not stated on the state site; follows county uploads (Multnomah: 8 PM, 10 PM, midnight, then 6 PM daily updates).",
       "count_window": "Mail ballots postmarked by Nov 3 and received by Nov 10 still count; signature cures add later (statewide cure deadline not found; Multnomah says Nov 24).",
-      "certification_date": "Statewide date not found; Multnomah certifies by Nov 30, 2026.",
-      "certification_source": "https://multco.us/info/election-results-schedule-nov-2026-general-election (county only); https://sos.oregon.gov/elections/ for Nov 10 receipt date",
+      "certification_date": "The Secretary of State certified the results Dec 10, 2026 (checked Dec 13, 2026)",
+      "certification_source": "https://apps.oregon.gov/oregon-newsroom/OR/SOS/Posts/Post/secretary-read-certifies-2026-general-election-verifying-record-turnout",
       "wait_line": "Oregon counts mail ballots for days. Ballots arriving by Nov 10 still count, so close races can shift.",
       "confidence": "sourced",
       "verify_tonight": [
@@ -1309,8 +1309,8 @@
         "Open the network tab and record the export or JSON feed URL",
         "Check whether Portland-area city, school and district items appear under Shared County, City and District Races and Measures"
       ],
-      "official_by": null,
-      "official_by_sure": false,
+      "official_by": "2026-12-10",
+      "official_by_sure": true,
       "label": "Oregon"
     },
     {
@@ -1513,8 +1513,8 @@
       "first_post": "After polls close at 8 PM ET; posts as counties upload (DOS, sourced). First batch contents not stated",
       "cadence": "Rolling county batches for several hours (Spotlight PA); no fixed interval. Election night returns due to DOS by 3 AM Nov 4",
       "count_window": "Mail ballots must arrive by 8 PM Nov 3; mail ID proof by Nov 9; military/overseas by 5 PM Nov 10; full unofficial statewide returns due 5 PM Nov 10; county computation done Nov 17",
-      "certification_date": "2026-11-23 (county deadline to certify to the Secretary); Secretary's own date not found",
-      "certification_source": "https://www.pa.gov/content/dam/copapwp-pagov/en/dos/programs/voting-and-elections/running-for-office/2026/2026-general-election-calendar.pdf",
+      "certification_date": "The Secretary of the Commonwealth certified the results Dec 8, 2026 (checked Dec 13, 2026)",
+      "certification_source": "https://www.pa.gov/agencies/dos/newsroom/secretary-certifies-2026-general-election-results-",
       "wait_line": "Pennsylvania posts statewide results in batches after 8 PM Eastern. Mail and overseas ballots arriving by Nov 10 still count.",
       "confidence": "sourced",
       "verify_tonight": [
@@ -1523,8 +1523,8 @@
         "Check whether the Election Feed menu offers a downloadable JSON or CSV, and whether curl is still blocked by Incapsula",
         "Note which counties report in the first hour and whether mail ballots are in"
       ],
-      "official_by": null,
-      "official_by_sure": false,
+      "official_by": "2026-12-08",
+      "official_by_sure": true,
       "label": "Pennsylvania"
     },
     {
@@ -1586,7 +1586,7 @@
       "first_post": "After 8 PM; mail ballots pre-canvassed from 7 AM likely post first (secondary 2025 snippet, unverified for 2026)",
       "cadence": "Not stated; Clarity versioned batches through the night (unverified)",
       "count_window": "Mail by 8 PM Nov 3; canvass and provisional review start 9 AM Fri Nov 6; military/overseas by 5 PM Nov 10",
-      "certification_date": "Not posted; expect about 2026-11-23 (state county deadline; primary certified 20 days after)",
+      "certification_date": "The Board of Elections voted to certify the results Nov 23, 2026 (checked Dec 13, 2026)",
       "certification_source": "https://www.alleghenycounty.us/Government/Elections/Election-Updates",
       "wait_line": "Allegheny County posts after 8 PM Eastern, likely mail ballots first.",
       "confidence": "sourced",
@@ -1601,7 +1601,7 @@
         "Allegheny"
       ],
       "official_by": "2026-11-23",
-      "official_by_sure": false,
+      "official_by_sure": true,
       "label": "Allegheny County"
     },
     {
@@ -1618,8 +1618,8 @@
       "first_post": "Shortly after 7 PM CT, early and absentee totals first (Tennessean, Nov 3, 2026)",
       "cadence": "Updates itself as each county reports; interval not stated",
       "count_window": "Mostly election night; absentee ballots must arrive by close of polls (unverified); provisional ballots during county canvass, dates not found",
-      "certification_date": "Counties by Mon Nov 23, 2026 (third Monday, computed); state certification date not found",
-      "certification_source": "T.C.A. 2-8-101 via https://law.justia.com/codes/tennessee/2019/title-2/chapter-8/section-2-8-101/ (2019 third-party copy)",
+      "certification_date": "Certified by Dec 2, 2026: results shown as certified, last updated Dec 2 (NPR); no dated state release found (checked Dec 13, 2026)",
+      "certification_source": "https://apps.npr.org/2026-election-results/tennessee.html",
       "wait_line": "Tennessee posts early and absentee votes soon after 7 PM Central, then county by county through the night.",
       "confidence": "sourced",
       "verify_tonight": [
@@ -1628,8 +1628,8 @@
         "Confirm gm.tnelectionresults.com/county-breakdown/<race> pattern for 2026",
         "Look for a state certification date on sos.tn.gov press releases"
       ],
-      "official_by": null,
-      "official_by_sure": false,
+      "official_by": "2026-12-02",
+      "official_by_sure": true,
       "label": "Tennessee"
     },
     {
@@ -1637,8 +1637,8 @@
       "state": "TN",
       "kind": "county",
       "name": "Davidson County Election Commission (Nashville)",
-      "results_url": "https://www.nashville.gov/departments/elections/election-results-and-statistics/election-results",
-      "results_url_status": "prior_election_pattern: index is live but has no Nov 3 entry yet; predicted results page https://www.nashville.gov/departments/elections/261103 (guess from the 260806 pattern, not confirmed)",
+      "results_url": "https://www.nashville.gov/departments/elections/261103",
+      "results_url_status": "final_results",
       "format": "Server-rendered HTML tables (Election Day, Absentee, Early, Total, N of N Precincts Reporting); certified precinct PDF later",
       "adapter_guess": "html_table",
       "endpoints": [],
@@ -1646,8 +1646,8 @@
       "first_post": "Shortly after 7 PM CT, early and absentee totals first (about 35% voted early)",
       "cadence": "Refreshed as precincts report (179 precincts); interval not documented",
       "count_window": "All 179 precincts reported election night in 2024 and Aug 2026; provisional handling dates not found",
-      "certification_date": "By Mon Nov 23, 2026 (computed); Aug 2026 precedent certified 14 days after",
-      "certification_source": "T.C.A. 2-8-101 (2019 copy, https://law.justia.com/codes/tennessee/2019/title-2/chapter-8/section-2-8-101/); https://www.nashville.gov/departments/elections/260806",
+      "certification_date": "The Election Commission certified Nov 19, 2026; its results page is titled \"(Certified)\" (checked Dec 13, 2026)",
+      "certification_source": "https://www.nashville.gov/departments/elections/261103",
       "wait_line": "Davidson County usually posts early and absentee votes soon after 7 PM Central, then the rest late tonight.",
       "confidence": "sourced",
       "verify_tonight": [
@@ -1659,8 +1659,8 @@
       "counties": [
         "Davidson"
       ],
-      "official_by": "2026-11-23",
-      "official_by_sure": false,
+      "official_by": "2026-11-19",
+      "official_by_sure": true,
       "label": "Davidson County"
     },
     {
@@ -1677,8 +1677,8 @@
       "first_post": "After 7 PM CT, early vote first (Aug 6 pattern per Main Street Maury)",
       "cadence": "Periodic PDF uploads through the night; interval not documented (unverified)",
       "count_window": "Aug 6 report showed 22 of 22 precincts with provisional column by Aug 7 at latest; post-Election Day handling not documented",
-      "certification_date": "Likely by Mon Nov 23, 2026 (computed from state law; unverified for Maury)",
-      "certification_source": "State law (section number disputed between scouts: 2-8-101 vs 2-8-105); meeting schedule at https://www.maurycounty-tn.gov/227/Election-Commission",
+      "certification_date": "County commissions certify by the third Monday after the election, Nov 23, 2026 (checked Dec 13, 2026)",
+      "certification_source": "https://www.aclu-tn.org/news/when-will-tennessee-certify-the-2026-midterm-election-results/",
       "wait_line": "Maury County posts PDF reports through the night, early votes first. Check back if the link isn't up yet.",
       "confidence": "sourced",
       "verify_tonight": [
@@ -1691,7 +1691,7 @@
         "Maury"
       ],
       "official_by": "2026-11-23",
-      "official_by_sure": false,
+      "official_by_sure": true,
       "label": "Maury County"
     }
   ],

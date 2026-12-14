@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* The Air's reads for sources that refuse the Worker (Nov 13, 2026; Kevin: "Build it", ledger
    2026-11-13-voting-guide-air; behind it, "I want the most up to date election data live"). California's state site
-   and three counties, Oregon's state site and Multnomah, Denver and Pennsylvania's state site answer the Worker with a
+   and three counties, Oregon's state site and Multnomah, Denver, Pennsylvania's state site and (Dec 13) Colorado's answer the Worker with a
    403 or a bot check, but answer the same named request from Kevin's Air. Each run, once (launchd starts the next):
    - for each source whose time has come, runs its own adapter here through a recording fetch (src/relay.js) and, when
      the read is good, posts what the office sent to the Worker's POST /results/feed, which replays it, checks it and

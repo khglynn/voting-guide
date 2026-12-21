@@ -2496,6 +2496,16 @@ const LOOKED = thinPlaces(true);
   check('City preview: its own races are on the ballot (Ballwin’s, under Springfield’s name here)', !!(await page.$('#i-stlco-county-executive')));
   check('City preview: the guide’s city count doesn’t count it yet', (await text(page, '[data-fk="browse"]')) === cities, `${cities} / ${await text(page, '[data-fk="browse"]')}`);
   check('City preview: saved like any ballot, under its own key', JSON.stringify(Object.keys(JSON.parse((await savedVG(page)) || '{"ballots":{}}').ballots || {})).includes('MO|springfield-mo'));
+  // Change, then the first page's "Open my ballot" (shown once something is decided): it opens from the preview
+  // again, never the live guide (the review of #162).
+  await tap(page, '#i-mo-prop-a [data-act="row"]');
+  await page.locator('#i-mo-prop-a [data-act="pick"][data-v="YES"]').first().tap();
+  await settle(page);
+  await tap(page, '[data-act="change-place"]');
+  await page.waitForSelector('.door-saved [data-act="saved-open"]', { timeout: 15000 });
+  await tap(page, '.door-saved [data-act="saved-open"]');
+  await page.waitForSelector('#r-restore .city-preview', { timeout: 15000 });
+  check('City preview: Change, then Open my ballot, opens it from the preview again', c.liveAsked === 0 && !(await page.$('.load-err, [data-act="retry"]')), `${c.liveAsked} live asks`);
   // A reload opens what everyone sees, where the card offers it again.
   await reloadBallot();
   check('City preview: after a reload, the statewide races again, and the card offers it again', !(await page.$('.city-preview')) && !!(await page.$('#r-restore [data-act="city-preview"]')), await card());

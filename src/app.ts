@@ -49,6 +49,13 @@ const maps = new Map<string, Promise<FeatureCollection>>();
 const mapsLoaded = new Set<string>();
 /* Data files the live guide doesn't have, by the preview that does (a city request's maps): file -> base. */
 const farFiles = new Map<string, string>();
+/* The same for places (openCityPreview): place id -> its preview's base. A ballot whose places all came from one
+   preview loads from there whichever way it's opened. */
+const farPlaces = new Map<string, string>();
+const farBase = (ids: string[]): string | undefined => {
+  const b = ids.length ? farPlaces.get(ids[0]) : undefined;
+  return b && ids.every((id) => farPlaces.get(id) === b) ? b : undefined;
+};
 export const MAP_TIMEOUT_MS = 6000;
 export function loadMap(file: string, timeoutMs = MAP_TIMEOUT_MS): Promise<FeatureCollection> {
   if (!maps.has(file)) {
@@ -315,14 +322,16 @@ async function loadBallot(st: string, placeIds: string[], zip: string, opts: Ope
     await ensureIndex();
     // A source this device asked for and already has (model/adds.ts) is read again from its preview beside the
     // live bundles, so it's back before anything can switch it off (the judge's "reload gap", Oct 28).
-    const held = opts.far ? null : heldRead(st, placeIds);
-    // A city's preview: the state's bundle comes from there too, since the build may have added to it (its county's
-    // results source); all or nothing, like any preview read.
-    const far = opts.far ? await bundlesAt(opts.far, st, placeIds, 10_000) : null;
-    if (opts.far && !far) throw new Error('the preview didn’t answer');
+    // A city's preview, asked for (opts.far) or because a place on this ballot came from one this visit (Back and
+    // "Open my ballot", an address, Try again; the review of #162): the state's bundle comes from there too, since the
+    // build may have added to it (its county's results source); all or nothing, like any preview read.
+    const base = opts.far || farBase(placeIds);
+    const held = base ? null : heldRead(st, placeIds);
+    const far = base ? await bundlesAt(base, st, placeIds, 10_000) : null;
+    if (base && !far) throw new Error('the preview didn’t answer');
     const [sb, ...pbs] = far || await Promise.all([getJSON<StateBundle>(`state-${st}.json`), ...placeIds.map((id) => getJSON<PlaceBundle>(`place-${id}.json`))]);
     if (seq !== loadSeq) return false;
-    S.preview = opts.far ? { base: opts.far, ids: placeIds, zip } : null;
+    S.preview = base ? { base, ids: placeIds, zip } : null;
     const found = held ? heldFound(await held, sb, pbs) : null;
     if (seq !== loadSeq) return false;
     const ballot = build(sb, pbs, found);
@@ -823,9 +832,6 @@ function settleLive(f: Fold, b: Ballot): { on?: string; say?: string } {
   return { on: e.id };
 }
 
-/* "Welcome back. You've decided 12 of 43.": a returning visitor's started ballot, reopened from this
-   device (boot's last ballot, never a link or "try as"), with something decided and something left.
-   Once per visit, above the plan, until any tap (main.ts). */
 /* ---------- a city request, while it's built and checked (Dec 21; model/coverage.ts cityPreviewId) ----------
    A statewide ballot whose ZIP this device asked a city for, with the request's code: its status from the form
    script, once per load and when the tab comes back (a build takes hours, so nothing polls), at most once a
@@ -874,6 +880,7 @@ export async function openCityPreview(): Promise<boolean> {
   for (const id of ids) {
     if (S.index!.places[id]) continue;
     S.index!.places[id] = { ...idx.places[id], preview: true };
+    farPlaces.set(id, base);
     for (const f of idx.places[id].maps || []) if (typeof f === 'string' && /^maps\/[a-z0-9/._-]+$/.test(f)) farFiles.set(f, base);
   }
   const ok = await openBallot(a.st, ids, a.zip, { far: base, carry: S.b, noSetup: true });
@@ -884,14 +891,24 @@ export async function openCityPreview(): Promise<boolean> {
 export async function openCityLive(): Promise<void> {
   const a = cityAsked();
   if (!a) return;
-  cache.delete('index.json');
-  S.index = null;
-  try { await ensureIndex(); } catch { toast('We couldn’t reach the guide’s data. Check your connection.'); return; }
+  // The new index first, swapped in only once it's here (a failed read leaves this visit's as it was), and the
+  // state's bundle read again, since the city's merge may have added to it (the review of #162).
+  let fresh: Index;
+  try { fresh = await farJSON(`${BASE}data/index.json`, 10_000) as Index; } catch { toast('We couldn’t reach the guide’s data. Check your connection.'); return; }
+  if (!fresh || !fresh.places || !fresh.zips) { toast('We couldn’t reach the guide’s data. Check your connection.'); return; }
+  S.index = fresh;
+  cache.set('index.json', Promise.resolve(fresh));
+  // A place opened from its preview earlier this visit now loads from the guide itself.
+  for (const id of Object.keys(fresh.places)) { if (farPlaces.delete(id)) for (const f of fresh.places[id].maps || []) farFiles.delete(f); }
+  cache.delete(`state-${a.st}.json`);
   const ids = (S.index!.zips[a.zip] || []).filter((id) => S.index!.places[id]?.state === a.st);
   if (ids.length === 1) await openBallot(a.st, ids, a.zip, { carry: S.b, how: 'zip' });
   else toDoor(); // a ZIP with several places: the first page asks which, as it would for anyone
 }
 
+/* "Welcome back. You've decided 12 of 43.": a returning visitor's started ballot, reopened from this
+   device (boot's last ballot, never a link or "try as"), with something decided and something left.
+   Once per visit, above the plan, until any tap (main.ts). */
 export function offerResume(): void {
   if (S.view !== 'ballot' || S.pending || S.tryMode) return;
   const items = decisionItems();

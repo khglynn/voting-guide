@@ -79,8 +79,6 @@ jobs:
         run: node scripts/check-data.mjs
       - name: Model tests (save-link contract, districts, lenses, verdicts, bulk fills; no browser)
         run: node tests/model.mjs
-      - name: Second-check tests (what a new place brings, its fact hash, the gate, whole runs against a fake model)
-        run: node tests/second-check.mjs
       - name: Typecheck and production build
         run: npm run build
       - name: The pages for search engines and AI assistants (every place and state, sitemap, robots, llms.txt; no browser)

@@ -2489,6 +2489,16 @@ if (fs.existsSync(extra)) {
 }
 
 await vite.close();
+
+/* The second check's own suite (tests/second-check.mjs: what a new place brings, the gate, whole runs against a fake
+   model), run from here so CI and ship.sh, which call this file, run it too (Dec 21, 2026). */
+{
+  const { spawnSync } = await import('node:child_process');
+  const sc = spawnSync(process.execPath, [path.join(ROOT, 'tests', 'second-check.mjs')], { encoding: 'utf8' });
+  const lines = `${sc.stdout}${sc.stderr}`.split('\n');
+  check(`second check: ${(lines.find((l) => /^second-check tests:/.test(l)) || 'its suite did not finish').replace(/^second-check tests: /, '')}`, sc.status === 0, lines.filter((l) => /^FAIL/.test(l)).slice(0, 5).join(' | '));
+}
+
 const failed = results.filter((r) => !r.ok);
 console.log(`\n${results.length - failed.length} of ${results.length} model checks passed.`);
 process.exit(failed.length ? 1 : 0);

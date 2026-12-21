@@ -269,8 +269,6 @@ run_gates() { # $1 folder holding the files to check, $2 label, $3 changed files
     node scripts/check-data.mjs
     say "Model tests (save-link contract, districts, lenses, verdicts, fills)"
     node tests/model.mjs
-    say "Second-check tests (fact gathering, the gate, a fake model)"
-    node tests/second-check.mjs > /dev/null || die "the second check's tests failed (node tests/second-check.mjs)."
     say "Typecheck and production build"
     # A test DSN (project 0, which takes nothing): the crash-report client loads as it does on Vercel, and
     # the e2e catches its reports (SENTRY_E2E=1 makes those checks required). The same value as CI's.

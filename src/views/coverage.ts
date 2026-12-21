@@ -72,6 +72,30 @@ const gapLine = (c: Cov): string => {
   return `${gap} of your ${c.localRaces} local races ${gap === 1 ? 'has' : 'have'} no picks from anyone.`;
 };
 
+/* A city request's status, on its statewide ballot (Dec 21, app.ts checkCity; model/coverage.ts has why). Ready:
+   the asker can open the city now, marked as still being checked. Live: it's in for everyone. Being built, or
+   left for Kevin: said in a line. "reading" (taken, waiting its turn) and anything else: the card as before. */
+function cityStatusHTML(c: Cov, cs: NonNullable<typeof S.cityStatus>, on: string, dark: string): string {
+  const miss = line('cov-miss', 'Until then, your statewide races are below.');
+  if (cs.state === 'ready' && cs.id) {
+    return lead('Your city’s ballot is ready for you to see.', true)
+      + line('cov-here', 'Only you can see it for now. It’s still being checked against the official election pages, and everyone gets it once that check passes.')
+      + row(`<button class="${dark}" data-act="city-preview" data-fk="cov-preview">Open my city’s ballot</button>`);
+  }
+  if (cs.state === 'live') {
+    return lead('Your city is in the guide now.', true) + line('cov-here', `This page still shows ${esc(c.name)}’s statewide races only.`)
+      + row(`<button class="${dark}" data-act="city-live" data-fk="cov-open">Open my city’s ballot</button>`);
+  }
+  if (cs.state === 'checking' || cs.state === 'ready') {
+    return lead('Request sent. Your city is being added.', true)
+      + line('cov-here', esc(`You asked ${on}. It’s built from official election pages, then checked a second time before anyone sees it.`)) + miss + row(hearBtn(c));
+  }
+  if (cs.state === 'held' || cs.state === 'failed') {
+    return lead('Request sent. Kevin will look at it himself.', true) + line('cov-here', esc(`You asked ${on}.`)) + miss + row(hearBtn(c));
+  }
+  return '';
+}
+
 /* `where`: the first page's step 1, or the ballot page under the masthead. There a shared link's
    question or "Welcome back" may sit above it; its dark button goes first, and the card's is an
    outline until that is answered, so the slot never holds two dark buttons. */
@@ -92,7 +116,11 @@ export function covCardHTML(where: 'door' | 'ballot'): string {
       + row(`<button class="${dark}" data-act="change-place" data-fk="cov-open">Open my city’s ballot</button>`);
   } else if (c.state === 'asked') {
     const on = askedWord(c.askedOn);
-    body = statewide && after
+    // What the request's status says, on the ballot page (app.ts checkCity): a word we don't act on keeps the
+    // card as it was.
+    const cs = where === 'ballot' && statewide && c.code && S.cityStatus && S.cityStatus.code === c.code ? S.cityStatus : null;
+    const cityLine = cs ? cityStatusHTML(c, cs, on, dark) : '';
+    body = cityLine ? cityLine : statewide && after
       ? lead('Request sent. Kevin will try to add your city.', true)
         + line('cov-here', esc(`You asked ${on}. He’ll look for its races, who ran and how each one came out.`))
         + line('cov-miss', 'Until then, your statewide races are below.') + row(hearBtn(c))

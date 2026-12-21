@@ -294,6 +294,32 @@ function roundTrip(name, stCode, places, mutate) {
   check('lens recipe: trailing punctuation after the link reads the same sources', /^d\+[0-9a-z]{5}$/.test(endsInHash.split('~')[10]) && smeared.length === 0, `${endsInHash.split('~')[10]} ${smeared.join(' ')}`);
 }
 
+/* ---------- a city request's code and its preview (Dec 21, model/coverage.ts) ---------- */
+{
+  const cv = mods.coverage;
+  const mem = new Map();
+  const had = Object.getOwnPropertyDescriptor(globalThis, 'window');
+  Object.defineProperty(globalThis, 'window', { configurable: true, writable: true, value: { localStorage: { getItem: (k) => (mem.has(k) ? mem.get(k) : null), setItem: (k, v) => { mem.set(k, String(v)); } }, setTimeout, clearTimeout } });
+  try {
+    // A request from before Dec 21 (the day alone) still counts, with no code.
+    mem.set('vg-asked', JSON.stringify({ 'z:65806': '2026-12-20', 'p:x': 'junk', 'z:00001': '2026-12-01|abcdefghijkl' }));
+    check('city request: an older one (the day alone) still counts, with no code', cv.askedOn('z:65806', '2026-12-21') === '2026-12-20' && cv.askedCode('z:65806', '2026-12-21') === null);
+    cv.rememberAsk('z:65807', '2026-12-21', 'abcdefghijkl');
+    const kept = JSON.parse(mem.get('vg-asked'));
+    check('city request: kept as the day and the code, and what’s past its three days or unreadable is let go', kept['z:65807'] === '2026-12-21|abcdefghijkl' && !('p:x' in kept) && !('z:00001' in kept) && kept['z:65806'] === '2026-12-20', JSON.stringify(kept));
+    check('city request: its day and its code read back, and both go after three days', cv.askedOn('z:65807', '2026-12-23') === '2026-12-21' && cv.askedCode('z:65807', '2026-12-23') === 'abcdefghijkl' && cv.askedCode('z:65807', '2026-12-24') === null);
+    cv.rememberAsk('p:springfield-mo', '2026-12-21', 'NOT A CODE');
+    check('city request: a code that isn’t 12 lowercase letters is never kept', JSON.parse(mem.get('vg-asked'))['p:springfield-mo'] === '2026-12-21');
+    // The preview's branch: only gabby/city-<the ZIP asked for>, or its retry, ever opens.
+    const ok = ['city-65806', 'city-65806-2', 'city-65806-9'].every((id) => cv.cityPreviewId(id, '65806') === id);
+    const no = ['city-65807', 'city-65806-10', 'city-65806-1', 'src-abcdefghijkl', 'city-65806.evil.com', 'city-65806/x', '', null].every((id) => cv.cityPreviewId(id, '65806') === null) && cv.cityPreviewId('city-65806', '6580') === null;
+    check('city request: a status id opens a preview only as gabby/city-<that ZIP> or its retry', ok && no);
+    check('city request: the preview is that branch on the guide’s own Vercel project', cv.cityPreviewBase('city-65806-2') === 'https://voting-guide-git-gabby-city-65806-2-kevinhg.vercel.app/');
+  } finally {
+    if (had) Object.defineProperty(globalThis, 'window', had); else delete globalThis.window;
+  }
+}
+
 /* ---------- 2b. saved state: a field added since a save is back-filled; the new one is kept ---------- */
 {
   // A tiny localStorage for util.load and util.save (the model has no browser).
@@ -1118,7 +1144,10 @@ function roundTrip(name, stCode, places, mutate) {
     const src = { kind: 'source', f: { src: 'AURA', where: 'Austin, 78704', picks: '', reach: '' }, what: '', tag: '', hint: '', along, state: 'edit', err: false, fk: '', back: null };
     const sb2 = views.shelf.reportBody(src);
     check('adds shelf: Add a source sends "Request: <code>" last in Sent along, and the list shows it', views.shelf.alongLines(src).at(-1) === 'Request: abcdefghijkl' && sb2[common.FORM.wrong].endsWith('\nRequest: abcdefghijkl'), sb2[common.FORM.wrong]);
-    check('adds shelf: a city request never carries one', !views.shelf.alongLines({ ...src, kind: 'city' }).some((l) => /^Request:/.test(l)));
+    // Since Dec 21 a one-tap city request carries its own (actions.ts cov-ask, model/coverage.ts askedCode); one with none, like
+    // Request a city's typed form, sends no Request line.
+    const { request: _r, ...noCode } = along;
+    check('adds shelf: a city request carries its code when it has one, and no Request line when it has none', views.shelf.alongLines({ ...src, kind: 'city' }).at(-1) === 'Request: abcdefghijkl' && !views.shelf.alongLines({ ...src, kind: 'city', along: noCode }).some((l) => /^Request:/.test(l)));
     const keepRep = st.S.ui.report;
     st.S.ui.report = { ...src, hint: 'paste', prev: 'bbbbbbbbbbbb', f: { ...src.f, src: 'The Paper' } };
     const ph = views.shelf.shelfHTML();

@@ -13,9 +13,11 @@ import { kevinLink, shelfAttrs } from './common';
 export function cityCount(idx: Pick<Index, 'places'>): number {
   // A city split by county (Austin, Austin (Williamson County)) is one city: the pages share a state and a
   // label once the "(… County)" bracket is dropped.
+  // A city still being checked, open on this device from its request's preview, isn't counted yet.
   const bare = (label: string): string => label.replace(/\s*\(.*\)$/, '');
-  const split = new Set(Object.values(idx.places).filter((p) => /\(.+ County\)$/.test(p.label)).map((p) => `${p.state}|${bare(p.label)}`));
-  return new Set(Object.entries(idx.places).map(([id, p]) => (p.state === 'DC' ? 'DC' : /^nyc-/.test(id) ? 'NYC' : split.has(`${p.state}|${bare(p.label)}`) ? `${p.state}|${bare(p.label)}` : id))).size;
+  const live = Object.entries(idx.places).filter(([, p]) => !p.preview);
+  const split = new Set(live.map(([, p]) => p).filter((p) => /\(.+ County\)$/.test(p.label)).map((p) => `${p.state}|${bare(p.label)}`));
+  return new Set(live.map(([id, p]) => (p.state === 'DC' ? 'DC' : /^nyc-/.test(id) ? 'NYC' : split.has(`${p.state}|${bare(p.label)}`) ? `${p.state}|${bare(p.label)}` : id))).size;
 }
 
 export function trustHTML(inDoor = false): string {

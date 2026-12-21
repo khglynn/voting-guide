@@ -161,13 +161,14 @@ const linkOf = (a: Along): string => `${a.url} (build ${a.build || 'dev'})`;
    the id of the crash report the page sent, when Sentry took one in (so a note and its crash meet).
    It also goes into "What's wrong?" after "Sent along:". A city request's is shorter. Add a source's ends with
    "Request: <code>", the random code the workbench's vg source names the request's branch after, so this device
-   can show the source as soon as it's ready (model/adds.ts). */
+   can show the source as soon as it's ready (model/adds.ts); a one-tap city request's does too (Dec 21), so this
+   device can open the city from its build's preview while it's checked (model/coverage.ts cityPreviewId). */
 export function alongLines(r: Pick<Shelf, 'kind' | 'what' | 'tag' | 'along'>): string[] {
   const a = r.along;
   const head = [`Page: ${a.page}`, a.where ? `Place: ${a.where}` : ''];
   const tail = [`Page link: ${linkOf(a)}`, `Data built: ${a.data || 'unknown'}`];
   if (r.kind === 'source') return [...head, ...tail, a.request ? `Request: ${a.request}` : ''].filter(Boolean);
-  if (r.kind === 'city') return [...head, ...tail].filter(Boolean);
+  if (r.kind === 'city') return [...head, ...tail, a.request ? `Request: ${a.request}` : ''].filter(Boolean);
   const about = aboutOf(r);
   return [...head, about ? `About: ${about}` : '', ...tail, `Browser: ${a.device}`, ...a.errors.map((e) => `Error the page caught: ${e}`), a.crash ? `Crash report: ${a.crash}` : ''].filter(Boolean);
 }

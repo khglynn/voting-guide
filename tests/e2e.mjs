@@ -51,6 +51,7 @@ async function newPage(opts = {}) {
   // read them answer with fixtures (fakeAdds), which come before this.
   await ctx.route('https://script.google.com/macros/**', (route) => route.abort());
   await ctx.route(/^https:\/\/voting-guide-git-src-[a-z]{12}-kevinhg\.vercel\.app\//, (route) => route.abort());
+  await ctx.route(/^https:\/\/voting-guide-git-gabby-city-\d{5}(-\d)?-kevinhg\.vercel\.app\//, (route) => route.abort());
   // Nor the live results Worker (src/results.ts, Nov 3): every page reads a results file once its polls close, so each
   // gets one marked `test`, which the page ignores. The results checks serve tests/fixtures/results/ with page.route.
   await ctx.route((u) => /^\/results\/2026-11-03\/[A-Z]{2}\.json$/.test(u.pathname), (route) => {
@@ -2273,7 +2274,8 @@ const darkIn = (page, sel) => page.$$eval(`${sel} .mini.dark`, (els) => els.filt
   const moAsked = (await sheetTop(page)).cov;
   check('Springfield: the sources sheet’s quiet line adds the day', moAsked.endsWith('You asked for your city’s races today.'), moAsked);
   const asked = await page.evaluate(() => [localStorage.getItem('vg-asked'), localStorage.getItem('vg2')]);
-  check('Springfield: remembered on this device under its own key, not in the saved ballots', /"z:65806":"\d{4}-\d{2}-\d{2}"/.test(asked[0] || '') && !/65806/.test(asked[1] || ''), asked.join(' | '));
+  const askCode = (p.get('entry.780704302').match(/\nRequest: ([a-z]{12})$/) || [])[1];
+  check('Springfield: remembered on this device under its own key with the day and the code the post ends with, not in the saved ballots', !!askCode && new RegExp(`"z:65806":"\\d{4}-\\d{2}-\\d{2}\\|${askCode}"`).test(asked[0] || '') && !/65806/.test(asked[1] || ''), asked.join(' | '));
   // "Tell me when it's in": the request shown as text, an email or phone the one field, a follow-up row.
   await tap(page, '#door [data-fk="cov-hear"]');
   await page.waitForSelector('.sheet-panel.shelf[data-hint="follow"]');
@@ -2438,6 +2440,69 @@ const LOOKED = thinPlaces(true);
   await openBallot(b.page, '78704', '&on=no-such-source');
   check('?on=: a source not on this ballot changes nothing', (await sourcesOf(b.page)).every((x) => x === null) && !/is on\./.test(await text(b.page, '.toast')), JSON.stringify(await sourcesOf(b.page)));
   await b.ctx.close();
+}
+
+/* ---------- a city you asked for, while it's checked (Dec 21, src/model/coverage.ts cityPreviewId) ----------
+   Kevin's plan of Dec 13: "the asker sees it marked as being checked, and it goes to everyone after a second model
+   checks it against those pages". The form script's status and the city build's branch preview are fixtures: a
+   Springfield, Missouri cut from Ballwin's bundle, on gabby/city-65806's preview only. A reload reads the status
+   again (the page reads it once per load, and when the tab comes back at most once a minute). */
+{
+  const getJ = async (f) => (await fetch(`${BASE}/data/${f}`, { headers: BYPASS ? { 'x-vercel-protection-bypass': BYPASS } : {} })).json();
+  const CORS = { 'access-control-allow-origin': '*' };
+  const json = (route, body) => route.fulfill({ status: 200, contentType: 'application/json', headers: CORS, body: JSON.stringify(body) });
+  const realIndex = await getJ('index.json');
+  const sprBundle = { ...(await getJ('place-ballwin-mo.json')), id: 'springfield-mo', label: 'Springfield' };
+  const { maps: _m, ...sprEntry } = realIndex.places['ballwin-mo'];
+  const previewIndex = { ...realIndex, places: { ...realIndex.places, 'springfield-mo': { ...sprEntry, label: 'Springfield' } }, zips: { ...realIndex.zips, 65806: ['springfield-mo'] } };
+  const { ctx, page } = await newPage();
+  const posts = await catchForm(page);
+  const c = { st: null, codes: [], previewAsked: 0, liveAsked: 0 };
+  await page.route('https://script.google.com/macros/**', (route) => {
+    c.codes.push(new URL(route.request().url()).searchParams.get('status'));
+    return json(route, c.st ? { ok: true, at: '2026-10-19T18:00:00.000Z', ...c.st } : { ok: false });
+  });
+  await page.route(/^https:\/\/voting-guide-git-gabby-city-65806-kevinhg\.vercel\.app\//, async (route) => {
+    c.previewAsked++;
+    const f = new URL(route.request().url()).pathname.replace(/^\/data\//, '');
+    return json(route, f === 'index.json' ? previewIndex : f === 'place-springfield-mo.json' ? sprBundle : await getJ(f));
+  });
+  await page.route(`${BASE}/data/place-springfield-mo.json`, (route) => { c.liveAsked++; return route.fulfill({ status: 404, body: '' }); });
+  const card = () => partsText(page, '#r-restore .cov-card');
+  const reloadBallot = async () => { await page.reload(); await page.waitForSelector('#plan', { timeout: 15000 }); await page.waitForTimeout(400); };
+  await openBallot(page, '65806');
+  const cities = await text(page, '[data-fk="browse"]');
+  c.st = { state: 'checking', name: 'Springfield' };
+  await tap(page, '#r-restore [data-act="cov-ask"]');
+  await page.waitForSelector('#r-restore .cov-card[role="status"]', { timeout: 15000 });
+  const p = posts.list[posts.list.length - 1];
+  const code = ((p ? p.get('entry.780704302') : '').match(/\nRequest: ([a-z]{12})$/) || [])[1];
+  const kept = await page.evaluate(() => localStorage.getItem('vg-asked') || '');
+  check('City preview: the one tap sends a request code, and this device keeps it with the day, never in vg2', !!code && kept.includes(`"z:65806":"`) && kept.includes(`|${code}"`) && !(await savedVG(page)).includes(code), `${kept} / ${p ? p.get('entry.780704302').slice(-40) : 'no post'}`);
+  await page.waitForFunction(() => /being added/.test(document.querySelector('#r-restore .cov-card')?.textContent || ''), null, { timeout: 15000 }).catch(() => {});
+  check('City preview: being built, the card says so, by the request’s own code', c.codes.includes(code) && /^Request sent\. Your city is being added\. You asked today\. It’s built from official election pages, then checked a second time before anyone sees it\. Until then, your statewide races are below\. Tell me when it’s in$/.test(await card()), await card());
+  // A ready answer naming another ZIP's branch opens nothing.
+  c.st = { state: 'ready', id: 'city-65807', name: 'Springfield' };
+  await reloadBallot();
+  check('City preview: a ready status for another ZIP’s branch offers nothing', /^Request sent\. Your city is being added\./.test(await card()) && !(await page.$('[data-act="city-preview"]')) && c.previewAsked === 0, await card());
+  c.st = { state: 'ready', id: 'city-65806', name: 'Springfield' };
+  await reloadBallot();
+  check('City preview: ready, the card says only you can see it for now, with one dark button', (await card()) === 'Your city’s ballot is ready for you to see. Only you can see it for now. It’s still being checked against the official election pages, and everyone gets it once that check passes. Open my city’s ballot'
+    && (await darkIn(page, '#r-restore .cov-card')).join('|') === 'Open my city’s ballot', await card());
+  await tap(page, '[data-act="city-preview"]');
+  await page.waitForSelector('#r-restore .city-preview', { timeout: 15000 });
+  check('City preview: it opens from the preview, marked as still being checked', (await text(page, '#r-restore .city-preview')) === 'You’re seeing Springfield before everyone else. It’s still being checked against the official election pages. Everyone gets it once that check passes.'
+    && c.previewAsked >= 3 && c.liveAsked === 0 && !(await page.$('#r-restore .cov-card')), await text(page, '#r-restore'));
+  check('City preview: its own races are on the ballot (Ballwin’s, under Springfield’s name here)', !!(await page.$('#i-stlco-county-executive')));
+  check('City preview: the guide’s city count doesn’t count it yet', (await text(page, '[data-fk="browse"]')) === cities, `${cities} / ${await text(page, '[data-fk="browse"]')}`);
+  check('City preview: saved like any ballot, under its own key', JSON.stringify(Object.keys(JSON.parse((await savedVG(page)) || '{"ballots":{}}').ballots || {})).includes('MO|springfield-mo'));
+  // A reload opens what everyone sees, where the card offers it again.
+  await reloadBallot();
+  check('City preview: after a reload, the statewide races again, and the card offers it again', !(await page.$('.city-preview')) && !!(await page.$('#r-restore [data-act="city-preview"]')), await card());
+  c.st = { state: 'held', name: 'Springfield', note: 'Over the day’s cap' };
+  await reloadBallot();
+  check('City preview: left for Kevin, the card says he’ll look himself', /^Request sent\. Kevin will look at it himself\. You asked today\./.test(await card()), await card());
+  await ctx.close();
 }
 
 /* ---------- a source you asked for shows up in place (Oct 28, src/model/adds.ts) ----------

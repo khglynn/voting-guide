@@ -16,6 +16,7 @@ import { planAgree, applyFills, planParty, planSetup, forgetUndo, fillStands, ca
 import { addrSummary, localAnswers, mapNotes, lookupPasses, type MapResult } from './model/address';
 import { ballotMaps, fromTopo, answerAt, edgeOf, type FeatureCollection, type Topology } from './model/maps';
 import { partiesOnBallot, toggleChip, setSources, setParty, chipMembers, chipState, doorNone, noEndorsements, CHIPS } from './model/lens';
+import { ballotCoverage, cityPreviewId, cityPreviewBase } from './model/coverage';
 import { readAdds, updateAdd, forgetAdd, readStatus, pickNew, mergeFound, withoutIds, withFound, idsIn, settled, typedSource, POLL_MS, WATCH_MS, type Add, type AddStatus, type Found } from './model/adds';
 import { statusOf, addsHTML, addName, ADD_COPY } from './views/adds';
 import { onWantSites, putSites, retrySites } from './model/sites';
@@ -46,12 +47,15 @@ export async function ensureIndex(): Promise<Index> {
    cache would keep the stuck request. */
 const maps = new Map<string, Promise<FeatureCollection>>();
 const mapsLoaded = new Set<string>();
+/* Data files the live guide doesn't have, by the preview that does (a city request's maps): file -> base. */
+const farFiles = new Map<string, string>();
 export const MAP_TIMEOUT_MS = 6000;
 export function loadMap(file: string, timeoutMs = MAP_TIMEOUT_MS): Promise<FeatureCollection> {
   if (!maps.has(file)) {
     const stop = new AbortController();
     const timer = window.setTimeout(() => stop.abort(), timeoutMs);
-    const p = fetch(`${BASE}data/${file}`, { cache: 'no-cache', signal: stop.signal })
+    // A map that only a city request's preview has comes from that preview (openCityPreview).
+    const p = fetch(`${farFiles.get(file) || BASE}data/${file}`, { cache: 'no-cache', signal: stop.signal })
       .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status} for ${file}`); return r.json() as Promise<Topology>; })
       .then((t) => { const fc = fromTopo(t); mapsLoaded.add(file); return fc; })
       .finally(() => window.clearTimeout(timer));
@@ -273,7 +277,8 @@ export function cancelLoad(): void { loadSeq++; previewing = null; lookingUp = n
    both share, and its sources, party and "Hide races I've decided"; never its districts or what its address
    settled. One that has its own keeps them. */
 type How = Events['ballot']['how'];
-type OpenOpts = { share?: ReturnType<typeof parseShareHead>; door?: boolean; noSetup?: boolean; how?: How; carry?: BallotState; after?: () => void | Promise<void> };
+/* far: the ballot's bundles come from a city request's preview at that base (openCityPreview), not the live guide. */
+type OpenOpts = { share?: ReturnType<typeof parseShareHead>; door?: boolean; noSetup?: boolean; how?: How; carry?: BallotState; far?: string; after?: () => void | Promise<void> };
 /* What `carry` brings: the picks for races on both ballots, counted the way saved picks are. */
 function carryOver(from: BallotState, to: BallotState, ballot: Ballot): number {
   const on = (k: string) => ballot.byId.has(k.split('|')[0]);
@@ -310,9 +315,14 @@ async function loadBallot(st: string, placeIds: string[], zip: string, opts: Ope
     await ensureIndex();
     // A source this device asked for and already has (model/adds.ts) is read again from its preview beside the
     // live bundles, so it's back before anything can switch it off (the judge's "reload gap", Oct 28).
-    const held = heldRead(st, placeIds);
-    const [sb, ...pbs] = await Promise.all([getJSON<StateBundle>(`state-${st}.json`), ...placeIds.map((id) => getJSON<PlaceBundle>(`place-${id}.json`))]);
+    const held = opts.far ? null : heldRead(st, placeIds);
+    // A city's preview: the state's bundle comes from there too, since the build may have added to it (its county's
+    // results source); all or nothing, like any preview read.
+    const far = opts.far ? await bundlesAt(opts.far, st, placeIds, 10_000) : null;
+    if (opts.far && !far) throw new Error('the preview didn’t answer');
+    const [sb, ...pbs] = far || await Promise.all([getJSON<StateBundle>(`state-${st}.json`), ...placeIds.map((id) => getJSON<PlaceBundle>(`place-${id}.json`))]);
     if (seq !== loadSeq) return false;
+    S.preview = opts.far ? { base: opts.far, ids: placeIds, zip } : null;
     const found = held ? heldFound(await held, sb, pbs) : null;
     if (seq !== loadSeq) return false;
     const ballot = build(sb, pbs, found);
@@ -378,6 +388,7 @@ async function loadBallot(st: string, placeIds: string[], zip: string, opts: Ope
     if (!door) window.scrollTo(0, 0);
     if (S.pending) $('[data-fk="restore-yes"]')?.focus();
     watchAdds('load');
+    checkCity();
     lastCarried = carried;
     // What the caller does next (an address's districts) can't turn a loaded ballot into a load error.
     if (opts.after) { try { await opts.after(); } catch (e) { console.error(e); } }
@@ -815,6 +826,72 @@ function settleLive(f: Fold, b: Ballot): { on?: string; say?: string } {
 /* "Welcome back. You've decided 12 of 43.": a returning visitor's started ballot, reopened from this
    device (boot's last ballot, never a link or "try as"), with something decided and something left.
    Once per visit, above the plan, until any tap (main.ts). */
+/* ---------- a city request, while it's built and checked (Dec 21; model/coverage.ts cityPreviewId) ----------
+   A statewide ballot whose ZIP this device asked a city for, with the request's code: its status from the form
+   script, once per load and when the tab comes back (a build takes hours, so nothing polls), at most once a
+   minute. The coverage card says what it reads (views/coverage.ts). */
+let cityRead = { code: '', at: 0 };
+const cityAsked = (): { code: string; zip: string; st: string } | null => {
+  const b = S.ballot;
+  if (S.tryMode || S.view !== 'ballot' || !b || b.places.length || !S.index || !/^\d{5}$/.test(S.b.zip)) return null;
+  const c = ballotCoverage(b, S.index, S.b.zip, undefined, Array.isArray(S.b.away) ? S.b.away : []);
+  return c.state === 'asked' && c.code ? { code: c.code, zip: c.zip, st: b.st } : null;
+};
+export function checkCity(): void {
+  const a = cityAsked();
+  if (!a) return;
+  if (S.cityStatus && S.cityStatus.code !== a.code) S.cityStatus = null;
+  if (cityRead.code === a.code && Date.now() - cityRead.at < 60_000) return;
+  cityRead = { code: a.code, at: Date.now() };
+  void (async () => {
+    let st: AddStatus | null = null;
+    try { st = readStatus(await farJSON(`${STATUS_URL}?status=${a.code}`, 10_000)); } catch { /* no answer: next load */ }
+    if (!st || !st.state) return;
+    const was = JSON.stringify(S.cityStatus);
+    S.cityStatus = { code: a.code, zip: a.zip, state: st.state, id: cityPreviewId(st.id, a.zip), name: st.name };
+    const now = cityAsked();
+    if (JSON.stringify(S.cityStatus) !== was && now && now.code === a.code && S.ui.view === 'ballot') anchored(() => render(['restore']));
+  })();
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkCity(); });
+/* "Open my city's ballot" while it's checked: the preview's index names the ZIP's places; they join this visit's
+   index (never its ZIP list, so typing the ZIP still opens what everyone sees), their maps come from the preview,
+   and the ballot opens from there with the statewide picks carried over. Saved like any ballot, so the picks are
+   there when it reaches everyone; a reload opens the statewide races, where the card offers it again. */
+export async function openCityPreview(): Promise<boolean> {
+  const a = cityAsked();
+  const cs = S.cityStatus;
+  if (!a || !cs || cs.code !== a.code || cs.state !== 'ready' || !cs.id) return false;
+  const base = cityPreviewBase(cs.id);
+  let ids: string[] = [];
+  let idx: Index | null = null;
+  try {
+    idx = await farJSON(`${base}data/index.json`, 10_000) as Index;
+    const raw = idx && idx.zips && Array.isArray(idx.zips[a.zip]) ? idx.zips[a.zip] : [];
+    ids = raw.filter((id) => typeof id === 'string' && /^[a-z0-9][a-z0-9-]{1,79}$/.test(id) && !!idx!.places?.[id] && idx!.places[id].state === a.st).sort();
+  } catch { /* checked below */ }
+  if (!idx || !ids.length || cityAsked()?.code !== a.code) { toast('Your city’s ballot didn’t open. Try again in a few minutes.'); return false; }
+  for (const id of ids) {
+    if (S.index!.places[id]) continue;
+    S.index!.places[id] = { ...idx.places[id], preview: true };
+    for (const f of idx.places[id].maps || []) if (typeof f === 'string' && /^maps\/[a-z0-9/._-]+$/.test(f)) farFiles.set(f, base);
+  }
+  const ok = await openBallot(a.st, ids, a.zip, { far: base, carry: S.b, noSetup: true });
+  if (!ok) toast('Your city’s ballot didn’t open. Try again in a few minutes.');
+  return ok;
+}
+/* It's in the guide for everyone now: read the index again, then open the ZIP the way the first page would. */
+export async function openCityLive(): Promise<void> {
+  const a = cityAsked();
+  if (!a) return;
+  cache.delete('index.json');
+  S.index = null;
+  try { await ensureIndex(); } catch { toast('We couldn’t reach the guide’s data. Check your connection.'); return; }
+  const ids = (S.index!.zips[a.zip] || []).filter((id) => S.index!.places[id]?.state === a.st);
+  if (ids.length === 1) await openBallot(a.st, ids, a.zip, { carry: S.b, how: 'zip' });
+  else toDoor(); // a ZIP with several places: the first page asks which, as it would for anyone
+}
+
 export function offerResume(): void {
   if (S.view !== 'ballot' || S.pending || S.tryMode) return;
   const items = decisionItems();

@@ -7,7 +7,7 @@ import { status, sectionOf, rankMax, ordinal, chosenIds, entriesBySection, pageW
 import { toast, hideToast, copyText, announce, hash, plural } from './util';
 import { render, renderRow, renderSection, renderSummaries, renderOff, renderLens, flushLens, markBehind, renderBallot, renderAddr, rowEl, scrollRowIntoView, rowTop, holdRow, opensLow, anchored, $, withFocusKept } from './render';
 import { growOpen, inkRow, followFold, glideTo, land, stopGlide, shrinkAway, collapseRow, finishCollapse, glide } from './motion';
-import { openBallot, openChosen, go, openReader, runAddress, reopenAddr, repaintNear, useMatch, toDoor, showBallot, rechoose, openSaved, fillWhy, leaveBallot, viewed, switchOnNow, watchAdds } from './app';
+import { openBallot, openChosen, go, openReader, runAddress, reopenAddr, repaintNear, useMatch, toDoor, showBallot, rechoose, openSaved, fillWhy, leaveBallot, viewed, switchOnNow, watchAdds, checkCity, openCityPreview, openCityLive } from './app';
 import { judgeBatch } from './model/judges';
 import { planAgree, planParty, planJudges, planSetup, applyFills, undoFills, emptyPlan, touchUndo, type Plan } from './model/bulk';
 import { toggleChip, setParty, setSources, noEndorsements, doorNone, chipState, unreadHere, backOn, CHIPS, type ChipKey } from './model/lens';
@@ -891,16 +891,24 @@ A['cov-ask'] = async () => {
   const ask = c.ask;
   S.ui.covAsk = 'sending';
   repaintCov();
-  const state = await postForm(askBody(ask, collectAlong()));
+  // A city ("z:") goes with a code, so this device can follow its build and open it while it's checked
+  // (model/coverage.ts cityPreviewId, app.ts checkCity). Local picks ("p:") have no build to follow.
+  const code = ask.key.startsWith('z:') && !S.tryMode ? newCode() : null;
+  const state = await postForm(askBody(ask, { ...collectAlong(), ...(code ? { request: code } : {}) }));
   S.ui.covAsk = state === 'sent' ? '' : state;
   if (state === 'sent') {
-    rememberAsk(ask.key);
+    rememberAsk(ask.key, undefined, code);
+    checkCity();
     // A ZIP we don't cover asks for its city ("z:"); a thin place asks for local picks ("p:", model/coverage.ts).
     track('request', { kind: ask.key.startsWith('p:') ? 'picks' : 'city' });
   }
   repaintCov();
   focusFk(state === 'sent' ? 'cov-lead' : 'cov-ask');
 };
+
+/* A city request's status said it's ready or live (views/coverage.ts cityStatusHTML). */
+A['city-preview'] = async () => { await openCityPreview(); };
+A['city-live'] = async () => { await openCityLive(); };
 
 /* Support's "send the guide to a friend": Help friends vote when a ballot is showing (the shelf gives
    way to it); elsewhere the guide's own link, through the phone's share sheet or copied. */

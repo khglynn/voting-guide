@@ -310,7 +310,7 @@ export function restoreHTML(): string {
 function previewHTML(): string {
   const name = S.ballot!.places.map((p) => p.label.replace(/\s*\(.*\)$/, '')).join(' and ');
   return `<div class="notice wrap city-preview" role="note"><p><b>${esc(`You’re seeing ${name} before everyone else.`)}</b></p>
-    <p class="small">It’s still being checked against the official election pages. Everyone gets it once that check passes.</p></div>`;
+    <p class="small">A second model has checked it against the official election pages. Everyone gets it after one last check.</p></div>`;
 }
 function promptHTML(): string {
   if (!S.pending) return S.ui.resume && S.view === 'ballot' && S.ballot && S.ui.view === 'ballot' ? resumeHTML() : '';

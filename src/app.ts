@@ -127,6 +127,9 @@ let lastView = '';
 export function viewed(): void {
   if (S.view === 'loading') return;
   if (S.view === 'ballot') tickResults(); // a ballot whose polls have closed reads its results file (src/results.ts)
+  // A city this device asked for: its status, whichever way the ballot came to show (a load, the first page's Show
+  // my ballot, Back; the review of #162 found Show my ballot missed it). At most once a minute (checkCity).
+  if (S.view === 'ballot') checkCity();
   const name: Events['view']['name'] = S.view !== 'ballot' ? 'start' : S.ui.reader ? 'reader' : S.ui.view === 'cheat' ? 'plan' : S.ui.view === 'pass' ? 'share' : 'ballot';
   if (name === lastView) return;
   lastView = name;
@@ -397,7 +400,6 @@ async function loadBallot(st: string, placeIds: string[], zip: string, opts: Ope
     if (!door) window.scrollTo(0, 0);
     if (S.pending) $('[data-fk="restore-yes"]')?.focus();
     watchAdds('load');
-    checkCity();
     lastCarried = carried;
     // What the caller does next (an address's districts) can't turn a loaded ballot into a load error.
     if (opts.after) { try { await opts.after(); } catch (e) { console.error(e); } }
@@ -834,8 +836,8 @@ function settleLive(f: Fold, b: Ballot): { on?: string; say?: string } {
 
 /* ---------- a city request, while it's built and checked (Dec 21; model/coverage.ts cityPreviewId) ----------
    A statewide ballot whose ZIP this device asked a city for, with the request's code: its status from the form
-   script, once per load and when the tab comes back (a build takes hours, so nothing polls), at most once a
-   minute. The coverage card says what it reads (views/coverage.ts). */
+   script, each time the ballot comes to show (viewed) and when the tab comes back (a build takes hours, so nothing
+   polls), at most once a minute. The coverage card says what it reads (views/coverage.ts). */
 let cityRead = { code: '', at: 0 };
 const cityAsked = (): { code: string; zip: string; st: string } | null => {
   const b = S.ballot;
@@ -874,7 +876,11 @@ export async function openCityPreview(): Promise<boolean> {
   try {
     idx = await farJSON(`${base}data/index.json`, 10_000) as Index;
     const raw = idx && idx.zips && Array.isArray(idx.zips[a.zip]) ? idx.zips[a.zip] : [];
-    ids = raw.filter((id) => typeof id === 'string' && /^[a-z0-9][a-z0-9-]{1,79}$/.test(id) && !!idx!.places?.[id] && idx!.places[id].state === a.st).sort();
+    // Only the places the live guide doesn't have, and none the voter said they aren't in (the review of #162): a
+    // live place on the same ZIP is already one tap away, and a ballot of preview places alone reopens from there.
+    const away = Array.isArray(S.b.away) ? S.b.away : [];
+    ids = raw.filter((id) => typeof id === 'string' && /^[a-z0-9][a-z0-9-]{1,79}$/.test(id) && !!idx!.places?.[id] && idx!.places[id].state === a.st
+      && (!S.index!.places[id] || !!S.index!.places[id].preview) && !away.includes(id)).sort();
   } catch { /* checked below */ }
   if (!idx || !ids.length || cityAsked()?.code !== a.code) { toast('Your city’s ballot didn’t open. Try again in a few minutes.'); return false; }
   for (const id of ids) {

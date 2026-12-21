@@ -18,7 +18,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { GUIDE_PLACES, loadData, gatherFacts, newItemsOf, factsHash, secondCheckFindings, recordProblem } from '../scripts/second-check-facts.mjs';
+import { GUIDE_PLACES, loadData, gatherFacts, newItemsOf, factsHash, secondCheckFindings, recordProblem, stalePlaces } from '../scripts/second-check-facts.mjs';
 import { buildPrompt, quoteOnPage, scrub, parseAnswer, readPages, usageOf, phonesIn } from '../scripts/second-check.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -142,9 +142,9 @@ writeSite();
 writeWorkbench();
 const SCAN = 'OFFICIAL SAMPLE BALLOT\nMayor of Newtown\nAt large\nVote for one\nAna Reyes\nBo Chen';
 const LOG = path.join(TMP, 'calls.log');
-function run(env = {}, args = []) {
+function run(env = {}, args = [], place = 'newtown-tx') {
   fs.rmSync(LOG, { force: true });
-  const r = spawnSync(process.execPath, [path.join(ROOT, 'scripts', 'second-check.mjs'), 'newtown-tx', ...args], {
+  const r = spawnSync(process.execPath, [path.join(ROOT, 'scripts', 'second-check.mjs'), ...(place ? [place] : []), ...args], {
     encoding: 'utf8', env: { ...process.env, VG_ROOT: SITE, VG_WORKBENCH: WB, SECOND_CHECK_CMD: `${process.execPath} ${FAKE}`, SECOND_CHECK_RETRY_MS: '0', SECOND_CHECK_OCR: `${process.execPath} ${FAKE} --ocr`, FAKE_SCAN_TEXT: SCAN, FAKE_LOG: LOG, TODAY: '2026-12-21', ...env },
   });
   const recFile = path.join(SITE, 'data', 'second-checks', 'newtown-tx.json');
@@ -179,10 +179,24 @@ check('gate: a passing, current record holds', !g.some((x) => x.sev === 'ERROR')
 r = run();
 check('run again: unchanged facts on unchanged pages keep their answers, no calls', r.code === 0 && r.rec.counts.carried === r.rec.counts.facts && r.calls.length === 0, `${r.rec && JSON.stringify(r.rec.counts)} calls ${r.calls.length}`);
 
+/* a friend's Add a source rows on the new place's race (endorsements-src-<id>.json, that lane's own judge and checks)
+   never touch its check (the review of #162) */
+put(path.join(SITE, 'data', 'endorsements-src-friend.json'), [{ endorser_id: 'friend', target_id: 'newtown-mayor', status: 'endorsed', choice: 'Ana Reyes', url: 'https://friend.example/picks', date: '2026-12-21', confidence: 'sourced' }]);
+g = gate();
+check('gate: rows from the Add a source lane are never a checked city\'s facts', !g.some((x) => x.sev === 'ERROR') && !gatherFacts('newtown-tx', loadData(SITE), ['austin-tx']).some((f) => f.id.startsWith('endorsement:friend>')), JSON.stringify(g));
+fs.rmSync(path.join(SITE, 'data', 'endorsements-src-friend.json'));
+r = run({}, ['--stale'], null);
+check('--stale: with nothing changed since a check, nothing is asked (exit 0)', r.code === 0 && r.calls.length === 0 && /no checked place has changed/.test(r.out), r.out);
+
 /* the data changes after the check: stale */
 writeSite({ second: 'Bo Chan' });
 g = gate();
 check('gate: a record older than the data is an error', g.some((x) => x.sev === 'ERROR' && /have changed since it was checked on 2026-12-21/.test(x.msg)), JSON.stringify(g));
+check('stale: the place whose facts changed after a passing check is named', JSON.stringify(stalePlaces(SITE, ['austin-tx'])) === '["newtown-tx"]');
+r = run({}, ['--stale'], null);
+check('--stale: it checks that place again, asking only what changed', /changed since their check: newtown-tx/.test(r.out) && r.code === 1 && r.rec.counts.carried > 0, r.out);
+run({}, ['--fresh']); // back to a pass on the original data before the stale case below
+writeSite({ second: 'Bo Chan' });
 r = run();
 check('run: a name the page doesn\'t have fails (exit 1) and is listed plainly', r.code === 1 && r.rec.verdict === 'fail' && r.rec.not_confirmed.includes('contest:newtown-mayor/Bo Chan') && /NOT SUPPORTED.*Bo Chan/.test(r.out), r.out);
 check('run: only the changed facts were asked again', r.rec.counts.carried > 0 && r.rec.counts.carried < r.rec.counts.facts);

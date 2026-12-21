@@ -2486,12 +2486,21 @@ const LOOKED = thinPlaces(true);
   await reloadBallot();
   check('City preview: a ready status for another ZIP’s branch offers nothing', /^Request sent\. Your city is being added\./.test(await card()) && !(await page.$('[data-act="city-preview"]')) && c.previewAsked === 0, await card());
   c.st = { state: 'ready', id: 'city-65806', name: 'Springfield' };
-  await reloadBallot();
-  check('City preview: ready, the card says only you can see it for now, with one dark button', (await card()) === 'Your city’s ballot is ready for you to see. Only you can see it for now. It’s still being checked against the official election pages, and everyone gets it once that check passes. Open my city’s ballot'
+  // Back by way of the first page, the next visit: Change, a reload there, then Show my ballot (the review of #162:
+  // only a reload on the ballot read the status before).
+  await tap(page, '[data-act="change-place"]');
+  await page.waitForSelector('#zip', { timeout: 15000 });
+  await page.reload();
+  await page.waitForSelector('[data-act="setup-done"]', { timeout: 15000 });
+  await tap(page, '[data-act="setup-done"]');
+  await page.waitForSelector('#plan', { timeout: 15000 });
+  await page.waitForSelector('#r-restore [data-act="city-preview"]', { timeout: 15000 }).catch(() => {});
+  check('City preview: back through the first page’s Show my ballot, the card already offers it', !!(await page.$('#r-restore [data-act="city-preview"]')), await card());
+  check('City preview: ready, the card says only you can see it for now, with one dark button', (await card()) === 'Your city’s ballot is ready for you to see. Only you can see it for now. A second model has checked it against the official election pages, and everyone gets it after one last check. Open my city’s ballot'
     && (await darkIn(page, '#r-restore .cov-card')).join('|') === 'Open my city’s ballot', await card());
   await tap(page, '[data-act="city-preview"]');
   await page.waitForSelector('#r-restore .city-preview', { timeout: 15000 });
-  check('City preview: it opens from the preview, marked as still being checked', (await text(page, '#r-restore .city-preview')) === 'You’re seeing Springfield before everyone else. It’s still being checked against the official election pages. Everyone gets it once that check passes.'
+  check('City preview: it opens from the preview, marked as still being checked', (await text(page, '#r-restore .city-preview')) === 'You’re seeing Springfield before everyone else. A second model has checked it against the official election pages. Everyone gets it after one last check.'
     && c.previewAsked >= 3 && c.liveAsked === 0 && !(await page.$('#r-restore .cov-card')), await text(page, '#r-restore'));
   check('City preview: its own races are on the ballot (Ballwin’s, under Springfield’s name here)', !!(await page.$('#i-stlco-county-executive')));
   check('City preview: the guide’s city count doesn’t count it yet', (await text(page, '[data-fk="browse"]')) === cities, `${cities} / ${await text(page, '[data-fk="browse"]')}`);

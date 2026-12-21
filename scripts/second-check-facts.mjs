@@ -63,7 +63,9 @@ export function loadData(root) {
   for (const f of jsons(DATA)) {
     const base = path.basename(f);
     if (/^endorsers-/.test(base)) for (const e of listOf(read(f), 'endorsers')) { if (e && isStr(e.id) && !d.endorsers.has(e.id)) d.endorsers.set(e.id, e); }
-    else if (/^endorsements-/.test(base)) for (const r of listOf(read(f), 'endorsements')) if (r && typeof r === 'object') d.rows.push(r);
+    // Rows the Add a source lane writes (endorsements-src-<id>.json) are marked: they have that lane's own judge, its
+    // sentence-on-the-page check and a data review, so they're never a city's facts (the review of #162).
+    else if (/^endorsements-/.test(base)) for (const r of listOf(read(f), 'endorsements')) if (r && typeof r === 'object') d.rows.push(/^endorsements-src-/.test(base) ? { ...r, _sourceLane: true } : r);
   }
   return d;
 }
@@ -210,7 +212,7 @@ export function gatherFacts(placeId, data, guide = GUIDE_PLACES) {
   const sources = newEndorsersOf(place, data, guide);
   const ballot = ballotOf(place, data);
   const facts = [...placeFacts(place), ...fresh.flatMap((id) => itemFacts(data.items.get(id)))];
-  for (const r of data.rows) if (freshSet.has(r.target_id) || (sources.has(r.endorser_id) && ballot.has(r.target_id))) { const f = rowFact(r, data); if (f) facts.push(f); }
+  for (const r of data.rows) if (!r._sourceLane && (freshSet.has(r.target_id) || (sources.has(r.endorser_id) && ballot.has(r.target_id)))) { const f = rowFact(r, data); if (f) facts.push(f); }
   // Two rows with one id (a file repeats a row) are one fact: the first, as the build keeps it.
   const byId = new Map();
   for (const f of facts) if (!byId.has(f.id)) byId.set(f.id, f);
@@ -246,6 +248,19 @@ export function secondCheckFindings(root, guide = GUIDE_PLACES) {
   }
   for (const id of recs) if (!data.places.has(id)) out.push({ sev: 'WARN', rule: 'second-check-orphan', msg: `${RECORDS_DIR}/${id}.json: no place ${id}` });
   return out;
+}
+
+/* The places whose record passed but whose facts have changed since (a later edit to a checked city's own data):
+   `second-check.mjs --stale` checks just these again, so a lane that edits data can keep the gate green in one step
+   (the review of #162). A place never checked, or one whose check failed, isn't stale: it needs its builder. */
+export function stalePlaces(root, guide = GUIDE_PLACES) {
+  const data = loadData(root);
+  const recDir = path.join(root, RECORDS_DIR);
+  return [...data.places.keys()].filter((x) => !guide.includes(x)).sort().filter((id) => {
+    let rec = null;
+    try { rec = JSON.parse(fs.readFileSync(path.join(recDir, `${id}.json`), 'utf8')); } catch { return false; }
+    return rec && rec.verdict === 'pass' && rec.facts_hash !== factsHash(gatherFacts(id, data, guide));
+  });
 }
 
 /* What check-data says about one record against the data today: null when it holds, else the reason. */

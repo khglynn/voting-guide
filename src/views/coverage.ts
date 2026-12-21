@@ -79,7 +79,7 @@ function cityStatusHTML(c: Cov, cs: NonNullable<typeof S.cityStatus>, on: string
   const miss = line('cov-miss', 'Until then, your statewide races are below.');
   if (cs.state === 'ready' && cs.id) {
     return lead('Your city’s ballot is ready for you to see.', true)
-      + line('cov-here', 'Only you can see it for now. It’s still being checked against the official election pages, and everyone gets it once that check passes.')
+      + line('cov-here', 'Only you can see it for now. A second model has checked it against the official election pages, and everyone gets it after one last check.')
       + row(`<button class="${dark}" data-act="city-preview" data-fk="cov-preview">Open my city’s ballot</button>`);
   }
   if (cs.state === 'live') {

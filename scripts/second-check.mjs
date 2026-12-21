@@ -9,6 +9,8 @@
  *
  *   node scripts/second-check.mjs <place-id> [...]   check, write the record; exit 0 pass, 1 fail, 3 needs Kevin
  *   node scripts/second-check.mjs <place-id> --dry   gather the facts and read the pages, no model calls: counts and cost
+ *   node scripts/second-check.mjs --stale            check again every place whose record passed but whose facts have
+ *                                                    changed since (a later edit to a checked city); nothing to do: exit 0
  *     --fresh            ask about every fact again (otherwise a fact already supported, unchanged, on an unchanged page,
  *                        keeps its answer, so a run after a fix costs only what changed)
  *     --live             read each page live first, the saved copy only when the live page can't be read
@@ -39,7 +41,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { loadData, gatherFacts, factsHash, factHash, RECORDS_DIR } from './second-check-facts.mjs';
+import { loadData, gatherFacts, factsHash, factHash, stalePlaces, RECORDS_DIR } from './second-check-facts.mjs';
 
 const ROOT = process.env.VG_ROOT || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CMD = (process.env.SECOND_CHECK_CMD || 'gabby-gemini').trim().split(/\s+/);
@@ -63,10 +65,11 @@ function parseArgs(argv) {
     else if (a === '--workbench') o.workbench = argv[++i];
     else if (a === '--model') o.model = argv[++i];
     else if (a === '--only') (o.only ||= []).push(argv[++i]);
+    else if (a === '--stale') o.stale = true;
     else if (a.startsWith('--')) throw new Error(`unknown flag ${a}`);
     else o.ids.push(a);
   }
-  if (!o.ids.length) throw new Error('name a place: node scripts/second-check.mjs <place-id>');
+  if (!o.ids.length && !o.stale) throw new Error('name a place (node scripts/second-check.mjs <place-id>), or --stale');
   return o;
 }
 
@@ -510,6 +513,12 @@ async function main() {
   try { opt = parseArgs(process.argv.slice(2)); } catch (e) { console.error(`second-check: ${e.message}`); process.exit(2); }
   if (!fs.existsSync(path.join(opt.workbench, 'research', 'raw'))) console.log(`second-check: no research/raw/ in ${opt.workbench}, so every page is read live (--workbench DIR or VG_WORKBENCH points at the workbench)`);
   const data = loadData(ROOT);
+  if (opt.stale) {
+    const stale = stalePlaces(ROOT);
+    if (!stale.length && !opt.ids.length) { console.log('second-check: no checked place has changed since its check'); return; }
+    opt.ids = [...new Set([...opt.ids, ...stale])];
+    if (stale.length) console.log(`second-check: changed since their check: ${stale.join(', ')}`);
+  }
   let code = 0;
   for (const id of opt.ids) {
     if (!data.places.has(id)) { console.error(`second-check: no data/places/${id}.json`); code = Math.max(code, 2); continue; }

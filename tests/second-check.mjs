@@ -19,7 +19,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { GUIDE_PLACES, loadData, gatherFacts, newItemsOf, factsHash, secondCheckFindings, recordProblem } from '../scripts/second-check-facts.mjs';
-import { buildPrompt, quoteOnPage, scrub, parseAnswer, readPages, usageOf } from '../scripts/second-check.mjs';
+import { buildPrompt, quoteOnPage, scrub, parseAnswer, readPages, usageOf, phonesIn } from '../scripts/second-check.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FAKE = path.join(ROOT, 'tests', 'fixtures', 'second-check-fake-model.mjs');
@@ -101,12 +101,12 @@ const U = {
   contact: 'https://elections.example.gov/contact', home: 'https://elections.example.gov/', sample: 'https://elections.example.gov/sample-ballot',
   ballot: 'https://elections.example.gov/sample-ballot.pdf', prop: 'https://elections.example.gov/prop-a', picks: 'https://gazette.example.com/picks',
 };
-function writeSite({ second = 'Bo Chen' } = {}) {
+function writeSite({ second = 'Bo Chen', phone = '555-010-0000' } = {}) {
   const D = path.join(SITE, 'data');
   put(path.join(D, 'places', 'austin-tx.json'), { id: 'austin-tx', label: 'Austin', state: 'TX', counties: ['Travis'], zips: ['78701'], contest_ids: ['tx-shared'], sample_ballot_url: 'https://example.org/old' });
   put(path.join(D, 'places', 'newtown-tx.json'), {
     id: 'newtown-tx', label: 'Newtown', state: 'TX', counties: ['Example'], zips: ['79999'],
-    county_election_office: { name: 'Example County Elections', phone: '555-010-0000', url: U.home, source: U.contact },
+    county_election_office: { name: 'Example County Elections', phone, url: U.home, source: U.contact },
     sample_ballot_url: U.sample, zip_caveats: 'No link behind this.', contest_ids: ['newtown-mayor', 'tx-shared'], measure_ids: ['newtown-prop-a'],
   });
   put(path.join(D, 'contests', 'newtown-tx.json'), [
@@ -145,7 +145,7 @@ const LOG = path.join(TMP, 'calls.log');
 function run(env = {}, args = []) {
   fs.rmSync(LOG, { force: true });
   const r = spawnSync(process.execPath, [path.join(ROOT, 'scripts', 'second-check.mjs'), 'newtown-tx', ...args], {
-    encoding: 'utf8', env: { ...process.env, VG_ROOT: SITE, VG_WORKBENCH: WB, SECOND_CHECK_CMD: `${process.execPath} ${FAKE}`, SECOND_CHECK_RETRY_MS: '0', FAKE_SCAN_TEXT: SCAN, FAKE_LOG: LOG, TODAY: '2026-12-21', ...env },
+    encoding: 'utf8', env: { ...process.env, VG_ROOT: SITE, VG_WORKBENCH: WB, SECOND_CHECK_CMD: `${process.execPath} ${FAKE}`, SECOND_CHECK_RETRY_MS: '0', SECOND_CHECK_OCR: `${process.execPath} ${FAKE} --ocr`, FAKE_SCAN_TEXT: SCAN, FAKE_LOG: LOG, TODAY: '2026-12-21', ...env },
   });
   const recFile = path.join(SITE, 'data', 'second-checks', 'newtown-tx.json');
   const rec = fs.existsSync(recFile) ? JSON.parse(fs.readFileSync(recFile, 'utf8')) : null;
@@ -169,8 +169,8 @@ let r = run();
 check('run: an honest model on pages that say it all passes (exit 0)', r.code === 0 && r.rec && r.rec.verdict === 'pass', r.out);
 check('run: the record has the model, the date, the hash and each fact\'s verdict and quote', r.rec && r.rec.model === 'fake-model' && r.rec.checked_on === '2026-12-21' && r.rec.facts_hash === factsHash(nf) && r.rec.facts.every((f) => f.verdict === 'supported' && typeof f.quote === 'string'));
 check('run: the record says where each page came from', r.rec && r.rec.pages.every((p) => p.from === 'saved' && p.file && p.source_sha256));
-check('run: the scanned PDF was copied out by the model first, in a call that sent the PDF', r.rec && r.rec.pages.find((p) => p.url === U.ballot)?.read_by === 'fake-model' && r.calls.some((c) => c.file));
-check('run: every question carries the system rules and no page before the facts', r.calls.filter((c) => !c.file).every((c) => c.args.includes('--system')));
+check('run: the scanned PDF was read by OCR first (no text layer, so no quote could be checked)', r.rec && r.rec.pages.find((p) => p.url === U.ballot)?.read_by === 'ocr' && r.calls.some((c) => c.ocr));
+check('run: every question carries the system rules', r.calls.filter((c) => !c.ocr).every((c) => c.args.includes('--system')));
 check('run: the absence fact passes with no quote', r.rec && r.rec.facts.find((f) => f.id === 'endorsement:newtown-gazette>newtown-prop-a')?.verdict === 'supported');
 g = gate();
 check('gate: a passing, current record holds', !g.some((x) => x.sev === 'ERROR'), JSON.stringify(g));
@@ -197,6 +197,14 @@ check('run: "supported" with a quote that is on no page counts as can\'t tell', 
 /* an answer in prose and a fence still reads */
 r = run({ FAKE_MODE: 'prose' }, ['--fresh']);
 check('run: an answer wrapped in prose and a code fence is read', r.code === 0 && r.rec.verdict === 'pass', r.out);
+
+/* a model that says yes to everything, with quotes that are on the page: the phone number still has to be there */
+writeSite({ phone: '555-010-9999' });
+r = run({ FAKE_MODE: 'yes-man' }, ['--fresh']);
+const office = r.rec && r.rec.facts.find((f) => f.id === 'place:newtown-tx/county_election_office');
+check('run: a phone number on none of its pages fails whatever the model says', r.code === 1 && office && office.verdict === 'not_supported' && /555-010-9999 is on none of its pages/.test(office.note), office && JSON.stringify(office));
+check('run: a failing fact lists what each of its pages said', office && Array.isArray(office.asked) && office.asked.length === 2);
+writeSite();
 
 /* the model needs Kevin: stop, fail loudly, never pass */
 r = run({ FAKE_MODE: 'needs-kevin' }, ['--fresh']);
@@ -232,6 +240,7 @@ check('quote: pieces around an ellipsis each must be there', quoteOnPage('Librar
 check('quote: a short or made-up quote fails', !quoteOnPage('yes', 'yes') && !quoteOnPage('Every fact here is confirmed', 'Nothing like it'));
 check('scrub: street addresses and emails come out, office phones stay', scrub('Call 555-010-0000 or visit 1234 Main Street, Suite 5, or write vote@example.gov, P.O. Box 77') === 'Call 555-010-0000 or visit [address removed], or write [email removed], [address removed]');
 check('answer: a JSON answer in a fence parses; one with no facts list throws', parseAnswer('```json\n{"facts":[{"id":"F1"}]}\n```').length === 1 && (() => { try { parseAnswer('{"x":1}'); return false; } catch { return true; } })());
+check('phones: the digits of each phone number, in any common shape, and nothing else', JSON.stringify(phonesIn({ a: 'Call 251-574-6080 or (512) 854-9473', b: ['512.238.8683'], c: 'Prop 1-2-3, 12345-6789, 2026-11-03' })) === JSON.stringify(['2515746080', '5128549473', '5122388683']));
 check('usage: the model and tokens are read from gabby-gemini\'s stderr line', JSON.stringify(usageOf('gabby-gemini: gemini-3.8-flash, 12,345 tokens in, 678 out, 90 thinking\n')) === JSON.stringify({ model: 'gemini-3.8-flash', in: 12345, out: 768 }));
 {
   const pages = await readPages(['https://nowhere.example/a', U.contact], { wb: WB, fetchLive: async (u) => ({ text: `Live text of ${u}, long enough to count as a page.` }) });

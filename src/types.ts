@@ -423,7 +423,9 @@ export interface Index {
   states: Record<string, { name: string; as_of: string | null; election_date: string; official_site: Src; places: string[]; polls_close?: string; results_url?: string; results_source?: string; mail_tracking_url?: string; results_final_by?: string } & Coverage>;
   /* county_fips and zip_outside as in PlaceBundle, so the first page can use them before a bundle loads;
      local_picks_checked beside the coverage it speaks for */
-  places: Record<string, { label: string; state: string; counties: string[]; local_count: number; maps?: string[]; county_fips?: string[]; zip_outside?: Record<string, string>; local_picks_checked?: LocalPicksChecked } & PlaceCoverage>;
+  /* preview: a place this visit took in from a city request's preview (app.ts openCityPreview), not in the guide
+     for everyone yet; never in the index build-data writes */
+  places: Record<string, { label: string; state: string; counties: string[]; local_count: number; maps?: string[]; county_fips?: string[]; zip_outside?: Record<string, string>; local_picks_checked?: LocalPicksChecked; preview?: true } & PlaceCoverage>;
   zips: Record<string, string[]>;
   /* true when data/get-involved.json was bundled (the app never asks for a file that isn't there) */
   involved?: boolean;

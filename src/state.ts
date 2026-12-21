@@ -113,7 +113,7 @@ export interface Along {
   device: string;             // "Safari 18 on iPhone, 390px wide"
   errors: string[];           // the last errors the page caught (errors.ts), newest first
   crash?: string;             // the id of the last crash report Sentry took in (errors.ts lastErrorId), so a note links to it
-  request?: string;           // Add a source only: the request's random code (model/adds.ts), sent as "Request: <code>"
+  request?: string;           // Add a source's random code (model/adds.ts), or a one-tap city request's (model/coverage.ts askedCode), sent as "Request: <code>"
 }
 export interface Shelf {
   kind: ShelfKind;
@@ -172,6 +172,12 @@ export const S = {
   /* The ballot you left for the first page (Back or Change), while it has picks: the first page says
      it's saved and opens it again in one tap. */
   doorSaved: null as null | { key: string; zip: string; n: number },
+  /* A city request's status (model/coverage.ts askedCode), read from the form script for the ZIP on screen
+     (app.ts checkCity): `state` is its word, `id` the preview's branch once ready. This visit only. */
+  cityStatus: null as null | { code: string; zip: string; state: string | null; id: string | null; name: string },
+  /* The ballot on screen came from a city request's preview (app.ts openCityPreview): its places aren't in the
+     guide for everyone yet, so the page says it's still being checked. This visit only; never saved. */
+  preview: null as null | { base: string; ids: string[]; zip: string },
 };
 
 /* ---------- saved state (localStorage, per ballot) ---------- */

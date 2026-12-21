@@ -301,8 +301,16 @@ function resumeHTML(): string {
    so a phone shows it on the first screen (Kevin, Oct 25: "It reads as a standard header, not a callout that
    you should wait"). */
 export function restoreHTML(): string {
-  const card = S.view === 'ballot' && S.ballot && S.ui.view === 'ballot' ? covCardHTML('ballot') : '';
-  return (S.pending ? promptHTML() : addsHTML() || promptHTML()) + card;
+  const on = S.view === 'ballot' && !!S.ballot && S.ui.view === 'ballot';
+  const card = on ? covCardHTML('ballot') : '';
+  return (on && S.preview ? previewHTML() : '') + (S.pending ? promptHTML() : addsHTML() || promptHTML()) + card;
+}
+/* A city opened from its request's preview (app.ts openCityPreview): the asker sees it before everyone, and is
+   told so plainly, every time it shows (Kevin's plan of Dec 13: "the asker sees it marked as being checked"). */
+function previewHTML(): string {
+  const name = S.ballot!.places.map((p) => p.label.replace(/\s*\(.*\)$/, '')).join(' and ');
+  return `<div class="notice wrap city-preview" role="note"><p><b>${esc(`You’re seeing ${name} before everyone else.`)}</b></p>
+    <p class="small">A second model has checked it against the official election pages. Everyone gets it after one last check.</p></div>`;
 }
 function promptHTML(): string {
   if (!S.pending) return S.ui.resume && S.view === 'ballot' && S.ballot && S.ui.view === 'ballot' ? resumeHTML() : '';

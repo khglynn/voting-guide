@@ -24,6 +24,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isThin } from './coverage.mjs';
+import { secondCheckFindings } from './second-check-facts.mjs';
 
 const ROOT = process.env.VG_ROOT || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = path.join(ROOT, 'data');
@@ -111,7 +112,8 @@ if (report) {
   // A report older than the data describes some other data. Compare with every input the build reads.
   // The district maps' boundaries are inputs too (.topojson beside each map's .json record).
   const topos = fs.existsSync(path.join(DATA, 'maps')) ? fs.readdirSync(path.join(DATA, 'maps')).flatMap((a) => { const d = path.join(DATA, 'maps', a); return fs.statSync(d).isDirectory() ? fs.readdirSync(d).filter((x) => x.endsWith('.topojson')).map((x) => path.join(d, x)) : []; }) : [];
-  const inputs = [...files(DATA), ...topos, path.join(ROOT, 'scripts', 'build-data.mjs'), path.join(ROOT, 'scripts', 'config.json')].filter((f) => fs.existsSync(f));
+  // data/second-checks/ is not a build input (nothing in the app reads it), so a record written after the build leaves it current.
+  const inputs = [...files(DATA).filter((f) => rel(f).split(path.sep)[0] !== 'second-checks'), ...topos, path.join(ROOT, 'scripts', 'build-data.mjs'), path.join(ROOT, 'scripts', 'config.json')].filter((f) => fs.existsSync(f));
   const newest = inputs.reduce((a, f) => { const t = fs.statSync(f).mtimeMs; return t > a.t ? { t, f } : a; }, { t: 0, f: '' });
   const built = Date.parse(report.generated);
   if (!Number.isFinite(built) || newest.t > built + 1000) err('build-report-stale', `build-report.json (${report.generated}) is older than ${path.relative(ROOT, newest.f)}: run \`npm run data\` again`);
@@ -545,6 +547,14 @@ all.places.forEach((p) => (p.by_county || []).forEach((c) => {
   }
   for (const r of rows) if (r.kind === 'county' && !read.has(r.id)) err('results-row-unread', `results-sources ${r.id}: no place reads this county row (counties ${(r.counties || []).join(', ') || 'missing'})`);
 }
+
+/* ---------- 12. the second check (Dec 21, 2026) ----------
+   Kevin, Dec 13: a new place "goes to everyone after a second model checks it against those pages". A place not in
+   GUIDE_PLACES (scripts/second-check-facts.mjs, the guide's places on Dec 21) needs data/second-checks/<id>.json from
+   scripts/second-check.mjs whose verdict is pass, by a model that isn't Claude, and whose fact hash matches the facts
+   the place brings today, so any edit to them after the check needs the check again. Places already in the guide are
+   left alone. A record for a place that doesn't exist is reported. */
+for (const x of secondCheckFindings(ROOT)) (x.sev === 'ERROR' ? err : warn)(x.rule, x.msg);
 
 /* ---------- report with the ratchet ---------- */
 // WARN rules ratchet by count. ERROR rules ratchet by exact finding, so fixing one old problem

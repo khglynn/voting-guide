@@ -40,6 +40,7 @@ export interface Cov {
   ask: Ask | null;     // what one tap would ask for, when it can
   state: AskState;     // landed: a statewide ballot whose ZIP has a place now
   askedOn: string | null; // the day this device sent the request, while it counts
+  code: string | null;    // a city request's random code (askedCode), while it counts: the status and the preview go by it
   localRaces: number;  // a thin place's own races a voter decides, and how many have a pick from anyone
   localRacesWithPicks: number;
   searched: LocalPicksChecked | null; // a thin place's hard look that came up empty: no ask, the card says so
@@ -53,24 +54,44 @@ export interface Cov {
 /* ---------- requests remembered on this device ---------- */
 const KEY = 'vg-asked';
 const KEEP_DAYS = 3;
-type Asked = Record<string, string>; // ask key -> the day it was sent, YYYY-MM-DD
+/* ask key -> the day it was sent, YYYY-MM-DD, and for a city request since Dec 21 its random code after a bar
+   ("2026-12-21|abcdefghijkl"): the code the form script answers the request's status by (askedCode), so this
+   device can open the city from its preview while it's being checked (app.ts checkCity). A page loaded before
+   reads a value with a code as not asked and offers the tap again, which is all an old tab loses. */
+type Asked = Record<string, string>;
+const ASKED = /^(\d{4}-\d{2}-\d{2})(?:\|([a-z]{12}))?$/;
 /* Anything but a plain object (a list or text left by something else) reads as empty: an array would
    take the new key as a property and drop it when written back (Codex, Oct 26). */
 const readAsked = (): Asked => { const a: unknown = load<unknown>(KEY, {}); return Object.prototype.toString.call(a) === '[object Object]' ? (a as Asked) : {}; };
+const askedOf = (key: string, today: string): { on: string; code: string | null } | null => {
+  const m = ASKED.exec(String(readAsked()[key] ?? ''));
+  if (!m) return null;
+  const d = daysBetween(m[1], today);
+  return d >= 0 && d < KEEP_DAYS ? { on: m[1], code: m[2] || null } : null;
+};
 /* The day this request went from this device, while it still counts. */
-export function askedOn(key: string, today = todayISO()): string | null {
-  const on = readAsked()[key];
-  if (typeof on !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(on)) return null;
-  const d = daysBetween(on, today);
-  return d >= 0 && d < KEEP_DAYS ? on : null;
-}
-/* Sent: remember it, and let go of any older than the window. */
-export function rememberAsk(key: string, today = todayISO()): void {
+export const askedOn = (key: string, today = todayISO()): string | null => askedOf(key, today)?.on ?? null;
+/* Its code, while it still counts: only city requests sent since Dec 21 have one. */
+export const askedCode = (key: string, today = todayISO()): string | null => askedOf(key, today)?.code ?? null;
+/* Sent: remember it (with its code, for a city), and let go of any older than the window. */
+export function rememberAsk(key: string, today = todayISO(), code: string | null = null): void {
   const a = readAsked();
-  for (const [k, on] of Object.entries(a)) if (typeof on !== 'string' || daysBetween(on, today) >= KEEP_DAYS) delete a[k];
-  a[key] = today;
+  for (const [k, v] of Object.entries(a)) { const m = ASKED.exec(String(v)); if (!m || !(daysBetween(m[1], today) < KEEP_DAYS)) delete a[k]; }
+  a[key] = code && /^[a-z]{12}$/.test(code) ? `${today}|${code}` : today;
   save(KEY, a);
 }
+
+/* ---------- a city request's preview (Dec 21; Kevin's plan of Dec 13: "the asker sees it marked as being
+   checked, and it goes to everyone after a second model checks it against those pages") ----------
+   The workbench's city pickup builds a requested ZIP's city on Gabby's branch gabby/city-<zip> (a retry
+   city-<zip>-2), and once that build's pull request is ready, the form script's status for the request's code
+   says `ready` with the branch's name as its id. Vercel's preview of that branch holds exactly what the merge
+   will ship, so the asker can open their city there now, marked as still being checked; everyone else gets it
+   at the merge, after the second model's check (scripts/second-check.mjs) and the review. The id is trusted only
+   in that one shape, for the ZIP this device asked about, so a wrong answer can't open any other site. */
+export const cityPreviewId = (id: string | null, zip: string): string | null =>
+  id && /^\d{5}$/.test(zip) && new RegExp(`^city-${zip}(-[2-9])?$`).test(id) ? id : null;
+export const cityPreviewBase = (id: string): string => `https://voting-guide-git-gabby-${id}-kevinhg.vercel.app/`;
 
 /* "today" on the day a request was sent, then its date ("Oct 25"), in the card, the quiet lines and the
    follow-up sheet alike. */
@@ -85,7 +106,7 @@ export function ballotCoverage(b: Ballot, idx: Index, zip: string, today = today
   const picks = withPicks(b, b.endorsers).length;
   const e = b.howto.election_date;
   const late = !!e && /^\d{4}-\d{2}-\d{2}$/.test(e) && daysBetween(today, e) <= 2;
-  const base = { sources, withPicks: picks, stateName: b.stateName, zip, late, localRaces: 0, localRacesWithPicks: 0, searched: null, shared: null };
+  const base = { sources, withPicks: picks, stateName: b.stateName, zip, late, localRaces: 0, localRacesWithPicks: 0, searched: null, shared: null, code: null };
   if (!b.places.length) {
     const st = idx.states[b.st];
     const ask: Ask | null = zip ? {
@@ -104,7 +125,7 @@ export function ballotCoverage(b: Ballot, idx: Index, zip: string, today = today
     const shared = split ? { places: inZip.map((id) => placeName(idx.places[id])), outside: outside(split)! } : null;
     const on = ask ? askedOn(ask.key, today) : null;
     return { ...base, kind: 'statewide', checked: st ? st.checked : null, name: b.stateName, single: false, ask,
-      state: landed ? 'landed' : on ? 'asked' : 'none', askedOn: landed ? null : on, shared };
+      state: landed ? 'landed' : on ? 'asked' : 'none', askedOn: landed ? null : on, shared, code: landed || !ask ? null : askedCode(ask.key, today) };
   }
   const ps = b.places.map((p) => idx.places[p.id]).filter(Boolean);
   const checked = ps.map((p) => p.checked).filter((d): d is string => !!d).sort().pop() || null;

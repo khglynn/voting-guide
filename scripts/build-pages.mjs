@@ -62,6 +62,23 @@ const site = await vite.ssrLoadModule('/src/pages/site.ts');
 const fp = (html) => crypto.createHash('sha256').update(html).digest('hex').slice(0, 16);
 /* Rendered with placeholder asset names, so the fingerprint says what the page says, not which build made it. */
 const real = (html) => html.split(site.PLACEHOLDER.css).join(assets.css).split(site.PLACEHOLDER.js).join(assets.js);
+/* Kevin's feedback orb, in his own browser alone (his Gabby site leaves this cookie there): a tap on anything sends Gabby a note
+   about it. Nobody else loads a thing. The orb is khglynn/gabby's, pages/worker/src/mark-up.js. Added after a page's fingerprint
+   is taken, so it's never a change for search engines to come back for. */
+const ORB = `<script>
+if (/(?:^|; )gs-me=1(?:;|$)/.test(document.cookie)) {
+  const orb = document.createElement('script');
+  orb.src = 'https://gabby.kevinhg.com/api/mark.js';
+  orb.dataset.app = 'vote';
+  document.head.append(orb);
+}
+</script>
+`;
+const withOrb = (html) => {
+  const at = html.lastIndexOf('</body>');
+  if (at < 0) die('a page has no </body> to put the feedback orb before.');
+  return html.slice(0, at) + ORB + html.slice(at);
+};
 const pages = [];
 const skipped = [];
 const order = Object.keys(index.states).sort((a, b) => index.states[a].name.localeCompare(index.states[b].name));
@@ -80,9 +97,9 @@ const taken = new Set();
 for (const p of pages) {
   if (taken.has(p.file) || p.file === 'index.html' || p.file === '404.html') die(`two pages want ${p.file}.`);
   taken.add(p.file);
-  fs.writeFileSync(path.join(DIST, p.file), p.html);
+  fs.writeFileSync(path.join(DIST, p.file), withOrb(p.html));
 }
-fs.writeFileSync(path.join(DIST, '404.html'), site.notFoundPage(data, assets, today));
+fs.writeFileSync(path.join(DIST, '404.html'), withOrb(site.notFoundPage(data, assets, today)));
 
 /* ---------- the home page ---------- */
 const extras = site.homeExtras(data);
@@ -95,7 +112,7 @@ const noscripts = home.match(/<noscript>[\s\S]*?<\/noscript>/g) || [];
 if (noscripts.length !== 1 || !home.includes('</head>')) die('dist/index.html should have one <noscript> and a </head>.');
 if (/name="robots"[^>]*noindex/.test(home)) die('dist/index.html still says noindex.');
 home = home.replace('</head>', `  ${tags}\n</head>`).replace(noscripts[0], extras.noscript);
-fs.writeFileSync(path.join(DIST, 'index.html'), home);
+fs.writeFileSync(path.join(DIST, 'index.html'), withOrb(home));
 const homeFp = fp(`${extras.noscript}${extras.jsonLd}${(home.match(/<title>[^<]*<\/title>/) || [''])[0]}${(home.match(/<meta name="description"[^>]*>/) || [''])[0]}`);
 
 /* ---------- for crawlers ---------- */

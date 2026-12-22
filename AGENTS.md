@@ -85,4 +85,4 @@ Changing any of this silently loses people's picks. `tests/model.mjs` pins it (a
 
 ## Test hooks (keep them, or update the tests in the same change)
 
-The browser tests find the page by its ids, classes and data attributes (`data-act` on every control, `id="i-<item id>"` and `data-item` on every item, `data-fk`, `data-husk` and many more). Before you rename or remove one anywhere in `src/`, look it up in `tests/HOOKS.md`, which lists each with what it marks, and grep `tests/` for it.
+The browser tests find the page by its ids, classes and data attributes (`data-act` on every control, `id="i-<item id>"` and `data-item` on every item, `data-fk`, `data-husk` and many more). Before you rename or remove one anywhere in `src/`, look it up in `tests/HOOKS.md`, which lists nearly all of them with what each marks (the rest are in the "Test hooks" notes atop `src/views/figure.ts` and `src/views/cheat.ts`), and grep `tests/` for it.

@@ -42,8 +42,8 @@ export const CHIPS: { key: ChipKey; label: string; empty: string }[] = [
    shared the labor councils misbehaving, so the sharing was cut, not patched again).
    Unions (Kevin, Nov 2: LA friends asked for the unions' picks) is the one chip by kind, not lean: every
    source whose type is labor, so police, deputies' and firefighters' unions sit beside the teachers, nurses
-   and labor councils, whatever their lean or none (the build brief's call, which Kevin knows of and can change:
-   ledger 2026-11-02-voting-guide-unions). That includes a labor council rated left or right by its
+   and labor councils, whatever their lean or none (the build brief's call, which Kevin knows of and can
+   change). That includes a labor council rated left or right by its
    mission, so it is in Unions and not in Progressive or Conservative; the sources sheet still lists it
    under its lean. */
 const sideOf = (e: Endorser): ChipKey | null => (!e.lean ? null : LEFT.includes(e.lean) ? 'progressive' : RIGHT.includes(e.lean) ? 'conservative' : null);

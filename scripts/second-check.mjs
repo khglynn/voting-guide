@@ -337,7 +337,7 @@ export function quoteOnPage(quote, pageText) {
   return pieces.every((x) => hay.includes(x));
 }
 
-/* Street addresses and emails never go in a record (AGENTS.md: no real person's address anywhere). */
+/* Street addresses and emails never go in a record (the root AGENTS.md: no real person's address anywhere). */
 export function scrub(s) {
   return String(s || '')
     .replace(/(?<![\w$.,/:-])\d{1,6}(?:-\d{1,5})?\s+(?:[NSEW]\.?\s+)?(?:[A-Za-z0-9.'’-]+\s+){0,4}(?:Street|St|Avenue|Ave|Boulevard|Blvd|Road|Rd|Drive|Dr|Lane|Ln|Court|Ct|Place|Pl|Parkway|Pkwy|Way|Highway|Hwy|Circle|Cir|Terrace|Ter|Trail|Trl|Square|Sq|Plaza|Pike)\b\.?(?:\s*,?\s*(?:Suite|Ste\.?|Unit|Apt\.?|#)\s*[\w-]+)?/gi, '[address removed]')

@@ -659,6 +659,8 @@ b, strong { font-weight: 600; }
    Oct 21: under the torn top it hung in the air). The row of buttons keeps its safe-area room above it. */
 .foot .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; }
 .foot .bar i { display: block; height: 100%; background: var(--gold); transition: width .3s ease; }
+/* Kevin's feedback orb (scripts/build-pages.mjs) sits bottom right, in his browser alone; it waits above this bar and its torn edge while there is one. */
+body:has(#r-bar > .foot) { --rmb-places-room: calc(var(--foot-h) + 22px); }
 .foot-in { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 8px; min-height: 64px; padding: 0 16px; max-width: 640px; margin: 0 auto; }
 .foot-in.two { grid-template-columns: 1fr 1fr; }
 /* On the ballot: the menu with the count at one end, My plan at the other. */

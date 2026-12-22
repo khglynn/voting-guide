@@ -17,6 +17,7 @@
  * Exit code 1 if anything fails.
  */
 import fs from 'node:fs';
+import vm from 'node:vm';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
@@ -363,6 +364,9 @@ if (fs.existsSync(path.join(DIST, 'sitemap.xml'))) {
   check('built pages link the app\'s own stylesheet and the visit count, both in dist', !!css && austin.includes(`href="${css}"`) && !!js && fs.existsSync(path.join(DIST, js)));
   const visit = js ? fs.readFileSync(path.join(DIST, js), 'utf8') : '';
   check('the visit count is stats.ts: Vercel hosts only, the referrer cut to its origin', /vercel\.app/.test(visit) && /kevinhg\.com/.test(visit) && /referrer/.test(visit) && !/sentry/i.test(visit));
+  const orbs = ['index.html', '404.html', ...pages.map((p) => p.file)].map((f) => fs.readFileSync(path.join(DIST, f), 'utf8').match(/<script>\s*if \(\/\(\?:\^\|; \)gs-me=1[\s\S]*?<\/script>/g) || []);
+  const asks = (cookie) => { const added = []; vm.runInNewContext(orbs[0][0].replace(/<\/?script>/g, ''), { document: { cookie, createElement: () => ({ dataset: {} }), head: { append: (el) => added.push(el) } } }); return added.map((el) => `${el.dataset.app} ${el.src}`).join(); };
+  check('built: every page checks for Kevin\'s feedback orb once, and a visitor loads nothing', orbs.every((o) => o.length === 1) && !asks('') && !asks('gs-me=0; a=1') && asks('a=1; gs-me=1') === 'vote https://gabby.kevinhg.com/api/mark.js');
   check('no source map in dist', !(fs.readdirSync(DIST, { recursive: true })).some((f) => String(f).endsWith('.map')));
   // The repo's own address guard, over every page and file a crawler reads: only allowlisted public offices.
   const shipped = fs.readdirSync(DIST).filter((f) => /\.(html|txt|xml)$/.test(f)).map((f) => path.join(DIST, f));

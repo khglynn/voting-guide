@@ -657,10 +657,10 @@ b, strong { font-weight: 600; }
   -webkit-mask: var(--r-sheet) center top / var(--tear) 100px no-repeat; mask: var(--r-sheet) center top / var(--tear) 100px no-repeat; -webkit-mask-position: center -8px; mask-position: center -8px; }
 /* Only the gold of what you've decided, no ruled track, along the bottom edge of the screen (Kevin,
    Oct 21: under the torn top it hung in the air). The row of buttons keeps its safe-area room above it. */
-/* Kevin's feedback orb (scripts/build-pages.mjs) sits bottom right, in his browser alone; it waits above this bar while there is one. */
-body:has(#r-bar > .foot) { --rmb-places-room: 6rem; }
 .foot .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; }
 .foot .bar i { display: block; height: 100%; background: var(--gold); transition: width .3s ease; }
+/* Kevin's feedback orb (scripts/build-pages.mjs) sits bottom right, in his browser alone; it waits above this bar and its torn edge while there is one. */
+body:has(#r-bar > .foot) { --rmb-places-room: calc(var(--foot-h) + 22px); }
 .foot-in { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 8px; min-height: 64px; padding: 0 16px; max-width: 640px; margin: 0 auto; }
 .foot-in.two { grid-template-columns: 1fr 1fr; }
 /* On the ballot: the menu with the count at one end, My plan at the other. */

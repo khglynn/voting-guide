@@ -14,6 +14,7 @@
  *                                   bundle and load order stay exactly as they were
  * and into dist/index.html: the guide's structured data, the verification tags in scripts/discovery.json,
  * and a noscript list of every page for anything that reads the page without running it.
+ * Every page also gets the check for Kevin's feedback orb (ORB, below), which loads nothing for a visitor.
  *
  * Like build-data, a page that fails to render is left out and reported (tests/pages.mjs fails CI on it);
  * the build fails only when nothing renders, or when dist/index.html isn't the shape this expects.

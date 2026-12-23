@@ -17,6 +17,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { coverageOf } from './coverage.mjs';
+import { refuseOutcome } from './outcomes.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = path.join(ROOT, 'data');
@@ -1140,6 +1141,22 @@ const nextOfPlace = (p) => {
     return mine.length ? [{ ...r, counties: mine }] : [];
   }).sort(byDate);
 };
+
+/* ---------- official endings (Dec 23) ----------
+   data/outcomes.json: how a race or measure ended where the results feed can't say (a runoff after Nov 3, a city
+   measure across counties). Each row goes on its own item as `outcome`; model/results.ts shows it over the feed from
+   `official_on`. A row outcomes.mjs refuses is skipped and blocks the deploy (check-data). */
+if (!fs.existsSync(path.join(DATA, 'outcomes.json'))) skipRec('outcomes.json', '(file)', 'data/outcomes.json is missing');
+else {
+  const j = readJson('outcomes.json');
+  if (!j || !Array.isArray(j.rows)) skipRec('outcomes.json', '(file)', 'needs a `rows` list');
+  for (const r of (j && Array.isArray(j.rows) ? j.rows : [])) {
+    const it = r && item(r.id);
+    const bad = refuseOutcome(r || {}, it);
+    if (bad) { skipRec('outcomes.json', (r && r.id) || '(no id)', bad); continue; }
+    it.outcome = { ...(it.kind === 'measure' ? { passed: r.passed, for: r.for, against: r.against } : { winner: r.winners[0], votes: r.votes, ...optional({ runoff: r.runoff }) }), official_on: r.official_on, source: safeUrl(r.source) };
+  }
+}
 
 fs.mkdirSync(OUT, { recursive: true });
 const write = (name, obj) => { fs.writeFileSync(path.join(OUT, name), JSON.stringify(obj)); return fs.statSync(path.join(OUT, name)).size; };

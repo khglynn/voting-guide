@@ -1869,14 +1869,57 @@ function roundTrip(name, stCode, places, mutate) {
   // A row's column as words: main, sub, your pick (the model's own, so a link column reads as its office's name).
   const col = (id) => { const c = led.resColOf(st.S.ballot.byId.get(id)); return c ? [c.main, c.sub, c.area, c.pick].filter(Boolean).join(' ') : ''; };
   /* A ballot with the district questions answered for the races named, so they're rows. */
-  const withRows = (stc, places, ids) => {
+  // These checks are the feed's rules on made-up counts, so the guide's own official endings (data/outcomes.json) come
+  // off the ballot's items; `ended: true` keeps them, for the endings' own checks below.
+  const withRows = (stc, places, ids, { ended = false } = {}) => {
     const b = open(stc, places);
+    if (!ended) for (const [id, it] of b.byId) if (it.outcome) { const { outcome, ...rest } = it; b.byId.set(id, rest); b.items[b.items.indexOf(it)] = rest; }
     for (const id of ids) { const g = b.groupOf[id]; if (g) st.S.b.districts[g] = id; }
     return b;
   };
   const useFile = (stc, f) => { rm.resetResults(stc); rm.R.file = f; };
   const isMaybeId = (id) => bl.isMaybe(id);
   try {
+    {
+      // Dec 23: Austin's District 1 read "Goodwin 34%, official" off November's count after Misael Ramos won its Dec 12
+      // runoff, and Austin's propositions showed Travis County's votes only. data/outcomes.json holds the official
+      // endings; the page shows them over the feed from the day each was made official, and what the feed says before it.
+      at('?today=2026-12-23&now=12:00');
+      st.S.view = 'ballot';
+      const b = withRows('TX', ['austin-tx'], ['tx-austin-council-1'], { ended: true });
+      const D1 = b.byId.get('tx-austin-council-1'), A = b.byId.get('tx-austin-prop-a'), D = b.byId.get('tx-austin-prop-d');
+      const live = FX('TX');
+      const nov = { source: 'travis-tx', status: 'official', reporting: '27 of 37 precincts reporting', updated: '2026-11-11T04:00:37.000Z', url: 'https://results.enr.clarityelections.com/TX/Travis/127492/', total_votes: 20312, final: null,
+        candidates: [{ name: 'Amber K. Goodwin', votes: 10191, pct: 50.17 }, { name: 'Misael Ramos', votes: 10121, pct: 49.83 }] };
+      live.items[D1.id] = nov;
+      useFile('TX', live);
+      const p = st.S.b.picks;
+      p[D1.id] = 'Amber K. Goodwin'; p[A.id] = 'YES';
+      const o1 = txt(op.resultsHTML(D1, rm.resultOf(D1))), oa = op.resultsHTML(A, rm.resultOf(A));
+      check('official endings: a runoff’s winner over November’s leader, in the row, the open row and against your pick', col(D1.id) === 'Ramos 57% runoff · official Your pick: Goodwin' && rm.compare(D1, rm.resultOf(D1)) === 'lost'
+        && /^Official\. Ramos won\./.test(o1) && /Misael Ramos 3,468 56\.8%/.test(o1) && /No one got more than half the vote on Nov 3, so the top two went to a runoff on Dec 12\. Made official Dec 21\. See the official count/.test(o1) && !/10,191|Travis County last posted/.test(o1), `${col(D1.id)} | ${o1}`);
+      check('official endings: a city measure shows the whole city’s votes, not one county’s', col(A.id) === 'Passed Yes 61% · official Your pick: Yes' && /^Did not pass Yes 36% · official/.test(col(D.id)) && rm.compare(A, rm.resultOf(A)) === 'won'
+        && /222,003/.test(oa) && /142,337/.test(oa) && /href="https:\/\/services\.austintexas\.gov\/edims\/document\.cfm\?id=486401"/.test(oa) && !/crosses county lines|Travis/.test(oa), `${col(A.id)} | ${col(D.id)} | ${txt(oa)}`);
+      rm.R.file = null; rm.R.failed = true;
+      check('official endings: they show even when the results file can’t be read', /^Ramos 57%/.test(col(D1.id)) && /^Passed/.test(col(A.id)), col(D1.id));
+      useFile('TX', live);
+      at('?today=2026-12-20&now=12:00');
+      check('official endings: before the day it was made official, the feed’s own count', /^Goodwin 50% official/.test(col(D1.id)), col(D1.id));
+      const all = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'outcomes.json'), 'utf8')).rows;
+      const built = new Set(fs.readdirSync(path.join(ROOT, 'public', 'data')).filter((x) => /^(state|place)-.*\.json$/.test(x)).flatMap((x) => JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', x), 'utf8')).items.filter((i) => i.outcome).map((i) => i.id)));
+      check('official endings: every row of data/outcomes.json reaches a bundle', all.length > 0 && all.every((r) => built.has(r.id)), all.filter((r) => !built.has(r.id)).map((r) => r.id).join(', '));
+      const { refuseOutcome } = await import(path.join(ROOT, 'scripts', 'outcomes.mjs'));
+      const row = (id, over = {}) => ({ ...all.find((r) => r.id === id), ...over });
+      const bare = (it, over = {}) => ({ ...it, outcome: undefined, ...over });
+      const refused = [[row(D1.id, { winners: ['Amber K. Goodwin'] }), bare(D1)], [row(D1.id, { votes: { 'Misael Ramos': 3468, 'A. Goodwin': 2641 } }), bare(D1)], [row(D1.id, { votes: undefined }), bare(D1)],
+        [row(D1.id, { source: null }), bare(D1)], [row(D1.id, { official_on: '2026-12-41' }), bare(D1)], [row(D1.id, { runoff: '2026-12-31' }), bare(D1)], [row(D1.id), D1], [row(D1.id), undefined],
+        [row(D1.id), bare(D1, { ranked_choice: true })], [row(D1.id), bare(D1, { winners: 3 })], [row(A.id, { passed: undefined }), bare(A)], [row(D.id, { passed: true }), bare(D)]];
+      check('official endings: a row with the wrong winner, name, date or source, or for a ranked-choice or many-seat race, is refused', refuseOutcome(row(D1.id), bare(D1)) === null && refuseOutcome(row(A.id), bare(A)) === null && refused.every(([r, it]) => !!refuseOutcome(r, it)),
+        refused.map(([r, it], i) => (refuseOutcome(r, it) ? '' : i)).filter((x) => x !== '').join(', '));
+      at('?today=2026-12-23&now=12:00');
+      check('official endings: the menu says some numbers come from the official documents, only when a race shows one', /Some races show their final official count\. Open the race for its document\./.test(txt(led.menuHTML('toc'))) && (at('?today=2026-11-10&now=12:00'), !/final official count/.test(txt(led.menuHTML('toc')))));
+      delete p[D1.id]; delete p[A.id];
+    }
     at('?today=2026-11-03&now=21:42');
     st.S.view = 'ballot';
     const tx = FX('TX');

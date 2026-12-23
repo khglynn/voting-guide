@@ -14,7 +14,8 @@
       we never add counties up. The figure compares such a race only where the counties we hold carry it, by which way
       every county count we hold leans, never as won or lost (acrossCounties, Nov 5). A statewide race held only as county shares
       shows a county's share only on that county's ballots; elsewhere it's the state's own page (viewFor).
-   5. Unmatched is a link, never a guess. Results are ink; gold stays your pick. */
+   5. Unmatched is a link, never a guess. Results are ink; gold stays your pick.
+   An official ending the guide holds itself (data/outcomes.json: a runoff, a city's own canvass) wins over the file. */
 import type { Contest, Item, ItemResult, ResultCand, ResultSlice, ResultsFile, ResultsSourceEntry, ResultsSource, Measure } from '../types';
 import { S } from '../state';
 import { isRCV, isMultiSeat, isMultiJudge, isPartisan, isMaybe, status, pageWalk, ranksOf, type SectionKey } from '../ballot';
@@ -67,7 +68,28 @@ export function readable(f: unknown, st: string): f is ResultsFile {
 export const resultsMode = (): boolean => !!S.ballot && afterPolls(S.ballot.howto);
 /* Results show on a ballot once its polls have closed and the file for its state has been read. */
 export const resultsOn = (): boolean => !!S.ballot && !!R.file && R.st === S.ballot.st && afterPolls(S.ballot.howto);
+/* The official ending the guide holds for a race or measure (data/outcomes.json), from the day it was made official. */
+export const outcomeOf = <T extends Item>(it: T): T['outcome'] | null => (it.outcome && resultsMode() && todayISO() >= it.outcome.official_on ? it.outcome : null);
+/* That ending as a result: the document's own totals and word, over the feed's November round or one county's count
+   (Dec 23: Austin's District 1 still read "Goodwin 34%, official" after Ramos won its Dec 12 runoff). No feed source, so
+   it never counts toward an office's numbers, times or progress words. */
+function outcomeResult(it: Item): ItemResult | null {
+  const base = { source: '', status: 'official' as const, reporting: null, updated: null };
+  if (it.kind === 'measure') {
+    const e = outcomeOf(it);
+    return e ? { ...base, url: e.source, measure: { yes: e.for, no: e.against, yes_pct: (e.for / (e.for + e.against)) * 100 }, final: { passed: e.passed } } : null;
+  }
+  const e = outcomeOf(it);
+  if (!e) return null;
+  const sum = Object.values(e.votes).reduce((a, n) => a + n, 0);
+  return { ...base, url: e.source, total_votes: sum, candidates: Object.entries(e.votes).map(([name, votes]) => ({ name, votes, pct: (votes / sum) * 100 })), final: { winners: [e.winner] } };
+}
+/* For the lists of where this page's numbers come from, when a race on it shows one: those numbers aren't an office's
+   feed, so no office's line speaks for them. */
+export const outcomeNote = (): string => (shownItems().some((it) => outcomeOf(it)) ? 'Some races show their final official count. Open the race for its document.' : '');
 export function resultOf(it: Item): ItemResult | null {
+  const ended = outcomeResult(it);
+  if (ended) return ended;
   if (!resultsOn()) return null;
   const r = R.file!.items[it.id];
   // A multi-judge row is one item in the guide and several questions on the ballot: the file has no single answer.
@@ -415,7 +437,7 @@ function numCol(it: Item, r: ItemResult): ResCol {
     return { main: cs.slice(0, n).map((k) => shortOf(it, k.name)).join(', '), sub: `top ${n} · ${sub0}`, pick, kind: 'num' };
   }
   if (top.length > 1) return { main: `Tied: ${top.map((k) => shortOf(it, k.name)).join(', ')}`, sub: sub0, pick, kind: 'num' };
-  return { main: `${shortOf(it, top[0].name)} ${pct0(top[0].pct)}`, sub: sub0, pick, kind: 'num' };
+  return { main: `${shortOf(it, top[0].name)} ${pct0(top[0].pct)}`, sub: outcomeOf(c)?.runoff ? `runoff · ${sub0}` : sub0, pick, kind: 'num' };
 }
 
 /* ---------- comparing your pick ---------- */
@@ -627,7 +649,7 @@ export function ballotSources(): ResultsSourceEntry[] {
   if (!resultsOn()) return [];
   const ids = new Set<string>();
   for (const it of shownItems()) {
-    const r = R.file!.items[it.id];
+    const r = outcomeOf(it) ? null : R.file!.items[it.id];
     // The office behind what the row shows: never a county whose share this ballot doesn't show (viewFor).
     const v = r ? viewFor(it, r) : null;
     if (!v) continue;

@@ -54,8 +54,15 @@ export interface SurveyRow { yes_pct: number; no_pct: number | null; n: number |
    the list, or whose ZIP we don't know. */
 export interface HeadsUp { text: string; applies_to: string; source?: string | null; until_address?: boolean; zips?: string[] }
 
+/* How a race or measure ended, from the office that made it official (data/outcomes.json through build-data), where the
+   results feed can't say: shown over the feed from `official_on` (model/results.ts outcomeOf). */
+interface Ended { official_on: string; source: string }
+export interface ContestOutcome extends Ended { winner: string; votes: Record<string, number>; /* the runoff's day */ runoff?: string }
+export interface MeasureOutcome extends Ended { passed: boolean; for: number; against: number }
+
 export interface Contest {
   kind: 'contest';
+  outcome?: ContestOutcome;
   id: string;
   state: string;
   level: 'federal' | 'state' | 'county' | 'city' | 'judicial' | 'school' | 'special_district';
@@ -87,6 +94,7 @@ export interface Contest {
 
 export interface Measure {
   kind: 'measure';
+  outcome?: MeasureOutcome;
   id: string;
   state: string;
   level: string;

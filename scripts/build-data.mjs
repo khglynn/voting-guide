@@ -1141,6 +1141,37 @@ const nextOfPlace = (p) => {
   }).sort(byDate);
 };
 
+/* ---------- official endings (Dec 23) ----------
+   data/outcomes.json: how a race or measure ended where the results feed can't say (a runoff after Nov 3, a city
+   measure across counties). Each row goes on its own item as `outcome`; model/results.ts shows it over the feed from
+   `official_on`. A row that names a winner its own votes don't bear out, or has no official source, is skipped and
+   blocks the deploy (check-data): the page then says what the feed says, never a guess. */
+const whole = (n) => Number.isInteger(n) && n >= 0;
+function outcomeOf(r, it) {
+  if (!it) return 'is not a race or measure in the guide';
+  if (it.outcome) return 'has a second row';
+  if (!safeUrl(r.source) || r.confidence !== 'verified') return 'needs a source URL and confidence "verified"';
+  if (!realDate(r.official_on)) return 'needs official_on, a real date';
+  if (r.runoff != null && !(realDate(r.runoff) && r.runoff <= r.official_on)) return 'has a runoff date that is not real, or is after official_on';
+  if (it.kind === 'measure') return typeof r.passed === 'boolean' && whole(r.for) && whole(r.against) && r.for + r.against > 0 && !(r.passed && r.for <= r.against) ? null : 'needs passed, for and against, and can only pass with more votes for';
+  if (it.is_retention || it.rcv || it.winners !== 1) return 'is not a one-seat race';
+  const votes = Object.entries(r.votes || {});
+  const top = [...votes].sort((a, b) => b[1] - a[1]);
+  return votes.length > 1 && votes.every(([n, v]) => whole(v) && it.candidates.some((c) => c.name === n)) && top[0][1] > top[1][1]
+    && Array.isArray(r.winners) && r.winners.length === 1 && r.winners[0] === top[0][0] ? null : 'needs votes for candidates in the race, and winners naming the one with the most';
+}
+if (!fs.existsSync(path.join(DATA, 'outcomes.json'))) skipRec('outcomes.json', '(file)', 'data/outcomes.json is missing');
+else {
+  const j = readJson('outcomes.json');
+  if (!j || !Array.isArray(j.rows)) skipRec('outcomes.json', '(file)', 'needs a `rows` list');
+  for (const r of (j && Array.isArray(j.rows) ? j.rows : [])) {
+    const it = r && item(r.id);
+    const bad = outcomeOf(r || {}, it);
+    if (bad) { skipRec('outcomes.json', (r && r.id) || '(no id)', bad); continue; }
+    it.outcome = { ...(it.kind === 'measure' ? { passed: r.passed, for: r.for, against: r.against } : { winner: r.winners[0], votes: r.votes, ...optional({ runoff: r.runoff }) }), official_on: r.official_on, source: safeUrl(r.source) };
+  }
+}
+
 fs.mkdirSync(OUT, { recursive: true });
 const write = (name, obj) => { fs.writeFileSync(path.join(OUT, name), JSON.stringify(obj)); return fs.statSync(path.join(OUT, name)).size; };
 

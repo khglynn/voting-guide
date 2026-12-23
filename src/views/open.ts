@@ -3,7 +3,7 @@
 import type { Candidate, Contest, Endorser, Item, Measure } from '../types';
 import { S } from '../state';
 import { status, isRCV, isMultiSeat, isMultiJudge, isPartisan, rankMax, ranksOf, ordinal, chosen, chosenIds, contestDistrict, sameSeat } from '../ballot';
-import { esc, hash, plural, host } from '../util';
+import { esc, fmtDate, hash, plural, host } from '../util';
 import { lineup, weighedIn, orderCandidates, type Lineup } from '../model/tally';
 import { candidateReview, judicialReview, judgesLead, surveyLines, surveySentence, pollsFor, raceRatings, hasRatings, type Review } from '../model/judges';
 import { seatLabel, cheatTitle, thresholdLabel } from '../model/labels';
@@ -12,7 +12,7 @@ import { sourceLean, leanHTML, ext, clampP, escP, sampleBallot, isOpen, leadRest
 import { headsUp, headsHTML, addressCount } from './ledger';
 import { schoolOf } from '../model/address';
 import { mapSettles, seatless } from '../model/maps';
-import { resultOf, hasNumbers, resOpen, shortOf, leaders, pct0, pct1, fmtTime, sourceName, countyLabel, statusWord, labelWords, sourceDown, R, resultsMode, resultsWaiting, officeFor, officeShort, officeText, sharesOnly, stateRow } from '../model/results';
+import { outcomeOf, resultOf, hasNumbers, resOpen, shortOf, leaders, pct0, pct1, fmtTime, sourceName, countyLabel, statusWord, labelWords, sourceDown, R, resultsMode, resultsWaiting, officeFor, officeShort, officeText, sharesOnly, stateRow } from '../model/results';
 import { apRaceURL } from '../model/news';
 import type { ItemResult } from '../types';
 
@@ -584,6 +584,13 @@ function sourceLineHTML(r: ItemResult): string {
   const words = `${esc(labelWords(s))}${r.reporting ? ` “${esc(r.reporting.replace(/\.$/, ''))}.”` : ''}`;
   return `<p class="rs-src">${esc(when)}${words} ${officeLink(r, name)}</p>`;
 }
+/* Under an official ending the guide holds itself (data/outcomes.json): the runoff that decided it, and its document. */
+function outcomeHTML(it: Item): string {
+  const e = outcomeOf(it)!;
+  const day = (d: string): string => esc(fmtDate(d, { weekday: false }));
+  const ran = 'runoff' in e && e.runoff ? `No one got more than half the vote on ${day(S.ballot!.howto.election_date)}, so the top two went to a runoff on ${day(e.runoff)}. ` : '';
+  return `<p class="rs-src">${ran}Made official ${day(e.official_on)}. ${ext(e.source, 'See the official count')}</p>`;
+}
 /* A race across counties: every county's slice we hold, each with its own numbers, words and time, and the counties we
    don't hold, by name. Never a sum. */
 function slicesHTML(it: Item, r: ItemResult): string {
@@ -631,7 +638,7 @@ export function resultsHTML(it: Item, r: ItemResult): string {
     ${tableHTML(it, o)}
     ${o.unmatched.length ? `<p class="rs-src">Also in the office’s count, not in this guide: ${esc(o.unmatched.join(', '))}.</p>` : ''}
     ${noteHTML(r)}
-    ${spansCounties ? slicesHTML(it, r) : sourceLineHTML(r)}
+    ${outcomeOf(it) ? outcomeHTML(it) : spansCounties ? slicesHTML(it, r) : sourceLineHTML(r)}
     ${rounds ? `<p class="rs-src">${ext(rounds, 'See the round-by-round count')}</p>` : ''}
     ${apLine}</div>`;
 }

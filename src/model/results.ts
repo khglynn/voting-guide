@@ -596,7 +596,7 @@ function openLines(it: Item, r: ItemResult): ResOpen {
   const out: ResOpen = { word, line: '', rows: [], unmatched: [...(r.unmatched || [])] };
   if (r.no_totals) {
     const w = (winnersOf(r) || []).map((n) => shortOf(it, n)).join(', ').replace(/, ([^,]*)$/, ' and $1');
-    out.line = `${isMeasureLike(it) ? (passedOf(r) ? 'It passed.' : 'It did not pass.') : `${w} won.`} The office’s notice gives no totals for the whole race.`;
+    out.line = `${isMeasureLike(it) ? (passedOf(r) ? 'It passed.' : 'It did not pass.') : `${w} won.`} The office’s notice gives no totals.`;
     return out;
   }
   if (isMeasureLike(it) && r.measure) {

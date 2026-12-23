@@ -524,8 +524,9 @@ ${list([
   ])}
 <h2 class="pg-h2">If you write to us</h2>
 ${list([
-    'A request or a problem report goes to Kevin’s Google Form with what you typed and the ballot it’s about. You can add an email or phone number if you want an answer.',
-    'We use it to fix the guide and answer you, and for nothing else.',
+    'A request or a problem report goes to Kevin’s Google Form with what you typed, the page or race it’s about, and your place and ZIP code. You can add an email or phone number if you want an answer.',
+    'A problem report also carries your browser and device type, your screen’s width, and any errors the page caught. The form lists all of it under “What’ll be sent” before you send.',
+    'We use it to fix the guide and answer you.',
     `To have one deleted, <a href="/help">ask us</a>.`,
   ])}
 <p>Nobody is tracked, and nothing is sold or shared for ads.</p>`),

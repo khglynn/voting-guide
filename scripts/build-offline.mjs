@@ -32,6 +32,10 @@ const home = fs.readFileSync(at, 'utf8').replace(/ *<meta name="guide-release"[^
 for (const need of ['/data/index.json', ...(home.match(/\/assets\/[\w.-]+\.(?:js|css)/g) || ['a script'])]) {
   if (!files[need]) { console.error(`build-offline: ${need} is missing, so no copy could open.`); process.exit(1); }
 }
+// A package that isn't installed leaves its address in the styles as written, and the guide in the phone's own type.
+for (const css of Object.keys(files).filter((f) => f.endsWith('.css'))) {
+  if (/url\(["']?@/.test(fs.readFileSync(path.join(DIST, css), 'utf8'))) { console.error(`build-offline: ${css} names a font that wasn't built in. Run npm ci, then build again.`); process.exit(1); }
+}
 if (!/<html\b/.test(home) || !home.includes('</head>')) { console.error('build-offline: dist/index.html has no <html> or </head>.'); process.exit(1); }
 const release = hash(JSON.stringify(files) + home);
 fs.writeFileSync(at, home.replace('</head>', `  <meta name="guide-release" content="${release}">\n</head>`));

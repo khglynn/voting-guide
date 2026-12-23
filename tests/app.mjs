@@ -53,7 +53,8 @@ const rest = (page, ms = 120) => page.waitForTimeout(ms);
   check('visits aren’t counted', !seen.own.some((x) => x.startsWith('/_vercel/')) && !(await page.evaluate(() => !!document.querySelector('script[src*="insights"]'))));
   await press(page, '[data-act="cheat"]'); await rest(page);
   await press(page, '[data-act="print"]'); await rest(page);
-  check('Print asks the phone for its own sheet', (await page.evaluate(() => window.__app.asked.filter((x) => x.startsWith('print:')).length)) === 1);
+  const printed = await page.evaluate(() => window.__app.asked.filter((x) => x.startsWith('print:')));
+  check('Print asks the phone for its own sheet, by the plan’s own name', printed.length === 1 && /^print:2611 Austin 78704 Voting Guide/.test(printed[0]), printed.join());
   await press(page, '[data-act="save-open"]'); await rest(page);
   const url = await page.inputValue('.save-url');
   check('a save link names the site, never the phone', url.startsWith('https://vote.kevinhg.com/#v1~TX~austin-tx~78704~'), url);
@@ -62,6 +63,33 @@ const rest = (page, ms = 120) => page.waitForTimeout(ms);
   await page.waitForFunction(() => /Denver/.test(document.body.innerText), null, { timeout: 10000 }).catch(() => {});
   check('a tapped save link opens in the app', /Denver/.test(await page.innerText('#app')));
   check('no page errors', !page.errs.length, page.errs.join(' | '));
+  await ctx.close();
+}
+{
+  // The app's storage is its own: how to bring picks from Safari, until it has a ballot. And the app's own privacy line.
+  const { ctx, page } = await phone(IPHONES[3], { query: '?today=2026-10-19' });
+  await page.waitForSelector('#zip'); await rest(page, 300);
+  check('an app with no ballot yet says how to bring one from Safari', /Made picks in Safari\?/.test(await page.innerText('.door')));
+  await press(page, '.door-foot [data-k="how"], [data-act="shelf"][data-kind="how"], [data-act="how"]').catch(() => {}); await rest(page, 300);
+  const how = await page.evaluate(() => document.querySelector('.how-priv')?.textContent || '');
+  check('How this guide works says the app counts no visits', /The app doesn’t count your visits\./.test(how) && !/analytics/i.test(how), how.slice(0, 200));
+  await ctx.close();
+  const two = await phone(IPHONES[3], { query: '?today=2026-10-19', saved: JSON.stringify({ v: 1, prefs: {}, ballots: { 'TX|austin-tx': { zip: '78704', picks: {}, setupDone: true } }, last: { key: 'TX|austin-tx', zip: '78704', left: true } }) });
+  await two.page.waitForSelector('#zip'); await rest(two.page, 300);
+  check('and stops once it has one', !(await two.page.$('.bring')));
+  await two.ctx.close();
+}
+{
+  // Results with no signal: the last file the app read, and it says so.
+  const file = JSON.parse(fs.readFileSync(new URL('./fixtures/results/TX.json', import.meta.url), 'utf8')); file.test = false;
+  const { ctx, page } = await phone(IPHONES[3], { query: '?today=2026-11-04', hash: '#v1~TX~austin-tx~78704~~~~' });
+  let up = true, asked = 0;
+  await ctx.route('https://vote.kevinhg.com/results/**', (r) => { asked++; return up ? r.fulfill({ status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: JSON.stringify(file) }) : r.abort(); });
+  await page.reload(); await page.waitForFunction(() => /%/.test(document.querySelector('#r-ballot')?.textContent || ''), null, { timeout: 8000 }).catch(() => {});
+  const shows = () => page.evaluate(() => (document.querySelector('#r-ballot')?.textContent.match(/\d+%/g) || []).length);
+  const had = await shows(); await rest(page, 400); up = false;
+  await page.reload(); await page.waitForFunction(() => /%/.test(document.querySelector('#r-ballot')?.textContent || ''), null, { timeout: 8000 }).catch(() => {});
+  check('with no signal, a ballot shows the last results it had, and says they weren’t checked', had > 0 && (await shows()) === had && /last numbers we read/.test(await page.innerText('#app')), `${had} then ${await shows()}, asked ${asked}`);
   await ctx.close();
 }
 {

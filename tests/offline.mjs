@@ -274,6 +274,35 @@ async function run(engine) {
   await page.waitForFunction(() => document.documentElement.dataset.rel === 'B' && document.querySelector('#plan'), null, { timeout: 15_000 }).catch(() => {});
   is('and a tap opens it', /^Austin B/.test(await place(page)) && !(await page.$('.offline')), await place(page));
 
+  /* ---------- a signal that comes and goes ---------- */
+  await reset();
+  const p5 = await phone(engine, 'flicker');
+  page = await p5.open();
+  await byZip(page, '78704');
+  await byZip(page, '80205');
+  await savedCopy(page, release(A), [...TX, ...CO]);
+  await p5.shut();
+  drop = (p) => p.startsWith('/data/') || p === '/offline.json';
+  page = await p5.open(`${DAY}&place=austin-tx`);
+  await page.waitForSelector('.offline', { timeout: 15_000 }).catch(() => {});
+  is('a city page’s button on a signal too weak for the data: the copy opens with that city found, not at the last ballot', await page.waitForFunction(() => /Austin/.test(document.querySelector('.door-place')?.textContent || ''), null, { timeout: 15_000 }).then(() => true, () => false) && COPY_LINE.test(await line(page)), `${await text(page, '.door-place')} / ${await line(page)}`);
+  await p5.shut();
+  drop = () => false;
+  await signal(false);
+  page = await p5.open();
+  await ballot(page);
+  site = B;
+  await signal(true);
+  await page.evaluate(() => window.dispatchEvent(new Event('online')));
+  await page.waitForSelector('[data-act="latest"]', { timeout: 40_000 }).catch(() => {});
+  await signal(false);
+  const from = await place(page), to = /^Austin/.test(from) ? ['80205', /^Denver/] : ['78704', /^Austin B/];
+  await byZip(page, to[0]).catch(() => false);
+  await page.waitForFunction(() => document.documentElement.dataset.rel === 'B' && document.querySelector('#plan'), null, { timeout: 15_000 }).catch(() => {});
+  is('the signal came back, saved a new release and went again: the other saved ballot still opens, from the new copy', to[1].test(await place(page)) && !!(await page.evaluate(() => document.documentElement.dataset.kept)), `${from} to ${await place(page)} / ${await text(page, '.zip-err')}`);
+  await signal(true);
+  await p5.shut();
+
   /* ---------- the last results ---------- */
   await reset();
   const p3 = await phone(engine, 'results');
@@ -312,8 +341,15 @@ async function run(engine) {
   await ballot(page);
   await page.waitForTimeout(1500);
   is('switched off: it stays off', await bare(page));
+  await p3.shut();
+  page = await p3.open(NIGHT);
+  await ballot(page);
+  await page.waitForFunction(() => /%/.test(document.querySelector('#r-ballot')?.textContent || ''), null, { timeout: 15_000 }).catch(() => {});
+  await page.waitForTimeout(800);
+  is('switched off: results show, and none are kept', (await counts(page)).length > 0 && await bare(page), JSON.stringify((await store(page)).names));
 
   /* ---------- the iPhone app ---------- */
+  await p3.shut();
   await reset();
   seen = [];
   const p4 = await phone(engine, 'app');
@@ -321,7 +357,7 @@ async function run(engine) {
   await byZip(page, '78704');
   await page.waitForTimeout(2000);
   is('in the iPhone app none of it runs, and nothing complains', !(await store(page)).names.length && !seen.includes('/sw.js') && !seen.includes('/offline.json') && !page.errors.length, page.errors.join(' | '));
-  for (const p of [p1, p2, p3, p4]) await p.shut();
+  for (const p of [p1, p2, p3, p4, p5]) await p.shut();
 }
 
 try {

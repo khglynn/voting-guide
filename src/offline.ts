@@ -11,9 +11,9 @@
    other (otherWay). A copy is checked file by file against the release's own list (/offline.json) and used only once
    it's whole; the one before stays until then.
 
-   None of it runs in the iPhone app (native.ts inApp: its files are inside it), in dev, or in a browser without
+   None of it but the last results runs in the iPhone app (native.ts inApp: its files are inside it), in dev, or in a browser without
    service workers. Every failure here is quiet: the guide then works as it does without a copy. */
-import { inApp } from './native';
+import { inApp, live } from './native';
 import { S, readSaved } from './state';
 import { esc } from './util';
 import { render, anchored } from './render';
@@ -23,7 +23,8 @@ const DONE = '/offline.json';
 const BALLOTS = 12; // the most ballots a copy holds: the last ones this device first opened
 const SLOW = 8000; // how long a ballot's data gets before a copy that has it opens instead
 const browser = typeof window !== 'undefined' && typeof document !== 'undefined';
-const on = import.meta.env.PROD && browser && 'serviceWorker' in navigator && 'caches' in window && !inApp;
+const stores = import.meta.env.PROD && browser && 'caches' in window;
+const on = stores && 'serviceWorker' in navigator && !inApp;
 
 /* The release of the copy this page was opened from, or '' for a page from the network. */
 export const KEPT: string = (browser && document.documentElement.dataset.kept) || '';
@@ -54,14 +55,14 @@ async function theCopy(): Promise<{ c: Cache; list: List } | null> {
 /* One data file: from the copy on a page opened from it, else from the network. */
 export async function dataFile(path: string, url: string): Promise<Response> {
   if (!KEPT) return fetch(url, { cache: 'no-cache' });
-  const r = await (await caches.open(COPY + KEPT)).match(`/data/${path}`);
+  const r = await caches.match(`/data/${path}`, { cacheName: COPY + KEPT }); // caches.open would make an empty one again
   if (!r) throw new Error(`not in the copy: ${path}`);
   return r;
 }
 async function copyHas(paths: string[]): Promise<boolean> {
   try {
     const k = on ? await theCopy() : null;
-    return !!k && (await Promise.all(paths.map((p) => k.c.match(`/data/${p}`)))).every(Boolean);
+    return !!k && k.list.release !== KEPT && (await Promise.all(paths.map((p) => k.c.match(`/data/${p}`)))).every(Boolean);
   } catch { return false; }
 }
 /* `load`, unless it's still out after eight seconds and the copy has all of it: then it counts as failed. A signal too
@@ -76,23 +77,25 @@ export function orCopy<T>(load: Promise<T>, paths: string[]): Promise<T> {
 
 /* ---------- opening again as the other page ---------- */
 /* The ballot to open once the page is back: kept for this tab only, and only until then. */
-export interface Next { st: string; places: string[]; zip: string; door: boolean }
+export type Next = { st: string; places: string[]; zip: string; door: boolean } | Entry;
+/* What a place or state page's button asked for (main.ts), read out of the address before anything loads. */
+export type Entry = { place: string } | { state: string };
 const NEXT_KEY = 'vg-open', HOP_KEY = 'vg-hop';
 export function takeNext(): Next | null {
   try {
     const n = JSON.parse(window.sessionStorage.getItem(NEXT_KEY) || 'null') as Next | null;
     window.sessionStorage.removeItem(NEXT_KEY);
-    return n && typeof n.st === 'string' && Array.isArray(n.places) ? n : null;
+    return n && ('st' in n ? typeof n.st === 'string' && Array.isArray(n.places) : typeof ('place' in n ? n.place : n.state) === 'string') ? n : null;
   } catch { return null; }
 }
 /* These files didn't load. True when the page is on its way to opening again where they are: the copy, for a page from
-   the network; the network, for a page from the copy once there's a signal. Never twice in twenty seconds, so two
+   the network; the network, for a page from the copy once there's a signal, or a newer copy saved just before it went. Never twice in twenty seconds, so two
    halves that each lack something can't pass a voter back and forth. */
 export async function otherWay(paths: string[], next: Next | null): Promise<boolean> {
   if (!on) return false;
   try {
     if (Date.now() - Number(window.sessionStorage.getItem(HOP_KEY) || 0) < 20_000) return false;
-    if (!(KEPT ? await latest() : await copyHas(paths))) return false;
+    if (!(KEPT && await latest()) && !await copyHas(paths)) return false;
     window.sessionStorage.setItem(HOP_KEY, String(Date.now()));
     if (next) window.sessionStorage.setItem(NEXT_KEY, JSON.stringify(next));
   } catch { return false; }
@@ -142,6 +145,7 @@ async function save(list: List): Promise<void> {
   await Promise.all([...want].map(async (f) => { if (!await c.match(f)) await c.put(f, await theFile(f, list, old)); }));
   if (!await c.match('/')) await c.put('/', await thePage(list));
   await c.put(DONE, new Response(JSON.stringify(list), { headers: { 'Content-Type': 'application/json' } }));
+  await putResults();
   for (const n of await caches.keys()) if ((n.startsWith(COPY) && n !== name) || n === NEXT) await caches.delete(n);
 }
 /* One save at a time, across tabs too where the browser can say so. */
@@ -151,6 +155,7 @@ function saveOnce(list: List): Promise<boolean> {
     try {
       if (list.off) {
         // Switched off from our side (OFFLINE_COPY, scripts/build-offline.mjs): nothing of it stays here.
+        seen = null;
         for (const n of await caches.keys()) if (n.startsWith('vg-')) await caches.delete(n);
         await (await navigator.serviceWorker.getRegistration('/'))?.unregister();
         return true;
@@ -182,12 +187,20 @@ export function keepBallot(): void {
 
 /* ---------- the last results seen ---------- */
 /* The results file itself (public counts, one per state), so an offline ballot still shows the numbers it last had.
-   Outside the copy: it's no release's. */
+   Outside the copy: it's no release's. Kept once there is a copy (so nothing is left behind when the copy is switched
+   off), and always in the iPhone app, whose files are its copy. */
+let seen: { st: string; file: unknown } | null = null;
+const at = (st: string): string => live(`/results/${st}`); // a cache takes web addresses only, and the app's page has its own kind
+async function putResults(): Promise<void> {
+  if (seen) await (await caches.open(RESULTS)).put(at(seen.st), new Response(JSON.stringify(seen.file)));
+}
 export function keepResults(st: string, file: unknown): void {
-  if (on) void caches.open(RESULTS).then((c) => c.put(`/results/${st}`, new Response(JSON.stringify(file)))).catch(() => { /* shown now, just not later */ });
+  if (!stores) return;
+  seen = { st, file };
+  void (async () => { if (inApp || await theCopy()) await putResults(); })().catch(() => { /* shown now, just not later */ });
 }
 export async function lastResults(st: string): Promise<unknown> {
-  try { return on ? await (await (await caches.open(RESULTS)).match(`/results/${st}`))?.json() : undefined; } catch { return undefined; }
+  try { return stores ? await (await caches.match(at(st), { cacheName: RESULTS }))?.json() : undefined; } catch { return undefined; }
 }
 
 /* ---------- what the page says ---------- */

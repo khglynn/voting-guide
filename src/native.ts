@@ -18,8 +18,9 @@ export const pageURL = (): string => (inApp ? `${SITE}/` : `${location.origin}${
 /* A path on the live site, wherever the page itself came from. */
 export const live = (path: string): string => (inApp ? `${SITE}${path}` : path);
 
-export function printPage(): void {
-  if (door) door.postMessage({ print: document.title });
+/* `title`: what a saved PDF is called (views/mast.ts printTitle; a browser takes it from main.ts's beforeprint). */
+export function printPage(title: string | null): void {
+  if (door) door.postMessage({ print: title || document.title });
   else window.print();
 }
 

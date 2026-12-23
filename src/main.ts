@@ -209,8 +209,9 @@ async function boot(): Promise<void> {
   render();
   const head = parseShareHead(location.hash);
   const next = takeNext(); // the ballot this page opened again to load (offline.ts otherWay)
+  if (next && !('st' in next)) entry = next;
   try { await ensureIndex(); } catch {
-    if (await otherWay(['index.json'], null)) return; // the copy saved on this device opens instead
+    if (await otherWay(['index.json'], entry)) return; // the copy saved on this device opens instead
     S.loadErr = 'We couldn’t reach the guide’s data. Check your connection.';
     S.retry = () => { S.loadErr = null; void start(); };
     render(); return;
@@ -224,7 +225,7 @@ async function boot(): Promise<void> {
   const go = entry; entry = null;
   if (go && 'place' in go && S.index!.places[go.place]) { await openChosen([go.place], '', 'page'); return; }
   if (go && 'state' in go && S.index!.states[go.state]) { await openBallot(go.state, [], '', { door: true, how: 'page' }); return; }
-  if (next && S.index!.states[next.st]) { await openBallot(next.st, next.places.filter((p) => S.index!.places[p]), next.zip, next.door ? { door: true, how: 'zip' } : { how: 'returning' }); return; }
+  if (next && 'st' in next && S.index!.states[next.st]) { await openBallot(next.st, next.places.filter((p) => S.index!.places[p]), next.zip, next.door ? { door: true, how: 'zip' } : { how: 'returning' }); return; }
   const last = S.tryMode ? null : readSaved().last;
   if (last && !last.left) {
     const [st, placesStr] = last.key.split('|');

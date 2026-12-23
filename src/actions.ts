@@ -29,6 +29,7 @@ import { figureHTML, figHidden, setFigHidden } from './views/figure';
 import { hideDecidedNow, cmpSel, anyPick, anyChoice } from './model/results';
 import { chipMembers } from './model/lens';
 import { printPage } from './native';
+import { printTitle } from './views/mast';
 
 export type Act = (d: DOMStringMap, el: HTMLElement) => void | Promise<void>;
 export const A: Record<string, Act> = {};
@@ -1213,7 +1214,7 @@ A['shared-fresh'] = () => { const zip = S.b.zip; const hide = S.b.hideDecided; c
 A['restore-no'] = () => { S.pending = null; render(['restore']); if (!switchOnNow('Kept the picks on this device.')) toast('Kept the picks on this device.'); };
 
 /* ---------- cheat sheet, save link, pass it on ---------- */
-A.print = () => { render(['print']); printPage(); };
+A.print = () => { render(['print']); printPage(printTitle()); };
 A.copy = async () => {
   const text = cheatText();
   if (await copyText(text)) { S.ui.copyFallback = null; toast('Copied. Paste it into a note or a text.'); render(['cheat']); }

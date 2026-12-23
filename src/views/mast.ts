@@ -1,6 +1,6 @@
 /* The front door (ZIP, the place question, browse, not covered) and the ballot masthead:
    a forwarded friend must know in five seconds whose ballot this is and how to change it. */
-import { S } from '../state';
+import { S, readSaved } from '../state';
 import { esc, fmtDate, todayISO } from '../util';
 import { ext, reportAttrs, UNDERWAY_SRC } from './common';
 import { trustHTML } from './trust';
@@ -12,6 +12,7 @@ import { stateName, tidyAddress } from '../geo';
 import { pageWalk, decisionItems, type Ballot } from '../ballot';
 import { addsHTML } from './adds';
 import { offlineHTML } from '../offline';
+import { inApp } from '../native';
 import { resultsLead, RACE_CALLS, type ResultsLead } from '../model/plan';
 
 function electionDate(): string {
@@ -140,8 +141,13 @@ function padHTML(saved: boolean, picks = true): string {
       <div class="door-where" data-part="where">${whereHTML()}</div>
       ${picks ? `<div class="door-picks" id="setup" data-part="picks">${S.tryMode ? '' : doorPicksHTML()}</div>` : ''}
       <button class="bigbtn" data-act="setup-done" data-fk="setup-done">Show my ballot</button>
+      ${bringHTML()}
     </div>`;
 }
+/* The app has its own storage, so picks made in Safari aren't in it: how to bring them, until it has a ballot of its own.
+   A tapped save link opens in the app from a message, but not from this site's own page in Safari. */
+const bringHTML = (): string => (inApp && !Object.keys(readSaved().ballots).length
+  ? '<p class="fine bring"><b>Made picks in Safari?</b> Open your ballot there, tap Save a link to my picks, and text it to yourself. Tap that link on this phone and your ballot opens here.</p>' : '');
 const zipRowHTML = (): string => `<div class="zip-row"><input class="zip-input" id="zip" name="zip" data-fk="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="ZIP code" value="${esc(S.zip)}" ${S.zipErr ? 'aria-describedby="zip-err" aria-invalid="true"' : ''}></div>`;
 
 /* The first page once polls start closing (Kevin, Nov 3: "results are rolling in", not "voting has ended"):

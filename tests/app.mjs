@@ -73,6 +73,25 @@ const rest = (page, ms = 120) => page.waitForTimeout(ms);
   await ctx.close();
 }
 
+{
+  // The app's page is at app://vote.kevinhg.com, so its host is the site's own: the visit count has to ask, not go by it.
+  for (const [who, door] of [['the site', false], ['the app', true]]) {
+    const ctx = await browser.newContext({ serviceWorkers: 'block' });
+    const asked = [];
+    await ctx.route('https://vote.kevinhg.com/**', async (r) => {
+      const u = new URL(r.request().url());
+      if (u.pathname.startsWith('/_vercel/')) { asked.push(u.pathname); return r.fulfill({ contentType: 'text/javascript', body: '' }); }
+      if (u.pathname.startsWith('/results/')) return r.fulfill({ status: 404, body: '' });
+      return r.fulfill({ response: await ctx.request.get(`${BASE}${u.pathname}${u.search}`) });
+    });
+    if (door) await ctx.addInitScript(BRIDGE);
+    const page = await ctx.newPage();
+    await page.goto('https://vote.kevinhg.com/'); await page.waitForSelector('#zip'); await rest(page, 2500);
+    check(`visits are ${door ? 'never ' : ''}counted in ${who}`, asked.length > 0 === !door, asked.join());
+    await ctx.close();
+  }
+}
+
 /* ---------- nothing under the phone's edges ---------- */
 const top = (page) => page.evaluate(() => window.scrollTo(0, 0));
 const SCENES = [

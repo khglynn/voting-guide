@@ -7,7 +7,7 @@
      - once the page has painted from good data it says `ready`, or the app goes back to its last good copy of the site.
    A save link someone taps opens in the app (public/.well-known/apple-app-site-association says which links are the
    app's); the app puts its hash on this page's address, and main.ts's hashchange opens it like any other. Visits aren't
-   counted in the app (stats.ts counts on the site's own hosts only). On the web nothing here runs. */
+   counted in the app (stats.ts). On the web nothing here runs. */
 interface Door { postMessage: (said: Record<string, unknown>) => void }
 const door = (globalThis as { webkit?: { messageHandlers?: { kevinhg?: Door } } }).webkit?.messageHandlers?.kevinhg;
 export const inApp = !!door;

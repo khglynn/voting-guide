@@ -8,6 +8,8 @@
      a measure, or a   passed (the judge stays), for, against; `needs` when a judge needs more than half (Illinois, 60)
      judge to keep
      several judges    judges: { name: { passed, for, against } }, for a line that holds them all
+     no totals         `no_totals`: the office said who won or that it passed, and gave no totals for the whole race
+     a note            `note: { text, source }`, one sentence the count alone doesn't say
      parts             a county two offices count (Cook: Chicago and the suburbs), named with each one's own document
 
    The numbers are the document's own totals. The one sum is `parts`, and the page says so. The winner must be the one its
@@ -26,6 +28,9 @@ export function refuseOutcome(r, it) {
   if (!realDate(r.official_on)) return 'needs official_on, a real date';
   if (r.runoff != null && !(realDate(r.runoff) && r.runoff <= r.official_on)) return 'has a runoff date that is not real, or is after official_on';
   if (r.parts != null && !(Array.isArray(r.parts) && r.parts.length > 1 && r.parts.every((p) => p && typeof p.name === 'string' && p.name && isUrl(p.source)))) return 'needs each of its parts named, with an https source';
+  if (r.note != null && !(r.note && typeof r.note.text === 'string' && r.note.text.length <= 160 && /[.]$/.test(r.note.text) && isUrl(r.note.source))) return 'needs its note to be a sentence of 160 characters or fewer, with an https source';
+  if (r.no_totals && (r.votes || r.judges || r.for != null || r.against != null)) return 'says there are no totals, and gives some';
+  if (it.kind === 'measure' && r.no_totals) return typeof r.passed === 'boolean' ? null : 'needs passed';
   if (it.kind === 'measure') return yesNo(r) ? null : 'needs passed, for and against, and can only pass with more votes for';
   const names = new Set(it.candidates.map((c) => c.name));
   if (it.is_retention && it.candidates.length > 1) {
@@ -36,6 +41,7 @@ export function refuseOutcome(r, it) {
   const seats = it.winners || it.vote_for || 1;
   const w = r.winners;
   if (!Array.isArray(w) || w.length !== seats || new Set(w).size !== seats || !w.every((n) => names.has(n))) return `needs ${seats === 1 ? 'one winner' : `${seats} winners`}, named as the guide names them`;
+  if (r.no_totals) return null;
   if (r.unopposed) return r.votes ? 'is unopposed, so it carries no votes' : it.candidates.length <= seats ? null : 'has more candidates than seats, so it was counted';
   const v = tally(r.votes, names);
   if (!v || (r.other != null && !whole(r.other))) return 'needs whole-number votes for candidates in the race';
@@ -54,8 +60,8 @@ export function refuseOutcome(r, it) {
 /* What the race carries as `outcome` (src/types.ts). */
 export function outcomeOf(r, it) {
   const some = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v != null));
-  const end = { official_on: r.official_on, source: r.source, ...some({ parts: r.parts?.map(({ name, source }) => ({ name, source })) }) };
-  if (it.kind === 'measure' || (it.is_retention && it.candidates.length === 1)) return { passed: r.passed, for: r.for, against: r.against, ...some({ needs: r.needs }), ...end };
+  const end = { official_on: r.official_on, source: r.source, ...some({ no_totals: r.no_totals || null, note: r.note && { text: r.note.text, source: r.note.source }, parts: r.parts?.map(({ name, source }) => ({ name, source })) }) };
+  if (it.kind === 'measure' || (it.is_retention && it.candidates.length === 1)) return { passed: r.passed, ...some({ for: r.for, against: r.against, needs: r.needs }), ...end };
   if (it.is_retention) return { judges: it.candidates.map((c) => ({ name: c.name, ...r.judges[c.name] })), ...end };
   return { winners: r.winners, ...some({ votes: r.votes, other: r.other || null, runoff: r.runoff, final_round: r.final_round, unopposed: r.unopposed || null }), ...end };
 }

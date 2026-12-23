@@ -591,9 +591,9 @@ function outcomeHTML(it: Item): string {
   const e = outcomeOf(it)!;
   const day = (d: string): string => esc(fmtDate(d, { weekday: false }));
   const ran = 'runoff' in e && e.runoff ? `No one got more than half the vote on ${day(S.ballot!.howto.election_date)}, so the top two went to a runoff on ${day(e.runoff)}. ` : '';
-  const made = `Made official ${day(e.official_on)}.`;
+  const made = `${e.note ? `${esc(e.note.text)} ${ext(e.note.source, 'Source')}. ` : ''}Made official ${day(e.official_on)}.`;
   if (e.parts) return `<p class="rs-src">${made} Two offices count this race, and these are their two official counts added together. ${e.parts.map((p) => ext(p.source, `${p.name}’s count`)).join(' and ')}</p>`;
-  return `<p class="rs-src">${ran}${made} ${ext(e.source, 'See the official count')}</p>`;
+  return `<p class="rs-src">${ran}${made} ${ext(e.source, 'no_totals' in e && e.no_totals ? 'See the official notice' : 'See the official count')}</p>`;
 }
 /* A race across counties: every county's slice we hold, each with its own numbers, words and time, and the counties we
    don't hold, by name. Never a sum. */

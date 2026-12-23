@@ -87,7 +87,11 @@ function outcomeResult(it: Item): ItemResult | null {
   if (!e) return null;
   const base = { source: '', status: 'official' as const, reporting: null, updated: null, url: e.source };
   if ('judges' in e) return { ...base, judges: e.judges };
-  if ('passed' in e) return { ...base, measure: { yes: e.for, no: e.against, yes_pct: (e.for / (e.for + e.against)) * 100, ...(e.needs ? { threshold: e.needs } : {}) }, final: { passed: e.passed } };
+  if ('passed' in e) {
+    const yes = e.for || 0, no = e.against || 0;
+    return { ...base, ...(e.no_totals ? { no_totals: true } : { measure: { yes, no, yes_pct: (yes / (yes + no)) * 100, ...(e.needs ? { threshold: e.needs } : {}) } }), final: { passed: e.passed } };
+  }
+  if (e.no_totals) return { ...base, no_totals: true, candidates: [], final: { winners: e.winners } };
   if (!e.votes) return { ...base, unopposed: true, candidates: [], final: { winners: e.winners } };
   const sum = added(e.votes) + (e.other || 0);
   return { ...base, total_votes: sum, candidates: shares(e.votes, sum), final: { winners: e.winners }, ...(e.final_round ? { last: shares(e.final_round, added(e.final_round)) } : {}) };
@@ -200,8 +204,8 @@ function total(r: { candidates?: ResultCand[]; measure?: { yes: number; no: numb
   return r.measure ? r.measure.yes + r.measure.no : (r.candidates || []).reduce((a, c) => a + c.votes, 0);
 }
 /* Numbers to show: a count that isn't link_only or pending and has votes in it, or an official ending without one count
-   to add up (a line of judges, a winner no one ran against). */
-export const hasNumbers = (r: ItemResult | null): r is ItemResult => !!r && r.status !== 'link_only' && r.status !== 'pending' && (total(r) > 0 || !!r.judges || !!r.unopposed);
+   to add up (a line of judges, a winner no one ran against, an office that gave no totals). */
+export const hasNumbers = (r: ItemResult | null): r is ItemResult => !!r && r.status !== 'link_only' && r.status !== 'pending' && (total(r) > 0 || !!r.judges || !!r.unopposed || !!r.no_totals);
 export const isLink = (r: ItemResult | null): boolean => !!r && r.status === 'link_only';
 /* A race whose voters span counties: its numbers are one county's. */
 export const spans = (r: ItemResult): boolean => (r.slices || []).length > 1 || (r.missing || []).length > 0;
@@ -421,6 +425,7 @@ function numCol(it: Item, r: ItemResult): ResCol {
   const county = shownCounty(r);
   // The status word is the whole race's (viewOf keeps it); resCol adds the county line for a race across counties.
   const sub0 = word;
+  if (r.no_totals) return { main: isMeasureLike(it) ? (passedOf(r) ? 'Passed' : 'Did not pass') : (winnersOf(r) || []).map((n) => shortOf(it, n)).join(', '), sub: word, pick, kind: 'num' };
   if (isMeasureLike(it) && r.measure) {
     const y = yesShare(r.measure);
     const b = barOf(it, r);
@@ -473,7 +478,7 @@ export function compare(it: Item, r: ItemResult | null): Cmp {
 export function compareNames(it: Item, r: ItemResult | null, names: string[]): Cmp {
   if (!hasNumbers(r) || !names.length) return 'nc';
   if (spans(r)) return acrossCounties(it, r, names).cmp;
-  if (isMeasureLike(it) && r.measure) {
+  if (isMeasureLike(it) && (r.measure || r.no_totals)) {
     const side = names[0];
     if (side !== 'YES' && side !== 'NO') return 'nc';
     const pass = passedOf(r);
@@ -589,6 +594,11 @@ function openLines(it: Item, r: ItemResult): ResOpen {
   const lead = county ? `In ${county}’s count, ` : '';
   const low = (t: string): string => (lead ? t.charAt(0).toLowerCase() + t.slice(1) : t);
   const out: ResOpen = { word, line: '', rows: [], unmatched: [...(r.unmatched || [])] };
+  if (r.no_totals) {
+    const w = (winnersOf(r) || []).map((n) => shortOf(it, n)).join(', ').replace(/, ([^,]*)$/, ' and $1');
+    out.line = `${isMeasureLike(it) ? (passedOf(r) ? 'It passed.' : 'It did not pass.') : `${w} won.`} The office’s notice gives no totals for the whole race.`;
+    return out;
+  }
   if (isMeasureLike(it) && r.measure) {
     const y = yesShare(r.measure), b = barOf(it, r), pass = passedOf(r), at = sideOf(it, r);
     const judge = it.kind !== 'measure';

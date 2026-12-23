@@ -1914,11 +1914,11 @@ function roundTrip(name, stCode, places, mutate) {
       const bare = (it, over = {}) => ({ ...it, outcome: undefined, ...over });
       const refused = [[row(D1.id, { winners: ['Amber K. Goodwin'] }), bare(D1)], [row(D1.id, { votes: { 'Misael Ramos': 3468, 'A. Goodwin': 2641 } }), bare(D1)], [row(D1.id, { votes: undefined }), bare(D1)],
         [row(D1.id, { source: null }), bare(D1)], [row(D1.id, { official_on: '2026-12-41' }), bare(D1)], [row(D1.id, { runoff: '2026-12-31' }), bare(D1)], [row(D1.id), D1], [row(D1.id), undefined],
-        [row(D1.id, { final_round: { 'Amber K. Goodwin': 9, 'Misael Ramos': 8 } }), bare(D1, { ranked_choice: true })], [row(D1.id), bare(D1, { winners: 3 })], [row(D1.id, { votes: undefined, unopposed: true }), bare(D1)], [row(D1.id, { parts: [{ name: 'Travis', source: 'https://a.b/' }] }), bare(D1)], [row(A.id, { passed: undefined }), bare(A)], [row(D.id, { passed: true }), bare(D)]];
+        [row(D1.id, { final_round: { 'Amber K. Goodwin': 9, 'Misael Ramos': 8 } }), bare(D1, { ranked_choice: true })], [row(D1.id), bare(D1, { winners: 3 })], [row(D1.id, { votes: undefined, unopposed: true }), bare(D1)], [row(D1.id, { parts: [{ name: 'Travis', source: 'https://a.b/' }] }), bare(D1)], [row(A.id, { no_totals: true }), bare(A)], [row(A.id, { note: { text: 'No source', source: null } }), bare(A)], [row(A.id, { passed: undefined }), bare(A)], [row(D.id, { passed: true }), bare(D)]];
       check('official endings: a row with the wrong winner, name, date or source, too few winners, a last round someone else led, or "unopposed" beside a rival, is refused', refuseOutcome(row(D1.id), bare(D1)) === null && refuseOutcome(row(A.id), bare(A)) === null && refused.every(([r, it]) => !!refuseOutcome(r, it)),
         refused.map(([r, it], i) => (refuseOutcome(r, it) ? '' : i)).filter((x) => x !== '').join(', '));
       at('?today=2026-12-23&now=12:00');
-      check('official endings: the menu says some numbers come from the official documents, only when a race shows one', /Some races show their final official count\. Open the race for its document\./.test(txt(led.menuHTML('toc'))) && (at('?today=2026-11-10&now=12:00'), !/final official count/.test(txt(led.menuHTML('toc')))));
+      check('official endings: the menu says some numbers come from the official documents, only when a race shows one', /(Some races show their|Every race here shows its) final official count\. Open (the race|one) for its document\./.test(txt(led.menuHTML('toc'))) && (at('?today=2026-11-10&now=12:00'), !/final official count/.test(txt(led.menuHTML('toc')))));
       delete p[D1.id]; delete p[A.id];
     }
     {
@@ -1946,6 +1946,10 @@ function roundTrip(name, stCode, places, mutate) {
       check('official endings: ranked choice decided in its first round has no last round to tell', /^Dorsey 79% official$/.test(col(it.id)) && /Dorsey won with more than half of the votes in the first round\./.test(openRow(it)), `${col(it.id)} | ${openRow(it)}`);
       it = ended('FL', ['orlando-fl'], ['fl-us-house-10'])('fl-us-house-10');
       check('official endings: no opponent, so no votes, and no table of zeros', col(it.id) === 'Frost no opponent · official' && /Frost had no opponent, so there were no votes to count\./.test(openRow(it)) && !/<table/.test(op.resultsHTML(it, rm.resultOf(it))) && rm.compareNames(it, rm.resultOf(it), ['Maxwell Frost']) === 'won', `${col(it.id)} | ${openRow(it)}`);
+      it = ended('TX', ['san-antonio-tx'])('tx-scucisd-prop-a');
+      check('official endings: an office that gave no totals still says how it ended, over one county’s losing share', col(it.id) === 'Passed official' && /It passed\. The office’s notice gives no totals for the whole race\./.test(openRow(it)) && /See the official notice/.test(openRow(it)) && !/<table/.test(op.resultsHTML(it, rm.resultOf(it))) && rm.compareNames(it, rm.resultOf(it), ['NO']) === 'lost', `${col(it.id)} | ${openRow(it)}`);
+      it = ended('TX', ['austin-tx'])('tx-aisd-at-large-9');
+      check('official endings: what the count alone doesn’t say is said, with its source', /Mathai won\./.test(openRow(it)) && /Cynthia Soliz conceded before the runoff, so Pamela Mathai takes the seat\. Source/.test(openRow(it)) && /austinisd\.org/.test(op.resultsHTML(it, rm.resultOf(it))), openRow(it));
       get = ended('IL', ['chicago-il']);
       const cook = st.S.ballot.items.find((x) => x.outcome?.parts), judge = st.S.ballot.items.find((x) => x.outcome?.needs);
       check('official endings: Cook County’s two offices are both named, and the sum is said to be one', /Two offices count this race, and these are their two official counts added together\. Chicago’s count.* Suburban Cook County’s count/.test(openRow(cook)), openRow(cook));

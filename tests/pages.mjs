@@ -336,6 +336,15 @@ check('page titles and descriptions: no em dashes, no all caps', !bad.copy.lengt
   const nf = site.notFoundPage(data, A, TODAY);
   check('404 page: noindex, no canonical, no visit count', /<meta name="robots" content="noindex">/.test(nf) && !/rel="canonical"/.test(nf) && !nf.includes(A.js));
 }
+/* ---------- the App Store's two pages ---------- */
+{
+  const about = site.aboutPages(data, A, TODAY);
+  const [priv, help] = ['/privacy', '/help'].map((x) => about.find((p) => p.path === x)?.html || '');
+  const { PRIVACY } = await vite.ssrLoadModule('/src/views/shelf.ts');
+  check('/privacy: every promise the guide makes in How this guide works, and the app’s own', PRIVACY.length > 4 && PRIVACY.every((t) => priv.includes(t)) && /The app doesn’t count your visits/.test(priv));
+  check('/help: a way to write to us that needs no ballot, and the way to have a message deleted', /href="https:\/\/docs\.google\.com\/forms\/d\/e\/[^"]+\/viewform"/.test(help) && priv.includes('href="/help"'));
+  check('both: a canonical address, plain copy, no visit count, not in the sitemap', about.length === 2 && about.every((p) => p.html.includes(`<link rel="canonical" href="${site.ORIGIN}${p.path}">`) && !p.html.includes(A.js) && !/—|text-transform:\s*uppercase/.test(p.html) && !pages.some((x) => x.path === p.path)));
+}
 /* ---------- IndexNow: only what changed ---------- */
 {
   const after = { origin: site.ORIGIN, commit: 'b', pages: [{ path: '/', fp: '1' }, { path: '/texas', fp: '2' }, { path: '/austin-tx', fp: '3' }] };

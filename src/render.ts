@@ -63,7 +63,14 @@ export function withFocusKept(fn: () => void): void {
   }
 }
 
-/* Keep what you're looking at still while content above it changes height. */
+/* Is the reader at the plan, above the ballot? Then the plan is what they're looking at, not the rows below it. */
+export function atPlan(): boolean {
+  const plan = document.getElementById('plan')?.getBoundingClientRect();
+  return !!plan && plan.bottom > window.innerHeight / 3;
+}
+/* Keep what you're looking at still while content above it changes height: the plan, for a reader at it, else the
+   first ballot row on screen. Held to the rows alone, results landing under the plan carried someone who had just
+   typed their ZIP 1,248 to 1,470px down the page, past their city's name (Dec 23). */
 function anchorRow(): { el: string; top: number } | null {
   const rows = document.querySelectorAll<HTMLElement>('.ledger .row, .ledger .sec-hd');
   for (const r of rows) {
@@ -79,7 +86,9 @@ function anchorRow(): { el: string; top: number } | null {
   return null;
 }
 export function anchored(fn: () => void, anchorId?: string): void {
-  const a = anchorId ? (() => { const el = document.getElementById(anchorId); return el ? { el: anchorId, top: el.getBoundingClientRect().top } : null; })() : anchorRow();
+  const id = anchorId || (atPlan() ? 'plan' : '');
+  const held = id ? document.getElementById(id) : null;
+  const a = id ? held && { el: id, top: held.getBoundingClientRect().top } : anchorRow();
   fn();
   if (!a) return;
   const el = document.getElementById(a.el);

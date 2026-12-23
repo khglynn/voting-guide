@@ -3863,6 +3863,47 @@ for (const [day, want] of [['2026-11-03', /^Today is Election Day\. Polls close 
   check('Results rows: a failed read keeps the last numbers and says so', /Couldn’t check just now/.test(await text(page, '#plan')) && (await vd('tx-us-house-37')).startsWith('Casar 71%'), await text(page, '#plan .plan-fresh'));
   await ctx.close();
 }
+
+// A ZIP typed after the polls close opens on the place it found. The results land a moment later between the plan and the
+// rows, over a thousand pixels of them, and the page stays where it is (Dec 23: it was carried 1,248 to 1,470px down, past
+// the city's name). Someone already halfway down the ballot keeps the row they're reading instead.
+for (const [where, down] of [['at the top', false], ['halfway down the ballot', true]]) {
+  const { ctx, page } = await newPage({ timezoneId: 'America/Chicago' });
+  const FX = fs.readFileSync(path.join(ROOT, 'tests', 'fixtures', 'results', 'TX.json'), 'utf8');
+  let land;
+  const held = new Promise((r) => { land = r; });
+  await page.route((u) => u.pathname === '/results/2026-11-03/TX.json', async (route) => { await held; await route.fulfill({ status: 200, contentType: 'application/json', body: FX }); });
+  await page.goto(`${BASE}/?today=2026-11-03&now=21:42`);
+  await page.fill('#zip', '78704');
+  await throughSetup(page);
+  await page.waitForSelector('#r-ballot .ledger .row');
+  // Which row is being read: the first one at or under the top of the screen, once scrolled to the middle of the ballot.
+  const row = await page.evaluate((go) => {
+    const rows = [...document.querySelectorAll('.ledger li.row[id]')];
+    const r = rows[Math.floor(rows.length / 2)];
+    window.scrollTo(0, go ? r.getBoundingClientRect().top + window.scrollY - 4 : 0);
+    return r.id;
+  }, down);
+  const look = () => page.evaluate((id) => {
+    const h = document.querySelector('#r-mast h1').getBoundingClientRect();
+    return { row: Math.round(document.getElementById(id).getBoundingClientRect().top), y: Math.round(window.scrollY), tall: document.documentElement.scrollHeight, city: h.top >= 0 && h.bottom <= window.innerHeight };
+  }, row);
+  const before = await look();
+  land();
+  await page.waitForSelector('#vz .st', { timeout: 8000 }).catch(() => {});
+  await page.waitForTimeout(500);
+  const after = await look();
+  const grew = after.tall - before.tall > 600;
+  if (!down) check('Results landing at the top: the page doesn’t move, and the city’s name is on screen', grew && before.y === 0 && after.y === 0 && after.city, JSON.stringify({ before, after }));
+  else check('Results landing halfway down the ballot: the row being read stays put', grew && before.y > 600 && Math.abs(after.row - before.row) <= 1, JSON.stringify({ before, after }));
+  // Nothing in the results list touches the lines above and below it, however many lines its right side has.
+  if (!down) {
+    const tight = await page.$$eval('#vz .st-list li', (els) => els.map((li) => { const v = li.querySelector('.st-v'); if (!v || !v.firstElementChild) return null; const b = li.getBoundingClientRect(); return { top: v.firstElementChild.getBoundingClientRect().top - b.top, foot: b.bottom - v.lastElementChild.getBoundingClientRect().bottom, lines: v.children.length }; }).filter((x) => x && Math.min(x.top, x.foot) < 6));
+    check('Results list: every row’s right side keeps clear of the lines above and below it', !tight.length, JSON.stringify(tight.slice(0, 3)));
+  }
+  noErrors(page, `Results landing ${where}`);
+  await ctx.close();
+}
 // Opus review, Nov 4: "Hide races I've decided" on from before the close hides nothing after it: every picked race
 // shows its count, and the bands say nothing about deciding.
 {

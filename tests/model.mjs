@@ -53,6 +53,12 @@ views.scrub = await load('/src/scrub.ts'); // not a view: what a crash report ma
 
 const results = [];
 const check = (name, ok, extra = '') => { results.push({ name, ok }); console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${!ok && extra ? `  (${extra})` : ''}`); };
+{
+  // A crash while the page's own bundle starts up leaves that bundle unusable to anything that imports it, so the crash
+  // reporter takes what it needs from errors.ts by hand (Deps) and never imports the page's code (Dec 23: it did once).
+  const from = (f) => [...fs.readFileSync(path.join(ROOT, 'src', f), 'utf8').matchAll(/^(?:import|export)\b(?! type\b)[^;]*?from '([^']+)'/gm)].map((m) => m[1]);
+  check('crash reports: the reporter imports nothing of the page’s', from('sentry.ts').sort().join() === './scrub,@sentry/browser' && !from('scrub.ts').length, `${from('sentry.ts')} | ${from('scrub.ts')}`);
+}
 
 /* Build a ballot the way the app does and make it the current one. */
 function open(stCode, placeIds, b = null) {

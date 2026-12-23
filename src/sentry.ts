@@ -15,7 +15,6 @@ import {
   globalHandlersIntegration, dedupeIntegration, linkedErrorsIntegration,
 } from '@sentry/browser';
 import { scrubEvent, envelopeAllowed, type ScrubContext } from './scrub';
-import { inApp } from './native';
 
 /* What errors.ts hands over, so this chunk never imports from the page's own bundle (a crash while that
    bundle starts up leaves it unusable to any module that imports it, and that crash is the one we most
@@ -26,6 +25,7 @@ export interface Deps {
   holds: (strings: string[], words: string[], joined: string[]) => boolean;  // the one rule (holdsPrivate)
   bare: (s: string) => string;                             // bareURLs
   readings: (s: string) => string[];                       // readings
+  app: boolean;                                            // the page is in the iPhone app (native.ts)
 }
 
 const PER_LOAD = 5;
@@ -51,7 +51,7 @@ export function start(early: unknown[], deps: Deps): (e: unknown) => void {
   const client = new BrowserClient({
     dsn: import.meta.env.VITE_SENTRY_DSN,
     release: import.meta.env.VITE_BUILD || undefined,
-    environment: inApp ? 'iphone-app' : import.meta.env.VITE_VERCEL_ENV || 'local',
+    environment: deps.app ? 'iphone-app' : import.meta.env.VITE_VERCEL_ENV || 'local',
     transport: (options) => makeFetchTransport(options, guarded),
     stackParser: defaultStackParser,
     // Uncaught errors and rejections; the same error twice in a row once; an error's `cause` chain.

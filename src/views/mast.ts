@@ -11,6 +11,9 @@ import { covCardHTML } from './coverage';
 import { stateName, tidyAddress } from '../geo';
 import { pageWalk, decisionItems, type Ballot } from '../ballot';
 import { addsHTML } from './adds';
+import { savedPlaces } from '../state';
+import { yearOf, atHome, yearAt } from '../model/year';
+import { placeLineOf } from './home';
 import { resultsLead, RACE_CALLS, type ResultsLead } from '../model/plan';
 
 function electionDate(): string {
@@ -95,6 +98,15 @@ export function mastHTML(): string {
     const county = b.places.length === 1 && b.st !== 'DC' && b.places[0].counties.length === 1 ? countyName(b.places[0]) : '';
     // "Travis County, Texas · 78704 · Change". The election office is in the plan's details.
     const where = [b.places.length ? (county && county !== b.stateName ? `${county}, ${b.stateName}` : b.stateName) : 'Statewide races', S.b.zip].filter(Boolean).join(' · ');
+    const home = atHome(b);
+    if (home) {
+      const old = S.ui.view === 'ballot';
+      const line = old ? `Your ${fmtDate(b.howto.election_date, { weekday: false })} ballot, with results` : [where, S.b.nick].filter(Boolean).join(' · ');
+      return `<header class="mast wrap" data-year="${yearOf(b).phase}">${tryBanner()}
+      <h1 class="place">${esc(name)}</h1>
+      <p class="where"><span>${esc(line)}</span></p>${old && typeof navigator !== 'undefined' && navigator.onLine === false ? '<p class="offline" role="status">No signal. This is the copy saved on your phone.</p>' : ''}
+    </header>`;
+    }
     return `<header class="mast wrap">${tryBanner()}
       <h1 class="place">${esc(name)}</h1>
       ${note && !/county\)?$/i.test(note) ? `<p class="where-note">${esc(note.charAt(0).toUpperCase() + note.slice(1))}</p>` : ''}
@@ -113,6 +125,7 @@ export function mastHTML(): string {
 function doorHTML(): string {
   const lead = resultsLead(S.index?.states);
   doorShown = S.index ? keyOf(lead) : null;
+  if (lead && lead.over) return placesDoorHTML(lead);
   if (lead) return resultsDoorHTML(lead);
   const ticks = ['Plain English', 'Full local details', 'Pick by endorsements or party'];
   return `<header class="mast front wrap" data-door="plan">${tryBanner()}
@@ -120,6 +133,34 @@ function doorHTML(): string {
     <h1 class="place">Quickly make your voting plan.</h1>
     <ul class="ticks">${ticks.map((t) => `<li><i aria-hidden="true"></i>${esc(t)}</li>`).join('')}</ul>
     ${padHTML(true)}
+    <div class="door-foot" data-part="fine">${trustHTML(true)}</div>
+    ${PILE}
+  </header>`;
+}
+/* The first page between elections, on the web and in the app: your places, each with when it votes next, and one box
+   to add another. With none yet, what the guide is for all year, and the same box. */
+function placesDoorHTML(lead: ResultsLead): string {
+  const idx = S.index!;
+  const mine = savedPlaces().filter((p) => idx.states[p.st]);
+  const label = (p: { st: string; places: string[] }): string => p.places.filter((x) => idx.places[x]).map((x) => idx.places[x].label.replace(/\s*\(.*\)$/, '')).join(' or ') || idx.states[p.st].name;
+  const rows = mine.map((p) => {
+    const next = [...(idx.states[p.st].next || []), ...p.places.flatMap((x) => idx.places[x]?.next || [])].sort((a, b) => (a.date < b.date ? -1 : 1));
+    const y = yearAt(idx.states[p.st].election_date, true, next);
+    const l = placeLineOf(y.el || undefined);
+    return `<li><button class="pl" data-act="place-open" data-k="${esc(p.key)}" data-phase="${y.phase}" data-fk="pl-${esc(p.key)}"><span class="pl-t"><b>${esc(label(p))}</b>${p.nick ? `<small>${esc(p.nick)}</small>` : ''}</span>
+      <span class="pl-n">${l.v ? `${l.k ? `<small>${esc(l.k)}</small>` : ''}<b>${esc(l.v)}</b><small>${esc(l.sub)}</small>` : '<small>No date set yet</small>'}</span><i class="nv-a" aria-hidden="true">›</i></button></li>`;
+  }).join('');
+  const ticks = ['Who represents you now', 'What passed, and when it starts', 'When you vote next'];
+  const typed = S.view === 'setup' || !!S.zipChoice || !!S.coverage;
+  const add = `<form class="zipform" data-form="zip" novalidate>
+        <label for="zip" class="su-h zip-h">${mine.length ? 'Add a place' : 'Where do you vote?'}</label>${zipRowHTML()}</form>
+      <div class="door-where" data-part="where">${whereHTML()}</div>
+      ${!mine.length || typed ? '<button class="bigbtn" data-act="setup-done" data-fk="setup-done">Show this place</button>' : ''}`;
+  const sheet = (inner: string): string => `<div class="pad door" id="door"><span class="sheet-top" aria-hidden="true"></span><span class="sheet-fill" aria-hidden="true"></span><span class="sheet-bot" aria-hidden="true"></span>${inner}</div>`;
+  return `<header class="mast front res places wrap" data-door="places-${mine.length}-${typed ? 1 : 0}">${tryBanner()}
+    <h1 class="place">${mine.length ? 'Your places' : 'Your vote, all year.'}</h1>${mine.length ? '<p class="lede">And when each one votes next.</p>' : ''}
+    ${mine.length ? sheet(`<ul class="pls">${rows}</ul>`) + `<div class="pl-add">${add}</div>` : `<ul class="ticks">${ticks.map((t) => `<li><i aria-hidden="true"></i>${esc(t)}</li>`).join('')}</ul>${sheet(add)}`}
+    <details class="res-fold"><summary>Official Nov 3 results by state</summary><div data-part="results">${resultsPartHTML(lead)}</div></details>
     <div class="door-foot" data-part="fine">${trustHTML(true)}</div>
     ${PILE}
   </header>`;

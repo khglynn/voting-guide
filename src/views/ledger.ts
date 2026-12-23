@@ -10,7 +10,7 @@ import {
   SECTIONS, type SectionKey, type Entry, type Group, entriesBySection, status, isDecision, sectionOf, decisionItems, isMultiJudge, isMaybe,
   OTH_KEY, otherSchools, othOpen, unclaimed, pageWalk, contestDistrict, sameSeat,
 } from '../ballot';
-import { andList, esc, hash, plural } from '../util';
+import { andList, esc, fmtDate, hash, plural } from '../util';
 import { rowTitle, measureTag, courtGroup, cleanOffice, optionLabel } from '../model/labels';
 import { verdict, type Verdict } from '../model/tally';
 import { canUndo } from '../model/bulk';
@@ -28,6 +28,7 @@ import { nextStep, afterPolls } from '../model/plan';
 import { nearNow, fmtMiles } from '../model/sites';
 import { resultOf, resCol, noResCol, resultsOn, resultsMode, hasNumbers, footInfo, ballotSources, sourceDown, progressOf, fmtTime, checkedAt, figure, R, hideDecidedNow, labelWords, type ResCol } from '../model/results';
 import { figureHTML } from './figure';
+import { atHome } from '../model/year';
 
 /* ---------- names ---------- */
 export function countyName(p: PlaceBundle): string {
@@ -691,7 +692,7 @@ export function ballotHeadHTML(): string {
   // Once results show (Nov 3, results Phase 1; GPT copy pass): the figure right under the heading, then the endorsement
   // controls and the rest.
   const fig = afterPolls(S.ballot?.howto) ? figureHTML() : '';
-  return `<div class="bhead"><h2 class="step su-h bal-h" id="ballot-h"><span class="step-n" aria-hidden="true">3</span>Your ballot</h2>
+  return `<div class="bhead"><h2 class="step su-h bal-h${atHome() ? ' vh' : ''}" id="ballot-h"><span class="step-n" aria-hidden="true">3</span>Your ballot</h2>
       ${fig}${fig && afterPolls(S.ballot?.howto) ? '' : `<p class="picks-line"><span>Endorsements: ${esc(lensSummary())}</span><button class="mini" data-act="picks" data-fk="picks-edit">Edit</button></p>
       ${cov}`}${filled}${box}
     </div>
@@ -730,6 +731,13 @@ export function barHTML(): string {
   // My plan (4) and Help friends vote (5): the left button goes back one step, always (Kevin, Oct 28: "the left
   // button always goes back one step"); the green one goes on, and on the last step shares the guide, the
   // step's own action (actions.ts A['share-guide']).
+  // Between elections: your places on the left, your old ballot on the right; from the ballot, back to the place.
+  if (S.ui.view === 'home') return `<div class="foot screen-only" role="region" aria-label="Navigation"><div class="foot-in two">
+      <button class="ftog" data-act="change-place" data-fk="bar-places">Your places</button>
+      <button class="fcta" data-act="home-ballot" data-fk="bar-ballot">My ${esc(fmtDate(S.ballot.howto.election_date, { weekday: false }))} ballot</button></div></div>`;
+  if (S.ui.view === 'ballot' && atHome()) return `<div class="foot screen-only" role="region" aria-label="Navigation"><div class="foot-in ends">
+      <button class="menu-btn" data-act="toc" aria-haspopup="dialog" data-fk="bar-menu">${BURGER}<span class="bar-txt">On this ballot</span></button>
+      <button class="fcta" data-act="home-back" data-fk="bar-home">Back to ${esc(S.ballot.places.length === 1 ? S.ballot.places[0].label.replace(/\s*\(.*\)$/, '') : S.ballot.stateName)}</button></div></div>`;
   if (S.ui.view !== 'ballot') {
     const last = S.ui.view === 'pass';
     const go = last ? (messages().fam ? '<button class="fcta" data-act="share-guide" data-fk="bar-share">Share the guide</button>' : '')

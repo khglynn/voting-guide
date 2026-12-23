@@ -475,7 +475,8 @@ function openUntil(pollsClose: string, zones: string[]): string {
    closed, its mail-ballot tracker. */
 export interface ResultsRow { st: string; name: string; url: string | null; source: string | null; open: string | null; info: string | null; track: string | null }
 /* `after`: every covered state has closed, so the page is results, tracking and your saved ballot, not a plan. */
-export interface ResultsLead { after: boolean; head: string; sub: string[]; rows: ResultsRow[] }
+/* `over`: every state's results are past their dates, so the first page is your places (views/mast.ts). */
+export interface ResultsLead { over?: boolean; after: boolean; head: string; sub: string[]; rows: ResultsRow[] }
 export function resultsLead(states: Index['states'] | null | undefined, t = todayISO(), now: number | Date | null = nowOverride()): ResultsLead | null {
   const sts = Object.entries(states || {}).filter(([, s]) => s && s.polls_close && s.election_date);
   if (!sts.length) return null;
@@ -497,7 +498,7 @@ export function resultsLead(states: Index['states'] | null | undefined, t = toda
   // Every covered state past the last of its offices' sure dates (the index's results_final_by, the dates a ballot's
   // strip uses): counting is over, said the strip's way (Dec 13). A state with any date not sure keeps it coming in.
   const over = !today && sts.every(([, s]) => !!s.results_final_by && t > s.results_final_by);
-  if (over) return { after, head: DONE_HEAD, sub: ['Official results for each state are below.', DONE_SUB], rows: rows.map(({ row }) => row).sort((a, b) => a.name.localeCompare(b.name)) };
+  if (over) return { over, after, head: DONE_HEAD, sub: ['Official results for each state are below.', DONE_SUB], rows: rows.map(({ row }) => row).sort((a, b) => a.name.localeCompare(b.name)) };
   return {
     after,
     head: today ? 'Results are rolling in.' : COUNTING_HEAD,

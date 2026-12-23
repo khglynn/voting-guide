@@ -1,0 +1,21 @@
+{
+  "written": "2026-12-22",
+  "note": "How a race or measure ended, from the body that made it official, where the results feed can't say: a race across counties (the feed holds one county's count), or one a runoff decided. A row here wins over the feed. `for`/`against` and `votes` are the official document's own totals.",
+  "rows": [
+    { "id": "tx-austin-prop-a", "passed": true, "for": 222003, "against": 142337, "official_on": "2026-11-17", "starts": "2026-11-17", "line": "The city can sell the bonds.", "source": "https://services.austintexas.gov/edims/document.cfm?id=486401", "confidence": "verified" },
+    { "id": "tx-austin-prop-b", "passed": true, "for": 217143, "against": 145491, "official_on": "2026-11-17", "starts": "2026-11-17", "line": "The city can sell the bonds.", "source": "https://services.austintexas.gov/edims/document.cfm?id=486401", "confidence": "verified" },
+    { "id": "tx-austin-prop-c", "passed": true, "for": 230917, "against": 107753, "official_on": "2026-11-17", "starts": "2026-11-17", "source": "https://services.austintexas.gov/edims/document.cfm?id=485625", "confidence": "verified" },
+    { "id": "tx-austin-prop-d", "passed": false, "for": 124030, "against": 218960, "official_on": "2026-11-17", "source": "https://services.austintexas.gov/edims/document.cfm?id=485625", "confidence": "verified" },
+    { "id": "tx-austin-prop-e", "passed": false, "for": 93613, "against": 240289, "official_on": "2026-11-17", "source": "https://services.austintexas.gov/edims/document.cfm?id=485625", "confidence": "verified" },
+    { "id": "tx-austin-prop-f", "passed": true, "for": 242379, "against": 85507, "official_on": "2026-11-17", "starts": "2026-11-17", "line": "Campaign limits reset each January 1.", "source": "https://services.austintexas.gov/edims/document.cfm?id=485625", "confidence": "verified" },
+    { "id": "tx-austin-prop-g", "passed": true, "for": 206882, "against": 117071, "official_on": "2026-11-17", "starts": "2026-11-17", "source": "https://services.austintexas.gov/edims/document.cfm?id=485625", "confidence": "verified" },
+    { "id": "tx-austin-prop-h", "passed": true, "for": 213373, "against": 114259, "official_on": "2026-11-17", "starts": "2026-11-17", "source": "https://services.austintexas.gov/edims/document.cfm?id=485625", "confidence": "verified" },
+    { "id": "tx-austin-prop-i", "passed": false, "for": 155750, "against": 189750, "official_on": "2026-11-17", "source": "https://services.austintexas.gov/edims/document.cfm?id=485625", "confidence": "verified" },
+    { "id": "tx-austin-prop-j", "passed": true, "for": 238914, "against": 91474, "official_on": "2026-11-17", "starts": "2026-11-17", "source": "https://services.austintexas.gov/edims/document.cfm?id=485625", "confidence": "verified" },
+    { "id": "tx-austin-council-8", "winners": ["Selena Xie"], "official_on": "2026-11-17", "starts": "2027-01-06", "source": "https://services.austintexas.gov/edims/document.cfm?id=485624", "confidence": "verified" },
+    { "id": "tx-austin-council-9", "winners": ["Zohaib “Zo” Qadri"], "votes": { "Zohaib “Zo” Qadri": 21019, "Rich Heyman": 10122, "Katie Kam": 7151, "Kai Huang": 1838, "Dave Thadani": 779 }, "official_on": "2026-11-17", "starts": "2027-01-06", "source": "https://services.austintexas.gov/edims/document.cfm?id=485624", "confidence": "verified" },
+    { "id": "tx-austin-council-1", "winners": ["Misael Ramos"], "runoff": "2026-12-12", "votes": { "Misael Ramos": 3468, "Amber K. Goodwin": 2641 }, "official_on": "2026-12-21", "starts": "2027-01-06", "source": "https://www.austintexas.gov/council/2026/20261221-spec", "confidence": "verified" },
+    { "id": "tx-austin-council-3", "winners": ["José Velásquez"], "runoff": "2026-12-12", "votes": { "José Velásquez": 1533, "Neha Shah": 908 }, "official_on": "2026-12-21", "starts": "2027-01-06", "source": "https://www.austintexas.gov/council/2026/20261221-spec", "confidence": "verified" },
+    { "id": "tx-austin-council-5", "winners": ["Ryan Alter"], "runoff": "2026-12-12", "votes": { "Ryan Alter": 3454, "David Weinberg": 3387 }, "official_on": "2026-12-21", "starts": "2027-01-06", "source": "https://www.austintexas.gov/council/2026/20261221-spec", "confidence": "verified" }
+  ]
+}

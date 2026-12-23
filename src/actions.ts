@@ -7,7 +7,7 @@ import { status, sectionOf, rankMax, ordinal, chosenIds, entriesBySection, pageW
 import { toast, hideToast, copyText, announce, hash, plural } from './util';
 import { render, renderRow, renderSection, renderSummaries, renderOff, renderLens, flushLens, markBehind, renderBallot, renderAddr, rowEl, scrollRowIntoView, rowTop, holdRow, opensLow, anchored, $, withFocusKept } from './render';
 import { growOpen, inkRow, followFold, glideTo, land, stopGlide, shrinkAway, collapseRow, finishCollapse, glide } from './motion';
-import { openBallot, openChosen, go, openReader, runAddress, reopenAddr, repaintNear, useMatch, toDoor, showBallot, rechoose, openSaved, fillWhy, leaveBallot, viewed, switchOnNow, watchAdds, checkCity, openCityPreview, openCityLive } from './app';
+import { openPlace, openBallot, openChosen, go, openReader, runAddress, reopenAddr, repaintNear, useMatch, toDoor, showBallot, rechoose, openSaved, fillWhy, leaveBallot, viewed, switchOnNow, watchAdds, checkCity, openCityPreview, openCityLive } from './app';
 import { judgeBatch } from './model/judges';
 import { planAgree, planParty, planJudges, planSetup, applyFills, undoFills, emptyPlan, touchUndo, type Plan } from './model/bulk';
 import { toggleChip, setParty, setSources, noEndorsements, doorNone, chipState, unreadHere, backOn, CHIPS, type ChipKey } from './model/lens';
@@ -998,6 +998,9 @@ A.view = (d) => {
   go(d.v as View);
 };
 A.cheat = () => go('cheat');
+A['home-ballot'] = () => go('ballot');
+A['home-back'] = () => go('home');
+A['place-open'] = (d) => { void openPlace(d.k!); };
 /* "Hide races I've decided", in the menu. In the rail the ballot repaints right away; under the menu
    sheet it repaints when the sheet closes, so the switch answers at once on a 200-row ballot. It is
    saved with the ballot (S.b.hideDecided), so it is still on after a reload. */

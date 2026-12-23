@@ -7,7 +7,7 @@ import { render, anchored } from './render';
 import { localize } from './ballot';
 import { RAIL_AT, barAfter, endcapHTML } from './views/ledger';
 import { covCardHTML } from './views/coverage';
-import { afterPolls } from './model/plan';
+import { afterPolls, resultsLead } from './model/plan';
 import { printTitle } from './views/mast';
 import { ensureIndex, openBallot, openChosen, zipTyped, offerResume, dismissResume, lookZip, viewed, repaintNear } from './app';
 import { A, runAddress, sendReport, reportInput, srcSearch, clearSearch, wiSearch, clearWi } from './actions';
@@ -227,7 +227,7 @@ async function boot(): Promise<void> {
   }
   // You went back to the first page from a ballot: the first page again, its ZIP in the box and the
   // saved ballot a tap away.
-  if (last && last.left) { S.zip = last.zip; S.doorSaved = leftBallot(); }
+  if (last && last.left) { if (!resultsLead(S.index!.states)?.over) S.zip = last.zip; S.doorSaved = leftBallot(); }
   render();
   viewed();
   if (/^\d{5}$/.test(S.zip)) void lookZip(S.zip);

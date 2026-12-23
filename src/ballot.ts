@@ -1,6 +1,6 @@
 /* The ballot model: which items a person sees, in what order, grouped how, and the
    rules for filters, statuses and endorsements. Pure functions over S. */
-import type { Contest, Endorsement, Endorser, HowTo, Item, Measure, PlaceBundle, StateBundle } from './types';
+import type { Contest, Endorsement, Endorser, HowTo, Item, Measure, PlaceBundle, StateBundle, YearData } from './types';
 import { S } from './state';
 import { localHowto, voterCounty } from './model/plan';
 import { todayISO } from './util';
@@ -42,6 +42,8 @@ export interface Ballot {
   groupOf: Record<string, string>;
   mayApply: Set<string>;
   hasLocal: boolean;
+  /* what the guide knows between elections, the state's and its places' together (model/year.ts) */
+  year: YearData;
 }
 
 /* Which Census district a race is for, read from its district: Congress (cd), the state senate
@@ -165,6 +167,14 @@ export function sameScopeSeats(cs: Contest[]): boolean {
   return cs.every((c) => SEAT.test((c.district || '').trim())) && cs.every((c) => scope(c) && scope(c) === scope(cs[0]));
 }
 
+/* The state's share of the year between elections and its places', as one (model/year.ts). */
+function mergeYear(ys: (YearData | undefined)[]): YearData {
+  const all = ys.filter((y): y is YearData => !!y);
+  return {
+    next: all.flatMap((y) => y.next).sort((a, b) => (a.date < b.date ? -1 : 1)), officials: all.flatMap((y) => y.officials),
+    starts: Object.assign({}, ...all.map((y) => y.starts)), ended: Object.assign({}, ...all.map((y) => y.ended)),
+  };
+}
 export function buildBallot(sb: StateBundle, places: PlaceBundle[]): Ballot {
   const byId = new Map<string, Item>();
   sb.items.forEach((i) => byId.set(i.id, i));
@@ -244,7 +254,7 @@ export function buildBallot(sb: StateBundle, places: PlaceBundle[]): Ballot {
   return {
     key: `${sb.state}|${places.map((p) => p.id).join('+') || '-'}`,
     st: sb.state, stateName: sb.name, howto: localHowto(sb.howto, places), stateHowto: sb.howto, county: null, places,
-    items, byId, order: ids, endorsers, eById, ends, statewide, onlyIn, groups, groupOf, mayApply,
+    items, byId, order: ids, endorsers, eById, ends, statewide, onlyIn, groups, groupOf, mayApply, year: mergeYear([sb.year, ...places.map((p) => p.year)]),
     hasLocal: places.some((p) => p.local.length > 0),
   };
 }

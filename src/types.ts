@@ -278,10 +278,22 @@ export interface StateBundle {
   state: string;
   name: string;
   howto: HowTo;
+  year?: YearData;
   order: string[];
   items: Item[];
   endorsers: Endorser[];
   endorsements: Record<string, Record<string, Endorsement>>;
+}
+
+/* What the guide knows between elections (scripts/year.mjs; src/model/year.ts reads it): each bundle carries its share. */
+export interface NextElection { date: string; name: string; line?: string; register_by?: string; early_start?: string; early_end?: string; set_by?: string; source: string }
+export interface Ended { winners?: string[]; passed?: boolean; for?: number; against?: number; votes?: Record<string, number>; runoff?: string; official_on: string; starts?: string; line?: string; source: string }
+export interface YearData {
+  next: NextElection[];
+  officials: { level: Contest['level']; office: string; name: string; until?: string; source: string }[];
+  /* contest id to the day its winner takes office; `about`: worked out from the rule, not announced */
+  starts: Record<string, { on: string; about?: true; source: string }>;
+  ended: Record<string, Ended>;
 }
 
 export interface HelpAction { label: string; url: string }
@@ -362,6 +374,7 @@ export interface PlaceBundle {
   maps?: MapMeta[];
   /* the county rows of data/results-sources.json for this place's counties, and its after-election dates (Nov 3) */
   results?: ResultsData;
+  year?: YearData;
 }
 
 /* One row of data/results-sources.json as build-data passes it (Nov 3): where a state or county posts official
@@ -420,12 +433,12 @@ export interface Index {
   generated: string;
   /* polls_close, the results page and the mail-ballot tracker (Nov 3): the first page leads with each state's official
      results once its polls close, and its tracker once every state has closed */
-  states: Record<string, { name: string; as_of: string | null; election_date: string; official_site: Src; places: string[]; polls_close?: string; results_url?: string; results_source?: string; mail_tracking_url?: string; results_final_by?: string } & Coverage>;
+  states: Record<string, { name: string; as_of: string | null; election_date: string; official_site: Src; places: string[]; polls_close?: string; results_url?: string; results_source?: string; mail_tracking_url?: string; results_final_by?: string; next?: NextElection[] } & Coverage>;
   /* county_fips and zip_outside as in PlaceBundle, so the first page can use them before a bundle loads;
      local_picks_checked beside the coverage it speaks for */
   /* preview: a place this visit took in from a city request's preview (app.ts openCityPreview), not in the guide
      for everyone yet; never in the index build-data writes */
-  places: Record<string, { label: string; state: string; counties: string[]; local_count: number; maps?: string[]; county_fips?: string[]; zip_outside?: Record<string, string>; local_picks_checked?: LocalPicksChecked; preview?: true } & PlaceCoverage>;
+  places: Record<string, { label: string; state: string; counties: string[]; local_count: number; maps?: string[]; county_fips?: string[]; zip_outside?: Record<string, string>; local_picks_checked?: LocalPicksChecked; next?: NextElection[]; preview?: true } & PlaceCoverage>;
   zips: Record<string, string[]>;
   /* true when data/get-involved.json was bundled (the app never asks for a file that isn't there) */
   involved?: boolean;

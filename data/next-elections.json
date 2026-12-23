@@ -1,0 +1,10 @@
+{
+  "written": "2026-12-22",
+  "note": "When each covered state votes next, from the state's own calendar. One row per election day; `place` narrows a row to one place. The home between elections and its phases (src/model/year.ts) read only these dates. `check_by`: when what is on the ballot is settled, so the page says when to look again. Dates a legislature may still move say so in `line`.",
+  "rows": [
+    { "state": "TX", "date": "2027-05-01", "name": "Local elections", "line": "Some Texas cities and school districts vote this day. Yours may not.", "register_by": "2027-04-01", "early_start": "2027-04-19", "early_end": "2027-04-27", "set_by": "2027-02-12", "source": "https://www.sos.state.tx.us/elections/voter/important-election-dates.shtml", "confidence": "verified" },
+    { "state": "TX", "date": "2027-11-02", "name": "Statewide and local elections", "line": "The Legislature can still change these dates in 2027.", "source": "https://www.sos.state.tx.us/elections/voter/important-election-dates.shtml", "confidence": "verified" },
+    { "state": "MO", "date": "2027-04-06", "name": "City and school elections", "line": "Missouri’s general municipal election day.", "source": "https://www.sos.mo.gov/elections/calendar/2027cal", "confidence": "sourced" },
+    { "state": "CO", "date": "2027-11-02", "name": "Local and statewide ballot", "line": "Colorado’s coordinated election.", "source": "https://www.coloradosos.gov/pubs/elections/calendars/2027ElectionCalendar.pdf", "confidence": "verified" }
+  ]
+}

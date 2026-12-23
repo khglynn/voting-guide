@@ -1,0 +1,8 @@
+{
+  "written": "2026-12-22",
+  "note": "Who holds an office that wasn't on the Nov 3, 2026 ballot, so 'who represents you' has no hole where the mayor should be. The office's own page is the source.",
+  "rows": [
+    { "state": "TX", "level": "federal", "office": "U.S. Senator", "name": "Ted Cruz", "source": "https://www.senate.gov/states/TX/intro.htm", "confidence": "verified" },
+    { "state": "TX", "place": "austin-tx", "level": "city", "office": "Mayor of Austin", "name": "Kirk Watson", "until": "2029-01-06", "source": "https://www.austintexas.gov/mayor", "confidence": "verified" }
+  ]
+}

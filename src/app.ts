@@ -3,7 +3,8 @@
    "try as" scenarios. */
 import type { Index, PlaceBundle, StateBundle } from './types';
 import { resetCompare } from './model/results';
-import { S, emptyBallotState, noSections, persist, leaveLast, leftBallot, savedBallot, parseShareHead, decodeShare, normalizeRanks, type BallotState, type View } from './state';
+import { atHome } from './model/year';
+import { S, emptyBallotState, noSections, persist, leaveLast, leftBallot, savedBallot, savedPlaces, parseShareHead, decodeShare, normalizeRanks, type BallotState, type View } from './state';
 import { buildBallot, localize, entriesBySection, status, isRCV, isMultiSeat, isMultiJudge, rankMax, decisionItems, chosenIds, sectionOf, sameSeat, type Ballot } from './ballot';
 import { zipState, censusLookup, settleAddress, ballotFor, whichPlace, outsideOf, zipPlaces, placeName, withPlace, tidyAddress, type GeoResult } from './geo';
 import { toast, hideToast } from './util';
@@ -137,7 +138,7 @@ export function viewed(): void {
 }
 export function resetUI(): void {
   const u = S.ui;
-  u.view = 'ballot'; u.row = null; u.page = {}; u.others.clear(); u.keep = null; u.beat = null;
+  u.view = atHome() ? 'home' : 'ballot'; u.row = null; u.page = {}; u.others.clear(); u.keep = null; u.beat = null;
   // The sections as you left them on this ballot (S.b.secs, saved with it).
   const secs = S.b.secs || noSections();
   u.folded = new Set(secs.folded); u.unfolded = new Set(secs.unfolded); u.reveal = new Set(secs.reveal);
@@ -195,6 +196,12 @@ export function leaveBallot(): void {
   S.doorSaved = leftBallot(decisionItems().filter((x) => x.done).length);
   S.view = 'start'; // off the ballot now, so the place's load doesn't save this one again as the one to reopen
 }
+/* A place from the places page: its home, as you left it. Back returns to the list. */
+export async function openPlace(key: string): Promise<void> {
+  const p = savedPlaces().find((x) => x.key === key);
+  if (!p || !S.index?.states[p.st]) return;
+  if (await openBallot(p.st, p.places.filter((x) => S.index!.places[x]), p.zip, { noSetup: true, how: 'returning' })) leftDoor();
+}
 /* "Open my ballot" on the first page: the ballot you left, as you left it. */
 export async function openSaved(): Promise<void> {
   const d = S.doorSaved;
@@ -217,7 +224,7 @@ window.addEventListener('popstate', (e) => {
   const st = (e.state || {}) as { vg?: View | 'start'; reader?: string };
   if (st.vg === 'start') { if (S.view !== 'start' || S.ballot) toDoor(); return; }
   if (!S.ballot || S.view !== 'ballot') return;
-  const view: View = st.vg || 'ballot';
+  const view: View = st.vg || (atHome() ? 'home' : 'ballot');
   const fromReader = S.ui.reader;
   S.ui.reader = st.reader || null;
   S.ui.sheet = null; S.ui.sheetBack = null;

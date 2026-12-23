@@ -32,6 +32,7 @@ export interface BallotState {
   hideDecided: boolean;              // "Hide races I've decided", on this device; never in the save link
   mine: string[];                    // races on your ballot that might not have been: put there by an address lookup (then also in addrSet) or by your own "It's on my ballot"; never in the save link
   secs: SectionsShown;               // the sections and court groups you folded, opened or showed decided rows in, on this device; never in the save link
+  nick: string;                      // what the voter calls this place ("My parents"), on this device only; never in the save link
   away: string[];                    // places this ballot's ZIP opens that the voter isn't in, by their own answer ("Pine Lawn, in St. Louis County") or their address's county (Oct 29), so a statewide ballot never offers one as their city; never the address, never in the save link
   addrSet: string[];                 // what the last address lookup settled and the voter hasn't changed since: district questions (group keys), so the race says so, and the "may apply" races it moved (item ids), so a corrected address can undo them; never the address, never in the save link
 }
@@ -42,12 +43,13 @@ export const noSections = (): SectionsShown => ({ folded: [], unfolded: [], reve
 export const emptyBallotState = (zip = ''): BallotState => ({
   zip, picks: {}, ranks: {}, auto: {}, noAuto: [], notes: {}, districts: {}, notMine: [], sources: null,
   planSeen: false, offerDismissed: null, addrNote: null, party: null, ticks: [], setupDone: false, hideDecided: false, mine: [],
-  secs: noSections(), addrSet: [], away: [],
+  secs: noSections(), addrSet: [], away: [], nick: '',
 });
 
 /* View state for the ledger. Nothing here is saved, except the section sets, which persist() copies to
    S.b.secs and resetUI reads back when a ballot opens. */
-export type View = 'ballot' | 'cheat' | 'pass';
+/* home: a place between elections (views/home.ts), where a ballot opens once its own election is over. */
+export type View = 'home' | 'ballot' | 'cheat' | 'pass';
 export interface UI {
   view: View;
   addrFilled: string | null;  // after a lookup on a filled ballot, what the fill did with the races it added ("Filled both from your sources."), for this visit
@@ -191,6 +193,16 @@ export function readSaved(): Saved {
   const s = load<Saved>(KEY, blank());
   if (!s || s.v !== 1 || typeof s.ballots !== 'object') return blank();
   return s;
+}
+/* Every place this device has a ballot for, the last opened first (the places page, views/mast.ts). */
+export interface SavedPlace { key: string; st: string; places: string[]; zip: string; nick: string; n: number }
+export function savedPlaces(): SavedPlace[] {
+  if (S.tryMode) return [];
+  const s = readSaved();
+  const last = s.last?.key;
+  return Object.entries(s.ballots).filter(([, b]) => b && (b.setupDone || Object.keys(b.picks || {}).length))
+    .map(([key, b]) => { const [st, p] = key.split('|'); return { key, st, places: p === '-' ? [] : p.split('+'), zip: b.zip || '', nick: b.nick || '', n: new Set(Object.keys(b.picks || {}).map((k) => k.split('|')[0])).size }; })
+    .sort((a, b) => (a.key === last ? -1 : b.key === last ? 1 : 0));
 }
 export function savedBallot(key: string): BallotState | null {
   const b = readSaved().ballots[key];

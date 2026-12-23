@@ -6,6 +6,8 @@ import { S } from './state';
 import { entriesBySection, sectionOf, type SectionKey } from './ballot';
 import { mastHTML, restoreHTML } from './views/mast';
 import { planHTML } from './views/planstrip';
+import { homeHTML, homeStripHTML } from './views/home';
+import { atHome } from './model/year';
 import { ballotHTML, sectionHTML, rowHTML, barHTML, qId, ballotHeadHTML, sectionFolded, countHTML, groupCounts, hiddenByOnly, tocSheetHTML, offHTML, fitFoot } from './views/ledger';
 import { sourcesSheetHTML, partySheetHTML } from './views/lens';
 import { picksSheetHTML } from './views/setup';
@@ -24,8 +26,9 @@ const shown = (): boolean => !!S.ballot && S.view === 'ballot';
 const html: Record<Region, () => string> = {
   mast: mastHTML,
   restore: restoreHTML,
-  plan: () => (shown() && S.ui.view === 'ballot' ? planHTML() : ''),
-  ballot: () => (shown() && S.ui.view === 'ballot' ? ballotHTML() : ''),
+  // Between elections the green strip is the home's (when you vote next); the old ballot has none.
+  plan: () => (!shown() ? '' : S.ui.view === 'home' ? homeStripHTML() : S.ui.view === 'ballot' && !atHome() ? planHTML() : ''),
+  ballot: () => (!shown() ? '' : S.ui.view === 'home' ? homeHTML() : S.ui.view === 'ballot' ? ballotHTML() : ''),
   cheat: () => (shown() && S.ui.view === 'cheat' ? cheatSectionHTML() : ''),
   pass: () => (shown() && S.ui.view === 'pass' ? passHTML() : ''),
   // The foot of the ballot and of My plan; the share page draws it above its crowd (pass.ts).
@@ -140,7 +143,7 @@ export function render(regions: Region[] = ALL): void {
     document.body.classList.toggle('has-bar', shown());
     document.body.classList.toggle('sheet-open', !!(S.ui.sheet || S.ui.reader));
     setModal(!!(S.ui.sheet || S.ui.reader));
-    ['ballot', 'cheat', 'pass'].forEach((v) => document.body.classList.toggle(`v-${v}`, shown() && S.ui.view === v));
+    ['home', 'ballot', 'cheat', 'pass'].forEach((v) => document.body.classList.toggle(`v-${v}`, shown() && S.ui.view === v));
   });
   if (regions.includes('bar')) fitFoot();
 }

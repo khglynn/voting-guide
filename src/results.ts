@@ -76,6 +76,7 @@ export function loadResults(bust = false): Promise<boolean> {
 /* Repaint what results touch: the strip, the ballot (its head holds the figure), and the bar's menu stays. While the
    address form is open in the ballot head, the rows repaint one by one instead, so nothing typed is lost. */
 export function repaintResults(): void {
+  if (S.ballot && S.view === 'ballot' && S.ui.view === 'home') { anchored(() => render(['ballot'])); return; }
   if (!S.ballot || S.view !== 'ballot' || S.ui.view !== 'ballot') return;
   // The menu sheet, when open, is results-first too: its body repaints in place, scroll and focus kept where they can be.
   const toc = S.ui.sheet === 'toc' ? document.querySelector<HTMLElement>('.sheet-panel.toc .sheet-bd') : null;

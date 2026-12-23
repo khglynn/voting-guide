@@ -12,8 +12,11 @@ import { sourceLean, leanHTML, ext, clampP, escP, sampleBallot, isOpen, leadRest
 import { headsUp, headsHTML, addressCount } from './ledger';
 import { schoolOf } from '../model/address';
 import { mapSettles, seatless } from '../model/maps';
-import { resultOf, hasNumbers, resOpen, shortOf, leaders, pct0, pct1, fmtTime, sourceName, countyLabel, statusWord, labelWords, sourceDown, R, resultsMode, resultsWaiting, officeFor, officeShort, officeText, sharesOnly, stateRow } from '../model/results';
+import { endedOf, resultOf, hasNumbers, resOpen, shortOf, leaders, pct0, pct1, fmtTime, sourceName, countyLabel, statusWord, labelWords, sourceDown, R, resultsMode, resultsWaiting, officeFor, officeShort, officeText, sharesOnly, stateRow } from '../model/results';
 import { apRaceURL } from '../model/news';
+import { passedOf, seatOf } from '../model/year';
+import { dayOf } from './home';
+import { fmtDate, todayISO } from '../util';
 import type { ItemResult } from '../types';
 
 /* "Report a problem" on a row and in its Full details: the report sheet, prefilled with this row (its
@@ -627,13 +630,24 @@ export function resultsHTML(it: Item, r: ItemResult): string {
   const spansCounties = (r.slices || []).length > 1 || (r.missing || []).length > 0;
   const rcv = it.kind === 'contest' && isRCV(it);
   const rounds = rcv ? rcvURL(it as Contest) : null;
-  return `<div class="rs" data-res="${esc(r.status)}"><p class="rs-h">${o.word ? `<b>${esc(o.word)}</b> ` : ''}${esc(o.line)}</p>
+  return `<div class="rs" data-res="${esc(r.status)}"><p class="rs-h">${o.word ? `<b>${esc(o.word)}</b> ` : ''}${esc(o.line)}${esc(thenLine(it))}</p>
     ${tableHTML(it, o)}
     ${o.unmatched.length ? `<p class="rs-src">Also in the office’s count, not in this guide: ${esc(o.unmatched.join(', '))}.</p>` : ''}
     ${noteHTML(r)}
-    ${spansCounties ? slicesHTML(it, r) : sourceLineHTML(r)}
+    ${endedOf(it) ? endedLineHTML(it) : spansCounties ? slicesHTML(it, r) : sourceLineHTML(r)}
     ${rounds ? `<p class="rs-src">${ext(rounds, 'See the round-by-round count')}</p>` : ''}
     ${apLine}</div>`;
+}
+/* What the result means from here: when the winner starts, or a measure takes effect (model/year.ts). */
+function thenLine(it: Item): string {
+  const e = endedOf(it), t = todayISO();
+  if (it.kind === 'measure') return passedOf(it) && e?.starts ? ` ${e.starts <= t ? 'In effect since' : 'Takes effect'} ${dayOf(e.starts, false)}.${e.line ? ` ${e.line}` : ''}` : '';
+  const s = it.is_retention ? null : seatOf(it);
+  return s && s.won && s.on ? ` ${e?.runoff ? `Decided by the ${fmtDate(e.runoff, { weekday: false })} runoff. ` : ''}${s.on <= t ? 'Started' : 'Starts'} ${s.about ? 'about ' : ''}${dayOf(s.on, false)}.` : '';
+}
+function endedLineHTML(it: Item): string {
+  const e = endedOf(it)!;
+  return `<p class="rs-src">Made official ${esc(dayOf(e.official_on, false))}. ${ext(e.source, 'See the official count')}</p>`;
 }
 /* A race the results file has nothing for, once the polls close (a state with no file yet, Colorado's amendments before
    the state's count was in): where its office posts it. */

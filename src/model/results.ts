@@ -15,7 +15,7 @@
       every county count we hold leans, never as won or lost (acrossCounties, Nov 5). A statewide race held only as county shares
       shows a county's share only on that county's ballots; elsewhere it's the state's own page (viewFor).
    5. Unmatched is a link, never a guess. Results are ink; gold stays your pick. */
-import type { Contest, Item, ItemResult, ResultCand, ResultSlice, ResultsFile, ResultsSourceEntry, ResultsSource, Measure } from '../types';
+import type { Contest, Ended, Item, ItemResult, ResultCand, ResultSlice, ResultsFile, ResultsSourceEntry, ResultsSource, Measure } from '../types';
 import { S } from '../state';
 import { isRCV, isMultiSeat, isMultiJudge, isPartisan, isMaybe, status, pageWalk, ranksOf, type SectionKey } from '../ballot';
 import { lineup, agreed } from './tally';
@@ -67,7 +67,30 @@ export function readable(f: unknown, st: string): f is ResultsFile {
 export const resultsMode = (): boolean => !!S.ballot && afterPolls(S.ballot.howto);
 /* Results show on a ballot once its polls have closed and the file for its state has been read. */
 export const resultsOn = (): boolean => !!S.ballot && !!R.file && R.st === S.ballot.st && afterPolls(S.ballot.howto);
+/* A race or measure the guide holds the official ending for (data/outcomes.json: a city's own canvass, a runoff): that
+   document's totals and word, whole, over the feed's one county or its first round. */
+/* That ending, from the day it was made official on (never before it, whatever day ?today= says). */
+export function endedOf(it: Item): Ended | null {
+  const e = S.ballot?.year.ended[it.id];
+  return e && todayISO() >= e.official_on ? e : null;
+}
+function endedResult(it: Item, r: ItemResult | undefined): ItemResult | null {
+  const e = resultsMode() ? endedOf(it) : null;
+  if (!e) return null;
+  const src = r?.source || (S.ballot!.howto.results?.sources || []).find((x) => x.kind === 'county')?.id || '';
+  const base = { source: src, status: 'official' as const, reporting: null, updated: null, url: e.source };
+  if (it.kind === 'measure') {
+    if (e.passed == null || e.for == null || e.against == null) return null;
+    return { ...base, measure: { yes: e.for, no: e.against, yes_pct: (e.for / (e.for + e.against)) * 100 }, final: { passed: e.passed } };
+  }
+  if (!e.winners) return null;
+  const sum = Object.values(e.votes || {}).reduce((a, n) => a + n, 0);
+  const candidates = e.votes ? Object.entries(e.votes).map(([name, votes]) => ({ name, votes, pct: (votes / sum) * 100 })) : r?.candidates;
+  return { ...base, candidates, total_votes: e.votes ? sum : r?.total_votes, seats: r?.seats, final: { winners: e.winners } };
+}
 export function resultOf(it: Item): ItemResult | null {
+  const ended = endedResult(it, resultsOn() ? R.file!.items[it.id] : undefined);
+  if (ended) return ended;
   if (!resultsOn()) return null;
   const r = R.file!.items[it.id];
   // A multi-judge row is one item in the guide and several questions on the ballot: the file has no single answer.

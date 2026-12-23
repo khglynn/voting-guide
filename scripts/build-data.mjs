@@ -17,6 +17,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { coverageOf } from './coverage.mjs';
+import { yearData } from './year.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = path.join(ROOT, 'data');
@@ -1141,6 +1142,10 @@ const nextOfPlace = (p) => {
   }).sort(byDate);
 };
 
+/* The year between elections (scripts/year.mjs): each bundle's own share of it. */
+const rowsOf = (f) => { const p = path.join(DATA, f); const j = fs.existsSync(p) ? readJson(f) : null; if (!j || !Array.isArray(j.rows)) { skipRec(f, '(file)', 'is missing or has no `rows` list'); return []; } return j.rows; };
+const year = yearData({ next: rowsOf('next-elections.json'), outcomes: rowsOf('outcomes.json'), officials: rowsOf('officials.json'), whatsNext: rowsOf('whats-next.json'), item, skipRec });
+
 fs.mkdirSync(OUT, { recursive: true });
 const write = (name, obj) => { fs.writeFileSync(path.join(OUT, name), JSON.stringify(obj)); return fs.statSync(path.join(OUT, name)).size; };
 
@@ -1156,7 +1161,7 @@ for (const [st, s] of states) {
   if (s.in_the_booth && s.in_the_booth.phones_short != null) s.in_the_booth.phones_short = helpShort(s.in_the_booth.phones_short, `${st} in_the_booth.phones_short`);
   // The state's own results row and statewide dates ride on its howto, where plan.localHowto adds the ballot's counties'.
   s.results = { sources: resultsOfState(st), next: nextOfState(st) };
-  const bundle = { state: st, name: CONFIG.stateNames[st] || st, howto: s, order: ordered, ...b };
+  const bundle = { state: st, name: CONFIG.stateNames[st] || st, howto: s, order: ordered, ...b, year: year.of(st, null, b.items) };
   sizes[`state-${st}.json`] = write(`state-${st}.json`, bundle);
   stateBundles.set(st, bundle);
   // How many sources a statewide-only ballot has, how many made picks, and when it was last checked
@@ -1171,6 +1176,7 @@ for (const [st, s] of states) {
     // mail-ballot tracker (shown once every state has closed).
     polls_close: s.election_day.polls_close,
     ...optional({ results_url: s.results_url, results_source: s.results_source, mail_tracking_url: safeUrl(s.mail_ballot && s.mail_ballot.tracking_url), results_final_by: finalBy(st) }),
+    ...optional({ next: bundle.year.next }), // the places page's "Next vote", before any bundle loads
     ...coverageOf(bundle, []),
   };
 }
@@ -1179,7 +1185,7 @@ for (const [id, p] of places) {
   const local = p.order.filter((x) => !sw.has(x));
   const b = bundleFor(local, id);
   const pm = placeMaps.get(id) || [];
-  const bundle = { ...p, file: undefined, local, ...b, ...(pm.length ? { maps: pm } : {}), results: { sources: resultsOfPlace(p), next: nextOfPlace(p) } };
+  const bundle = { ...p, file: undefined, local, ...b, ...(pm.length ? { maps: pm } : {}), results: { sources: resultsOfPlace(p), next: nextOfPlace(p) }, year: year.of(p.state, id, b.items) };
   sizes[`place-${id}.json`] = write(`place-${id}.json`, bundle);
   // The place's map files too, so an address typed on the first page can start them loading as soon
   // as the Census names the place, beside its bundle. And the same coverage numbers for this place's
@@ -1189,7 +1195,7 @@ for (const [id, p] of places) {
   // that reaches past it, before any bundle loads (geo.ts settleAddress, app.ts lookZip). local_picks_checked
   // beside the coverage it speaks for (model/coverage.ts).
   index.places[id] = { label: p.label, state: p.state, counties: p.counties, local_count: local.length, ...(pm.length ? { maps: pm.map((m) => m.file) } : {}),
-    ...optional({ county_fips: p.county_fips, zip_outside: p.zip_outside, local_picks_checked: p.local_picks_checked }), ...coverageOf(stateBundles.get(p.state), [bundle], id) };
+    ...optional({ county_fips: p.county_fips, zip_outside: p.zip_outside, local_picks_checked: p.local_picks_checked, next: bundle.year.next }), ...coverageOf(stateBundles.get(p.state), [bundle], id) };
   index.states[p.state].places.push(id);
   for (const z of p.zips) {
     (index.zips[z] = index.zips[z] || []);

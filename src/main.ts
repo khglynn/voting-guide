@@ -14,6 +14,7 @@ import { A, runAddress, sendReport, reportInput, srcSearch, clearSearch, wiSearc
 import { startStats } from './stats';
 import { startResults, tickResults } from './results';
 import { doorKey, doorShown } from './views/mast';
+import { painted, startLinks } from './native';
 
 /* ---------- taps: pointerdown for mouse and pen; touch fires on a still pointerup so a
    scroll never counts as a tap; click covers the keyboard. Tuned on phones in v2.1; the e2e
@@ -207,7 +208,7 @@ async function boot(): Promise<void> {
   const head = parseShareHead(location.hash);
   try { await ensureIndex(); } catch {
     S.loadErr = 'We couldn’t reach the guide’s data. Check your connection.';
-    S.retry = () => { S.loadErr = null; void boot(); };
+    S.retry = () => { S.loadErr = null; void start(); };
     render(); return;
   }
   if (head && S.index!.states[head.st]) {
@@ -237,7 +238,10 @@ async function boot(): Promise<void> {
    them and any key brings them back. */
 document.addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch') document.documentElement.classList.add('touch'); }, { capture: true, passive: true });
 document.addEventListener('keydown', () => { document.documentElement.classList.remove('touch'); }, { capture: true });
-void boot();
+/* In the iPhone app, a page that got this far with nothing failing is a good copy of the site (native.ts). */
+const start = (): Promise<void> => boot().then(() => { if (!S.loadErr) painted(); });
+startLinks();
+void start();
 /* Results (Nov 3, Phase 1): the once-a-minute read of the results file while the tab is visible (src/results.ts). */
 startResults();
 /* Visit counts (stats.ts): on the guide's Vercel hosts only, once the page has loaded and gone idle. */

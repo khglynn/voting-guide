@@ -49,7 +49,7 @@ function fileOf(u: string): string {
 const clock = (d: Date): string => `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
 /* Where an Error was thrown, from its stack's first line that names a file. */
 function whereFrom(e: Error): [string, number, number] {
-  const m = (e.stack || '').match(/((?:https?|blob|file):\/\/[^\s)]+?):(\d+):(\d+)/i);
+  const m = (e.stack || '').match(/((?:https?|blob|file|capacitor):\/\/[^\s)]+?):(\d+):(\d+)/i);
   return m ? [m[1], Number(m[2]), Number(m[3])] : ['', 0, 0];
 }
 const words = (x: unknown): string => {

@@ -7,7 +7,7 @@
     "data": "node scripts/build-data.mjs",
     "dev": "node scripts/build-data.mjs && vite",
     "typecheck": "tsc --noEmit",
-    "build": "node scripts/build-data.mjs && tsc --noEmit && vite build && node scripts/build-pages.mjs",
+    "build": "node scripts/build-data.mjs && tsc --noEmit && vite build && node scripts/build-pages.mjs && node native/kit/release.mjs",
     "preview": "vite preview",
     "test:e2e": "node tests/e2e.mjs",
     "test:model": "node scripts/build-data.mjs && node tests/model.mjs",

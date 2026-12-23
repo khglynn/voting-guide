@@ -1,0 +1,112 @@
+/* The page as the iPhone app opens it (src/native.ts, native/): `window.Capacitor` there before the page, the live site's
+   results behind another address, and a real iPhone's edges (Chromium can be told them; native/kit/test/iphone.mjs).
+
+     npm run build && npx vite preview --port 4173     then
+     node tests/app.mjs                                (BASE=http://localhost:4173; SHOTS=<folder> keeps a picture of each screen)
+
+   Two questions: does each thing the app does differently work, and is anything drawn under the clock, the island or the
+   home indicator on any screen? native/kit/ci/simulator.sh asks the second again on a real iOS page. */
+import fs from 'node:fs';
+import path from 'node:path';
+import { chromium } from 'playwright';
+import { IPHONES, cutOff, viewportOf, wearEdges } from '../native/kit/test/iphone.mjs';
+
+const BASE = (process.env.BASE || 'http://localhost:4173').replace(/\/$/, '');
+const SHOTS = process.env.SHOTS || '';
+if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
+let failed = 0, passed = 0;
+const check = (name, ok, extra = '') => { if (ok) passed++; else failed++; console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${!ok && extra ? `  (${extra})` : ''}`); };
+
+const browser = await chromium.launch();
+/* The bridge, as much of it as the page uses. It writes down what it was asked. */
+const BRIDGE = () => {
+  const asked = []; let onLink = null;
+  window.__app = { asked, tapLink: (url) => onLink && onLink({ url }) };
+  window.Capacitor = { isNativePlatform: () => true, Plugins: {
+    Kit: { ready: async () => { asked.push('ready'); }, print: async (o) => { asked.push(`print:${o.name}`); return { done: false }; } },
+    App: { addListener: async (n, f) => { if (n === 'appUrlOpen') onLink = f; } },
+  } };
+};
+async function phone(p, { held = 'up', query = '', hash = '', dark = false, saved = null } = {}) {
+  const ctx = await browser.newContext({ viewport: viewportOf(p, held), hasTouch: true, isMobile: true, deviceScaleFactor: SHOTS ? 2 : 1, colorScheme: dark ? 'dark' : 'light', reducedMotion: 'reduce', serviceWorkers: 'block' });
+  const seen = { live: [], own: [] };
+  await ctx.route('https://vote.kevinhg.com/**', (r) => { seen.live.push(new URL(r.request().url()).pathname); return r.fulfill({ status: 404, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: '{}' }); });
+  await ctx.route((u) => u.origin === BASE && (u.pathname.startsWith('/results/') || u.pathname.startsWith('/_vercel/')), (r) => { seen.own.push(new URL(r.request().url()).pathname); return r.fulfill({ status: 404, body: '' }); });
+  await ctx.addInitScript(BRIDGE);
+  if (saved) await ctx.addInitScript((v) => { if (!localStorage.getItem('vg2')) localStorage.setItem('vg2', v); }, saved);
+  const page = await ctx.newPage();
+  page.errs = []; page.on('pageerror', (e) => page.errs.push(e.message));
+  await wearEdges(page, held === 'side' ? p.side : p.up);
+  await page.goto(`${BASE}/${query}${hash}`);
+  return { ctx, page, seen };
+}
+const press = (page, sel) => page.evaluate((s) => { const el = document.querySelector(s); if (!el) throw new Error(`nothing at ${s}`); el.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, button: 0, pointerType: 'mouse' })); }, sel);
+const rest = (page, ms = 120) => page.waitForTimeout(ms);
+
+/* ---------- what the app does differently ---------- */
+{
+  const LINK = '#v1~TX~austin-tx~78704~~~~';
+  const { ctx, page, seen } = await phone(IPHONES[3], { query: '?today=2026-12-01', hash: LINK });
+  await page.waitForSelector('#plan', { timeout: 15000 });
+  await page.waitForFunction(() => window.__app.asked.includes('ready'), null, { timeout: 5000 }).catch(() => {});
+  check('it says it painted, once', (await page.evaluate(() => window.__app.asked.filter((x) => x === 'ready').length)) === 1);
+  await rest(page, 300);
+  check('results come from the live site', seen.live.includes('/results/2026-11-03/TX.json') && !seen.own.some((x) => x.startsWith('/results/')), JSON.stringify(seen));
+  check('visits aren’t counted', !seen.own.some((x) => x.startsWith('/_vercel/')) && !(await page.evaluate(() => !!document.querySelector('script[src*="insights"]'))));
+  await press(page, '[data-act="cheat"]'); await rest(page);
+  await press(page, '[data-act="print"]'); await rest(page);
+  check('Print asks the phone for its own sheet', (await page.evaluate(() => window.__app.asked.filter((x) => x.startsWith('print:')).length)) === 1);
+  await press(page, '[data-act="save-open"]'); await rest(page);
+  const url = await page.inputValue('.save-url');
+  check('a save link names the site, never the phone', url.startsWith('https://vote.kevinhg.com/#v1~TX~austin-tx~78704~'), url);
+  await page.evaluate(() => window.__app.tapLink('https://vote.kevinhg.com/#v1~CO~denver-co~80205~~~~'));
+  await page.waitForFunction(() => /Denver/.test(document.body.innerText), null, { timeout: 10000 }).catch(() => {});
+  check('a tapped save link opens in the app', /Denver/.test(await page.innerText('#app')));
+  for (const [why, u] of [['another site', 'https://example.com/#v1~TX~austin-tx~78704~~~~'], ['a page that isn’t a save link', 'https://vote.kevinhg.com/austin-tx'], ['another hash', 'https://vote.kevinhg.com/#hello']]) {
+    const before = await page.evaluate(() => location.href);
+    await page.evaluate((x) => window.__app.tapLink(x), u); await rest(page, 60);
+    check(`a tapped link to ${why} changes nothing`, (await page.evaluate(() => location.href)) === before);
+  }
+  check('no page errors', !page.errs.length, page.errs.join(' | '));
+  await ctx.close();
+}
+{
+  // A copy whose data won't load must never call itself good, or the app couldn't fall back to the last one that was.
+  const { ctx, page } = await phone(IPHONES[3]);
+  await ctx.route('**/data/index.json', (r) => r.abort());
+  await page.reload(); await rest(page, 700);
+  check('a page that couldn’t read its data doesn’t say it painted', !(await page.evaluate(() => window.__app.asked.includes('ready'))));
+  await ctx.close();
+}
+
+/* ---------- nothing under the phone's edges ---------- */
+const top = (page) => page.evaluate(() => window.scrollTo(0, 0));
+const SCENES = [
+  ['the first page', '', async (page) => { await page.waitForSelector('#zip'); }],
+  ['the first page, its place found', '?today=2026-10-19', async (page) => { await page.waitForSelector('#zip'); await page.fill('#zip', '78704'); await page.waitForSelector('.door-place', { timeout: 15000 }); }],
+  ['a ballot', '?today=2026-10-19', async (page) => { await page.waitForSelector('#plan', { timeout: 15000 }); }, true],
+  ['halfway down it', '', async (page) => { await page.evaluate(() => window.scrollTo(0, 2400)); }],
+  ['an open race', '', async (page) => { await press(page, '.row[data-item] [data-act="row"]'); await rest(page, 300); }],
+  ['the menu', '', async (page) => { await press(page, '.foot [data-act="toc"]'); await rest(page, 250); }],
+  ['a jump from the menu', '', async (page) => { await press(page, '.sheet-panel.toc [data-act="go"], .sheet-panel.toc [data-act="jump"], .sheet-panel.toc .nv-row button'); await rest(page, 500); }],
+  ['the full details', '', async (page) => { await page.evaluate(() => { const r = document.querySelector('#sec-measures .row[data-item] [data-act="row"]'); r.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, button: 0, pointerType: 'mouse' })); }); await rest(page, 300); await press(page, '[data-act="reader"]'); await rest(page, 250); }],
+  ['the plan', '', async (page) => { await press(page, '[data-act="reader-close"]'); await rest(page); await press(page, '[data-act="cheat"]'); await rest(page, 200); await top(page); }],
+  ['help friends vote', '', async (page) => { await press(page, '[data-act="view"][data-v="pass"]'); await rest(page, 200); await top(page); }],
+  ['after the election', '?today=2026-12-23', async (page) => { await page.waitForSelector('#plan', { timeout: 15000 }); }, true],
+];
+await Promise.all(IPHONES.map(async (p) => {
+  let at = null;
+  for (const [name, query, go, link] of SCENES) {
+    try {
+      if (query || !at) { if (at) await at.ctx.close(); at = await phone(p, { query, hash: link ? '#v1~TX~austin-tx~78704~~~~' : '' }); }
+      await go(at.page); await rest(at.page, 80);
+      const out = await cutOff(at.page, p.up);
+      check(`${p.name}: ${name}`, !out.length, out.slice(0, 4).map((o) => `${o.side} ${o.by}px ${o.what} “${o.text}”`).join('; '));
+      if (SHOTS) await at.page.screenshot({ path: path.join(SHOTS, `${p.w}-${name.replace(/[^a-z]+/gi, '-')}.png`) });
+    } catch (e) { check(`${p.name}: ${name}`, false, String(e).split('\n')[0]); }
+  }
+  if (at) { check(`${p.name}: no page errors`, !at.page.errs.length, at.page.errs.join(' | ')); await at.ctx.close(); }
+}));
+await browser.close();
+console.log(`\n${passed} of ${passed + failed} passed`);
+process.exit(failed ? 1 : 0);

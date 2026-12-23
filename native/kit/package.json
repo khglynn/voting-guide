@@ -1,0 +1,10 @@
+{
+  "name": "@kevinhg/iphone-kit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "What every one of Kevin's iPhone apps shares: the site inside the app, kept in step with the live one. See README.md.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "files": ["ios/", "Package.swift"],
+  "capacitor": { "ios": { "src": "ios" } }
+}

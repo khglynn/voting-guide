@@ -8,6 +8,7 @@ import { afterPolls } from './model/plan';
 import { R, resetResults, readable, fetchedSig, newestUpdate } from './model/results';
 import { render, anchored, renderRow } from './render';
 import { reportError } from './errors';
+import { live } from './native';
 import { figureHTML } from './views/figure';
 import { menuHTML } from './views/ledger';
 
@@ -43,7 +44,7 @@ export function loadResults(bust = false): Promise<boolean> {
       // A read that hangs counts as failed after 15 seconds, so the rows never wait on "Checking…" for good (overnight).
       const ac = typeof AbortController !== 'undefined' ? new AbortController() : null;
       const timer = ac ? setTimeout(() => ac.abort(), 15_000) : null;
-      const res = await fetch(`/results/${ELECTION}/${st}.json${bust ? `?t=${Date.now()}` : ''}`, { cache: bust ? 'no-store' : 'default', ...(ac ? { signal: ac.signal } : {}) })
+      const res = await fetch(live(`/results/${ELECTION}/${st}.json${bust ? `?t=${Date.now()}` : ''}`), { cache: bust ? 'no-store' : 'default', ...(ac ? { signal: ac.signal } : {}) })
         .finally(() => { if (timer) clearTimeout(timer); });
       if (stale()) return false; // another ballot, or a later read, owns the page now
       // No file for this state: nothing about results shows. After a good file, though, a 404 is a failed read: the

@@ -1,0 +1,18 @@
+App/build
+App/Pods
+App/output
+App/App/public
+DerivedData
+xcuserdata
+
+# Cordova plugins for Capacitor
+capacitor-cordova-ios-plugins
+
+# Generated Config files
+App/App/capacitor.config.json
+App/App/config.xml
+
+# The app icon is drawn at build time (native/build-www.mjs, from
+# scripts/brand-assets.mjs); the repo's root .gitignore denies every image
+# that is not named there, this one included.
+App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png

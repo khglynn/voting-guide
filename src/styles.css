@@ -34,6 +34,7 @@
   --tear: max(640px, 125%);
   --f-display: "Archivo", "Arial Narrow", "Helvetica Neue", sans-serif;
   --f-body: "Source Serif 4", "Source Serif Pro", Georgia, serif;
+  --edge: env(safe-area-inset-top, 0px); /* the clock and the island, in the iPhone app and on a Home Screen; 0 in a browser */
   --g: max(16px, env(safe-area-inset-left, 0px));
   --foot-h: 68px;
   color-scheme: light;
@@ -76,13 +77,17 @@
 /* The page keeps its own place when rows open, close and repaint (render.ts anchored, holdRow).
    The browser's own scroll anchoring loses its anchor when a row is rebuilt, then follows something
    below and throws the page hundreds of pixels, so it is off. */
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: 12px; overflow-anchor: none; overscroll-behavior-y: none; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(12px + var(--edge)); overflow-anchor: none; overscroll-behavior-y: none; }
 html, body { margin: 0; }
 body {
   background-color: var(--bone); background-image: var(--tile); background-size: 256px; background-blend-mode: var(--tile-blend); color: var(--ink);
   font-family: var(--f-body); font-size: 16px; line-height: 1.5;
   font-optical-sizing: auto; text-rendering: optimizeLegibility; overflow-x: hidden;
 }
+/* Behind the clock: the page's own paper, so nothing scrolls through the time (Festival, Dec 21: "cut off at the top"). Under
+   the sheets and the full read, which bring their own. */
+body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: var(--edge); z-index: 50; background-color: var(--bone); background-image: var(--tile); background-size: 256px; background-blend-mode: var(--tile-blend); }
+body { padding-top: var(--edge); }
 body.has-bar { padding-bottom: calc(var(--foot-h) + env(safe-area-inset-bottom, 0px) + 20px); }
 body.v-pass.has-bar { padding-bottom: calc(var(--foot-h) + env(safe-area-inset-bottom, 0px)); }
 body.sheet-open { overflow: hidden; }
@@ -822,7 +827,7 @@ details.rp-along ul { margin-top: 0; padding-bottom: 6px; }
 
 /* ---------- full read ---------- */
 .reader, .reader-gone { position: fixed; inset: 0; z-index: 70; background-color: var(--bone); background-image: var(--tile); background-size: 256px; background-blend-mode: var(--tile-blend); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
-.reader-bar { position: sticky; top: 0; z-index: 2; background-color: var(--bone); background-image: var(--tile); background-size: 256px; background-blend-mode: var(--tile-blend); border-bottom: 1px solid var(--rule-2); display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 16px; min-height: 56px; }
+.reader-bar { position: sticky; top: 0; z-index: 2; background-color: var(--bone); background-image: var(--tile); background-size: 256px; background-blend-mode: var(--tile-blend); border-bottom: 1px solid var(--rule-2); display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: var(--edge) 16px 0; min-height: calc(56px + var(--edge)); }
 .crumb { font-size: 13.5px; color: var(--muted); }
 .rd { padding-top: 22px; padding-bottom: 56px; }
 .rd h2 { font-family: var(--f-display); font-size: 36px; line-height: .98; font-weight: 800; letter-spacing: -.006em; font-variation-settings: "wdth" 78; color: var(--print); text-wrap: balance; overflow-wrap: anywhere; }
@@ -1050,6 +1055,7 @@ body.v-cheat .plan, body.v-pass .plan, body.v-cheat #r-mast, body.v-pass #r-mast
   }
   body { background: #fff; color: #000; font-size: 10.5pt; padding: 0 !important; }
   .screen-only, #app, #r-bar, #r-sheet, .toast, .skip { display: none !important; }
+  body::before { display: none; }
   .print-only { display: block !important; }
   span.print-only { display: inline !important; }
   a { color: #000; text-decoration: none; }

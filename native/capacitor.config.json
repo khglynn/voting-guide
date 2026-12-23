@@ -1,0 +1,14 @@
+{
+  "appId": "com.kevinhg.vote",
+  "appName": "Voting Guide",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "never"
+  },
+  "plugins": {
+    "Kit": {
+      "site": "https://vote.kevinhg.com",
+      "shell": 1
+    }
+  }
+}

@@ -10,3 +10,8 @@ shots/*.pdf
 results-worker/.wrangler/
 results-worker/.local/
 results-worker/coverage/
+# The iPhone app: the site it ships (native/kit/build-www.mjs) and what a Simulator run leaves behind.
+native/www/
+native/ci-out/
+native/ci-build/
+native/store/screenshots/

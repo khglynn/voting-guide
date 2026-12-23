@@ -6,7 +6,7 @@ import { resetCompare } from './model/results';
 import { S, emptyBallotState, noSections, persist, leaveLast, leftBallot, savedBallot, parseShareHead, decodeShare, normalizeRanks, type BallotState, type View } from './state';
 import { buildBallot, localize, entriesBySection, status, isRCV, isMultiSeat, isMultiJudge, rankMax, decisionItems, chosenIds, sectionOf, sameSeat, type Ballot } from './ballot';
 import { zipState, censusLookup, settleAddress, ballotFor, whichPlace, outsideOf, zipPlaces, placeName, withPlace, tidyAddress, type GeoResult } from './geo';
-import { toast, hideToast } from './util';
+import { toast, hideToast, topEdge } from './util';
 import { keepPrivate } from './errors';
 import { tickResults } from './results';
 import { track, type Events } from './stats';
@@ -476,7 +476,7 @@ export function zipTyped(v: string): void {
 function doorFocus(): void {
   if (S.view !== 'setup') return;
   const line = $('.door-place');
-  if (line && line.getBoundingClientRect().top < 0) line.scrollIntoView({ block: 'start' });
+  if (line && line.getBoundingClientRect().top < topEdge()) line.scrollIntoView({ block: 'start' });
   $('[data-fk="su-h"]')?.focus({ preventScroll: true });
 }
 /* "Show my ballot", and Enter in the ZIP box. With the ballot found: one batch of fills (the

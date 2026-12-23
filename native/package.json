@@ -1,0 +1,21 @@
+{
+  "name": "voting-guide-native",
+  "private": true,
+  "description": "The iPhone app: the voting guide in a Capacitor shell. See README.md.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "scripts": {
+    "www": "node kit/build-www.mjs",
+    "sync": "node kit/build-www.mjs && cap sync ios"
+  },
+  "engines": { "node": ">=22" },
+  "dependencies": {
+    "@capacitor/app": "8.1.2",
+    "@capacitor/core": "8.7.1",
+    "@capacitor/ios": "8.7.1",
+    "@kevinhg/iphone-kit": "file:./kit"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.7.1"
+  }
+}

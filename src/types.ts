@@ -56,9 +56,10 @@ export interface HeadsUp { text: string; applies_to: string; source?: string | n
 
 /* How a race or measure ended, from the office that certified it (data/outcomes/<ST>.json through scripts/outcomes.mjs),
    shown over the results feed from `official_on` (model/results.ts outcomeOf). `parts`: the two offices that each
-   count part of a race (Cook: Chicago and the suburbs; a school district in two counties), each with its own document. */
+   count part of a race (Cook: Chicago and the suburbs; a school district in two counties), each with its own document. `as_of`:
+   `official_on` is the day the official count was posted or due, because no page says which day it was certified. */
 export interface Ended {
-  official_on: string; source: string; parts?: { name: string; source: string }[];
+  official_on: string; as_of?: true; source: string; parts?: { name: string; source: string }[];
   /* one thing the count alone doesn't say (a runoff its second candidate gave up), with its own source */
   note?: { text: string; source: string };
 }

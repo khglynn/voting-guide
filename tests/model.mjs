@@ -1898,6 +1898,11 @@ function roundTrip(name, stCode, places, mutate) {
       const o1 = txt(op.resultsHTML(D1, rm.resultOf(D1))), oa = op.resultsHTML(A, rm.resultOf(A));
       check('official endings: a runoff’s winner over November’s leader, in the row, the open row and against your pick', col(D1.id) === 'Ramos 57% runoff · official Your pick: Goodwin' && rm.compare(D1, rm.resultOf(D1)) === 'lost'
         && /^Official\. Ramos won\./.test(o1) && /Misael Ramos 3,468 56\.8%/.test(o1) && /No one got more than half the vote on Nov 3, so the top two went to a runoff on Dec 12\. Made official Dec 21\. See the official count/.test(o1) && !/10,191|Travis County last posted/.test(o1), `${col(D1.id)} | ${o1}`);
+      // A day that's only when the count was posted or due never reads as the day it was certified (Dec 23 review).
+      D1.outcome.as_of = true;
+      const oAs = txt(op.resultsHTML(D1, rm.resultOf(D1)));
+      check('official endings: a count whose certification day no page gives says "as of", never "Made official"', /The official count as of Dec 21\. See the official count/.test(oAs) && !/Made official/.test(oAs), oAs);
+      delete D1.outcome.as_of;
       check('official endings: a city measure shows the whole city’s votes, not one county’s', col(A.id) === 'Passed Yes 61% · official Your pick: Yes' && /^Did not pass Yes 36% · official/.test(col(D.id)) && rm.compare(A, rm.resultOf(A)) === 'won'
         && /222,003/.test(oa) && /142,337/.test(oa) && /href="https:\/\/services\.austintexas\.gov\/edims\/document\.cfm\?id=486401"/.test(oa) && !/crosses county lines|Travis/.test(oa), `${col(A.id)} | ${col(D.id)} | ${txt(oa)}`);
       rm.R.file = null; rm.R.failed = true;
@@ -1913,7 +1918,7 @@ function roundTrip(name, stCode, places, mutate) {
       const row = (id, over = {}) => ({ ...all.find((r) => r.id === id), ...over });
       const bare = (it, over = {}) => ({ ...it, outcome: undefined, ...over });
       const refused = [[row(D1.id, { winners: ['Amber K. Goodwin'] }), bare(D1)], [row(D1.id, { votes: { 'Misael Ramos': 3468, 'A. Goodwin': 2641 } }), bare(D1)], [row(D1.id, { votes: undefined }), bare(D1)],
-        [row(D1.id, { source: null }), bare(D1)], [row(D1.id, { official_on: '2026-12-41' }), bare(D1)], [row(D1.id, { runoff: '2026-12-31' }), bare(D1)], [row(D1.id), D1], [row(D1.id), undefined],
+        [row(D1.id, { source: null }), bare(D1)], [row(D1.id, { official_on: '2026-12-41' }), bare(D1)], [row(D1.id, { as_of: 'yes' }), bare(D1)], [row(D1.id, { runoff: '2026-12-31' }), bare(D1)], [row(D1.id), D1], [row(D1.id), undefined],
         [row(D1.id, { final_round: { 'Amber K. Goodwin': 9, 'Misael Ramos': 8 } }), bare(D1, { ranked_choice: true })], [row(D1.id, { other: 5000 }), bare(D1, { ranked_choice: true })], [row(D1.id), bare(D1, { winners: 3 })], [row(D1.id, { votes: undefined, unopposed: true }), bare(D1)], [row(D1.id, { parts: [{ name: 'Travis', source: 'https://a.b/' }] }), bare(D1)], [row(A.id, { no_totals: true }), bare(A)], [row(A.id, { note: { text: 'No source', source: null } }), bare(A)], [row(A.id, { passed: undefined }), bare(A)], [row(D.id, { passed: true }), bare(D)]];
       check('official endings: a row with the wrong winner, name, date or source, too few winners, a last round someone else led or left out, or "unopposed" beside a rival, is refused', refuseOutcome(row(D1.id), bare(D1)) === null && refuseOutcome(row(A.id), bare(A)) === null && refused.every(([r, it]) => !!refuseOutcome(r, it)),
         refused.map(([r, it], i) => (refuseOutcome(r, it) ? '' : i)).filter((x) => x !== '').join(', '));

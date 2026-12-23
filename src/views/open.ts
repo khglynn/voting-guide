@@ -592,7 +592,7 @@ function outcomeHTML(it: Item): string {
   const e = outcomeOf(it)!;
   const day = (d: string): string => esc(fmtDate(d, { weekday: false }));
   const ran = 'runoff' in e && e.runoff ? `No one got more than half the vote on ${day(S.ballot!.howto.election_date)}, so the top two went to a runoff on ${day(e.runoff)}. ` : '';
-  const made = `Made official ${day(e.official_on)}.`, note = e.note ? ` ${esc(e.note.text)} ${ext(e.note.source, 'Source')}` : '';
+  const made = e.as_of ? `The official count as of ${day(e.official_on)}.` : `Made official ${day(e.official_on)}.`, note = e.note ? ` ${esc(e.note.text)} ${ext(e.note.source, 'Source')}` : '';
   if (e.parts) return `<p class="rs-src">${made} Two offices count this race, and these are their two official counts added together. ${e.parts.map((p) => ext(p.source, `${p.name}’s count`)).join(' and ')}.${note}</p>`;
   return `<p class="rs-src">${ran}${made} ${ext(e.source, 'no_totals' in e && e.no_totals ? 'See the official notice' : 'See the official count')}${note && `.${note}`}</p>`;
 }

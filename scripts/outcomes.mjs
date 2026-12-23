@@ -12,6 +12,8 @@
      a note            `note: { text, source }`, one sentence the count alone doesn't say
      parts             a race two offices each count part of (Cook: Chicago and the suburbs; a Texas school district or city
                        in two counties), named with each one's own document
+     a day             `official_on`, when it was certified or canvassed; with `as_of`, only the day the official count
+                       was posted or due, for an office whose page never says which day it certified
 
    The numbers are the document's own totals. The one sum is `parts`, and the page says so. The winner must be the one its
    own votes put first, so a slip in either never names the wrong person. One kind can't be checked that way: ranked choice
@@ -28,6 +30,7 @@ export function refuseOutcome(r, it) {
   if (it.outcome) return 'has a second row';
   if (!isUrl(r.source)) return 'needs an https source';
   if (!realDate(r.official_on)) return 'needs official_on, a real date';
+  if (r.as_of != null && r.as_of !== true) return 'has an as_of that is not true';
   if (r.runoff != null && !(realDate(r.runoff) && r.runoff <= r.official_on)) return 'has a runoff date that is not real, or is after official_on';
   if (r.parts != null && !(Array.isArray(r.parts) && r.parts.length > 1 && r.parts.every((p) => p && typeof p.name === 'string' && p.name && isUrl(p.source)))) return 'needs each of its parts named, with an https source';
   if (r.note != null && !(r.note && typeof r.note.text === 'string' && r.note.text.length <= 160 && /[.]$/.test(r.note.text) && isUrl(r.note.source))) return 'needs its note to be a sentence of 160 characters or fewer, with an https source';
@@ -63,7 +66,7 @@ export function refuseOutcome(r, it) {
 /* What the race carries as `outcome` (src/types.ts). */
 export function outcomeOf(r, it) {
   const some = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v != null));
-  const end = { official_on: r.official_on, source: r.source, ...some({ no_totals: r.no_totals || null, note: r.note && { text: r.note.text, source: r.note.source }, parts: r.parts?.map(({ name, source }) => ({ name, source })) }) };
+  const end = { official_on: r.official_on, source: r.source, ...some({ as_of: r.as_of || null, no_totals: r.no_totals || null, note: r.note && { text: r.note.text, source: r.note.source }, parts: r.parts?.map(({ name, source }) => ({ name, source })) }) };
   if (it.kind === 'measure' || (it.is_retention && it.candidates.length === 1)) return { passed: r.passed, ...some({ for: r.for, against: r.against, needs: r.needs }), ...end };
   if (it.is_retention) return { judges: it.candidates.map((c) => ({ name: c.name, ...r.judges[c.name] })), ...end };
   return { winners: r.winners, ...some({ votes: r.votes, other: r.other || null, runoff: r.runoff, final_round: r.final_round, unopposed: r.unopposed || null }), ...end };

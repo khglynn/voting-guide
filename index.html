@@ -26,17 +26,19 @@
 </head>
 <body>
   <a class="skip" href="#r-ballot">Skip to your ballot</a>
+  <!-- data-quiet: a part that shows a place, a race or a pick. Kevin's own count of visits (src/stats.ts) hears that
+       it was tapped and never what in it was. The first page's parts carry their own (src/views/mast.ts). -->
   <div id="app" class="screen-only">
     <div id="r-mast"></div>
-    <div id="r-restore"></div>
-    <div id="r-plan"></div>
-    <main id="r-ballot" tabindex="-1"></main>
-    <div id="r-cheat"></div>
-    <div id="r-pass"></div>
+    <div id="r-restore" data-quiet="A saved ballot"></div>
+    <div id="r-plan" data-quiet="The next step"></div>
+    <main id="r-ballot" tabindex="-1" data-quiet="The ballot"></main>
+    <div id="r-cheat" data-quiet="My plan"></div>
+    <div id="r-pass" data-quiet="Help friends vote"></div>
     <div id="r-trust"></div>
   </div>
-  <div id="r-bar"></div>
-  <div id="r-sheet"></div>
+  <div id="r-bar" data-quiet="The bar"></div>
+  <div id="r-sheet" data-quiet="A sheet"></div>
   <div id="r-print" class="print-only"></div>
   <noscript><p style="padding:16px;font-family:Georgia,serif">This guide needs JavaScript. Official info for every state is at <a href="https://vote.gov/">vote.gov</a>.</p></noscript>
   <script type="module" src="/src/main.ts"></script>

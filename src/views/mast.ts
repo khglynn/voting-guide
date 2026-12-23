@@ -95,7 +95,7 @@ export function mastHTML(): string {
     const county = b.places.length === 1 && b.st !== 'DC' && b.places[0].counties.length === 1 ? countyName(b.places[0]) : '';
     // "Travis County, Texas · 78704 · Change". The election office is in the plan's details.
     const where = [b.places.length ? (county && county !== b.stateName ? `${county}, ${b.stateName}` : b.stateName) : 'Statewide races', S.b.zip].filter(Boolean).join(' · ');
-    return `<header class="mast wrap">${tryBanner()}
+    return `<header class="mast wrap" data-quiet="Their place">${tryBanner()}
       <h1 class="place">${esc(name)}</h1>
       ${note && !/county\)?$/i.test(note) ? `<p class="where-note">${esc(note.charAt(0).toUpperCase() + note.slice(1))}</p>` : ''}
       <p class="where"><span>${esc(where)} ·</span> <button class="linkbtn chg" data-act="change-place" data-fk="change-place">Change</button></p>
@@ -127,13 +127,13 @@ function doorHTML(): string {
 function padHTML(saved: boolean, picks = true): string {
   return `<div class="pad door" id="door">
       <span class="sheet-top" aria-hidden="true"></span><span class="sheet-fill" aria-hidden="true"></span><span class="sheet-bot" aria-hidden="true"></span>
-      ${saved ? `<div data-part="saved">${savedLineHTML()}</div>` : ''}
+      ${saved ? `<div data-part="saved" data-quiet="A saved ballot">${savedLineHTML()}</div>` : ''}
       <form class="zipform" data-form="zip" novalidate>
         <label for="zip" class="step su-h zip-h"><span class="step-n" aria-hidden="true">1</span>Where do you vote?</label>
         ${zipRowHTML()}
       </form>
-      <div class="door-where" data-part="where">${whereHTML()}</div>
-      ${picks ? `<div class="door-picks" id="setup" data-part="picks">${S.tryMode ? '' : doorPicksHTML()}</div>` : ''}
+      <div class="door-where" data-part="where" data-quiet="Their place">${whereHTML()}</div>
+      ${picks ? `<div class="door-picks" id="setup" data-part="picks" data-quiet="Whose picks to show">${S.tryMode ? '' : doorPicksHTML()}</div>` : ''}
       <button class="bigbtn" data-act="setup-done" data-fk="setup-done">Show my ballot</button>
     </div>`;
 }
@@ -159,7 +159,7 @@ function resultsDoorHTML(lead: ResultsLead): string {
     <h1 class="place">See how your ballot landed.</h1>
     <ul class="ticks">${ticks.map((t) => `<li><i aria-hidden="true"></i>${esc(t)}</li>`).join('')}</ul>
     ${padHTML(true, false)}
-    <div data-part="results">${resultsPartHTML(lead)}</div>
+    <div data-part="results" data-quiet="Results by state">${resultsPartHTML(lead)}</div>
     <div class="door-foot" data-part="fine">${trustHTML(true)}</div>
     ${PILE}
   </header>`;
@@ -170,9 +170,9 @@ function resultsDoorHTML(lead: ResultsLead): string {
     <div class="mast-top" data-part="kicker"><p class="dateline">${esc(dateline())}</p></div>
     <h1 class="place res-h">${esc(lead.head)}</h1>
     <p class="res-sub">${esc(lead.sub.slice(1).join(' '))}</p>
-    <div data-part="saved">${savedLineHTML()}</div>
+    <div data-part="saved" data-quiet="A saved ballot">${savedLineHTML()}</div>
     ${padHTML(false)}
-    <div data-part="results">${resultsPartHTML(lead)}</div>
+    <div data-part="results" data-quiet="Results by state">${resultsPartHTML(lead)}</div>
     <div class="door-foot" data-part="fine">${trustHTML(true)}</div>
     ${PILE}
   </header>`;

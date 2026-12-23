@@ -9,7 +9,7 @@ import { zipState, censusLookup, settleAddress, ballotFor, whichPlace, outsideOf
 import { toast, hideToast } from './util';
 import { keepPrivate } from './errors';
 import { tickResults } from './results';
-import { track, type Events } from './stats';
+import { track, tellStep, tellScreen, type Events } from './stats';
 import { render, renderBallot, renderAddr, anchored, $ } from './render';
 import { setInvolved, type GetInvolved } from './views/pass';
 import { planAgree, applyFills, planParty, planSetup, forgetUndo, fillStands, canUndo } from './model/bulk';
@@ -134,6 +134,7 @@ export function viewed(): void {
   if (name === lastView) return;
   lastView = name;
   track('view', { name });
+  tellScreen(({ start: '', ballot: 'The ballot', plan: 'My plan', share: 'Help friends vote', reader: 'Full details' } as const)[name]);
 }
 export function resetUI(): void {
   const u = S.ui;
@@ -305,6 +306,7 @@ let lastCarried = 0;
 /* A ballot shown, counted by its state code only (stats.ts Events: a place can name the ZIP typed). */
 function shown(b: Ballot, how: How): void {
   track('ballot', { state: b.st, how });
+  tellStep('Saw their ballot');
 }
 export function openBallot(st: string, placeIds: string[], zip: string, opts: OpenOpts = {}): Promise<boolean> {
   const p = loadBallot(st, placeIds, zip, opts);
@@ -463,7 +465,7 @@ export async function lookZip(v: string): Promise<void> {
    found (its place, its counts, a message about it), so the page never names a place for a ZIP
    that isn't in the box. */
 export function zipTyped(v: string): void {
-  if (v.length === 5) { void lookZip(v); return; }
+  if (v.length === 5) { tellStep('Gave a ZIP'); void lookZip(v); return; }
   if (S.view === 'start' && !S.zipChoice && !S.coverage && !S.zipErr && !S.loadErr) return;
   cancelLoad();
   chooserGeo = null;

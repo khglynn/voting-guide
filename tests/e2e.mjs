@@ -360,7 +360,7 @@ async function mapsSettled(page, timeout = 10000) {
   check('How this guide works: opens "Built for family and friends.", since the foot names Kevin (Oct 21)', /^Built for family and friends\. It never tells you how to vote\./.test(await text(page, '.sheet-panel.shelf .how-bd > p:first-child')), await text(page, '.sheet-panel.shelf .how-bd > p:first-child'));
   // Kevin, Oct 28: the privacy promise in sub-bullets, Report a problem a link, the sources numbered, the end grouped.
   check('How this guide works: the source for "Voting is underway in every state" is number 1 in its Sources', (await text(page, '.sheet-panel.shelf .how-src > li#src-1')) === '“Voting is underway in every state”: Center for Election Innovation & Research' && !!(await page.$('.sheet-panel.shelf .how-src a[href="https://electioninnovation.org/research/dates-for-2026-early-in-person-and-mail-voting/"]')), await text(page, '.sheet-panel.shelf .how-src'));
-  check('How this guide works: the privacy promise is six short lines under its lead', (await page.$$('.sheet-panel.shelf .how-priv > .how-sub > li')).length === 6 && (await text(page, '.sheet-panel.shelf .how-priv > b')) === 'Your privacy.' && (await text(page, '.sheet-panel.shelf .how-priv > .how-sub > li:first-child')) === 'No accounts, no ads, no cookies.', await text(page, '.sheet-panel.shelf .how-priv'));
+  check('How this guide works: the privacy promise is seven short lines under its lead', (await page.$$('.sheet-panel.shelf .how-priv > .how-sub > li')).length === 7 && (await text(page, '.sheet-panel.shelf .how-priv > b')) === 'Your privacy.' && (await text(page, '.sheet-panel.shelf .how-priv > .how-sub > li:first-child')) === 'No accounts, no ads, no cookies.', await text(page, '.sheet-panel.shelf .how-priv'));
   // Kevin, Oct 28: "we add a 2 and 3 to sources so it doesn't look so sparse": 2 is when each state was checked,
   // opening in place, 3 the sources sheet.
   check('How this guide works: the end goes official links, the numbered sources, then the build date and the maker', (await page.$$eval('.sheet-panel.shelf .how-end > *', (els) => els.map((e) => e.querySelector('.how-h')?.textContent || e.className))).join(' | ') === 'Official voting info for Texas | Sources | fine'
@@ -3132,7 +3132,18 @@ const LOOKED = thinPlaces(true);
     send('pageview');
     window.__vaCut = (url) => (before ? before({ type: 'pageview', url }) : 'no beforeSend');
   })();`;
+  // A stand-in for Kevin's own count (stats.ts startOwnCount): what the page tells it, and how it was loaded.
+  const OWN = `(() => {
+    const d = document.currentScript.dataset;
+    window.__own = { app: d.app, private: 'private' in d, told: [] };
+    window.beads = (kind, name) => { window.__own.told.push([kind, name].join(': ')); };
+  })();`;
   const { ctx, page } = await newPage();
+  await ctx.route('https://gabby.kevinhg.com/**', (route) => route.fulfill({ status: 200, contentType: 'text/javascript', body: OWN }));
+  const told = async () => { await page.waitForFunction(() => !!window.__own, null, { timeout: 15000 }).catch(() => {}); return page.evaluate(() => (window.__own ? window.__own.told.join(' > ') : 'not loaded')); };
+  /* Everything on the page now that holds a race, a pick, a place or a person's own words, outside a data-quiet. */
+  const loud = () => page.evaluate(() => [...document.querySelectorAll('[data-item], [data-q], [data-id], [data-ids], [data-st], [data-act="pick"], [data-act="chip"], [data-note], .place, .where, .door-place, .res-st, .toast, .save-url, .rail')]
+    .filter((el) => !el.closest('[data-quiet], [data-husk]') && !/^(Quickly make|See how|Results are)/.test(el.textContent.trim())).map((el) => el.outerHTML.slice(0, 120)));
   await ctx.route(`${HOST}/**`, async (route) => {
     const u = new URL(route.request().url());
     if (u.pathname.startsWith('/_vercel/insights/')) return route.fulfill({ status: 200, contentType: 'text/javascript', body: FAKE });
@@ -3155,6 +3166,12 @@ const LOOKED = thinPlaces(true);
   await page.fill('#zip', '78704');
   await throughSetup(page);
   await page.waitForFunction(() => (window.__vaSeen || []).some(([t, e]) => t === 'event' && e.name === 'ballot'), null, { timeout: 5000 }).catch(() => {});
+  check('Kevin’s own count: loaded once idle, as the voting guide and with no words sent', JSON.stringify(await page.evaluate(() => window.__own && [window.__own.app, window.__own.private])) === '["vote",true]');
+  check('Kevin’s own count: a ZIP and the ballot are told as fixed words, with no ZIP, place or state', (await told()) === 'screen:  > step: Gave a ZIP > screen: The ballot > step: Saw their ballot', await told());
+  check('Kevin’s own count: nothing on the ballot that names a place, a race or a pick is outside a quiet part', (await loud()).length === 0, JSON.stringify((await loud()).slice(0, 5)));
+  await tap(page, '.ledger .row [data-act="row"]');
+  await page.waitForSelector('.row.is-open');
+  check('Kevin’s own count: a race opened is one step, never which', (await told()).endsWith(' > step: Saw their ballot > step: Opened a race') && (await loud()).length === 0, `${await told()} ${JSON.stringify((await loud()).slice(0, 5))}`);
   check('Visit counts, on vote.kevinhg.com: "Show my ballot" counts the ballot, how zip', JSON.stringify(await ballotsOf()) === '[{"state":"TX","how":"zip"}]', JSON.stringify(await ballotsOf()));
   await tap(page, '.foot [data-act="cheat"]');
   await tap(page, '[data-act="save-open"]');
@@ -3163,6 +3180,7 @@ const LOOKED = thinPlaces(true);
   await page.reload();
   await page.waitForSelector('#plan', { timeout: 15000 });
   await page.waitForFunction(() => (window.__vaSeen || []).some(([t, e]) => t === 'event' && e.name === 'ballot'), null, { timeout: 15000 }).catch(() => {});
+  check('Kevin’s own count: a saved ballot opened during boot is told once the script is there', (await told()) === 'screen: The ballot > step: Saw their ballot', await told());
   check('Visit counts, on vote.kevinhg.com: a returning ballot opened during boot is counted once, after the script loads', JSON.stringify(await ballotsOf()) === '[{"state":"TX","how":"returning"}]', JSON.stringify(await ballotsOf()));
   // A save link opened fresh: shared, and the link counted as opened, never its picks or its ZIP.
   await page.goto(link);

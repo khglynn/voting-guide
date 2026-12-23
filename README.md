@@ -5,7 +5,9 @@ Enter a ZIP, see your next step and its date, read your ballot as a calm list of
 with the picks of the sources you trust beside each one, decide, and take a cheat sheet
 to the polls. The layout is "the ledger" (v3, Oct 19 2026); agent notes are in `AGENTS.md`. Static site: Vite + vanilla TypeScript, no framework, no cookies,
 no accounts. Visits are counted with Vercel's cookie-free Web Analytics, on Vercel's hosts only, and
-nothing personal goes with them (no ZIP, address, picks or contact; `src/stats.ts`). If the page breaks
+nothing personal goes with them (no ZIP, address, picks or contact; `src/stats.ts`). Kevin also counts them on
+his own site, with no outside company: screens, taps, the town and what broke, each visit deleted after 90 days,
+and never a place someone gave, a race they opened or a pick (same file). If the page breaks
 it sends a scrubbed crash report to Sentry (no address, no picks, no IP; `src/scrub.ts`). Live at
 https://vote.kevinhg.com.
 

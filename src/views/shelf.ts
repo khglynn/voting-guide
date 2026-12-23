@@ -347,7 +347,8 @@ function citiesHTML(idx: Index): string {
 export const PRIVACY = [
   'No accounts, no ads, no cookies.',
   'We count visits with Vercel’s cookie-free analytics. It records the screens you open, when you send a form (never what’s in it), which state your ballot is for, and the site that sent you here. It also records your rough location, browser, operating system and device type.',
-  'Vercel’s analytics never gets your address, ZIP or picks, doesn’t keep your IP address, and can’t tell who you are.',
+  'Kevin counts them on his own site too: which screens open, where people tap, how far they scroll and for how long, the town your connection is in (only the country in Europe), the kind of device, the site that sent you, and what breaks. He deletes each visit after 90 days.',
+  'Neither count ever gets your address, ZIP or picks, or which races you open. Neither keeps your IP address or can tell who you are.',
   'Your picks stay on your device unless you share your save link.',
   'An address you type goes only to the Census Bureau’s lookup, and we never keep it.',
   'If the page breaks, it sends us a crash report with no address, no picks and no IP address.',

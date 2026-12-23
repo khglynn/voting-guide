@@ -24,7 +24,8 @@
      the browser's storage or a cookie. The script itself is Vercel's, served from /_vercel/insights and
      not pinned (only the loader package is); beforeSend is the guard.
    The How text's "Your privacy" item (views/shelf.ts) promises this: read it before changing anything here.
-   Off switch: turn Web Analytics off for the project in Vercel, or take startStats() out of main.ts. */
+   Off switch: turn Web Analytics off for the project in Vercel, or take startStats() out of main.ts.
+   Kevin's own count (Dec 23), at the end of this file, is the second of the two, with rules of its own. */
 import type { BeforeSendEvent } from '@vercel/analytics';
 
 /* The dashboard's vocabulary. Keep names, keys and values stable. */
@@ -126,10 +127,57 @@ export function startStats(): void {
       })
       .catch(() => { settled = true; early.length = 0; });
   };
+  whenIdle(load);
+}
+/* Once the page has loaded and gone idle, so first paint never pays for counting. */
+function whenIdle(load: () => void): void {
   const later = (): void => {
     if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 4000 });
     else setTimeout(load, 2000);
   };
   if (document.readyState === 'complete') later();
   else window.addEventListener('load', later, { once: true });
+}
+
+/* ---------- Kevin's own count (Dec 23, 2026) ----------
+   The same visits on Kevin's own site, with no outside company: which screen shows, where on it people tap, how
+   far down they go and for how long, the town their connection is in (only the country in Europe), the kind of
+   device, the site that sent them, and what broke. Each visit is deleted after 90 days. The script is
+   khglynn/gabby's, pages/worker/src/beads-script.js, which says exactly what it sends: no cookie, nothing typed,
+   and an address with its query and any save link gone. What this guide adds, so that no place, race or pick is in it:
+   - `data-private` on the script: it then sends no words at all, neither a control's nor an error's.
+   - `data-quiet` around every part that shows a place, a race or a pick (index.html's regions, the first page's
+     parts in views/mast.ts, util.ts toast): a tap in one counts as a tap on the whole part, never on which row or
+     button, because an id names the race and a position is the pick. It goes around the whole set, never on each
+     choice. A new part that shows any of these needs it too; tests/pages.mjs and the e2e hold the ones here.
+   - Only the steps and screens below, fixed words with no value to fill in.
+   - Only on vote.kevinhg.com, and only the guide itself (main.ts): a place's own page has the place in its
+     address, so pages/visit.ts never starts this one.
+   Off switch: take startOwnCount() out of main.ts. */
+export type OwnStep = 'Gave a ZIP' | 'Saw their ballot' | 'Opened a race';
+export type OwnScreen = '' | 'The ballot' | 'My plan' | 'Help friends vote' | 'Full details'; // '' is the first page
+declare global { interface Window { beads?: (kind: 'step' | 'screen', name: string) => void } }
+const OWN = 'https://gabby.kevinhg.com/api/beads.js';
+const waiting: ['step' | 'screen', string][] = []; // said before the script is here (a saved ballot opens during boot)
+const said = new Set<OwnStep>();
+function tell(kind: 'step' | 'screen', name: string): void {
+  try {
+    if (typeof window === 'undefined') return;
+    if (window.beads) window.beads(kind, name);
+    else if (waiting.length < EARLY) waiting.push([kind, name]);
+  } catch { /* counting must never break the page */ }
+}
+/* How far this visit got, each step once: how many races someone opened is nobody's business either. */
+export function tellStep(name: OwnStep): void { if (!said.has(name)) { said.add(name); tell('step', name); } }
+export function tellScreen(name: OwnScreen): void { tell('screen', name); }
+export function startOwnCount(): void {
+  if (typeof location === 'undefined' || location.hostname !== 'vote.kevinhg.com') return;
+  whenIdle(() => {
+    const s = document.createElement('script');
+    s.src = OWN;
+    s.dataset.app = 'vote';
+    s.dataset.private = '';
+    s.onload = () => { for (const [kind, name] of waiting.splice(0)) tell(kind, name); };
+    document.head.append(s);
+  });
 }

@@ -367,6 +367,10 @@ if (fs.existsSync(path.join(DIST, 'sitemap.xml'))) {
   const orbs = ['index.html', '404.html', ...pages.map((p) => p.file)].map((f) => fs.readFileSync(path.join(DIST, f), 'utf8').match(/<script>\s*if \(\/\(\?:\^\|; \)gs-me=1[\s\S]*?<\/script>/g) || []);
   const asks = (cookie) => { const added = []; vm.runInNewContext(orbs[0][0].replace(/<\/?script>/g, ''), { document: { cookie, createElement: () => ({ dataset: {} }), head: { append: (el) => added.push(el) } } }); return added.map((el) => `${el.dataset.app} ${el.src}`).join(); };
   check('built: every page checks for Kevin\'s feedback orb once, and a visitor loads nothing', orbs.every((o) => o.length === 1) && !asks('') && !asks('gs-me=0; a=1') && asks('a=1; gs-me=1') === 'vote https://gabby.kevinhg.com/api/mark.js');
+  // Kevin's own count (src/stats.ts): the guide asks for it itself, never a place's or a state's page, whose address is the place.
+  check('built: a static page never loads Kevin\'s own count of visits', !/beads/.test(visit) && ![...pages.map((p) => p.file), '404.html'].some((f) => /beads/.test(fs.readFileSync(path.join(DIST, f), 'utf8'))));
+  const regions = [...html.matchAll(/id="r-([a-z]+)"([^>]*)>/g)].map(([, r, rest]) => [r, /data-quiet="[A-Z]/.test(rest)]);
+  check('built home page: every region that shows a ballot, a pick or a sheet is quiet to that count', regions.length === 10 && regions.every(([r, quiet]) => quiet !== ['mast', 'trust', 'print'].includes(r)), JSON.stringify(regions));
   check('no source map in dist', !(fs.readdirSync(DIST, { recursive: true })).some((f) => String(f).endsWith('.map')));
   // The repo's own address guard, over every page and file a crawler reads: only allowlisted public offices.
   const shipped = fs.readdirSync(DIST).filter((f) => /\.(html|txt|xml)$/.test(f)).map((f) => path.join(DIST, f));

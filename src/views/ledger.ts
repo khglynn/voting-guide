@@ -26,7 +26,7 @@ import { openHTML, censusSettles, addressSettles } from './open';
 import { mapCounty, seatless } from '../model/maps';
 import { nextStep, afterPolls } from '../model/plan';
 import { nearNow, fmtMiles } from '../model/sites';
-import { resultOf, resCol, noResCol, resultsOn, resultsMode, hasNumbers, footInfo, ballotSources, sourceDown, progressOf, fmtTime, checkedAt, figure, R, hideDecidedNow, labelWords, type ResCol } from '../model/results';
+import { outcomeNote, resultOf, resCol, noResCol, resultsOn, resultsMode, hasNumbers, footInfo, ballotSources, sourceDown, progressOf, fmtTime, checkedAt, figure, R, hideDecidedNow, labelWords, type ResCol } from '../model/results';
 import { figureHTML } from './figure';
 
 /* ---------- names ---------- */
@@ -860,7 +860,7 @@ function resMenuHTML(where: 'toc' | 'rail'): string {
     return `<li><span class="nv-sr"><b>${esc(x.name)}</b>${ext(page, 'Results', 'nv-go')}</span><span>${banner ? `${esc(banner)} · ` : ''}${esc(said)}${ck ? ` · ${esc(ck)}` : ''}</span></li>`;
   }).join('');
   const rest = offices.filter((o) => !used.has(o.id));
-  const srcList = `<h3 class="nv-sh" id="${where}-src" tabindex="-1">Where these numbers come from</h3>${srcRows ? `<ul class="nv-srcs">${srcRows}</ul>` : ''}`;
+  const srcList = `<h3 class="nv-sh" id="${where}-src" tabindex="-1">Where these numbers come from</h3>${srcRows || outcomeNote() ? `<ul class="nv-srcs">${srcRows}${outcomeNote() ? `<li><span>${esc(outcomeNote())}</span></li>` : ''}</ul>` : ''}`;
   const links = rest.length ? `<p class="nv-offs">${rest.map((x) => ext(x.results_url, `${x.label || x.name} results`)).join('')}</p>` : '';
   const secs = SECTIONS.map(([k]) => {
     const entries = (by.get(k) || []).filter((e) => !offEntry(e));

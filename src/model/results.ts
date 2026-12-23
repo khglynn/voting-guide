@@ -84,6 +84,9 @@ function outcomeResult(it: Item): ItemResult | null {
   const sum = Object.values(e.votes).reduce((a, n) => a + n, 0);
   return { ...base, url: e.source, total_votes: sum, candidates: Object.entries(e.votes).map(([name, votes]) => ({ name, votes, pct: (votes / sum) * 100 })), final: { winners: [e.winner] } };
 }
+/* For the lists of where this page's numbers come from, when a race on it shows one: those numbers aren't an office's
+   feed, so no office's line speaks for them. */
+export const outcomeNote = (): string => (shownItems().some((it) => outcomeOf(it)) ? 'Some races show their final official count. Open the race for its document.' : '');
 export function resultOf(it: Item): ItemResult | null {
   const ended = outcomeResult(it);
   if (ended) return ended;

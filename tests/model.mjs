@@ -1908,6 +1908,16 @@ function roundTrip(name, stCode, places, mutate) {
       const all = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'outcomes.json'), 'utf8')).rows;
       const built = new Set(fs.readdirSync(path.join(ROOT, 'public', 'data')).filter((x) => /^(state|place)-.*\.json$/.test(x)).flatMap((x) => JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', x), 'utf8')).items.filter((i) => i.outcome).map((i) => i.id)));
       check('official endings: every row of data/outcomes.json reaches a bundle', all.length > 0 && all.every((r) => built.has(r.id)), all.filter((r) => !built.has(r.id)).map((r) => r.id).join(', '));
+      const { refuseOutcome } = await import(path.join(ROOT, 'scripts', 'outcomes.mjs'));
+      const row = (id, over = {}) => ({ ...all.find((r) => r.id === id), ...over });
+      const bare = (it, over = {}) => ({ ...it, outcome: undefined, ...over });
+      const refused = [[row(D1.id, { winners: ['Amber K. Goodwin'] }), bare(D1)], [row(D1.id, { votes: { 'Misael Ramos': 3468, 'A. Goodwin': 2641 } }), bare(D1)], [row(D1.id, { votes: undefined }), bare(D1)],
+        [row(D1.id, { source: null }), bare(D1)], [row(D1.id, { official_on: '2026-12-41' }), bare(D1)], [row(D1.id, { runoff: '2026-12-31' }), bare(D1)], [row(D1.id), D1], [row(D1.id), undefined],
+        [row(D1.id), bare(D1, { ranked_choice: true })], [row(D1.id), bare(D1, { winners: 3 })], [row(A.id, { passed: undefined }), bare(A)], [row(D.id, { passed: true }), bare(D)]];
+      check('official endings: a row with the wrong winner, name, date or source, or for a ranked-choice or many-seat race, is refused', refuseOutcome(row(D1.id), bare(D1)) === null && refuseOutcome(row(A.id), bare(A)) === null && refused.every(([r, it]) => !!refuseOutcome(r, it)),
+        refused.map(([r, it], i) => (refuseOutcome(r, it) ? '' : i)).filter((x) => x !== '').join(', '));
+      at('?today=2026-12-23&now=12:00');
+      check('official endings: the menu says some numbers come from the official documents, only when a race shows one', /Some races show their final official count\. Open the race for its document\./.test(txt(led.menuHTML('toc'))) && (at('?today=2026-11-10&now=12:00'), !/final official count/.test(txt(led.menuHTML('toc')))));
       delete p[D1.id]; delete p[A.id];
     }
     at('?today=2026-11-03&now=21:42');

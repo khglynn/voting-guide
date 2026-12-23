@@ -12,7 +12,7 @@ import { S } from '../state';
 import { esc, load, save } from '../util';
 import { countOver } from '../model/plan';
 import { rowTitle } from '../model/labels';
-import { figure, countLine, splitLine, dotLine, checkedLine, sourceLines, R, resultsMode, resultsWaiting, anyPick, anyChoice, selName, viewFor, type Dot, type Figure, type CmpSel } from '../model/results';
+import { figure, countLine, splitLine, dotLine, checkedLine, sourceLines, outcomeNote, R, resultsMode, resultsWaiting, anyPick, anyChoice, selName, viewFor, type Dot, type Figure, type CmpSel } from '../model/results';
 import { CHIPS, emptyNote, partiesOnBallot, chipMembers } from '../model/lens';
 import { planAgree, planParty } from '../model/bulk';
 import { sectionTitle, resColOf } from './ledger';
@@ -179,6 +179,6 @@ function printHTML(f: Figure): string {
   if (f.allLinks) return `<section class="vz vz-print"><p class="vz-ex">${esc(linksLine())}</p></section>`;
   const key = keyHTML(f);
   const sum = f.picks ? countLine(f) : noPicksLine(f);
-  const srcs = [checkedLine(), ...sourceLines()].filter(Boolean);
+  const srcs = [checkedLine(), ...sourceLines(), outcomeNote()].filter(Boolean);
   return `<section class="vz vz-print"><div class="vz-hd"><h3 class="vz-st">${esc(f.word)}</h3></div><p class="vz-ex">${esc(f.explain)}</p>${key}<div class="vz-fig">${rows}</div><p class="vz-sum">${esc(sum)}</p>${f.notes.map((n) => `<p class="vz-note">${esc(n)}</p>`).join('')}${srcs.length ? `<div class="vz-src">${srcs.map((x) => `<p>${esc(x)}</p>`).join('')}</div>` : ''}</section>`;
 }

@@ -145,13 +145,15 @@ async function savedCopy(page, rel, files = []) {
   console.log(`  no finished copy of ${rel}: ${JSON.stringify({ names: s.names, release: s.release, n: s.paths.length })}`);
   return null;
 }
+/* Neither a worker nor a cache. */
+const bare = (page) => page.evaluate(async () => !(await navigator.serviceWorker.getRegistrations()).length && !(await caches.keys()).length);
 const picks = (page) => page.evaluate(() => { const b = JSON.parse(localStorage.getItem('vg2') || '{"ballots":{}}').ballots; return Object.fromEntries(Object.entries(b).map(([k, v]) => [k, v.picks])); });
 const TX = ['/data/state-TX.json', '/data/place-austin-tx.json'];
 const CO = ['/data/state-CO.json', '/data/place-denver-co.json'];
 const measureOf = (id) => JSON.parse(fs.readFileSync(path.join(A, 'data', `place-${id}.json`), 'utf8')).items.find((i) => i.kind === 'measure').id;
 const M = measureOf('austin-tx');
 const showsPick = (page) => page.evaluate((id) => { const r = document.getElementById(`i-${id}`); return !!r && !r.hasAttribute('data-undecided') && /Yes/.test(r.textContent); }, M);
-const COPY_LINE = /^(No|Weak) signal\. This is the copy saved on your (phone|computer)\.$/;
+const COPY_LINE = /^No signal\. This is the copy saved on your (phone|computer)\.$/;
 
 async function run(engine) {
   const is = (name, ok, extra) => check(`${engine}: ${name}`, ok, extra);
@@ -211,7 +213,7 @@ async function run(engine) {
   await signal(true);
   await byZip(page, '98101').catch(() => false);
   await page.waitForFunction(() => /Seattle/.test(document.querySelector('.door-place, .mast .place')?.textContent || ''), null, { timeout: 20_000 }).catch(() => {});
-  is('back online: the ballot that wasn’t saved opens, on today’s page', /Seattle/.test(await text(page, '.door-place')) && !(await page.evaluate(() => document.documentElement.dataset.kept)), await text(page, '.front'));
+  is('back online: the ballot that wasn’t saved opens, on today’s page', /Seattle/.test(await text(page, '.door-place, .mast .place')) && !(await page.evaluate(() => document.documentElement.dataset.kept)), await text(page, '.front'));
 
   /* ---------- a second place ---------- */
   page = await p1.open();
@@ -302,14 +304,14 @@ async function run(engine) {
   site = OFF;
   page = await p3.open(DAY);
   await ballot(page);
-  await page.waitForFunction(async () => !(await navigator.serviceWorker.getRegistrations()).length && !(await caches.keys()).length, null, { timeout: 15_000, polling: 300 }).catch(() => {});
-  is('switched off: the next open leaves no worker and no copy', await page.evaluate(async () => !(await navigator.serviceWorker.getRegistrations()).length && !(await caches.keys()).length), JSON.stringify((await store(page)).names));
+  for (let i = 0; i < 100 && !(await bare(page)); i++) await page.waitForTimeout(150);
+  is('switched off: the next open leaves no worker and no copy', await bare(page), `${JSON.stringify((await store(page)).names)} ${await page.evaluate(async () => (await navigator.serviceWorker.getRegistrations()).map((r) => [r.installing, r.waiting, r.active].map((w) => w && w.state).join()).join(' ; '))}`);
   is('switched off: the guide opens and the picks stay', /^Austin/.test(await place(page)) && 'TX|austin-tx' in await picks(page));
   await p3.shut();
   page = await p3.open(DAY);
   await ballot(page);
   await page.waitForTimeout(1500);
-  is('switched off: it stays off', await page.evaluate(async () => !(await navigator.serviceWorker.getRegistrations()).length && !(await caches.keys()).length));
+  is('switched off: it stays off', await bare(page));
 
   /* ---------- the iPhone app ---------- */
   await reset();

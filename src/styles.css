@@ -189,6 +189,7 @@ b, strong { font-weight: 600; }
 .zip-row { display: flex; gap: 8px; align-items: stretch; }
 .zip-input { font-size: 18px; width: 120px; min-height: 48px; padding: 0 12px; border: 1.5px solid var(--ink); background: var(--paper); border-radius: 2px; letter-spacing: .04em; }
 .offline { margin-top: 10px; padding: 7px 10px; background: var(--dusk-tint); color: var(--dusk-ink); font-size: 14.5px; }
+.front .offline { margin: 6px 0 14px; }
 .offline .linkbtn { margin: -12px 0; padding: 0; color: inherit; }
 .zip-err { color: var(--clay); font-size: 14.5px; margin-top: 8px; }
 .choose { margin-top: 18px; }
@@ -269,7 +270,7 @@ b, strong { font-weight: 600; }
 .plan-in { position: relative; padding-top: 64px; padding-bottom: 58px; }
 .plan-k { font-size: 13.5px; color: var(--on-dusk-2); }
 .plan-h { font-family: var(--f-display); font-weight: 800; font-size: 31px; color: var(--on-dusk); line-height: 1.02; letter-spacing: -.004em; font-variation-settings: "wdth" 78; text-wrap: balance; margin-top: 2px; }
-.plan-h .d { color: var(--gold-on-dusk); font-weight: 600; white-space: nowrap; }
+.plan-h .d { display: inline; /* not the results figure's dot, .d below, which cut "Oct 19" off at the edge */ color: var(--gold-on-dusk); font-weight: 600; white-space: nowrap; }
 .plan-sub { margin-top: 6px; font-size: 14.5px; color: var(--on-dusk-2); line-height: 1.4; text-wrap: pretty; }
 .plan-reg { margin-top: 8px; font-size: 14px; line-height: 1.38; padding: 4px 0 4px 12px; border-left: 3px solid var(--gold-on-dusk); }
 .plan-reg a { color: var(--on-dusk); }

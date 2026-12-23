@@ -196,7 +196,7 @@ const here = (): string => { try { return window.matchMedia('(pointer: coarse)')
 export function offlineHTML(): string {
   if (!says) return '';
   if (says === 'new') return '<p class="offline" role="status">You’re back online. <button class="linkbtn" data-act="latest" data-fk="latest">Open the latest guide</button></p>';
-  return `<p class="offline" role="status">${navigator.onLine === false ? 'No signal' : 'Weak signal'}. This is the copy saved on your ${esc(here())}.</p>`;
+  return `<p class="offline" role="status">No signal. This is the copy saved on your ${esc(here())}.</p>`;
 }
 /* A ballot this page couldn't load and the copy doesn't have. */
 export const notSaved = (): string => (KEPT ? `That ballot isn’t saved on your ${here()} yet. Open it once when you have a signal, and it will be here after that.` : '');
@@ -216,7 +216,6 @@ export function startOffline(): void {
   if (!on || !KEPT) return;
   void look();
   window.addEventListener('online', () => { void look(); });
-  window.addEventListener('offline', () => { render(['mast']); });
   document.addEventListener('visibilitychange', () => { void look(); });
   window.setInterval(() => { void look(); }, 30_000);
 }

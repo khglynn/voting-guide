@@ -3881,7 +3881,7 @@ for (const [where, down] of [['at the top', false], ['halfway down the ballot', 
   const row = await page.evaluate((go) => {
     const rows = [...document.querySelectorAll('.ledger li.row[id]')];
     const r = rows[Math.floor(rows.length / 2)];
-    window.scrollTo(0, go ? r.getBoundingClientRect().top + window.scrollY - 4 : 0);
+    window.scrollTo(0, go ? r.getBoundingClientRect().top + window.scrollY - 2 : 0);
     return r.id;
   }, down);
   const look = () => page.evaluate((id) => {

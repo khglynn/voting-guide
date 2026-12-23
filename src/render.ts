@@ -259,13 +259,14 @@ export function renderSummaries(): void {
   window.clearTimeout(lazyTimer);
   lazyTimer = window.setTimeout(() => {
     if (S.ui.view !== 'ballot' || !S.ballot) return;
-    // The head can change height (the "filled in" line or the address box going away): the rows
-    // you're looking at stay where they are.
+    // The head can change height (the "filled in" line or the address box going away): the rows you're looking at stay
+    // where they are, the one you just answered among them, even with the plan still in view above.
+    const row = anchorRow();
     anchored(() => withFocusKept(() => {
       // Leave the head alone while the address form is open: repainting it would clear what you typed.
       const wrap = $('.wrap-led');
       if (wrap && !S.ui.addrOpen) wrap.innerHTML = ballotHeadHTML();
-    }));
+    }), row && row.top < window.innerHeight ? row.el : undefined);
   }, 60);
 }
 /* Whose picks you see changed. The first page's chips live in its masthead. While a sheet is

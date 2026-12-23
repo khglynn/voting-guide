@@ -48,10 +48,13 @@ const SHOTS = [
   { name: '5-results', title: 'Then see how\nit turned out', day: AFTER, who: DENVER, go: (p) => at(p, '#vz', 74) },
 ];
 
+/* The guide's own type, out of its built stylesheet. */
+const text = async (p) => (await fetch(`${BASE}${p}`)).text();
+const FACES = (await text((await text('/')).match(/href="(\/assets\/[^"]+\.css)"/)[1])).match(/@font-face\s*{[^}]*}/g).join('\n');
 /* The clock, the signal and the battery, as every iPhone picture has them. */
 const STATUS = `<div class="st"><b>9:41</b><svg viewBox="0 0 76 14" aria-hidden="true"><g fill="currentColor"><rect x="0" y="9" width="3" height="4" rx="1"/><rect x="5" y="6.5" width="3" height="6.5" rx="1"/><rect x="10" y="4" width="3" height="9" rx="1"/><rect x="15" y="1.5" width="3" height="11.5" rx="1"/><path d="M33 3.2c2.3 0 4.4.9 6 2.4l1.1-1.2A10.4 10.4 0 0 0 33 1.500a10.400 10.400 0 0 0-7.100 2.900L27 5.600a8.700 8.700 0 0 1 6-2.400zm0 3.700c1.300 0 2.500.5 3.400 1.300l1.200-1.200A6.700 6.700 0 0 0 33 5.200c-1.800 0-3.400.7-4.600 1.800l1.200 1.200A5 5 0 0 1 33 6.900zm0 3.500c-.700 0-1.300.3-1.800.7l1.800 1.900 1.800-1.900c-.5-.4-1.100-.7-1.800-.7z"/><rect x="50.500" y="3.500" width="17" height="7" rx="1.800"/><path d="M73 5v4a2.200 2.200 0 0 0 0-4z" opacity=".5"/></g><rect x="48.600" y="1.600" width="21" height="10.800" rx="3.400" fill="none" stroke="currentColor" opacity=".45"/></svg></div>`;
-const frameHTML = (s, png) => `<!doctype html><meta charset="utf-8"><base href="${BASE}/"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,600..800&display=block">
-<style>
+const frameHTML = (s, png) => `<!doctype html><meta charset="utf-8"><style>
+${FACES}
 html,body{margin:0;width:1320px;height:2868px;overflow:hidden}
 body{position:relative;background:#3f6d61 url(/paper/stock.webp);background-size:768px;background-blend-mode:multiply;color:#f7f3e8;font-family:Archivo,sans-serif}
 h1{position:absolute;top:70px;left:70px;right:70px;height:480px;margin:0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:138px;line-height:1.02;font-weight:800;font-variation-settings:"wdth" 80;white-space:pre-line}

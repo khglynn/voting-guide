@@ -69,7 +69,7 @@ if (!LOCAL) {
 /* ---------- in a browser at 380px ---------- */
 const browser = await chromium.launch();
 async function newPage(opts = {}) {
-  const ctx = await browser.newContext({ viewport: { width: 380, height: 820 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true, ...opts });
+  const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 380, height: 820 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true, ...opts });
   if (BYPASS) await ctx.route((u) => u.origin === new URL(BASE).origin, (route) => route.continue({ headers: { ...route.request().headers(), 'x-vercel-protection-bypass': BYPASS } }));
   // The same fences as tests/e2e.mjs: nothing reaches Kevin's form, Sentry or Vercel's real visit counts.
   await ctx.route('https://docs.google.com/forms/**', (route) => route.abort());

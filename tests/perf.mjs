@@ -10,7 +10,7 @@ const BASE = (process.env.BASE || 'http://localhost:4173').replace(/\/$/, '');
 const browser = await chromium.launch();
 const out = [];
 for (const [name, zip] of [['Chicago', '60614'], ['Houston', '77002'], ['Aurora or Denver', '80247']]) {
-  const ctx = await browser.newContext({ viewport: { width: 380, height: 820 }, hasTouch: true, isMobile: true });
+  const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 380, height: 820 }, hasTouch: true, isMobile: true });
   await ctx.route((u) => u.pathname.startsWith('/_vercel/insights/'), (route) => route.fulfill({ status: 200, contentType: 'text/javascript', body: '' })); // Vercel's visit counts never load here (src/stats.ts)
   const page = await ctx.newPage();
   const cdp = await ctx.newCDPSession(page);
@@ -83,7 +83,7 @@ for (const [name, zip] of [['Chicago', '60614'], ['Houston', '77002'], ['Aurora 
    on the biggest ballot at 1280px must still paint under 250ms. */
 const wide = [];
 for (const [name, zip] of [['Chicago', '60614'], ['Houston', '77002']]) {
-  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 1280, height: 900 } });
   await ctx.route((u) => u.pathname.startsWith('/_vercel/insights/'), (route) => route.fulfill({ status: 200, contentType: 'text/javascript', body: '' })); // Vercel's visit counts never load here (src/stats.ts)
   const page = await ctx.newPage();
   const cdp = await ctx.newCDPSession(page);
@@ -109,7 +109,7 @@ for (const [name, zip] of [['Chicago', '60614'], ['Houston', '77002']]) {
    "Pick up where I left off" must paint under 250ms too. */
 const resume = [];
 for (const [name, zip] of [['Chicago', '60614']]) {
-  const ctx = await browser.newContext({ viewport: { width: 380, height: 820 }, hasTouch: true, isMobile: true });
+  const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 380, height: 820 }, hasTouch: true, isMobile: true });
   await ctx.route((u) => u.pathname.startsWith('/_vercel/insights/'), (route) => route.fulfill({ status: 200, contentType: 'text/javascript', body: '' })); // Vercel's visit counts never load here (src/stats.ts)
   const page = await ctx.newPage();
   const cdp = await ctx.newCDPSession(page);
@@ -137,7 +137,7 @@ for (const [name, zip] of [['Chicago', '60614']]) {
    head the figure, so a tap repaints more. A made-up results file with numbers for every race on Houston's ballot. */
 const res = [];
 {
-  const ctx = await browser.newContext({ viewport: { width: 380, height: 820 }, hasTouch: true, isMobile: true, timezoneId: 'America/Chicago' });
+  const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 380, height: 820 }, hasTouch: true, isMobile: true, timezoneId: 'America/Chicago' });
   await ctx.route((u) => u.pathname.startsWith('/_vercel/insights/'), (route) => route.fulfill({ status: 200, contentType: 'text/javascript', body: '' }));
   const items = {};
   for (const f of ['state-TX.json', 'place-houston-tx.json']) {

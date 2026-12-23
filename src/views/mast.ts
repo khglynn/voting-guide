@@ -11,6 +11,7 @@ import { covCardHTML } from './coverage';
 import { stateName, tidyAddress } from '../geo';
 import { pageWalk, decisionItems, type Ballot } from '../ballot';
 import { addsHTML } from './adds';
+import { offlineHTML } from '../offline';
 import { resultsLead, RACE_CALLS, type ResultsLead } from '../model/plan';
 
 function electionDate(): string {
@@ -29,6 +30,8 @@ function kickerHTML(): string {
   const cite = `<sup class="cite"><a href="${esc(UNDERWAY_SRC.url)}" target="_blank" rel="noopener" aria-label="${esc(`Source 1: ${UNDERWAY_SRC.name}`)}">1</a></sup>`;
   return `Voting is underway in every state.${cite} Election Day is ${esc(fmtDate(d))}.`;
 }
+
+const offlinePart = (): string => `<div data-part="offline">${offlineHTML()}</div>`;
 
 function tryBanner(): string {
   return S.tryMode ? `<p class="trybar" role="status">Demo: “${esc(S.tryMode)}”. Nothing here is saved. <a href="${esc(location.pathname)}">Exit demo</a></p>` : '';
@@ -99,6 +102,7 @@ export function mastHTML(): string {
       <h1 class="place">${esc(name)}</h1>
       ${note && !/county\)?$/i.test(note) ? `<p class="where-note">${esc(note.charAt(0).toUpperCase() + note.slice(1))}</p>` : ''}
       <p class="where"><span>${esc(where)} ·</span> <button class="linkbtn chg" data-act="change-place" data-fk="change-place">Change</button></p>
+      ${offlineHTML()}
     </header>`;
   }
   return doorHTML();
@@ -116,6 +120,7 @@ function doorHTML(): string {
   if (lead) return resultsDoorHTML(lead);
   const ticks = ['Plain English', 'Full local details', 'Pick by endorsements or party'];
   return `<header class="mast front wrap" data-door="plan">${tryBanner()}
+    ${offlinePart()}
     <div class="mast-top" data-part="kicker"><p class="dateline">${kickerHTML()}</p></div>
     <h1 class="place">Quickly make your voting plan.</h1>
     <ul class="ticks">${ticks.map((t) => `<li><i aria-hidden="true"></i>${esc(t)}</li>`).join('')}</ul>
@@ -155,6 +160,7 @@ function resultsDoorHTML(lead: ResultsLead): string {
   if (lead.after) {
     const ticks = ['Plain English', 'Official results for your city', 'Your picks beside them'];
     return `<header class="mast front res res-after wrap" data-door="after">${tryBanner()}
+    ${offlinePart()}
     <div class="mast-top" data-part="kicker"><p class="dateline">${esc(`Polls have closed. ${lead.head}`)}</p></div>
     <h1 class="place">See how your ballot landed.</h1>
     <ul class="ticks">${ticks.map((t) => `<li><i aria-hidden="true"></i>${esc(t)}</li>`).join('')}</ul>
@@ -167,6 +173,7 @@ function resultsDoorHTML(lead: ResultsLead): string {
   // While some covered states still vote: the head, then the ballot lookup and a saved ballot first, then each state
   // (GPT copy pass, Nov 3: the lookup is what most people came for).
   return `<header class="mast front res wrap" data-door="results">${tryBanner()}
+    ${offlinePart()}
     <div class="mast-top" data-part="kicker"><p class="dateline">${esc(dateline())}</p></div>
     <h1 class="place res-h">${esc(lead.head)}</h1>
     <p class="res-sub">${esc(lead.sub.slice(1).join(' '))}</p>

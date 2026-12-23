@@ -10,7 +10,7 @@ import { toast, hideToast } from './util';
 import { keepPrivate } from './errors';
 import { tickResults } from './results';
 import { track, type Events } from './stats';
-import { render, renderBallot, renderAddr, anchored, $ } from './render';
+import { render, renderBallot, renderAddr, anchored, atPlan, $ } from './render';
 import { setInvolved, type GetInvolved } from './views/pass';
 import { planAgree, applyFills, planParty, planSetup, forgetUndo, fillStands, canUndo } from './model/bulk';
 import { addrSummary, localAnswers, mapNotes, lookupPasses, type MapResult } from './model/address';
@@ -102,8 +102,7 @@ export function repaintNear(head = true): void {
    off screen, and the line opens under "Found:"); else the ballot's rows, anchored's own pick. Anchoring on the rows
    alone moved the page 261px under a voter reading the plan at the top (Nov 3, a statewide ballot's first lookup). */
 function nearAnchor(): string | undefined {
-  const plan = document.getElementById('plan')?.getBoundingClientRect();
-  if (plan && plan.bottom > window.innerHeight / 3) return 'plan';
+  if (atPlan()) return 'plan';
   const head = document.querySelector('.wrap-led')?.getBoundingClientRect();
   return head && head.bottom > 0 && document.getElementById('ballot-h') ? 'ballot-h' : undefined;
 }

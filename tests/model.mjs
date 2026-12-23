@@ -1869,7 +1869,7 @@ function roundTrip(name, stCode, places, mutate) {
   // A row's column as words: main, sub, your pick (the model's own, so a link column reads as its office's name).
   const col = (id) => { const c = led.resColOf(st.S.ballot.byId.get(id)); return c ? [c.main, c.sub, c.area, c.pick].filter(Boolean).join(' ') : ''; };
   /* A ballot with the district questions answered for the races named, so they're rows. */
-  // These checks are the feed's rules on made-up counts, so the guide's own official endings (data/outcomes.json) come
+  // These checks are the feed's rules on made-up counts, so the guide's own official endings (data/outcomes/) come
   // off the ballot's items; `ended: true` keeps them, for the endings' own checks below.
   const withRows = (stc, places, ids, { ended = false } = {}) => {
     const b = open(stc, places);
@@ -1882,7 +1882,7 @@ function roundTrip(name, stCode, places, mutate) {
   try {
     {
       // Dec 23: Austin's District 1 read "Goodwin 34%, official" off November's count after Misael Ramos won its Dec 12
-      // runoff, and Austin's propositions showed Travis County's votes only. data/outcomes.json holds the official
+      // runoff, and Austin's propositions showed Travis County's votes only. data/outcomes/ holds the official
       // endings; the page shows them over the feed from the day each was made official, and what the feed says before it.
       at('?today=2026-12-23&now=12:00');
       st.S.view = 'ballot';
@@ -1905,20 +1905,64 @@ function roundTrip(name, stCode, places, mutate) {
       useFile('TX', live);
       at('?today=2026-12-20&now=12:00');
       check('official endings: before the day it was made official, the feed’s own count', /^Goodwin 50% official/.test(col(D1.id)), col(D1.id));
-      const all = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'outcomes.json'), 'utf8')).rows;
+      const files = fs.readdirSync(path.join(ROOT, 'data', 'outcomes'));
+      const all = files.flatMap((f) => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'outcomes', f), 'utf8')).rows);
       const built = new Set(fs.readdirSync(path.join(ROOT, 'public', 'data')).filter((x) => /^(state|place)-.*\.json$/.test(x)).flatMap((x) => JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', x), 'utf8')).items.filter((i) => i.outcome).map((i) => i.id)));
-      check('official endings: every row of data/outcomes.json reaches a bundle', all.length > 0 && all.every((r) => built.has(r.id)), all.filter((r) => !built.has(r.id)).map((r) => r.id).join(', '));
+      check('official endings: every state has its file, and every row of data/outcomes/ reaches a bundle', Object.keys(read('index.json').states).every((s) => files.includes(`${s}.json`)) && all.length > 1000 && all.every((r) => built.has(r.id)), all.filter((r) => !built.has(r.id)).map((r) => r.id).join(', '));
       const { refuseOutcome } = await import(path.join(ROOT, 'scripts', 'outcomes.mjs'));
       const row = (id, over = {}) => ({ ...all.find((r) => r.id === id), ...over });
       const bare = (it, over = {}) => ({ ...it, outcome: undefined, ...over });
       const refused = [[row(D1.id, { winners: ['Amber K. Goodwin'] }), bare(D1)], [row(D1.id, { votes: { 'Misael Ramos': 3468, 'A. Goodwin': 2641 } }), bare(D1)], [row(D1.id, { votes: undefined }), bare(D1)],
         [row(D1.id, { source: null }), bare(D1)], [row(D1.id, { official_on: '2026-12-41' }), bare(D1)], [row(D1.id, { runoff: '2026-12-31' }), bare(D1)], [row(D1.id), D1], [row(D1.id), undefined],
-        [row(D1.id), bare(D1, { ranked_choice: true })], [row(D1.id), bare(D1, { winners: 3 })], [row(A.id, { passed: undefined }), bare(A)], [row(D.id, { passed: true }), bare(D)]];
-      check('official endings: a row with the wrong winner, name, date or source, or for a ranked-choice or many-seat race, is refused', refuseOutcome(row(D1.id), bare(D1)) === null && refuseOutcome(row(A.id), bare(A)) === null && refused.every(([r, it]) => !!refuseOutcome(r, it)),
+        [row(D1.id, { final_round: { 'Amber K. Goodwin': 9, 'Misael Ramos': 8 } }), bare(D1, { ranked_choice: true })], [row(D1.id), bare(D1, { winners: 3 })], [row(D1.id, { votes: undefined, unopposed: true }), bare(D1)], [row(D1.id, { parts: [{ name: 'Travis', source: 'https://a.b/' }] }), bare(D1)], [row(A.id, { passed: undefined }), bare(A)], [row(D.id, { passed: true }), bare(D)]];
+      check('official endings: a row with the wrong winner, name, date or source, too few winners, a last round someone else led, or "unopposed" beside a rival, is refused', refuseOutcome(row(D1.id), bare(D1)) === null && refuseOutcome(row(A.id), bare(A)) === null && refused.every(([r, it]) => !!refuseOutcome(r, it)),
         refused.map(([r, it], i) => (refuseOutcome(r, it) ? '' : i)).filter((x) => x !== '').join(', '));
       at('?today=2026-12-23&now=12:00');
       check('official endings: the menu says some numbers come from the official documents, only when a race shows one', /Some races show their final official count\. Open the race for its document\./.test(txt(led.menuHTML('toc'))) && (at('?today=2026-11-10&now=12:00'), !/final official count/.test(txt(led.menuHTML('toc')))));
       delete p[D1.id]; delete p[A.id];
+    }
+    {
+      // The final pass over all 15 states (Dec 23): every kind of ending, on real ballots, with no results file read.
+      const ended = (s, places, ids = []) => { const b = withRows(s, places, ids, { ended: true }); rm.resetResults(s); rm.R.none = true; return (id) => b.byId.get(id); };
+      const openRow = (it) => txt(op.resultsHTML(it, rm.resultOf(it)));
+      at('?today=2026-12-23&now=12:00');
+      let it = ended('CA', ['dana-point-ca'], ['ca-assembly-74'])('ca-assembly-74');
+      st.S.b.picks[it.id] = 'Laurie Davies';
+      check('official endings: Assembly 74, where one county’s leader lost: the winner of the whole district', /^Farias 5\d% official$/.test(col(it.id).replace(/ Your pick.*/, '')) && /Official\. Farias won\./.test(openRow(it)) && !/county lines|Orange County/.test(openRow(it)), `${col(it.id)} | ${openRow(it)}`);
+      it = ended('CO', ['lakewood-co'])('jeffco-schools-5a');
+      check('official endings: Jeffco’s school measure passed in its recount', /^Passed Yes 50% · official$/.test(col(it.id)) && /It passed\./.test(openRow(it)), `${col(it.id)} | ${openRow(it)}`);
+      let get = ended('CO', ['aurora-co'], ['arapahoe-county-judges']);
+      it = get('arapahoe-county-judges');
+      st.S.b.picks[`${it.id}|Colleen Clark`] = 'NO';
+      check('official endings: a line of judges, each with their own count and what you marked', col(it.id) === 'All 3 stay official' && /All 3 judges stay\./.test(openRow(it)) && /Colleen Clark You: remove 137,687 66\.2%/.test(openRow(it)) && /Judge Keep Keep %/.test(openRow(it)), `${col(it.id)} | ${openRow(it)}`);
+      const lost = { ...it, outcome: { ...it.outcome, judges: it.outcome.judges.map((j, i) => (i ? j : { ...j, passed: false, for: 9, against: 11 })) } };
+      check('official endings: a judge voted out is named, never folded into "stay"', rm.resCol(lost, rm.resultOf(lost)).main === '2 of 3 stay' && /Christina Marie Apostoli does not stay\. The other 2 do\./.test(openRow(lost)), openRow(lost));
+      it = get('co-amendment-85');
+      check('official endings: more yes than no, short of its bar, did not pass', /^Did not pass Yes 51% · needs 55% · official$/.test(col(it.id)) && /It did not pass\. It needed 55% yes\./.test(openRow(it)), `${col(it.id)} | ${openRow(it)}`);
+      get = ended('CA', ['san-francisco-ca'], ['sf-supervisor-10', 'sf-supervisor-6']);
+      it = get('sf-supervisor-10');
+      check('official endings: ranked choice says who won the last round, by how much, over the first round’s table', /^Ellington 65% final round · official$/.test(col(it.id)) && /Ellington won in the last round, 12,020 to 6,573 for Brookter\. The table shows the first round\./.test(openRow(it)), `${col(it.id)} | ${openRow(it)}`);
+      it = get('sf-supervisor-6');
+      check('official endings: ranked choice decided in its first round has no last round to tell', /^Dorsey 79% official$/.test(col(it.id)) && /Dorsey won with more than half of the votes in the first round\./.test(openRow(it)), `${col(it.id)} | ${openRow(it)}`);
+      it = ended('FL', ['orlando-fl'], ['fl-us-house-10'])('fl-us-house-10');
+      check('official endings: no opponent, so no votes, and no table of zeros', col(it.id) === 'Frost no opponent · official' && /Frost had no opponent, so there were no votes to count\./.test(openRow(it)) && !/<table/.test(op.resultsHTML(it, rm.resultOf(it))) && rm.compareNames(it, rm.resultOf(it), ['Maxwell Frost']) === 'won', `${col(it.id)} | ${openRow(it)}`);
+      get = ended('IL', ['chicago-il']);
+      const cook = st.S.ballot.items.find((x) => x.outcome?.parts), judge = st.S.ballot.items.find((x) => x.outcome?.needs);
+      check('official endings: Cook County’s two offices are both named, and the sum is said to be one', /Two offices count this race, and these are their two official counts added together\. Chicago’s count.* Suburban Cook County’s count/.test(openRow(cook)), openRow(cook));
+      check('official endings: an Illinois judge’s 60% bar is beside the share', /^Stays Keep \d\d(\.\d)?% · needs 60% · official$/.test(col(judge.id)), col(judge.id));
+      const f = rm.figure(null), foot = txt(led.footResHTML()), menu = txt(led.menuHTML('toc'));
+      check('official endings: a state with no results file still leads with its certified counts, says which races aren’t here, and offers nothing to refresh', f.word === 'Official' && f.posted > 70 && f.links > 0 && /races with no count here are on the offices’ own pages\./.test(f.explain) && /^Official · final counts$/.test(foot) && /Official Final counts/.test(menu) && !/Refresh/.test(foot + menu) && (await load('/src/views/planstrip.ts')).freshHTML() === '', `${f.word} ${f.posted}/${f.total} ${f.explain} | ${foot} | ${menu.slice(0, 160)}`);
+      const strip = async () => { const ps = await load('/src/views/planstrip.ts'), h = st.S.ballot.howto; return ps.doneStep(h, (await load('/src/model/plan.ts')).nextStep(h)).sub[0]; };
+      const ilSub = await strip();
+      const shorts = (s, id) => read(`state-${s}.json`).items.find((x) => x.id === id).candidates.map((c) => c.short);
+      check('names: a ticket goes by the name on top of it, and a surname keeps its small words', shorts('IL', 'il-governor').includes('Pritzker') && shorts('MD', 'md-governor').includes('Moore') && shorts('DC', 'dc-mayor').includes('Lewis George') && read('place-dallas-tx.json').items.some((x) => (x.candidates || []).some((c) => c.name === 'Beth Van Duyne' && c.short === 'Van Duyne')), shorts('MD', 'md-governor').join());
+      ended('WA', ['seattle-wa']);
+      check('official endings: the strip calls them the official results only when every race is here', (await strip()) === 'These are the official results.' && ilSub === 'The counts here are official. The rest are on the election offices’ own pages.', ilSub);
+      const waAsk = rl.wanted();
+      ended('IL', ['chicago-il']);
+      check('official endings: a ballot whose every race has ended asks no office for more; one with a gap still does', waAsk === null && rl.wanted() === 'IL' && rm.resultsWaiting() === false, `${waAsk} ${rl.wanted()}`);
+      at('?today=2026-11-04&now=12:00');
+      check('official endings: none shows before the day it was made official', st.S.ballot.items.every((x) => !rm.outcomeOf(x)), '');
     }
     at('?today=2026-11-03&now=21:42');
     st.S.view = 'ballot';

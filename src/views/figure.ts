@@ -12,7 +12,7 @@ import { S } from '../state';
 import { esc, load, save } from '../util';
 import { countOver } from '../model/plan';
 import { rowTitle } from '../model/labels';
-import { figure, countLine, splitLine, dotLine, checkedLine, sourceLines, outcomeNote, R, resultsMode, resultsWaiting, anyPick, anyChoice, selName, viewFor, type Dot, type Figure, type CmpSel } from '../model/results';
+import { figure, allFromDocs, countLine, splitLine, dotLine, checkedLine, sourceLines, outcomeNote, R, resultsMode, resultsWaiting, anyPick, anyChoice, selName, viewFor, type Dot, type Figure, type CmpSel } from '../model/results';
 import { CHIPS, emptyNote, partiesOnBallot, chipMembers } from '../model/lens';
 import { planAgree, planParty } from '../model/bulk';
 import { sectionTitle, resColOf } from './ledger';
@@ -60,7 +60,7 @@ export function figureHTML(forPrint = false): string {
   if (forPrint) return printHTML(f);
   const hd = `<div class="vz-hd"><h3 class="vz-st" id="vz-h" data-fk="vz-h" tabindex="-1">${esc(f.word)}</h3><button class="linkbtn" data-act="fig-hide" data-fk="vz-hide" aria-expanded="${!hidden}" aria-controls="vz-bd">${hidden ? 'Show summary' : 'Hide summary'}</button></div>
     <p class="vz-ex">${esc(f.explain)}</p>`;
-  const failed = R.failed ? '<p class="vz-note">Couldn’t check the election offices just now. These are the last numbers we read.</p>' : '';
+  const failed = R.failed && !allFromDocs() ? '<p class="vz-note">Couldn’t check the election offices just now. These are the last numbers we read.</p>' : '';
   // Every race here links to the office's own page (Manhattan): no figure, no Refresh, one line (DESIGN, link-only places).
   if (f.allLinks) return `<section class="vz vz-links" id="vz"><p class="vz-ex">${esc(linksLine())}</p>${officesHTML()}</section>`;
   if (hidden) return `<section class="vz is-hidden" id="vz" aria-labelledby="vz-h">${hd}</section>`;

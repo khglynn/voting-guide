@@ -254,7 +254,7 @@ b, strong { font-weight: 600; }
 .plan-in { position: relative; padding-top: 64px; padding-bottom: 58px; }
 .plan-k { font-size: 13.5px; color: var(--on-dusk-2); }
 .plan-h { font-family: var(--f-display); font-weight: 800; font-size: 31px; color: var(--on-dusk); line-height: 1.02; letter-spacing: -.004em; font-variation-settings: "wdth" 78; text-wrap: balance; margin-top: 2px; }
-.plan-h .d { color: var(--gold-on-dusk); font-weight: 600; white-space: nowrap; }
+.plan-h .d { display: inline; width: auto; height: auto; color: var(--gold-on-dusk); font-weight: 600; white-space: nowrap; } /* the figure's dot is a .d too, 13px square: the date was drawn over the comma and off the edge (Dec 23) */
 .plan-sub { margin-top: 6px; font-size: 14.5px; color: var(--on-dusk-2); line-height: 1.4; text-wrap: pretty; }
 .plan-reg { margin-top: 8px; font-size: 14px; line-height: 1.38; padding: 4px 0 4px 12px; border-left: 3px solid var(--gold-on-dusk); }
 .plan-reg a { color: var(--on-dusk); }

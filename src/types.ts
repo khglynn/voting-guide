@@ -54,11 +54,23 @@ export interface SurveyRow { yes_pct: number; no_pct: number | null; n: number |
    the list, or whose ZIP we don't know. */
 export interface HeadsUp { text: string; applies_to: string; source?: string | null; until_address?: boolean; zips?: string[] }
 
-/* How a race or measure ended, from the office that made it official (data/outcomes.json through build-data), where the
-   results feed can't say: shown over the feed from `official_on` (model/results.ts outcomeOf). */
-interface Ended { official_on: string; source: string }
-export interface ContestOutcome extends Ended { winner: string; votes: Record<string, number>; /* the runoff's day */ runoff?: string }
-export interface MeasureOutcome extends Ended { passed: boolean; for: number; against: number }
+/* How a race or measure ended, from the office that certified it (data/outcomes/<ST>.json through scripts/outcomes.mjs),
+   shown over the results feed from `official_on` (model/results.ts outcomeOf). `parts`: the two offices that count one
+   county (Cook: Chicago and the suburbs), each with its own document. */
+export interface Ended { official_on: string; source: string; parts?: { name: string; source: string }[] }
+export interface RaceOutcome extends Ended {
+  winners: string[];
+  /* the guide's own names; `other` is everyone else in the count. None when no one ran against the winner (`unopposed`). */
+  votes?: Record<string, number>; other?: number; unopposed?: boolean;
+  /* the runoff's day; ranked choice's last round, for one seat */
+  runoff?: string; final_round?: Record<string, number>;
+}
+/* A measure, or one judge to keep; `needs`: the yes share a judge needs where that is more than half (Illinois, 60). */
+export interface YesNoOutcome extends Ended { passed: boolean; for: number; against: number; needs?: number }
+/* A line that holds several judges. */
+export interface JudgesOutcome extends Ended { judges: JudgeEnd[] }
+export interface JudgeEnd { name: string; passed: boolean; for: number; against: number }
+export type ContestOutcome = RaceOutcome | YesNoOutcome | JudgesOutcome;
 
 export interface Contest {
   kind: 'contest';
@@ -94,7 +106,7 @@ export interface Contest {
 
 export interface Measure {
   kind: 'measure';
-  outcome?: MeasureOutcome;
+  outcome?: YesNoOutcome;
   id: string;
   state: string;
   level: string;
@@ -469,6 +481,11 @@ export interface ItemResult {
   rounds?: { round: number; tallies: { name: string; votes: number }[]; eliminated: string[] }[];
   /* set by the Worker only when the source marks the count complete or official, never for a race across sources */
   final?: { winners: string[] } | { passed: boolean } | null;
+  /* only from an official ending the guide holds: each judge on a line of several, ranked choice's last round, and a
+     winner no one ran against (no votes were counted) */
+  judges?: JudgeEnd[];
+  last?: ResultCand[];
+  unopposed?: boolean;
   unmatched?: string[];
   /* a race whose voters span sources: one slice per source, largest first; the app never adds them up */
   slices?: ResultSlice[];

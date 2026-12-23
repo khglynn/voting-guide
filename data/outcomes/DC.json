@@ -1,0 +1,23 @@
+{
+  "written": "2026-12-23",
+  "note": "How each race and measure on this state’s ballots ended, from the office that certified it: every number was read from the document at `source`, never added up here (where a county has two election offices, `parts` names both and the row is their two certified counts together). A row here is shown over the results feed from `official_on`. A race with no row is one whose office turns away anything that isn’t a browser, or hasn’t published a certified count: the guide links to that office instead. The fields: scripts/outcomes.mjs.",
+  "confidence": "verified",
+  "rows": [
+    {"id":"dc-attorney-general","winners":["Brian L. Schwalb"],"votes":{"Manuel Rivera":15823,"Brian L. Schwalb":211417},"other":1587,"official_on":"2026-12-02","source":"https://electionresults.dcboe.org/election_results/2026-General-Election"},
+    {"id":"dc-council-at-large","winners":["Oye Owolewa","Elissa Silverman"],"votes":{"Oye Owolewa":160433,"Elissa Silverman":48142,"Darrell Green":13496,"Darryl Moch":7771},"other":1363,"official_on":"2026-12-02","source":"https://electionresults.dcboe.org/election_results/2026-General-Election"},
+    {"id":"dc-council-chair","winners":["Phil Mendelson"],"votes":{"Phil Mendelson":207857,"Abi-Ananiah Prudent":13437},"other":2520,"official_on":"2026-12-02","source":"https://electionresults.dcboe.org/election_results/2026-General-Election"},
+    {"id":"dc-delegate","winners":["Robert White"],"votes":{"Robert White":202388,"Denise Rosado":14715,"Kymone Freeman":13657},"other":1539,"official_on":"2026-12-02","source":"https://electionresults.dcboe.org/election_results/2026-General-Election"},
+    {"id":"dc-initiative-86","passed":true,"for":149220,"against":54637,"official_on":"2026-12-02","source":"https://electionresults.dcboe.org/election_results/2026-General-Election"},
+    {"id":"dc-mayor","winners":["Janeese Lewis George"],"votes":{"Janeese Lewis George":193919,"Rhonda Hamilton":23187,"Robert L. Gross":8089},"other":4865,"official_on":"2026-12-02","source":"https://electionresults.dcboe.org/election_results/2026-General-Election"},
+    {"id":"dc-shadow-representative","winners":["Franklin Garcia"],"votes":{"Ciprian Ivanof":12928,"Franklin Garcia":206039},"other":2393,"official_on":"2026-12-02","source":"https://electionresults.dcboe.org/election_results/2026-General-Election"},
+    {"id":"dc-shadow-senator","winners":["Paul Strauss"],"votes":{"Robert Simmons":15054,"Paul Strauss":205862},"other":2555,"official_on":"2026-12-02","source":"https://electionresults.dcboe.org/election_results/2026-General-Election"},
+    {"id":"dc-ward-1-council","winners":["Aparna Raj"],"votes":{"Aparna Raj":25691,"Jett James Jasper":1564,"Ryan Prince":1142,"Jude Crannitch":836},"other":599,"official_on":"2026-12-02","source":"https://electionresults.dcboe.org/election_results/2026-General-Election"},
+    {"id":"dc-ward-1-sboe","winners":["Ben Williams"],"votes":{"Ben Williams":22339},"other":353,"official_on":"2026-12-02","source":"https://electionresults.dcboe.org/election_results/2026-General-Election"},
+    {"id":"dc-ward-3-council","winners":["Matthew Frumin"],"votes":{"Matthew Frumin":27773},"other":1055,"official_on":"2026-12-02","source":"https://electionresults.dcboe.org/election_results/2026-General-Election"},
+    {"id":"dc-ward-3-sboe","winners":["Eric Goulet"],"votes":{"Eric Goulet":12692,"Aaron Wesolowski":12456},"other":286,"official_on":"2026-12-02","source":"https://electionresults.dcboe.org/election_results/2026-General-Election"},
+    {"id":"dc-ward-5-council","winners":["Zachary Parker"],"votes":{"Zachary Parker":29666,"Joyce Robinson-Paul":2065,"Jeffrey Kihien-Palza":1152},"other":140,"official_on":"2026-12-02","source":"https://electionresults.dcboe.org/election_results/2026-General-Election"},
+    {"id":"dc-ward-5-sboe","winners":["Lynn Jennings"],"votes":{"Jon Alfuth":6343,"Lynn Jennings":21528},"other":299,"official_on":"2026-12-02","source":"https://electionresults.dcboe.org/election_results/2026-General-Election"},
+    {"id":"dc-ward-6-council","winners":["Charles Allen"],"votes":{"Charles Allen":30972,"Jorge Rice":3473},"other":323,"official_on":"2026-12-02","source":"https://electionresults.dcboe.org/election_results/2026-General-Election"},
+    {"id":"dc-ward-6-sboe","winners":["Amber A. Williams"],"votes":{"Amber A. Williams":16608,"Joshua Wiley":8303,"David Parker":3719},"other":441,"official_on":"2026-12-02","source":"https://electionresults.dcboe.org/election_results/2026-General-Election"}
+  ]
+}

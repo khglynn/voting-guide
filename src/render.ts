@@ -63,8 +63,10 @@ export function withFocusKept(fn: () => void): void {
   }
 }
 
-/* Keep what you're looking at still while content above it changes height. */
+/* Keep what you're looking at still while content above it changes height. At the very top of the page that is the top:
+   the results landing above the rows used to push a ballot just opened 1,400px down its own page (Dec 23). */
 function anchorRow(): { el: string; top: number } | null {
+  if (window.scrollY <= 4) return null;
   const rows = document.querySelectorAll<HTMLElement>('.ledger .row, .ledger .sec-hd');
   for (const r of rows) {
     const rect = r.getBoundingClientRect();

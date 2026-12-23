@@ -17,7 +17,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { coverageOf } from './coverage.mjs';
-import { refuseOutcome } from './outcomes.mjs';
+import { refuseOutcome, outcomeOf } from './outcomes.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = path.join(ROOT, 'data');
@@ -405,11 +405,16 @@ function partyList(p) {
   return p.split(/\s*,\s*|\s*\/\s*/).map((x) => x.trim()).filter(Boolean)
     .map((x) => (/^democrat(ic)?$/i.test(x) ? 'Democratic' : /^republican$/i.test(x) ? 'Republican' : x));
 }
-const fullCand = (name) => name.split(' / ')[0].replace(/\s*\(.*?\)\s*/g, ' ').trim();
+/* A ticket for two offices ("Wes Moore and Aruna Miller", "Phil Weiser / Lesley Dahlkemper") goes by the first name on it. */
+const fullCand = (name) => name.split(/ \/ | and /)[0].replace(/\s*\(.*?\)\s*/g, ' ').trim();
 function shortCand(name) {
   const first = fullCand(name);
   const parts = first.replace(/,/g, '').split(/\s+/).filter((p) => !/^(jr\.?|sr\.?|ii|iii|iv)$/i.test(p));
-  return parts.length ? parts[parts.length - 1] : first;
+  if (!parts.length) return first;
+  // "Van Duyne", "De La Cruz", "St. Martin": the small words in front belong to the surname, never a first name's.
+  let i = parts.length - 1;
+  while (i > 1 && /^(van|von|der|den|de|del|della|di|du|la|las|le|lo|los|san|st\.?)$/i.test(parts[i - 1])) i--;
+  return parts.slice(i).join(' ');
 }
 /* The last word of the name, unless the data gives `short` for a two-word surname (Tonia Reyes Uranga is
    "Reyes Uranga", not "Uranga"). It must be words from the name itself, or the last word stands. */
@@ -1143,18 +1148,21 @@ const nextOfPlace = (p) => {
 };
 
 /* ---------- official endings (Dec 23) ----------
-   data/outcomes.json: how a race or measure ended where the results feed can't say (a runoff after Nov 3, a city
-   measure across counties). Each row goes on its own item as `outcome`; model/results.ts shows it over the feed from
-   `official_on`. A row outcomes.mjs refuses is skipped and blocks the deploy (check-data). */
-if (!fs.existsSync(path.join(DATA, 'outcomes.json'))) skipRec('outcomes.json', '(file)', 'data/outcomes.json is missing');
-else {
-  const j = readJson('outcomes.json');
-  if (!j || !Array.isArray(j.rows)) skipRec('outcomes.json', '(file)', 'needs a `rows` list');
-  for (const r of (j && Array.isArray(j.rows) ? j.rows : [])) {
+   data/outcomes/<ST>.json: how each race and measure ended, from the office that certified it. Each row goes on its own
+   item as `outcome`; model/results.ts shows it over the results feed from `official_on`. A row outcomes.mjs refuses is
+   skipped and blocks the deploy (check-data). */
+const ENDS = path.join(DATA, 'outcomes');
+const endFiles = fs.existsSync(ENDS) ? fs.readdirSync(ENDS).filter((f) => f.endsWith('.json')).sort() : [];
+if (!endFiles.length) skipRec('outcomes', '(folder)', 'data/outcomes has no files');
+for (const f of endFiles) {
+  const rel = `outcomes/${f}`;
+  const j = readJson(rel);
+  if (!j || !Array.isArray(j.rows)) { skipRec(rel, '(file)', 'needs a `rows` list'); continue; }
+  for (const r of j.rows) {
     const it = r && item(r.id);
-    const bad = refuseOutcome(r || {}, it);
-    if (bad) { skipRec('outcomes.json', (r && r.id) || '(no id)', bad); continue; }
-    it.outcome = { ...(it.kind === 'measure' ? { passed: r.passed, for: r.for, against: r.against } : { winner: r.winners[0], votes: r.votes, ...optional({ runoff: r.runoff }) }), official_on: r.official_on, source: safeUrl(r.source) };
+    const bad = it && it.state !== f.slice(0, 2) ? 'is in another state’s file' : refuseOutcome(r || {}, it);
+    if (bad) { skipRec(rel, (r && r.id) || '(no id)', bad); continue; }
+    it.outcome = outcomeOf(r, it);
   }
 }
 

@@ -2085,6 +2085,7 @@
     "candidates": [
       {
         "name": "Nicole Morrisey O'Donnell",
+        "short": "Morrisey O'Donnell",
         "party": null,
         "incumbent": true,
         "website": "https://nicoleforsheriff2026.com",
@@ -2271,6 +2272,7 @@
       },
       {
         "name": "Tiffany Koyama Lane",
+        "short": "Koyama Lane",
         "party": null,
         "incumbent": true,
         "website": "https://www.teachertiffanyforthepeople.com",

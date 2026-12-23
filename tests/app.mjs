@@ -1,15 +1,16 @@
-/* The page as the iPhone app opens it (src/native.ts, native/): `window.Capacitor` there before the page, the live site's
-   results behind another address, and a real iPhone's edges (Chromium can be told them; native/kit/test/iphone.mjs).
+/* The page as the iPhone app opens it (src/native.ts; the app is khglynn/ios-apps): the app's one door in the page there
+   before it, the live site's results behind another address, and a real iPhone's edges (Chromium can be told them;
+   tests/iphone-edges.mjs).
 
      npm run build && npx vite preview --port 4173     then
      node tests/app.mjs                                (BASE=http://localhost:4173; SHOTS=<folder> keeps a picture of each screen)
 
    Two questions: does each thing the app does differently work, and is anything drawn under the clock, the island or the
-   home indicator on any screen? native/kit/ci/simulator.sh asks the second again on a real iOS page. */
+   home indicator on any screen? */
 import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
-import { IPHONES, cutOff, viewportOf, wearEdges } from '../native/kit/test/iphone.mjs';
+import { IPHONES, cutOff, viewportOf, wearEdges } from './iphone-edges.mjs';
 
 const BASE = (process.env.BASE || 'http://localhost:4173').replace(/\/$/, '');
 const SHOTS = process.env.SHOTS || '';
@@ -18,14 +19,11 @@ let failed = 0, passed = 0;
 const check = (name, ok, extra = '') => { if (ok) passed++; else failed++; console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${!ok && extra ? `  (${extra})` : ''}`); };
 
 const browser = await chromium.launch();
-/* The bridge, as much of it as the page uses. It writes down what it was asked. */
+/* The app's side of the door: it writes down what the page said. */
 const BRIDGE = () => {
-  const asked = []; let onLink = null;
-  window.__app = { asked, tapLink: (url) => onLink && onLink({ url }) };
-  window.Capacitor = { isNativePlatform: () => true, Plugins: {
-    Kit: { ready: async () => { asked.push('ready'); }, print: async (o) => { asked.push(`print:${o.name}`); return { done: false }; } },
-    App: { addListener: async (n, f) => { if (n === 'appUrlOpen') onLink = f; } },
-  } };
+  const asked = [];
+  window.__app = { asked };
+  Object.defineProperty(window, 'webkit', { configurable: true, value: { messageHandlers: { kevinhg: { postMessage: (said) => { asked.push(said.ready ? 'ready' : said.print ? `print:${said.print}` : JSON.stringify(said)); } } } } });
 };
 async function phone(p, { held = 'up', query = '', hash = '', dark = false, saved = null } = {}) {
   const ctx = await browser.newContext({ viewport: viewportOf(p, held), hasTouch: true, isMobile: true, deviceScaleFactor: SHOTS ? 2 : 1, colorScheme: dark ? 'dark' : 'light', reducedMotion: 'reduce', serviceWorkers: 'block' });
@@ -59,14 +57,10 @@ const rest = (page, ms = 120) => page.waitForTimeout(ms);
   await press(page, '[data-act="save-open"]'); await rest(page);
   const url = await page.inputValue('.save-url');
   check('a save link names the site, never the phone', url.startsWith('https://vote.kevinhg.com/#v1~TX~austin-tx~78704~'), url);
-  await page.evaluate(() => window.__app.tapLink('https://vote.kevinhg.com/#v1~CO~denver-co~80205~~~~'));
+  // A tapped save link: the app puts its hash on the page's own address (WebScreen.swift, open).
+  await page.evaluate(() => { location.hash = '#v1~CO~denver-co~80205~~~~'; });
   await page.waitForFunction(() => /Denver/.test(document.body.innerText), null, { timeout: 10000 }).catch(() => {});
   check('a tapped save link opens in the app', /Denver/.test(await page.innerText('#app')));
-  for (const [why, u] of [['another site', 'https://example.com/#v1~TX~austin-tx~78704~~~~'], ['a page that isn’t a save link', 'https://vote.kevinhg.com/austin-tx'], ['another hash', 'https://vote.kevinhg.com/#hello']]) {
-    const before = await page.evaluate(() => location.href);
-    await page.evaluate((x) => window.__app.tapLink(x), u); await rest(page, 60);
-    check(`a tapped link to ${why} changes nothing`, (await page.evaluate(() => location.href)) === before);
-  }
   check('no page errors', !page.errs.length, page.errs.join(' | '));
   await ctx.close();
 }

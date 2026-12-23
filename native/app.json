@@ -1,5 +1,0 @@
-{
-  "inside": ["/index.html", "/assets/", "/data/", "/paper/", "/favicon.svg", "/favicon-32.png", "/apple-touch-icon.png"],
-  "outside": ["/assets/visit-", "/data/build-report.json", "/data/pages.json"],
-  "domains": ["applinks:vote.kevinhg.com"]
-}

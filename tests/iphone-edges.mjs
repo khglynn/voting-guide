@@ -4,8 +4,8 @@
 // indicator, and only env(safe-area-inset-*) says where those are. A browser
 // on a computer answers 0 for all four, so every test and picture we had was
 // blind to them. Chromium can be told a phone's real numbers over CDP; WebKit
-// under Playwright cannot, so these checks are Chromium's alone, and
-// native/ci/simulator.sh asks the same question on a real iOS page.
+// under Playwright cannot, so these checks are Chromium's alone, and the
+// app's own Simulator run looks at a real iOS page (khglynn/ios-apps).
 //
 // The numbers are UIKit's safeAreaInsets as the app sees them (the 17 and the
 // Air: useyourloaf.com/blog/iphone-17-screen-sizes). A phone on its side is
@@ -35,7 +35,7 @@ export async function wearEdges(page, insets) {
 //                      how every iPhone app scrolls)
 export const cutOff = (page, insets) => page.evaluate(cutOffHere, insets);
 // The same question from inside the page. It stands alone (nothing from this
-// file), because the iOS test build carries its text: native/build-www.mjs.
+// file), because its text is what the page is handed.
 export function cutOffHere(edge) {
   const W = window.innerWidth, H = window.innerHeight;
   const doc = document.documentElement;

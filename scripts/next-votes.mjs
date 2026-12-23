@@ -1,0 +1,40 @@
+/* When each place votes next: data/next-elections.json, one entry a place, read from the office that runs that place's
+   elections. Cities vote on their own days (Denver and Chicago in spring, Dallas and Houston in November), so a day on
+   the state's calendar is never a place's until the place's own entry says so.
+
+     days     each election day ahead that this place's voters have something to vote on
+       date, what    the day, and what's on it, in a few plain words ("mayor and city council")
+       who           `all`: every voter here, or nearly. `part`: some of them (one council district), and `what` says which
+       if_needed     a runoff that may not happen: it shows only once the election before it has passed, as "There may be a runoff"
+       register_by, early_start, early_end    only where a page gives them for that very election
+       mail          every voter is sent a ballot, and early_start is the day they `will` go out, the first they `may`,
+                     or the day voting by mail `starts`, in the office's own words
+       source, confidence    `verified`: the office's own page. `sourced`: the law's rule, or a copy of the calendar
+     none     why no day is known through Nov 2027, with its source: the page then says nothing
+     checked  the day someone last looked
+     lookup   where a voter here sees their own ballot, for an election this guide doesn't cover
+
+   build-data.mjs puts each entry on its place's bundle; model/next-vote.ts says it. */
+const isStr = (v) => typeof v === 'string' && v.trim().length > 0;
+const real = (v) => isStr(v) && /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(`${v}T00:00:00Z`)) && new Date(`${v}T00:00:00Z`).toISOString().slice(0, 10) === v;
+const url = (v) => isStr(v) && /^https:\/\/\S+$/.test(v);
+
+export function refuseNext(e) {
+  if (!e || !real(e.checked)) return 'needs `checked`, the day someone last looked';
+  if (!Array.isArray(e.days) || (!e.days.length && !(e.none && isStr(e.none.why) && url(e.none.source)))) return 'needs a day, or `none` with why and its source';
+  if (e.lookup && !(isStr(e.lookup.label) && url(e.lookup.url))) return 'needs its lookup to have a label and an https url';
+  for (const d of e.days) {
+    if (!real(d.date) || !isStr(d.what)) return 'needs a real date and what is on it';
+    if (/\u2014/.test(d.what) || d.what.length > 90) return `${d.date}: \`what\` has an em dash or is over 90 characters`;
+    if (!['all', 'part'].includes(d.who)) return `${d.date}: who is \`all\` or \`part\``;
+    if (!url(d.source) || !['verified', 'sourced'].includes(d.confidence)) return `${d.date}: needs an https source, and verified or sourced`;
+    if (d.if_needed != null && d.if_needed !== true) return `${d.date}: if_needed is true or absent`;
+    if (['register_by', 'early_start', 'early_end'].some((k) => d[k] != null && !(real(d[k]) && d[k] <= d.date))) return `${d.date}: has a day that isn't real, or is after the election`;
+    if (d.mail != null && !(['will', 'may', 'starts'].includes(d.mail) && d.early_start)) return `${d.date}: mail is \`will\`, \`may\` or \`starts\`, with early_start the day`;
+  }
+  return null;
+}
+export const nextOf = (e) => ({
+  days: e.days.map(({ date, what, who, if_needed, register_by, early_start, early_end, mail, source }) => Object.fromEntries(Object.entries({ date, what, who, if_needed, register_by, early_start, early_end, mail, source }).filter(([, v]) => v != null))).sort((a, b) => (a.date < b.date ? -1 : 1)),
+  ...(e.lookup ? { lookup: { label: e.lookup.label, url: e.lookup.url } } : {}),
+});

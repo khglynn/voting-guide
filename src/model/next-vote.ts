@@ -1,0 +1,49 @@
+/* When the people on this ballot vote next, once the guide's own election is counted (data/next-elections.json,
+   scripts/next-votes.mjs). The wrong day is the worst thing this page could say, so: only a place's own entry speaks,
+   never the state's calendar, and a ballot with no place says nothing (its cities vote on their own days); a ballot over
+   several places (DC's wards, two boroughs) shows a day only when every one of them has it; a day only some of a place
+   votes comes second and says so; and with nothing sure it says nothing. */
+import type { NextDay, NextVote } from '../types';
+import { S } from '../state';
+import { fmtDate, todayISO } from '../util';
+
+export interface NextLine { day: NextDay; lead: string; when: string; rest: string; lookup: NextVote['lookup'] | null }
+const VARIES = 'what’s on it depends on where you live';
+
+/* The first day ahead (or today) that everyone here votes, and an earlier one that only some do. A runoff that may not
+   happen waits until the election before it has passed. */
+export function nextDays(places: { next_vote?: NextVote }[], t = todayISO()): { day: NextDay; sooner: NextDay | null } | null {
+  if (!places.length || !places.every((p) => p.next_vote)) return null;
+  const lists = places.map((p) => p.next_vote!.days.filter((d, _, all) => d.date >= t && !(d.if_needed && !all.some((x) => !x.if_needed && x.date < t))));
+  const everyone = lists.map((l) => l.find((d) => d.who === 'all') || null), some = lists.map((l) => l.find((d) => d.who === 'part') || null);
+  // Two places whose next days differ: one line can't be right for both.
+  const same = (ds: (NextDay | null)[]): NextDay | null => (ds[0] && ds.every((d) => d && d.date === ds[0]!.date) ? { ...ds[0]!, what: ds.every((d) => d!.what === ds[0]!.what) ? ds[0]!.what : VARIES } : null);
+  const all = same(everyone), part = same(some);
+  if (all) return { day: all, sooner: part && part.date < all.date ? part : null };
+  return part && everyone.every((d) => !d) ? { day: part, sooner: null } : null;
+}
+const day = (iso: string): string => fmtDate(iso, { weekday: false });
+const upper = (s: string): string => `${s[0].toUpperCase()}${s.slice(1)}`;
+/* "Early voting starts Jan 14. Register by Jan 26.": each only while it's still ahead or true. */
+function dates(d: NextDay, t: string, sameDay: boolean): string[] {
+  if (t >= d.date) return [];
+  const out: string[] = [], on = d.early_start;
+  if (on && d.mail) out.push(t >= on ? 'Voting by mail is under way.' : d.mail === 'will' ? `Ballots go out by mail ${day(on)}.` : d.mail === 'may' ? `Ballots can go out by mail from ${day(on)}.` : `Voting by mail starts ${day(on)}.`);
+  else if (on && t < on) out.push(`Early voting starts ${day(on)}.`);
+  else if (on && d.early_end && t <= d.early_end) out.push(`Early voting is open through ${day(d.early_end)}.`);
+  if (d.register_by && t <= d.register_by) out.push(`Register by ${day(d.register_by)}${sameDay ? ', or in person after that' : ''}.`);
+  return out;
+}
+export function nextLine(t = todayISO()): NextLine | null {
+  const b = S.ballot;
+  const n = b && nextDays(b.places, t);
+  if (!n) return null;
+  const { day: d, sooner } = n, some = d.who === 'part', today = d.date === t;
+  const year = (iso: string): string => (iso.slice(0, 4) === t.slice(0, 4) ? '' : `, ${iso.slice(0, 4)}`);
+  const lookups = new Map(b.places.flatMap((p) => (p.next_vote!.lookup ? [[p.next_vote!.lookup.url, p.next_vote!.lookup] as const] : [])));
+  return {
+    day: d, lead: d.if_needed ? (today ? 'Any runoff is' : 'There may be a runoff') : `${some ? 'Some voters here vote' : 'You vote'}${today ? '' : ' next'}`, when: today ? 'today' : `${fmtDate(d.date)}${year(d.date)}`,
+    rest: [`${upper(d.what)}.`, ...dates(d, t, !!b.stateHowto.registration.same_day_registration), ...(sooner ? [`Some voters here also vote ${sooner.date === t ? 'today' : day(sooner.date)}: ${sooner.what}.`] : [])].join(' '),
+    lookup: lookups.size === 1 ? [...lookups.values()][0] : null,
+  };
+}

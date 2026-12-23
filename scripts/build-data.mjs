@@ -14,6 +14,7 @@
  * No dependencies. Node 18+.
  */
 import fs from 'node:fs';
+import { refuseNext, nextOf } from './next-votes.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { coverageOf } from './coverage.mjs';
@@ -1158,6 +1159,17 @@ else {
   }
 }
 
+/* ---------- when each place votes next (Dec 23): data/next-elections.json, scripts/next-votes.mjs ---------- */
+const nextVotes = new Map();
+{
+  const j = fs.existsSync(path.join(DATA, 'next-elections.json')) ? readJson('next-elections.json') : null;
+  if (!j || !j.places) skipRec('next-elections.json', '(file)', 'is missing, or has no `places`');
+  for (const [id, e] of Object.entries((j && j.places) || {})) {
+    const bad = !places.has(id) ? 'is not a place in the guide' : refuseNext(e);
+    if (bad) skipRec('next-elections.json', id, bad); else nextVotes.set(id, nextOf(e));
+  }
+}
+
 fs.mkdirSync(OUT, { recursive: true });
 const write = (name, obj) => { fs.writeFileSync(path.join(OUT, name), JSON.stringify(obj)); return fs.statSync(path.join(OUT, name)).size; };
 
@@ -1196,7 +1208,7 @@ for (const [id, p] of places) {
   const local = p.order.filter((x) => !sw.has(x));
   const b = bundleFor(local, id);
   const pm = placeMaps.get(id) || [];
-  const bundle = { ...p, file: undefined, local, ...b, ...(pm.length ? { maps: pm } : {}), results: { sources: resultsOfPlace(p), next: nextOfPlace(p) } };
+  const bundle = { ...p, file: undefined, local, ...b, ...(pm.length ? { maps: pm } : {}), results: { sources: resultsOfPlace(p), next: nextOfPlace(p) }, ...(nextVotes.has(id) ? { next_vote: nextVotes.get(id) } : {}) };
   sizes[`place-${id}.json`] = write(`place-${id}.json`, bundle);
   // The place's map files too, so an address typed on the first page can start them loading as soon
   // as the Census names the place, beside its bundle. And the same coverage numbers for this place's

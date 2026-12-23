@@ -1787,6 +1787,28 @@ function roundTrip(name, stCode, places, mutate) {
       const dec8 = [over('GA', ['atlanta-ga'], null, '2026-12-08'), over('OR', ['portland-or'], null, '2026-12-08')];
       check('phase: Dec 13: Austin, Dallas, San Antonio, statewide Texas, Atlanta, Pennsylvania, Portland, Chicago and Nashville say counting is over; on Dec 8 Portland still counts', tx13.every((p) => p === 'results_done') && rest.every((p) => p === 'results_done') && dec8.join() === 'results_done,results_counting', `${tx13} | ${rest} | ${dec8}`);
     }
+    // When a place votes next (Dec 23): its own entry, never the state's calendar.
+    {
+      const nv = await load('/src/model/next-vote.ts');
+      const rows = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'next-elections.json'), 'utf8')).places;
+      const { refuseNext } = await import(path.join(ROOT, 'scripts', 'next-votes.mjs'));
+      const say = (stc, ids, t) => { st.S.ballot = open(stc, ids); const n = nv.nextLine(t); return n ? `${n.lead} ${n.when}. ${n.rest}` : null; };
+      const at23 = Object.keys(INDEX.places).map((id) => [id, say(INDEX.places[id].state, [id], '2026-12-23')]);
+      check('next vote: every place has an entry, with a day or the reason there is none, and each page says its own day or nothing', at23.every(([id, s]) => rows[id] && !refuseNext(rows[id]) && !!s === rows[id].days.length > 0), at23.filter(([id, s]) => !rows[id] || !!s !== rows[id].days.length > 0).map(([id]) => id).join(' '));
+      check('next vote: Denver and Chicago vote in spring, on their own days, not their states’ November', /^You vote next Tue, Apr 6, 2027\. Mayor and city council\. Ballots go out by mail Mar 8\.$/.test(say('CO', ['denver-co'], '2026-12-23')) && /^You vote next Tue, Feb 23, 2027\..* Register by Jan 26, or in person after that\.$/.test(say('IL', ['chicago-il'], '2026-12-23')) && !/Jan 14/.test(JSON.stringify(rows['chicago-il'])), `${say('CO', ['denver-co'], '2026-12-23')} | ${say('IL', ['chicago-il'], '2026-12-23')}`);
+      check('next vote: Austin, which votes in November of even years, says nothing about Texas’s May day, and a statewide ballot says nothing', say('TX', ['austin-tx'], '2026-12-23') === null && Object.keys(INDEX.states).every((s) => say(s, [], '2026-12-23') === null));
+      check('next vote: a runoff waits for the election before it, and then only "may" happen', !/runoff/i.test(say('IL', ['chicago-il'], '2027-02-23')) && /^You vote today\. /.test(say('IL', ['chicago-il'], '2027-02-23')) && /^There may be a runoff Tue, Apr 6\. It’s for races no one won outright on Feb 23\./.test(say('IL', ['chicago-il'], '2027-02-24')) && say('IL', ['chicago-il'], '2027-04-07') === null, say('IL', ['chicago-il'], '2027-02-24'));
+      check('next vote: a day only some of a city votes says so, and comes second to one everyone votes', /^Some voters here vote next Tue, Mar 30, 2027\. A special election in City Council District 5\./.test(say('CA', ['san-diego-ca'], '2026-12-23')) && /^You vote next Tue, Nov 2, 2027\..*Some voters here also vote Aug 3: the primary/.test(say('WA', ['seattle-wa'], '2026-12-23')), say('WA', ['seattle-wa'], '2026-12-23'));
+      check('next vote: a ballot over places whose next days differ says nothing; the same day with different races says it varies', say('CO', ['aurora-co', 'denver-co'], '2026-12-23') === null && /^You vote next Tue, Apr 6, 2027\. What’s on it depends on where you live\./.test(say('DC', ['dc-ward-3', 'dc-ward-4'], '2026-12-23')));
+      check('next vote: "can go out" in Colorado, where the calendar says ballots may be sent, and a passed deadline is never shown', /Ballots can go out by mail from Oct 1\./.test(say('CO', ['lakewood-co'], '2026-12-23')) && !/Register/.test(say('IL', ['chicago-il'], '2027-01-27')) && /Voting by mail is under way\./.test(say('CO', ['denver-co'], '2027-03-09')));
+      const good = rows['chicago-il'], bad = (over) => refuseNext({ ...good, days: [{ ...good.days[0], ...over }] });
+      check('next vote: a bad entry is refused: no source, a day that isn’t real, no word on who votes, a deadline after the election, nothing known and no reason', [bad({ source: 'the paper' }), bad({ date: '2027-02-30' }), bad({ who: 'some' }), bad({ register_by: '2027-03-01' }), refuseNext({ checked: '2026-12-23', days: [] }), refuseNext({ ...good, checked: undefined })].every((x) => typeof x === 'string'));
+      st.S.ballot = b = open('TX', ['austin-tx']); bl.localize(b, '78702', null);
+      const strip = (stc, ids, day) => { at(`?today=${day}&now=12:00`); st.S.ballot = open(stc, ids); const h = views.planstrip.planHTML(); return h.includes('class="plan-next"'); };
+      const shown = [strip('IL', ['chicago-il'], '2026-12-23'), strip('IL', ['chicago-il'], '2026-11-04'), strip('IL', ['chicago-il'], '2026-10-30'), strip('CA', ['burbank-ca'], '2026-12-23')];
+      check('next vote: on the ballot once counting is over, never before the election or while it’s counted, and never empty', shown.join() === 'true,false,false,false', shown.join());
+      st.S.ballot = b = open('TX', ['austin-tx']); bl.localize(b, '78702', null);
+    }
     // A date the registry isn't sure of names no date and never ends the count (every office's date is sure since Dec
     // 13, so the check makes Georgia's unsure).
     const ga = open('GA', ['atlanta-ga']);

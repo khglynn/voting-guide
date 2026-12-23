@@ -5241,12 +5241,15 @@ for (const [zip, label, county, place, x, y, first] of [
 
 await browser.close();
 
-/* The offline copy (tests/offline.mjs): its own server and browsers, on the build in dist/, so only on a local run. */
+/* The offline copy (tests/offline.mjs) and the page as the iPhone app opens it (tests/app.mjs): suites of their own, on
+   the build in dist/, so only on a local run. */
 if (/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(BASE)) {
-  const off = spawnSync(process.execPath, [path.join(ROOT, 'tests', 'offline.mjs')], { encoding: 'utf8', env: { ...process.env, SHOTS_DIR: path.join(SHOTS, 'offline') } });
-  const lines = `${off.stdout}\n${off.stderr}`.split('\n');
-  for (const l of lines.filter((x) => /^SKIP/.test(x))) console.log(l);
-  check(`offline: ${(lines.find((l) => /^offline tests:/.test(l)) || 'its suite did not finish').replace(/^offline tests: /, '')}`, off.status === 0, lines.filter((l) => /^FAIL|Error/.test(l)).slice(0, 5).join(' | '));
+  for (const [name, file] of [['offline', 'offline.mjs'], ['the iPhone app', 'app.mjs']]) {
+    const ran = spawnSync(process.execPath, [path.join(ROOT, 'tests', file)], { encoding: 'utf8', env: { ...process.env, SHOTS_DIR: path.join(SHOTS, 'offline') } });
+    const lines = `${ran.stdout}\n${ran.stderr}`.split('\n');
+    for (const l of lines.filter((x) => /^SKIP/.test(x))) console.log(l);
+    check(`${name}: ${lines.map((l) => l.match(/\d+ of \d+ (?:checks )?passed/)?.[0]).find(Boolean) || 'its suite did not finish'}`, ran.status === 0, lines.filter((l) => /^FAIL|Error/.test(l)).slice(0, 5).join(' | '));
+  }
 }
 const failed = results.filter((r) => !r.ok);
 console.log(`\n${results.length - failed.length} of ${results.length} checks passed.`);

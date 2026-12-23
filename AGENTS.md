@@ -17,7 +17,7 @@ npm run test:second-check          # the second check: facts a new place brings,
 npm run test:e2e                   # scripted taps at 380px (~2 min)
 npm run test:offline               # the offline copy: no signal, a second place, release A to B, the off switch (~1 min; the e2e runs it too)
 npm run sweep                      # every ballot the guide can show (74) checked against the data; MODE=full for every district variant
-node tests/app.mjs                 # the page as the iPhone app opens it, on five iPhones' screens (~20s)
+node tests/app.mjs                 # the page as the iPhone app opens it, on five iPhones' screens (~20s; the e2e runs it too)
 node tests/perf.mjs                # biggest ballots at 4x CPU throttle: taps must paint under 250ms
 npm run shots                      # review screenshots of the test ballots into .tmp/shots/ledger/
 node tests/pages.mjs               # the pages for search engines, no browser (after npm run build, dist/ too)

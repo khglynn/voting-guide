@@ -294,9 +294,11 @@ export function sideOf(it: Item, r: ItemResult): 'yes' | 'no' | 'at' | null {
   return lhs > rhs ? 'yes' : lhs < rhs ? 'no' : 'at';
 }
 const plainBar = (b: Bar | null): boolean => !!b && b.n * 2 === b.d;
-/* A yes share beside its bar: within a point of it, one decimal cut down (never rounded up), so 59.6% against 60% never
-   reads "60%" and 54.96% never reads "55.0%" (adversarial pass, Nov 3). */
-export const pctNear = (y: number, b: Bar | null): string => (b && !plainBar(b) && Math.abs(y - b.pct) < 1 ? `${(Math.floor(y * 10) / 10).toFixed(1)}%` : pct0(y));
+/* A yes share beside its bar: within a point of it, one decimal cut down (never rounded up), so 59.6% against 60% never reads
+   "60%" and 54.96% never reads "55.0%" (adversarial pass, Nov 3). Beside a plain majority, "Passed, Yes 50%" hides why
+   (Jeffco's 5A, by 322 votes), so a share that would round to 50 keeps the decimals it takes to leave it. */
+export const pctNear = (y: number, b: Bar | null): string => (b && plainBar(b) && y !== 50 && Math.abs(y - 50) < 0.5
+  ? `${y.toFixed(Math.abs(y - 50) < 0.05 ? 2 : 1)}%` : b && !plainBar(b) && Math.abs(y - b.pct) < 1 ? `${(Math.floor(y * 10) / 10).toFixed(1)}%` : pct0(y));
 /* Votes in the count for names the guide doesn't hold (unmatched names, a feed's write-in line). When they could match
    the leader, we can't honestly say who leads (rule 8). */
 export const otherVotes = (r: ItemResult): number => Math.max(0, (r.total_votes || 0) - (r.candidates || []).reduce((a, c) => a + c.votes, 0));
@@ -440,7 +442,7 @@ function numCol(it: Item, r: ItemResult): ResCol {
     // A bar above a plain majority goes beside the share, or "Yes 53%" reads as passing (Florida, 2024: 57% failed).
     if (b && !plainBar(b)) return { main: yes, sub: `needs ${pct0(b.pct)}${judge ? ' to stay' : ' to pass'} · ${sub0}`, pick, kind: 'num' };
     // No rule we hold: the yes share alone, never "No N%" as if no were winning.
-    if (b && it.kind === 'measure' && sideOf(it, r) === 'no') return { main: `No ${pct0(100 - y)}`, sub: sub0, pick, kind: 'num' };
+    if (b && it.kind === 'measure' && sideOf(it, r) === 'no') return { main: `No ${pctNear(100 - y, b)}`, sub: sub0, pick, kind: 'num' };
     return { main: yes, sub: sub0, pick, kind: 'num' };
   }
   const c = it as Contest;

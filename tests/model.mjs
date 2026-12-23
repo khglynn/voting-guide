@@ -1930,7 +1930,7 @@ function roundTrip(name, stCode, places, mutate) {
       st.S.b.picks[it.id] = 'Laurie Davies';
       check('official endings: Assembly 74, where one county’s leader lost: the winner of the whole district', /^Farias 5\d% official$/.test(col(it.id).replace(/ Your pick.*/, '')) && /Official\. Farias won\./.test(openRow(it)) && !/county lines|Orange County/.test(openRow(it)), `${col(it.id)} | ${openRow(it)}`);
       it = ended('CO', ['lakewood-co'])('jeffco-schools-5a');
-      check('official endings: Jeffco’s school measure passed in its recount', /^Passed Yes 50% · official$/.test(col(it.id)) && /It passed\./.test(openRow(it)), `${col(it.id)} | ${openRow(it)}`);
+      check('official endings: Jeffco’s school measure passed in its recount', /^Passed Yes 50\.\d{1,2}% · official$/.test(col(it.id)) && !/50\.0+%/.test(col(it.id)) && /It passed\./.test(openRow(it)), `${col(it.id)} | ${openRow(it)}`);
       let get = ended('CO', ['aurora-co'], ['arapahoe-county-judges']);
       it = get('arapahoe-county-judges');
       st.S.b.picks[`${it.id}|Colleen Clark`] = 'NO';

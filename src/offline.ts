@@ -15,7 +15,7 @@
    service workers. Every failure here is quiet: the guide then works as it does without a copy. */
 import { S, readSaved } from './state';
 import { esc } from './util';
-import { render } from './render';
+import { render, anchored } from './render';
 
 const COPY = 'vg-copy-', NEXT = 'vg-next', RESULTS = 'vg-results'; // sw.js has the first two
 const DONE = '/offline.json';
@@ -210,7 +210,10 @@ async function look(): Promise<void> {
   const list = await latest();
   if (list && await saveOnce(list)) says = list.release === KEPT ? '' : 'new';
   looking = false;
-  render(['mast']);
+  if (says === 'copy') return;
+  // Scrolled past the line, nothing you're reading moves when it changes.
+  const above = (document.querySelector('.offline')?.getBoundingClientRect().bottom ?? 0) < 0;
+  if (above) anchored(() => render(['mast'])); else render(['mast']);
 }
 export function startOffline(): void {
   if (!on || !KEPT) return;

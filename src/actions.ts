@@ -1197,6 +1197,7 @@ A['adds-x'] = (d) => {
   focusFk('plan-k');
 };
 /* "Try again" under a load error. */
+A.latest = () => { persist(true); window.location.reload(); }; // the newer guide the offline copy's line offers (offline.ts)
 A.retry = () => { const f = S.retry; S.retry = null; if (f) f(); };
 A['restore-yes'] = () => { if (S.pending) { S.b = S.pending.incoming; S.pending = null; render(); persist(true); if (!switchOnNow('Using the picks from your link.')) toast('Using the picks from your link.'); } };
 /* A grid's lean dots, tapped: how that lean was placed, in a few words. */

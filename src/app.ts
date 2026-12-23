@@ -10,6 +10,7 @@ import { toast, hideToast } from './util';
 import { keepPrivate } from './errors';
 import { tickResults } from './results';
 import { track, type Events } from './stats';
+import { KEPT, dataFile, orCopy, otherWay, notSaved, keepBallot } from './offline';
 import { render, renderBallot, renderAddr, anchored, $ } from './render';
 import { setInvolved, type GetInvolved } from './views/pass';
 import { planAgree, applyFills, planParty, planSetup, forgetUndo, fillStands, canUndo } from './model/bulk';
@@ -27,7 +28,7 @@ const BASE = import.meta.env.BASE_URL || '/';
 const cache = new Map<string, Promise<unknown>>();
 export function getJSON<T>(path: string): Promise<T> {
   if (!cache.has(path)) {
-    const p = fetch(`${BASE}data/${path}`, { cache: 'no-cache' }).then((r) => {
+    const p = dataFile(path, `${BASE}data/${path}`).then((r) => {
       if (!r.ok) throw new Error(`HTTP ${r.status} for ${path}`);
       return r.json();
     });
@@ -37,7 +38,7 @@ export function getJSON<T>(path: string): Promise<T> {
   return cache.get(path) as Promise<T>;
 }
 export async function ensureIndex(): Promise<Index> {
-  if (!S.index) S.index = await getJSON<Index>('index.json');
+  if (!S.index) S.index = await orCopy(getJSON<Index>('index.json'), ['index.json']);
   return S.index;
 }
 /* A district map's boundaries (model/maps.ts), once per visit. Fetched only after an address
@@ -115,7 +116,7 @@ export async function loadInvolved(): Promise<void> {
   if (involvedTried || !S.index || !S.index.involved) return;
   involvedTried = true;
   try {
-    const r = await fetch(`${BASE}data/get-involved.json`, { cache: 'no-cache' });
+    const r = await dataFile('get-involved.json', `${BASE}data/get-involved.json`);
     if (r.ok) setInvolved(await r.json() as GetInvolved);
   } catch { /* none yet */ }
 }
@@ -130,6 +131,7 @@ export function viewed(): void {
   // A city this device asked for: its status, whichever way the ballot came to show (a load, the first page's Show
   // my ballot, Back; the review of #162 found Show my ballot missed it). At most once a minute (checkCity).
   if (S.view === 'ballot') checkCity();
+  keepBallot(); // saved on this device, so it opens again with no signal (src/offline.ts)
   const name: Events['view']['name'] = S.view !== 'ballot' ? 'start' : S.ui.reader ? 'reader' : S.ui.view === 'cheat' ? 'plan' : S.ui.view === 'pass' ? 'share' : 'ballot';
   if (name === lastView) return;
   lastView = name;
@@ -313,6 +315,7 @@ export function openBallot(st: string, placeIds: string[], zip: string, opts: Op
 }
 async function loadBallot(st: string, placeIds: string[], zip: string, opts: OpenOpts): Promise<boolean> {
   const seq = ++loadSeq;
+  const files = [`state-${st}.json`, ...placeIds.map((id) => `place-${id}.json`)];
   if (S.ballot && S.view === 'ballot') persist(true); // a pick made just now lands on its own ballot
   S.view = 'loading';
   S.loadErr = null;
@@ -332,7 +335,7 @@ async function loadBallot(st: string, placeIds: string[], zip: string, opts: Ope
     const held = base ? null : heldRead(st, placeIds);
     const far = base ? await bundlesAt(base, st, placeIds, 10_000) : null;
     if (base && !far) throw new Error('the preview didn’t answer');
-    const [sb, ...pbs] = far || await Promise.all([getJSON<StateBundle>(`state-${st}.json`), ...placeIds.map((id) => getJSON<PlaceBundle>(`place-${id}.json`))]);
+    const [sb, ...pbs] = far || await orCopy(Promise.all([getJSON<StateBundle>(`state-${st}.json`), ...placeIds.map((id) => getJSON<PlaceBundle>(`place-${id}.json`))]), files);
     if (seq !== loadSeq) return false;
     S.preview = base ? { base, ids: placeIds, zip } : null;
     const found = held ? heldFound(await held, sb, pbs) : null;
@@ -406,12 +409,15 @@ async function loadBallot(st: string, placeIds: string[], zip: string, opts: Ope
     return true;
   } catch (e) {
     if (seq !== loadSeq) return false;
+    // The copy saved on this device may have it, or, on a page from that copy, the network may (src/offline.ts).
+    if (!opts.far && !opts.carry && await otherWay(['index.json', ...files], { st, places: placeIds, zip, door: !!opts.door })) return false;
+    if (seq !== loadSeq) return false;
     console.warn('Could not load ballot', e);
     S.view = 'start';
     S.ballot = null;
     // "Try again" opens the same ballot, and the ZIP box holds its ZIP meanwhile.
     if (zip) S.zip = zip;
-    S.loadErr = 'We couldn’t load that ballot. Check your connection.';
+    S.loadErr = notSaved() || 'We couldn’t load that ballot. Check your connection.';
     S.retry = () => { void openBallot(st, placeIds, zip, opts); };
     render();
     viewed(); // back on the first page, counted like any other screen
@@ -718,7 +724,7 @@ async function rereadHeld(a: Add, b: Ballot): Promise<void> {
    this page's, this ballot's live bundles are read fresh and swapped in; if it's the same build, this page has it
    already. Either way the request is settled on what the ballot then shows. */
 async function readLive(a: Add, st: AddStatus, b: Ballot): Promise<void> {
-  if (pendingFor(a.code, b.key) || !S.index) return;
+  if (KEPT || pendingFor(a.code, b.key) || !S.index) return; // a page from the offline copy stays on its own release
   const seq = loadSeq;
   let idx: Index | null = null;
   try { idx = await farJSON(`${BASE}data/index.json`, 10_000) as Index; } catch { return; }

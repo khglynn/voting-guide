@@ -13,6 +13,7 @@ import { ensureIndex, openBallot, openChosen, zipTyped, offerResume, dismissResu
 import { A, runAddress, sendReport, reportInput, srcSearch, clearSearch, wiSearch, clearWi } from './actions';
 import { startStats } from './stats';
 import { startResults, tickResults } from './results';
+import { startOffline, takeNext, otherWay } from './offline';
 import { doorKey, doorShown } from './views/mast';
 
 /* ---------- taps: pointerdown for mouse and pen; touch fires on a still pointerup so a
@@ -201,11 +202,14 @@ async function boot(): Promise<void> {
     const place = q.get('place'), st = q.get('state');
     if (place && /^[a-z0-9][a-z0-9-]{1,79}$/.test(place)) entry = { place };
     else if (st && /^[A-Z]{2}$/.test(st)) entry = { state: st };
-    if (q.has('place') || q.has('state')) { q.delete('place'); q.delete('state'); const rest = q.toString(); history.replaceState(null, '', `${location.pathname}${rest ? `?${rest}` : ''}${location.hash}`); }
+    // ?saved: how the page asks the worker for the offline copy (offline.ts otherWay).
+    if (q.has('place') || q.has('state') || q.has('saved')) { q.delete('place'); q.delete('state'); q.delete('saved'); const rest = q.toString(); history.replaceState(null, '', `${location.pathname}${rest ? `?${rest}` : ''}${location.hash}`); }
   } catch { /* ignore */ }
   render();
   const head = parseShareHead(location.hash);
+  const next = takeNext(); // the ballot this page opened again to load (offline.ts otherWay)
   try { await ensureIndex(); } catch {
+    if (await otherWay(['index.json'], null)) return; // the copy saved on this device opens instead
     S.loadErr = 'We couldn’t reach the guide’s data. Check your connection.';
     S.retry = () => { S.loadErr = null; void boot(); };
     render(); return;
@@ -219,6 +223,7 @@ async function boot(): Promise<void> {
   const go = entry; entry = null;
   if (go && 'place' in go && S.index!.places[go.place]) { await openChosen([go.place], '', 'page'); return; }
   if (go && 'state' in go && S.index!.states[go.state]) { await openBallot(go.state, [], '', { door: true, how: 'page' }); return; }
+  if (next && S.index!.states[next.st]) { await openBallot(next.st, next.places.filter((p) => S.index!.places[p]), next.zip, next.door ? { door: true, how: 'zip' } : { how: 'returning' }); return; }
   const last = S.tryMode ? null : readSaved().last;
   if (last && !last.left) {
     const [st, placesStr] = last.key.split('|');
@@ -240,6 +245,8 @@ document.addEventListener('keydown', () => { document.documentElement.classList.
 void boot();
 /* Results (Nov 3, Phase 1): the once-a-minute read of the results file while the tab is visible (src/results.ts). */
 startResults();
+/* A page opened from the offline copy looks for the signal coming back (src/offline.ts). */
+startOffline();
 /* Visit counts (stats.ts): on the guide's Vercel hosts only, once the page has loaded and gone idle. */
 startStats();
 

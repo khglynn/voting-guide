@@ -11,7 +11,7 @@ import { ext, isOpen, bulletsHTML, leadBulletsHTML, escP, srcLink, sentences, te
 import { queryOf, textOf, best, type Item } from '../model/search';
 import { nearNow, fmtMiles, directionsURL, type NearNow } from '../model/sites';
 import { allLinksNow } from './figure';
-import { R, resultsOn, allFromDocs, checkedLine, ballotSources, sourceDown, fmtTime, figure } from '../model/results';
+import { R, resultsOn, resultsWaiting, unread, allFromDocs, checkedLine, ballotSources, sourceDown, fmtTime, figure } from '../model/results';
 
 /* What the strip last showed, so main.ts can repaint it when the step changes while the page
    sits open (the polls close, midnight passes). */
@@ -32,7 +32,7 @@ export const nearKeyNow = (h: HowTo): string => { try { return S.ui.addrPoint ? 
    read). Without counts, the step's own dates decide (plan.countOver). The key main.ts compares stays nextStep's, so
    the minute tick doesn't repaint for this; the file's arrival repaints the strip itself (results.ts). */
 export function doneStep(h: HowTo, step: Step): Step {
-  if (!RESULTS_PHASES.includes(step.phase) || todayISO() <= h.election_date) return step;
+  if (!RESULTS_PHASES.includes(step.phase) || todayISO() <= h.election_date || resultsWaiting()) return step;
   const f = figure(null);
   if (!f || !f.posted) return step;
   const done = (sub: string): Step => ({ ...step, phase: 'results_done', head: [[DONE_HEAD, false]], sub: [sub], notes: [] });
@@ -366,7 +366,7 @@ export function freshHTML(): string {
   if (!S.ballot || R.st !== S.ballot.st || R.none) return '';
   if (!R.file && !R.failed) return '';
   const btn = `<button class="linkbtn" data-act="results-refresh" data-fk="res-refresh"${R.checking ? ' aria-busy="true"' : ''}>${R.checking ? 'Checking…' : 'Refresh'}</button>`;
-  if (!resultsOn()) return `<p class="plan-fresh">Couldn’t check the election office’s results just now. ${btn}</p>`;
+  if (!resultsOn() || unread()) return `<p class="plan-fresh">Couldn’t check the election office’s results just now. ${btn}</p>`;
   // Every race a link (Manhattan): nothing of ours to check or refresh (DESIGN, link-only places).
   if (allLinksNow() || allFromDocs()) return '';
   const srcs = ballotSources();

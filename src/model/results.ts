@@ -76,6 +76,9 @@ export const resultsOn = (): boolean => fileOn() || (resultsMode() && S.ballot!.
 export const outcomeOf = <T extends Item>(it: T): T['outcome'] | null => (it.outcome && resultsMode() && todayISO() >= it.outcome.official_on ? it.outcome : null);
 /* Every race on this ballot has its official ending, so no office is left to ask (results.ts wanted). */
 export const allEnded = (): boolean => !!S.ballot && S.ballot.items.length > 0 && S.ballot.items.every((it) => !!outcomeOf(it));
+/* The first read of the file failed, and a race here has no certified ending: those that have one show it, and the page
+   says it couldn't check the rest. */
+export const unread = (): boolean => resultsMode() && R.failed && !R.file && !allEnded();
 /* That ending as a result: the document's own totals and word, over the feed's November round or one county's count
    (Dec 23: Austin's District 1 still read "Goodwin 34%, official" after Ramos won its Dec 12 runoff, and a California
    Assembly race named the leader in one of its counties, who lost). No feed source, so it never counts toward an
@@ -785,7 +788,7 @@ export function footSource(): ResultsSourceEntry | null {
   return [home, state, most].find(worded) || home || most;
 }
 /* Every count on this page comes from an office's certified document, none from a feed: nothing here is left to check. */
-export const allFromDocs = (): boolean => !footSource() && shownItems().some((it) => !!outcomeOf(it));
+export const allFromDocs = (): boolean => !unread() && !footSource() && shownItems().some((it) => !!outcomeOf(it));
 /* The voter's county's office among these: the address or ZIP's county, else the place's first county. */
 function homeSource(srcs: ResultsSourceEntry[]): ResultsSourceEntry | undefined {
   const home = homeCounty();
@@ -835,7 +838,7 @@ export function footInfo(): FootInfo | null {
   const link = home ? { url: home.results_url, text: `${home.label || home.name} results` } : httpsOK(b.howto.results_url) ? { url: b.howto.results_url!, text: `${b.howto.results_source || b.stateName} results` } : null;
   const base: FootInfo = { kind: 'res', word: '', who: '', prog: '', progShort: '', at: '', down: false, link };
   if (resultsWaiting()) return { ...base, kind: 'wait' };
-  if (!resultsOn()) return { ...base, kind: R.failed ? 'failed' : 'links' };
+  if (!resultsOn() || unread()) return { ...base, kind: R.failed ? 'failed' : 'links' };
   const f = figure(null);
   const m = footSource();
   if (f && f.posted && allFromDocs()) return { ...base, kind: 'final', word: f.word };

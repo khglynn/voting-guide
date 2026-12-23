@@ -844,7 +844,7 @@ function resMenuHTML(where: 'toc' | 'rail'): string {
   const at = checkedAt();
   const head = !f || f.kind === 'wait' ? '<p class="nv-rw"><b>Results</b> <span>Checking…</span></p>'
     : f.kind === 'final' ? `<p class="nv-rw"><b>${esc(f.word)}</b> <span>Final counts</span></p>`
-    : !srcs.length || !fig || !fig.posted ? `<p class="nv-rw"><b>Results</b></p><p class="nv-rx">${R.failed && !resultsOn() ? 'Couldn’t check the election offices just now. ' : ''}These races’ counts are on the election offices’ own pages.</p>${R.failed && !resultsOn() ? `<p class="nv-rw">${refreshBtn(`${where}-refresh`)}</p>` : ''}`
+    : (!srcs.length && f.kind !== 'failed') || !fig || !fig.posted ? `<p class="nv-rw"><b>Results</b></p><p class="nv-rx">${R.failed && !resultsOn() ? 'Couldn’t check the election offices just now. ' : ''}These races’ counts are on the election offices’ own pages.</p>${R.failed && !resultsOn() ? `<p class="nv-rw">${refreshBtn(`${where}-refresh`)}</p>` : ''}`
     : `<p class="nv-rw"><b>${esc(fig.word)}</b>${R.failed ? ' <span>Couldn’t check just now</span>' : at ? ` <span>We checked ${esc(at)}</span>` : ''} ${refreshBtn(`${where}-refresh`)}</p>`;
   // Where these numbers come from: the one home for detail (DESIGN-OVERNIGHT-2 section 3). Each office with its own
   // progress words, its own update time, when we last read it, and its results page; then any office on this ballot

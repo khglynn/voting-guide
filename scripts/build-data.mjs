@@ -1158,6 +1158,7 @@ for (const f of endFiles) {
   const rel = `outcomes/${f}`;
   const j = readJson(rel);
   if (!j || !Array.isArray(j.rows)) { skipRec(rel, '(file)', 'needs a `rows` list'); continue; }
+  if (j.confidence !== 'verified') { skipRec(rel, '(file)', 'needs confidence "verified"'); continue; }
   for (const r of j.rows) {
     const it = r && item(r.id);
     const bad = it && it.state !== f.slice(0, 2) ? 'is in another state’s file' : refuseOutcome(r || {}, it);

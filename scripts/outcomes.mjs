@@ -13,7 +13,8 @@
      parts             a county two offices count (Cook: Chicago and the suburbs), named with each one's own document
 
    The numbers are the document's own totals. The one sum is `parts`, and the page says so. The winner must be the one its
-   own votes put first, so a slip in either never names the wrong person. */
+   own votes put first, so a slip in either never names the wrong person. One kind can't be checked that way: ranked choice
+   for several seats (Portland's council), where votes move between rounds, so its winners rest on the document alone. */
 const isUrl = (v) => typeof v === 'string' && /^https:\/\/\S+$/.test(v);
 const realDate = (v) => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(`${v}T00:00:00Z`)) && new Date(`${v}T00:00:00Z`).toISOString().slice(0, 10) === v;
 const whole = (n) => Number.isInteger(n) && n >= 0;
@@ -50,6 +51,7 @@ export function refuseOutcome(r, it) {
     const last = r.final_round == null ? null : tally(r.final_round, names);
     if (seats > 1) return null;
     if (r.final_round != null && !last) return 'has a last round that isn’t votes for candidates in the race';
+    if (!last && v[0][1] * 2 <= Object.values(r.votes).reduce((a, n) => a + n, r.other || 0)) return 'needs its last round: no one had more than half of the first';
     const top = last || v;
     return top[0][0] === w[0] && (top.length === 1 || top[0][1] > top[1][1]) ? null : 'needs the winner first in the last round';
   }

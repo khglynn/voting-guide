@@ -1908,14 +1908,14 @@ function roundTrip(name, stCode, places, mutate) {
       const files = fs.readdirSync(path.join(ROOT, 'data', 'outcomes'));
       const all = files.flatMap((f) => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'outcomes', f), 'utf8')).rows);
       const built = new Set(fs.readdirSync(path.join(ROOT, 'public', 'data')).filter((x) => /^(state|place)-.*\.json$/.test(x)).flatMap((x) => JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', x), 'utf8')).items.filter((i) => i.outcome).map((i) => i.id)));
-      check('official endings: every state has its file, and every row of data/outcomes/ reaches a bundle', Object.keys(read('index.json').states).every((s) => files.includes(`${s}.json`)) && all.length > 1000 && all.every((r) => built.has(r.id)), all.filter((r) => !built.has(r.id)).map((r) => r.id).join(', '));
+      check('official endings: every state has its file, and every row of data/outcomes/ reaches a bundle', Object.keys(read('index.json').states).every((s) => files.includes(`${s}.json`)) && files.every((f) => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'outcomes', f), 'utf8')).confidence === 'verified') && all.length > 1000 && all.every((r) => built.has(r.id)), all.filter((r) => !built.has(r.id)).map((r) => r.id).join(', '));
       const { refuseOutcome } = await import(path.join(ROOT, 'scripts', 'outcomes.mjs'));
       const row = (id, over = {}) => ({ ...all.find((r) => r.id === id), ...over });
       const bare = (it, over = {}) => ({ ...it, outcome: undefined, ...over });
       const refused = [[row(D1.id, { winners: ['Amber K. Goodwin'] }), bare(D1)], [row(D1.id, { votes: { 'Misael Ramos': 3468, 'A. Goodwin': 2641 } }), bare(D1)], [row(D1.id, { votes: undefined }), bare(D1)],
         [row(D1.id, { source: null }), bare(D1)], [row(D1.id, { official_on: '2026-12-41' }), bare(D1)], [row(D1.id, { runoff: '2026-12-31' }), bare(D1)], [row(D1.id), D1], [row(D1.id), undefined],
-        [row(D1.id, { final_round: { 'Amber K. Goodwin': 9, 'Misael Ramos': 8 } }), bare(D1, { ranked_choice: true })], [row(D1.id), bare(D1, { winners: 3 })], [row(D1.id, { votes: undefined, unopposed: true }), bare(D1)], [row(D1.id, { parts: [{ name: 'Travis', source: 'https://a.b/' }] }), bare(D1)], [row(A.id, { no_totals: true }), bare(A)], [row(A.id, { note: { text: 'No source', source: null } }), bare(A)], [row(A.id, { passed: undefined }), bare(A)], [row(D.id, { passed: true }), bare(D)]];
-      check('official endings: a row with the wrong winner, name, date or source, too few winners, a last round someone else led, or "unopposed" beside a rival, is refused', refuseOutcome(row(D1.id), bare(D1)) === null && refuseOutcome(row(A.id), bare(A)) === null && refused.every(([r, it]) => !!refuseOutcome(r, it)),
+        [row(D1.id, { final_round: { 'Amber K. Goodwin': 9, 'Misael Ramos': 8 } }), bare(D1, { ranked_choice: true })], [row(D1.id, { other: 5000 }), bare(D1, { ranked_choice: true })], [row(D1.id), bare(D1, { winners: 3 })], [row(D1.id, { votes: undefined, unopposed: true }), bare(D1)], [row(D1.id, { parts: [{ name: 'Travis', source: 'https://a.b/' }] }), bare(D1)], [row(A.id, { no_totals: true }), bare(A)], [row(A.id, { note: { text: 'No source', source: null } }), bare(A)], [row(A.id, { passed: undefined }), bare(A)], [row(D.id, { passed: true }), bare(D)]];
+      check('official endings: a row with the wrong winner, name, date or source, too few winners, a last round someone else led or left out, or "unopposed" beside a rival, is refused', refuseOutcome(row(D1.id), bare(D1)) === null && refuseOutcome(row(A.id), bare(A)) === null && refused.every(([r, it]) => !!refuseOutcome(r, it)),
         refused.map(([r, it], i) => (refuseOutcome(r, it) ? '' : i)).filter((x) => x !== '').join(', '));
       at('?today=2026-12-23&now=12:00');
       check('official endings: the menu says some numbers come from the official documents, only when a race shows one', /(Some races show their|Every race here shows its) final official count\. Open (the race|one) for its document\./.test(txt(led.menuHTML('toc'))) && (at('?today=2026-11-10&now=12:00'), !/final official count/.test(txt(led.menuHTML('toc')))));
@@ -1958,6 +1958,16 @@ function roundTrip(name, stCode, places, mutate) {
       check('official endings: a state with no results file still leads with its certified counts, says which races aren’t here, and offers nothing to refresh', f.word === 'Official' && f.posted > 70 && f.links > 0 && /races with no count here are on the offices’ own pages\./.test(f.explain) && /^Official · final counts$/.test(foot) && /Official Final counts/.test(menu) && !/Refresh/.test(foot + menu) && (await load('/src/views/planstrip.ts')).freshHTML() === '', `${f.word} ${f.posted}/${f.total} ${f.explain} | ${foot} | ${menu.slice(0, 160)}`);
       const strip = async () => { const ps = await load('/src/views/planstrip.ts'), h = st.S.ballot.howto; return ps.doneStep(h, (await load('/src/model/plan.ts')).nextStep(h)).sub[0]; };
       const ilSub = await strip();
+      {
+        const ps = await load('/src/views/planstrip.ts'), fg = await load('/src/views/figure.ts');
+        rm.R.none = false; // the first read still out
+        const fig = fg.figureHTML(), sub = await strip();
+        check('official endings: while the first read is out, no word for the whole ballot that could change when it lands', rm.resultsWaiting() && /^<div id="vz" hidden>/.test(fig) && !/counts here are official|official results\./.test(sub) && /^Checking results…$/.test(txt(led.footResHTML())), `${fig.slice(0, 80)} | ${sub}`);
+        rm.R.failed = true; // and failed
+        const ft = txt(led.footResHTML()), mn = txt(led.menuHTML('toc')), fr = txt(ps.freshHTML()), fx = txt(fg.figureHTML());
+        check('official endings: a first read that fails says so and keeps Refresh, beside the certified counts', /^Couldn’t check just now/.test(ft) && /Official Couldn’t check just now Refresh/.test(mn) && /^Couldn’t check the election office’s results just now\. Refresh$/.test(fr) && /Couldn’t check the election offices just now\. A race with no count here may have one on its office’s page\./.test(fx), `${ft} | ${mn.slice(0, 90)} | ${fr} | ${fx.slice(-200)}`);
+        rm.R.failed = false; rm.R.none = true;
+      }
       const shorts = (s, id) => read(`state-${s}.json`).items.find((x) => x.id === id).candidates.map((c) => c.short);
       check('names: a ticket goes by the name on top of it, and a surname keeps its small words', shorts('IL', 'il-governor').includes('Pritzker') && shorts('MD', 'md-governor').includes('Moore') && shorts('DC', 'dc-mayor').includes('Lewis George') && read('place-dallas-tx.json').items.some((x) => (x.candidates || []).some((c) => c.name === 'Beth Van Duyne' && c.short === 'Van Duyne')), shorts('MD', 'md-governor').join());
       ended('WA', ['seattle-wa']);

@@ -10,7 +10,8 @@
      several judges    judges: { name: { passed, for, against } }, for a line that holds them all
      no totals         `no_totals`: the office said who won or that it passed, and gave no totals for the whole race
      a note            `note: { text, source }`, one sentence the count alone doesn't say
-     parts             a county two offices count (Cook: Chicago and the suburbs), named with each one's own document
+     parts             a race two offices each count part of (Cook: Chicago and the suburbs; a Texas school district or city
+                       in two counties), named with each one's own document
 
    The numbers are the document's own totals. The one sum is `parts`, and the page says so. The winner must be the one its
    own votes put first, so a slip in either never names the wrong person. One kind can't be checked that way: ranked choice

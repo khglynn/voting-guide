@@ -55,8 +55,8 @@ export interface SurveyRow { yes_pct: number; no_pct: number | null; n: number |
 export interface HeadsUp { text: string; applies_to: string; source?: string | null; until_address?: boolean; zips?: string[] }
 
 /* How a race or measure ended, from the office that certified it (data/outcomes/<ST>.json through scripts/outcomes.mjs),
-   shown over the results feed from `official_on` (model/results.ts outcomeOf). `parts`: the two offices that count one
-   county (Cook: Chicago and the suburbs), each with its own document. */
+   shown over the results feed from `official_on` (model/results.ts outcomeOf). `parts`: the two offices that each
+   count part of a race (Cook: Chicago and the suburbs; a school district in two counties), each with its own document. */
 export interface Ended {
   official_on: string; source: string; parts?: { name: string; source: string }[];
   /* one thing the count alone doesn't say (a runoff its second candidate gave up), with its own source */

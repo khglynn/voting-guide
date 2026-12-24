@@ -13,6 +13,7 @@ import { pageWalk, decisionItems, type Ballot } from '../ballot';
 import { addsHTML } from './adds';
 import { offlineHTML } from '../offline';
 import { inApp } from '../native';
+import { anyPick } from '../model/results';
 import { resultsLead, DONE_HEAD, RACE_CALLS, type ResultsLead } from '../model/plan';
 
 function electionDate(): string {
@@ -44,7 +45,7 @@ function tryBanner(): string {
     const go = (act: string, text: string): string => (S.view === 'ballot' ? `<button class="linkbtn" data-act="${act}" data-fk="${act}">${text}</button>` : '');
     return S.tryMode === 'before'
       ? `<div class="trybar" role="note"><p>You’re seeing the guide as it was on <span class="nw">${esc(fmtDate(todayISO()))}, ${todayISO().slice(0, 4)}.</span> Nothing you pick is saved.</p><p class="try-acts">${go('see-landed', 'See how it landed')}${out('Back to today')}</p></div>`
-      : `<div class="trybar" role="note"><p>${S.view === 'ballot' ? `This is today, with your ${esc(fmtDate(BEFORE_DAY, { weekday: false }))} picks beside the results. They aren’t saved.` : 'Nothing you pick here is saved.'}</p><p class="try-acts">${go('see-before', `Back to ${esc(fmtDate(BEFORE_DAY, { weekday: false }))}`)}${out('Start fresh')}</p></div>`;
+      : `<div class="trybar" role="note"><p>${S.view !== 'ballot' ? 'Nothing you pick here is saved.' : anyPick() ? `This is today, with your ${esc(fmtDate(BEFORE_DAY, { weekday: false }))} picks beside the results. They aren’t saved.` : 'This is today. Nothing you pick here is saved.'}</p><p class="try-acts">${go('see-before', `Back to ${esc(fmtDate(BEFORE_DAY, { weekday: false }))}`)}${out('Start fresh')}</p></div>`;
   }
   return S.tryMode ? `<p class="trybar" role="status">Demo: “${esc(S.tryMode)}”. Nothing here is saved. <a href="${esc(location.pathname)}">Exit demo</a></p>` : '';
 }
@@ -184,7 +185,7 @@ function resultsDoorHTML(lead: ResultsLead): string {
     <h1 class="place">See how your ballot landed.</h1>
     <ul class="ticks">${ticks.map((t) => `<li><i aria-hidden="true"></i>${esc(t)}</li>`).join('')}</ul>
     ${padHTML(true, false)}
-    ${beforeHTML()}
+    <div data-part="before">${beforeHTML()}</div>
     <div data-part="results">${resultsPartHTML(lead)}</div>
     <div class="door-foot" data-part="fine">${trustHTML(true)}</div>
     ${PILE}

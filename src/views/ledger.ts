@@ -668,7 +668,10 @@ function addrParts(): AddrParts | null {
   // While the maps are still on their way, the races they'll settle aren't the sample ballot's yet.
   const left = n && !over && !S.ui.addrMapsPending ? rest(n) : '';
   const filledLine = S.ui.addrFilled ? `<p class="addr-fill">${esc(S.ui.addrFilled)}</p>` : '';
-  return { lines: `${found}${near}${moved}${none ? '' : `<p class="addr-set">${esc(note)}</p>`}${mapLines}${filledLine}${left}`, form, btns: !form && (none || n) && sb ? [sbLinkHTML(sb, !card)] : [] };
+  const lines = `${found}${near}${moved}${none ? '' : `<p class="addr-set">${esc(note)}</p>`}${mapLines}${filledLine}${left}`;
+  const btns = !form && (none || n) && sb ? [sbLinkHTML(sb, !card)] : [];
+  // An address that settled nothing has nothing left to say once the polls close: no empty box.
+  return lines || form || btns.length ? { lines, form, btns } : null;
 }
 const btnRow = (btns: string[]): string => (btns.length ? `<div class="row-btns">${btns.join('')}</div>` : '');
 /* `route`: the ballot's "which page are you on" notes (headsUp's until_address), a quiet line above the

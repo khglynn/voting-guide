@@ -326,6 +326,12 @@ function roundTrip(name, stCode, places, mutate) {
   }
 }
 
+/* The first page goes by util.ELECTION_DAY until its data arrives, so the day written there must be the data's own. */
+{
+  const days = [...new Set(Object.values(INDEX.states).map((x) => x.election_date))];
+  check('ELECTION_DAY is the election the data is for, and BEFORE_DAY is in the week before it', days.length === 1 && days[0] === util.ELECTION_DAY && util.BEFORE_DAY < util.ELECTION_DAY && Date.parse(util.ELECTION_DAY) - Date.parse(util.BEFORE_DAY) < 7 * 864e5, days.join(' '));
+}
+
 /* ---------- 2b. saved state: a field added since a save is back-filled; the new one is kept ---------- */
 {
   // A tiny localStorage for util.load and util.save (the model has no browser).

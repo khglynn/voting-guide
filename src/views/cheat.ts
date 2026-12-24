@@ -228,7 +228,7 @@ export function cheatSectionHTML(): string {
       <div class="row-btns"><button class="mini dark" data-act="copy-link">Copy link</button>
         <a class="mini" href="sms:?&body=${encodeURIComponent(body)}">Text it to me</a>
         <a class="mini" href="mailto:?subject=${encodeURIComponent('My voting picks')}&body=${encodeURIComponent(body)}">Email it to me</a></div>
-      <p class="fine">Text and email open your phone’s apps, if it has them. Copy always works. Your picks also save on this device.</p>
+      <p class="fine">Text and email open your phone’s apps, if it has them. Copy always works.${S.tryMode ? '' : ' Your picks also save on this device.'}</p>
     </div>` : ''}
     ${afterPolls(S.ballot!.howto) ? `<div class="next-step screen-only"><p><b>Next:</b> send friends the results links.</p>
       <button class="bigbtn" data-act="view" data-v="pass" data-fk="cs-pass">Share the guide</button></div>` : S.tryMode === 'before' ? `<div class="next-step screen-only"><p><b>Next:</b> see how your ballot landed.</p>

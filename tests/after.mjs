@@ -99,7 +99,31 @@ const quiet = (page, name) => check(`${name}: nothing threw`, !page.bad.length, 
   await page.waitForFunction(() => /as it was on/.test(document.querySelector('.trybar')?.textContent || ''));
   check('Back: the page and the address are on Oct 30 again', /^\?try=before/.test(await query(page)), await query(page));
   check('None of it touched the picks they had saved', (await saved(page)) === mine);
+  // On to today again, then another city: no picks were made on that one, so the banner claims none.
+  await page.tap('.trybar [data-act="see-landed"]');
+  await page.waitForSelector('#vz [data-act="fig-hide"]');
+  await page.tap('#vz [data-act="fig-hide"]');
+  check('Hiding the summary on this visit isn’t remembered', (await page.evaluate(() => localStorage.getItem('vg-tally'))) === null);
+  await page.tap('[data-act="change-place"]');
+  await page.waitForSelector('[data-fk="look-austin-tx"]');
+  await page.tap('[data-fk="look-austin-tx"]');
+  await page.waitForFunction(() => document.querySelector('h1')?.textContent === 'Austin' && document.querySelector('#plan'));
+  check('Another city after that: the banner claims no picks', /^This is today\. Nothing you pick here is saved\./.test(await text(page, '.trybar')), await text(page, '.trybar'));
+  check('And still none of it is saved', (await saved(page)) === mine);
   quiet(page, 'As it was');
+  await ctx.close();
+}
+{
+  // A request to Kevin from the guide as it was would be a real one, dated Oct 30: it isn't sent.
+  const { ctx, page } = await visit('/?try=before');
+  const posts = [];
+  page.on('request', (r) => { if (r.method() !== 'GET') posts.push(r.url()); });
+  await page.fill('#zip', '59601');
+  await page.waitForSelector('#door [data-act="cov-ask"]');
+  await page.tap('#door [data-act="cov-ask"]');
+  await page.waitForFunction(() => /Nothing is sent from this visit/.test(document.body.textContent || ''));
+  check('?try=before: asking for a city sends nothing and saves nothing', !posts.length && (await page.evaluate(() => localStorage.getItem('vg-asked'))) === null, posts.join(' '));
+  quiet(page, 'A request from the guide as it was');
   await ctx.close();
 }
 await browser.close();

@@ -890,12 +890,14 @@ function repaintCov(): void {
 A['cov-ask'] = async () => {
   const c = covOf();
   if (!c || !c.ask || c.state !== 'none' || S.ui.covAsk === 'sending') return;
+  // The guide as it was, or a scenario, leaves nothing behind, a request to Kevin included.
+  if (S.tryMode) { toast('Nothing is sent from this visit. Open today’s guide to ask.'); return; }
   const ask = c.ask;
   S.ui.covAsk = 'sending';
   repaintCov();
   // A city ("z:") goes with a code, so this device can follow its build and open it while it's checked
   // (model/coverage.ts cityPreviewId, app.ts checkCity). Local picks ("p:") have no build to follow.
-  const code = ask.key.startsWith('z:') && !S.tryMode ? newCode() : null;
+  const code = ask.key.startsWith('z:') ? newCode() : null;
   const state = await postForm(askBody(ask, { ...collectAlong(), ...(code ? { request: code } : {}) }));
   S.ui.covAsk = state === 'sent' ? '' : state;
   if (state === 'sent') {
@@ -1133,7 +1135,8 @@ A['choose-place'] = (d) => {
   const look = d.from === 'look';
   const opening = openChosen(d.ids!.split('+'), !browse && S.zipChoice ? S.zipChoice.zip : '', browse || look ? 'list' : undefined);
   // Once the election is over there's no step 2 to answer first, so a city opened to look at opens its results.
-  if (look && electionOver()) void opening.then(showBallot);
+  // (Typing a ZIP meanwhile cancels it.)
+  if (look && electionOver()) void opening.then((opened) => { if (opened) void showBallot(); });
 };
 /* The place question's town the guide doesn't cover ("Pine Lawn, in St. Louis County"), or its "I'm not sure"
    when there is one: the state's races. The town is remembered as not being any place the ZIP offered

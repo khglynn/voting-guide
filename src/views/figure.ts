@@ -20,9 +20,11 @@ import { ext } from './common';
 import { TICK } from './lens';
 
 const HIDE_KEY = 'vg-tally';
-/* "Hide summary" is remembered on this device in its own key, never in vg2 or the save link. */
-export const figHidden = (): boolean => load<boolean>(HIDE_KEY, false) === true;
-export const setFigHidden = (v: boolean): void => { save(HIDE_KEY, v); };
+/* "Hide summary" is remembered on this device in its own key, never in vg2 or the save link. On a visit that saves
+   nothing (S.tryMode) it lasts as long as the page. */
+let hidNow = false;
+export const figHidden = (): boolean => (S.tryMode ? hidNow : load<boolean>(HIDE_KEY, false) === true);
+export const setFigHidden = (v: boolean): void => { if (S.tryMode) hidNow = v; else save(HIDE_KEY, v); };
 
 const CHEV = '<svg class="chev" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
 const dot = (k: Dot['kind'], id = ''): string => `<i class="d ${k}"${id ? ` data-id="${esc(id)}"` : ''} aria-hidden="true"></i>`;

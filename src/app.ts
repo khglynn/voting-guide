@@ -973,7 +973,7 @@ export function dismissResume(): void {
    No places: the state's ballot, from a ZIP that also reaches a town the guide doesn't cover (`st0` names
    the state). `away`: the places the voter said they're not in ("Pine Lawn, in St. Louis County"), kept
    with that ballot so it never offers one as their city; "I'm not sure" leaves it empty. */
-export async function openChosen(ids: string[], zip: string, how?: How, st0?: string, away: string[] = []): Promise<void> {
+export async function openChosen(ids: string[], zip: string, how?: How, st0?: string, away: string[] = []): Promise<boolean> {
   const g = chooserGeo && chooserGeo.zip === zip ? chooserGeo.r : null;
   chooserGeo = null;
   const st = st0 || S.index!.places[ids[0]].state;
@@ -982,11 +982,11 @@ export async function openChosen(ids: string[], zip: string, how?: How, st0?: st
     if (!ids.length) S.b.away = [...away];
     if (g && g.state === st) await applyGeo(g);
   };
-  if (await openBallot(st, ids, zip, { door: true, how: how || (g ? 'address' : 'zip'), after })) {
-    S.picked = asked;
-    if (asked) render(['mast']);
-    doorFocus();
-  }
+  if (!await openBallot(st, ids, zip, { door: true, how: how || (g ? 'address' : 'zip'), after })) return false;
+  S.picked = asked;
+  if (asked) render(['mast']);
+  doorFocus();
+  return true;
 }
 /* "Change" on a place picked from the place question: ask it again. */
 export function rechoose(): void {

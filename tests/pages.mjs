@@ -398,7 +398,7 @@ if (fs.existsSync(path.join(DIST, 'sitemap.xml'))) {
   check('vercel.json: clean addresses, no trailing slash, and /data/ never a search result', vj.cleanUrls === true && vj.trailingSlash === false && !!dataH && dataH.headers.some((h) => h.key === 'X-Robots-Tag' && h.value === 'noindex'));
   // Results reach the page only through this one line, which no local server follows, so no other check would miss it.
   const worker = fs.readFileSync(path.join(ROOT, 'results-worker', 'wrangler.toml'), 'utf8').match(/^name = "([^"]+)"/m)[1];
-  check('vercel.json: /results/ goes to the results Worker by its own name, as the page asks for it', vj.rewrites.some((r) => r.source === '/results/:path*' && r.destination === `https://${worker}.kevinhg.workers.dev/results/:path*`));
+  check('vercel.json: /results/ goes to the results Worker by its own name, as the page asks for it', (vj.rewrites || []).some((r) => r.source === '/results/:path*' && r.destination === `https://${worker}.kevinhg.workers.dev/results/:path*`));
   const says = (at, key) => (vj.headers.find((h) => h.source === at)?.headers.find((h) => h.key === key) || {}).value;
   check('vercel.json: a preview and the iPhone app may read /data/, save links open in the app, and a link out never says where it came from', says('/data/(.*)', 'Access-Control-Allow-Origin') === '*' && says('/.well-known/apple-app-site-association', 'Content-Type') === 'application/json' && says('/(.*)', 'Referrer-Policy') === 'no-referrer');
   check('index.html (source): no noindex, the canonical in place', (() => { const s = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'); return !/noindex/.test(s) && s.includes('<link rel="canonical" href="https://vote.kevinhg.com/">'); })());

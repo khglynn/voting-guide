@@ -12,7 +12,7 @@ import { S } from '../state';
 import { esc, load, save } from '../util';
 import { countOver } from '../model/plan';
 import { rowTitle } from '../model/labels';
-import { figure, countLine, splitLine, dotLine, checkedLine, sourceLines, outcomeNote, R, resultsMode, resultsWaiting, anyPick, anyChoice, selName, viewFor, type Dot, type Figure, type CmpSel } from '../model/results';
+import { figure, allFromDocs, unread, countLine, splitLine, dotLine, checkedLine, sourceLines, outcomeNote, R, resultsMode, resultsWaiting, anyPick, anyChoice, selName, viewFor, type Dot, type Figure, type CmpSel } from '../model/results';
 import { CHIPS, emptyNote, partiesOnBallot, chipMembers } from '../model/lens';
 import { planAgree, planParty } from '../model/bulk';
 import { sectionTitle, resColOf } from './ledger';
@@ -43,7 +43,8 @@ function listHTML(dots: Dot[]): string {
 /* `forPrint`: the same figure on What's next's printed page (black marks there), with no ids and nothing to tap. */
 export function figureHTML(forPrint = false): string {
   const f = figure();
-  if (!f) {
+  // Nothing until the first read is in, certified counts or not: the word covers every race here, and it would change.
+  if (!f || resultsWaiting()) {
     if (forPrint) return '';
     // No file for this state (California tonight), or the first read failed: one line and the offices' own pages, so a
     // friend's city still reads as results, not as a guide from before the polls closed.
@@ -60,7 +61,7 @@ export function figureHTML(forPrint = false): string {
   if (forPrint) return printHTML(f);
   const hd = `<div class="vz-hd"><h3 class="vz-st" id="vz-h" data-fk="vz-h" tabindex="-1">${esc(f.word)}</h3><button class="linkbtn" data-act="fig-hide" data-fk="vz-hide" aria-expanded="${!hidden}" aria-controls="vz-bd">${hidden ? 'Show summary' : 'Hide summary'}</button></div>
     <p class="vz-ex">${esc(f.explain)}</p>`;
-  const failed = R.failed ? '<p class="vz-note">Couldn’t check the election offices just now. These are the last numbers we read.</p>' : '';
+  const failed = R.failed && !allFromDocs() ? `<p class="vz-note">Couldn’t check the election offices just now. ${unread() ? 'A race with no count here may have one on its office’s page.' : 'These are the last numbers we read.'}</p>` : '';
   // Every race here links to the office's own page (Manhattan): no figure, no Refresh, one line (DESIGN, link-only places).
   if (f.allLinks) return `<section class="vz vz-links" id="vz"><p class="vz-ex">${esc(linksLine())}</p>${officesHTML()}</section>`;
   if (hidden) return `<section class="vz is-hidden" id="vz" aria-labelledby="vz-h">${hd}</section>`;

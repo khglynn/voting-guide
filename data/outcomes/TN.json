@@ -1,0 +1,21 @@
+{
+  "written": "2026-12-23",
+  "note": "How each race and measure on this state’s ballots ended in the 2026-11-03 election, from the office that certified it. Every number was read from the document at `source`. Where a candidate ran on more than one party line, and for `other` (write-ins and names the guide doesn’t carry), the lines were added up; `parts` names the two offices whose counts were added together. A row here wins over the results feed from `official_on`, the day it was certified or canvassed; with `as_of`, that day is only when the official count was posted or due, and the page says so. What each row holds: scripts/outcomes.mjs. How they were read: the workbench’s claude-plans/2026-12-23-final-results/.",
+  "confidence": "verified",
+  "rows": [
+    {"id":"belle-meade-city-commission","winners":["Rusty Moore","Neal Clayton","Louise C. Bryan"],"votes":{"Louise C. Bryan":858,"Neal Clayton":1010,"Rusty Moore":1137,"Gray Oliver Thornburg":773},"other":23,"official_on":"2026-11-19","as_of":true,"source":"https://www.nashville.gov/departments/elections/261103"},
+    {"id":"forest-hills-city-commission","winners":["Jim Gardner","Henry Trost"],"votes":{"Jim Gardner":1997,"Henry Trost":1981},"other":91,"official_on":"2026-11-19","as_of":true,"source":"https://www.nashville.gov/departments/elections/261103"},
+    {"id":"tn-hd-50","winners":["Bo Mitchell"],"votes":{"Bo Mitchell":15501},"other":985,"official_on":"2026-11-19","as_of":true,"source":"https://www.nashville.gov/departments/elections/261103"},
+    {"id":"tn-hd-51","winners":["Aftyn Behn"],"votes":{"Aftyn Behn":22679},"other":921,"official_on":"2026-11-19","as_of":true,"source":"https://www.nashville.gov/departments/elections/261103"},
+    {"id":"tn-hd-52","winners":["Justin Jones"],"votes":{"Michele Vetter":2773,"Justin Jones":11955,"Martez Coleman":247},"other":17,"official_on":"2026-11-19","as_of":true,"source":"https://www.nashville.gov/departments/elections/261103"},
+    {"id":"tn-hd-53","winners":["Jason L Powell"],"votes":{"Jason L Powell":13535},"other":432,"official_on":"2026-11-19","as_of":true,"source":"https://www.nashville.gov/departments/elections/261103"},
+    {"id":"tn-hd-54","winners":["Vincent Dixie"],"votes":{"Vincent Dixie":19722},"other":308,"official_on":"2026-11-19","as_of":true,"source":"https://www.nashville.gov/departments/elections/261103"},
+    {"id":"tn-hd-55","winners":["John Ray Clemmons"],"votes":{"Jayla Thomas":1928,"John Ray Clemmons":10893},"other":19,"official_on":"2026-11-19","as_of":true,"source":"https://www.nashville.gov/departments/elections/261103"},
+    {"id":"tn-hd-56","winners":["Bob Freeman"],"votes":{"Bob Freeman":20524},"other":649,"official_on":"2026-11-19","as_of":true,"source":"https://www.nashville.gov/departments/elections/261103"},
+    {"id":"tn-hd-58","winners":["Harold M. Love, Jr."],"votes":{"Harold M. Love, Jr.":15741},"other":256,"official_on":"2026-11-19","as_of":true,"source":"https://www.nashville.gov/departments/elections/261103"},
+    {"id":"tn-hd-59","winners":["Mark Proctor"],"votes":{"Bill Hancock":13596,"Mark Proctor":18396},"other":36,"official_on":"2026-11-19","as_of":true,"source":"https://www.nashville.gov/departments/elections/261103"},
+    {"id":"tn-hd-60","winners":["Shaundelle Brooks"],"votes":{"Eva Angelina Romero":8533,"Shaundelle Brooks":15109},"other":28,"official_on":"2026-11-19","as_of":true,"source":"https://www.nashville.gov/departments/elections/261103"},
+    {"id":"tn-sd-19","winners":["Charlane Oliver"],"votes":{"Charlane Oliver":46884},"other":807,"official_on":"2026-11-19","as_of":true,"source":"https://www.nashville.gov/departments/elections/261103"},
+    {"id":"tn-sd-21","winners":["Jeff Yarbro"],"votes":{"Jeff Yarbro":46544},"other":1616,"official_on":"2026-11-19","as_of":true,"source":"https://www.nashville.gov/departments/elections/261103"}
+  ]
+}

@@ -3380,7 +3380,7 @@ const panelNames = (page, card) => page.$$eval(`${card} .rank-row .rank-nm`, (el
   await tap(page, `${card} [data-act="rank"][data-v="Kellie Torres"]`);
   let order = await panelNames(page, card);
   check('Portland: three taps rank three candidates in order', order.join('|') === 'Steve Novick|Tiffany Koyama Lane|Kellie Torres', order.join(' | '));
-  check('Portland: a ranked candidate shows their rank', (await text(page, `${card} [data-act="rank"][data-v="Tiffany Koyama Lane"]`)).startsWith('Your 2nd: Lane'));
+  check('Portland: a ranked candidate shows their rank', (await text(page, `${card} [data-act="rank"][data-v="Tiffany Koyama Lane"]`)).startsWith('Your 2nd: Koyama Lane'));
   check('Portland: the row stays open while ranking', !!(await page.$(`${card}.is-open[data-undecided]`)));
   await shot(page, '05-portland-ranking');
   await tap(page, `${card} [data-act="rank"][data-v="Tiffany Koyama Lane"]`);

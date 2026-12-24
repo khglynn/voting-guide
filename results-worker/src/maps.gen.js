@@ -1557,9 +1557,9 @@ export const MAPS = [
           "Carol G. Patterson": "Carol G. Patterson"
         },
         "reaches": [
-          "Bexar",
-          "other counties"
+          "Bexar"
         ],
+        "reaches_source": "https://www.edwardsaquifer.org/wp-content/uploads/2026/06/Notice-of-Deadline-to-File-Application-Eng_Span.pdf (the authority's list of its districts by county: \"District 1 - Bexar\")",
         "item_url": null
       },
       {
@@ -2052,9 +2052,9 @@ export const MAPS = [
           "Doug Black": "Doug Black"
         },
         "reaches": [
-          "Bexar",
-          "other counties"
+          "Bexar"
         ],
+        "reaches_source": "https://www.atascosacounty.texas.gov/ (Atascosa, the other county the school district reaches: its official results for Nov 3, 2026 carry District 7 only)",
         "item_url": null
       },
       {
@@ -5534,9 +5534,9 @@ export const MAPS = [
           "AGAINST": "no"
         },
         "reaches": [
-          "Harris",
-          "other counties"
+          "Harris"
         ],
+        "reaches_source": "https://meetings.boardbook.org/Public/Agenda/1018?meeting=748896 (the order calling the election: the district is \"located in Harris County, Texas\"; Liberty County's official canvass lists no Crosby race)",
         "item_url": null,
         "pass_threshold": "simple majority"
       },
@@ -5551,9 +5551,9 @@ export const MAPS = [
           "AGAINST": "no"
         },
         "reaches": [
-          "Harris",
-          "other counties"
+          "Harris"
         ],
+        "reaches_source": "https://meetings.boardbook.org/Public/Agenda/1018?meeting=748896 (the order calling the election: the district is \"located in Harris County, Texas\"; Liberty County's official canvass lists no Crosby race)",
         "item_url": null,
         "pass_threshold": "simple majority"
       },
@@ -7246,9 +7246,9 @@ export const MAPS = [
           "AGAINST": "no"
         },
         "reaches": [
-          "Harris",
-          "other counties"
+          "Harris"
         ],
+        "reaches_source": "https://meetings.boardbook.org/Public/Agenda/2641?meeting=775283 (the board accepted one canvass, Harris County's, on Nov 16; Liberty County's official canvass lists no Huffman race)",
         "item_url": null,
         "pass_threshold": "simple majority"
       },
@@ -7265,9 +7265,9 @@ export const MAPS = [
           "Vernon Reed": "Vernon Reed"
         },
         "reaches": [
-          "Harris",
-          "other counties"
+          "Harris"
         ],
+        "reaches_source": "https://meetings.boardbook.org/Public/Agenda/2641?meeting=775283 (the board accepted one canvass, Harris County's, on Nov 16; Liberty County's official canvass lists no Huffman race)",
         "item_url": null
       },
       {
@@ -7282,9 +7282,9 @@ export const MAPS = [
           "Luke Hight": "Luke Hight"
         },
         "reaches": [
-          "Harris",
-          "other counties"
+          "Harris"
         ],
+        "reaches_source": "https://meetings.boardbook.org/Public/Agenda/2641?meeting=775283 (the board accepted one canvass, Harris County's, on Nov 16; Liberty County's official canvass lists no Huffman race)",
         "item_url": null
       },
       {
@@ -7299,9 +7299,9 @@ export const MAPS = [
           "Ray Burt": "Ray Burt"
         },
         "reaches": [
-          "Harris",
-          "other counties"
+          "Harris"
         ],
+        "reaches_source": "https://meetings.boardbook.org/Public/Agenda/2641?meeting=775283 (the board accepted one canvass, Harris County's, on Nov 16; Liberty County's official canvass lists no Huffman race)",
         "item_url": null
       },
       {
@@ -10606,9 +10606,9 @@ export const MAPS = [
           "Write-in": "__other"
         },
         "reaches": [
-          "Los Angeles",
-          "other counties"
+          "Los Angeles"
         ],
+        "reaches_source": "https://results.lavote.gov/text-results/4348 (the county marks each contest it shares: Division 3 is \"Shared with Ventura County\", Division 1 isn't)",
         "item_url": null
       },
       {

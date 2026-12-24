@@ -527,6 +527,7 @@
     "candidates": [
       {
         "name": "Darializa Avila Chevalier",
+        "short": "Avila Chevalier",
         "party": "Democratic, Working Families",
         "incumbent": false,
         "website": "https://www.darializaforcongress.com/",
@@ -4925,6 +4926,7 @@
     "candidates": [
       {
         "name": "Phara Souffrant Forrest",
+        "short": "Souffrant Forrest",
         "party": "Democratic, Working Families",
         "incumbent": true,
         "website": null,

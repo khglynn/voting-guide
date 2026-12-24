@@ -777,6 +777,8 @@ export function footResHTML(): string {
   const f = footInfo();
   if (!f) return '';
   if (f.kind === 'wait') return '<div class="foot-res" data-kind="wait"><span class="fr-line"><span class="fr-p">Checking results…</span></span></div>';
+  // Certified counts, all of them: the word and that they're done, with nothing to refresh.
+  if (f.kind === 'final') return `<div class="foot-res" data-kind="final"><button class="fr-line" data-act="res-src" data-fk="bar-res" aria-label="${esc(`${f.word}, final counts. Opens where these numbers come from.`)}"><b class="fr-w">${esc(f.word)}</b><span class="fr-at">${DOT}final counts</span></button></div>`;
   if (f.kind === 'links' || f.kind === 'failed') {
     const lead = f.kind === 'failed' ? `<span class="fr-p">Couldn’t check just now</span>${f.link ? DOT : ''}` : '';
     return `<div class="foot-res" data-kind="${f.kind}"><span class="fr-line">${lead}${f.link ? ext(f.link.url, f.link.text, 'fr-go') : ''}</span>${f.kind === 'failed' ? refreshIcon() : ''}</div>`;
@@ -841,7 +843,8 @@ function resMenuHTML(where: 'toc' | 'rail'): string {
   const srcs = resultsOn() ? ballotSources().filter((x) => x.status !== 'link_only') : [];
   const at = checkedAt();
   const head = !f || f.kind === 'wait' ? '<p class="nv-rw"><b>Results</b> <span>Checking…</span></p>'
-    : !srcs.length || !fig || !fig.posted ? `<p class="nv-rw"><b>Results</b></p><p class="nv-rx">${R.failed && !resultsOn() ? 'Couldn’t check the election offices just now. ' : ''}These races’ counts are on the election offices’ own pages.</p>${R.failed && !resultsOn() ? `<p class="nv-rw">${refreshBtn(`${where}-refresh`)}</p>` : ''}`
+    : f.kind === 'final' ? `<p class="nv-rw"><b>${esc(f.word)}</b> <span>Final counts</span></p>`
+    : (!srcs.length && f.kind !== 'failed') || !fig || !fig.posted ? `<p class="nv-rw"><b>Results</b></p><p class="nv-rx">${R.failed && !resultsOn() ? 'Couldn’t check the election offices just now. ' : ''}These races’ counts are on the election offices’ own pages.</p>${R.failed && !resultsOn() ? `<p class="nv-rw">${refreshBtn(`${where}-refresh`)}</p>` : ''}`
     : `<p class="nv-rw"><b>${esc(fig.word)}</b>${R.failed ? ' <span>Couldn’t check just now</span>' : at ? ` <span>We checked ${esc(at)}</span>` : ''} ${refreshBtn(`${where}-refresh`)}</p>`;
   // Where these numbers come from: the one home for detail (DESIGN-OVERNIGHT-2 section 3). Each office with its own
   // progress words, its own update time, when we last read it, and its results page; then any office on this ballot

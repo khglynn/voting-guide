@@ -320,6 +320,8 @@ export function leaders(r: ItemResult): ResultCand[] {
   return cs.filter((c) => c.votes === cs[0].votes);
 }
 const winnersOf = (r: ItemResult): string[] | null => (r.final && 'winners' in r.final ? r.final.winners : null);
+/* The choice that got more votes, by the short name before its colon ("Option 2: three districts ..."). */
+const optionWon = (r: ItemResult): string => r.options![passedOf(r) ? 0 : 1].split(':')[0];
 const passedOf = (r: ItemResult): boolean | null => (r.final && 'passed' in r.final ? r.final.passed : null);
 
 /* Whether the voter has a pick on this row (a skip is not one). */
@@ -437,7 +439,7 @@ function numCol(it: Item, r: ItemResult): ResCol {
     const b = barOf(it, r);
     const pass = passedOf(r);
     // Two choices, not yes and no: the one that got more votes.
-    if (r.options) return { main: r.options[pass ? 0 : 1], sub: `${pctNear(pass ? y : 100 - y, { n: 1, d: 2, pct: 50 })} · ${word}`, pick, kind: 'num' };
+    if (r.options) return { main: optionWon(r), sub: `${pctNear(pass ? y : 100 - y, { n: 1, d: 2, pct: 50 })} · ${word}`, pick, kind: 'num' };
     const judge = it.kind !== 'measure';
     const yes = !judge ? `Yes ${pctNear(y, b)}` : `Keep the judge: ${pctNear(y, b)}`;
     const need = b && !plainBar(b) ? ` · needs ${pct0(b.pct)}` : '';
@@ -621,7 +623,7 @@ function openLines(it: Item, r: ItemResult): ResOpen {
     const where = at === null ? `${Y} has ${pct0(y)}${sf}.`
       : !plainBar(b) ? (at === 'at' ? `${Y} is right at the ${pct0(b!.pct)} it needs${sf}.` : at === 'yes' ? `${Y} is above the ${pct0(b!.pct)} it needs${sf}.` : `${Y} is short of the ${pct0(b!.pct)} it needs${sf}.`)
       : at === 'at' ? `${Y} and ${N} are even${sf}.` : at === 'yes' ? `${Y} is ahead${sf}.` : `${N} is ahead${sf}.`;
-    if (r.options) out.line = `${r.options[pass ? 0 : 1]} got more votes.`;
+    if (r.options) out.line = `${optionWon(r)} got more votes.`;
     else if (pass !== null && !county) out.line = `${judge ? (pass ? 'The judge stays.' : 'The judge does not stay.') : pass ? 'It passed.' : 'It did not pass.'}${b && !plainBar(b) ? ` It needed ${pct0(b.pct)} yes.` : ''}`;
     else if (live) out.line = `${lead}${where}${b && !plainBar(b) ? '' : bar}`.replace(/^([a-z])/, (m) => m.toUpperCase());
     else out.line = `The office marks the count complete.${bar}`;

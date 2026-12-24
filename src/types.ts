@@ -74,7 +74,8 @@ export interface RaceOutcome extends Ended {
   runoff?: string; final_round?: Record<string, number>;
 }
 /* A measure, or one judge to keep; `needs`: the yes share a judge needs where that is more than half (Illinois, 60);
-   `options`: what "yes" and "no" stand for where the ballot offered two choices instead (Boulder County's 201). */
+   `options`: what "yes" and "no" stand for where the ballot offered two choices instead ("Option 1: five districts";
+   Boulder County's 201). The row shows the part before the colon. */
 export interface YesNoOutcome extends Ended { passed: boolean; for?: number; against?: number; needs?: number; options?: [string, string]; no_totals?: boolean }
 /* A line that holds several judges. */
 export interface JudgesOutcome extends Ended { judges: JudgeEnd[] }

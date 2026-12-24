@@ -2019,6 +2019,8 @@ function roundTrip(name, stCode, places, mutate) {
       it = ended('CO', ['boulder-co'])('boulder-county-201');
       st.S.b.picks[it.id] = 'YES';
       check('official endings: a choice between two options names the one that got more votes, never "passed"', /^Option 2 52% · official/.test(col(it.id)) && /Option 2 got more votes\./.test(openRow(it)) && /Option 1 .*69,991 47\.9%/.test(openRow(it)) && /Option 2 76,103 52\.1%/.test(openRow(it)) && !/pass(ed)?\b\.? /i.test(openRow(it).replace(/Question 200 passed too/, '')) && rm.compareNames(it, rm.resultOf(it), ['YES']) === 'lost', `${col(it.id)} | ${openRow(it)}`);
+      it = ended('NY', ['callicoon-ny'])('delaware-town-council-vacancy');
+      check('official endings: a seat no one was on the ballot for names the write-in who won it', /^Mullally 86% · ?official$|^Mullally 86% official$/.test(col(it.id)) && /Mullally won\./.test(openRow(it)) && /Other names and write-ins 15 14\.4%/.test(openRow(it)) && /No one was on the ballot for this seat/.test(openRow(it)), `${col(it.id)} | ${openRow(it)}`);
       get = ended('IL', ['chicago-il']);
       const cook = st.S.ballot.items.find((x) => x.outcome?.parts?.[0].name === 'Chicago'), judge = st.S.ballot.items.find((x) => x.outcome?.needs);
       check('official endings: Cook County’s two offices are both named, and the sum is said to be one', /Two offices count this race, and these are their two official counts added together\. Chicago’s count.* Suburban Cook County’s count/.test(openRow(cook)), openRow(cook));

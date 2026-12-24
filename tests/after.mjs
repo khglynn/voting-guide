@@ -52,12 +52,20 @@ const quiet = (page, name) => check(`${name}: nothing threw`, !page.bad.length, 
   check('Just looking: one tap opens that city’s results', (await text(page, 'h1')) === 'Denver' && /^Counting is over\./.test(await text(page, '.plan-h')));
   check('A ballot that opens tells a screen reader where it is', (await page.evaluate(() => document.activeElement?.textContent)) === 'Denver');
   check('A results ballot leads back to itself before the election', (await page.$eval('[data-fk="plan-before"]', (a) => a.getAttribute('href'))) === '?try=before&place=denver-co');
+  // The numbers count the steps of a voting plan, so a page of results starts with none (Dec 24: Austin's began at 3).
+  const heads = [await text(page, '#ballot-h')];
   await page.tap('.foot [data-act="cheat"]');
   await page.waitForSelector('#cheat .nx-page');
+  heads.push(await text(page, '#cheat .cs-step'));
   const next = await text(page, '#cheat');
   check('What’s next: the results are official, and nothing tells you to fix a ballot', /Counting is over\. The results are official\./.test(next) && /Check your ballot/.test(next) && !/Check or fix|signature/i.test(next), next.slice(0, 300));
   check('What’s next: the city’s next vote is among the dates', /Upcoming dates ?Tue, Apr 6, 2027 ?You vote next\./.test(next), next.slice(0, 400));
-  quiet(page, 'First page to What’s next');
+  await page.tap('.foot [data-v="pass"]');
+  await page.waitForSelector('#pass');
+  heads.push(await text(page, '#pass .pass-step'));
+  check('Results: no step number on the ballot, What’s next or Share the guide', heads.join() === 'Your ballot,What’s next,Share the guide', heads.join());
+  check('Share the guide: the message for groups says the results are in, not coming in', /^Election results for Colorado are in\./.test(await text(page, '#msg-pub')), await text(page, '#msg-pub'));
+  quiet(page, 'First page to Share the guide');
   await ctx.close();
 }
 {
@@ -85,12 +93,16 @@ const quiet = (page, name) => check(`${name}: nothing threw`, !page.bad.length, 
   await page.waitForSelector('.su-src');
   check('?try=before: says which day it is, and that nothing is saved', (await text(page, '.trybar p')) === 'You’re seeing the guide as it was on Fri, Oct 30, 2026. Nothing you pick is saved.', await text(page, '.trybar p'));
   check('?try=before: the voting-plan page, with step 2', (await text(page, 'h1')) === 'Quickly make your voting plan.' && !!(await page.$('#su-h')));
+  const steps = [await text(page, '#door .step'), await text(page, '#su-h')];
   await page.tap('[data-act="setup-done"]');
   await page.waitForSelector('#plan');
+  steps.push(await text(page, '#ballot-h'));
   const n = Number((await text(page, '.bar-txt')).split(' ')[0]);
   check('?try=before: the ballot fills in from the sources, as it did', n > 0 && !/official/i.test(await text(page, '.plan-h')), await text(page, '.bar-txt'));
   await page.tap('.foot [data-act="cheat"]');
   await page.waitForSelector('#cheat');
+  steps.push(await text(page, '#cheat .cs-step'));
+  check('?try=before: steps 1 to 4, numbered as they were', steps.join() === '1Where do you vote?,2Pick by endorsements or party,3Your ballot,4Your voting plan', steps.join());
   check('?try=before: the plan’s next step is to see how it landed', /Next: see how your ballot landed\./.test(await text(page, '#r-cheat')));
   await page.tap('#r-cheat [data-act="see-landed"]');
   await page.waitForFunction(() => /^Counting is over/.test(document.querySelector('.plan-h')?.textContent || ''));

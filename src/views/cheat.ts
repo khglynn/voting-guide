@@ -118,7 +118,7 @@ function whatsNextHTML(forPrint: boolean): string {
   const where = b.places.length ? b.places.map((p) => p.label).join(' or ') : b.stateName;
   return `<div class="cheat">${forPrint ? '' : '<span class="sheet-top" aria-hidden="true"></span><span class="sheet-fill" aria-hidden="true"></span><span class="sheet-bot" aria-hidden="true"></span>'}
     <div class="cheat-head"><p class="kick">${esc(where)}${S.b.zip ? `, ${esc(S.b.zip)}` : ''}. After the ${esc(fmtDate(h.election_date, { weekday: false }))} election</p>
-      ${forPrint ? '<h2 id="cs-p">What’s next</h2>' : '<div class="step cs-step"><span class="step-n" aria-hidden="true">4</span><h2 id="cs-h">What’s next</h2></div>'}
+      ${forPrint ? '<h2 id="cs-p">What’s next</h2>' : '<div class="step cs-step"><h2 id="cs-h">What’s next</h2></div>'}
       <p class="sub">Your ballot, and the dates that still matter.</p>
       <div class="remind">${countLines(h).map((x) => `<p>${esc(x)}</p>`).join('')}</div></div>
     ${forPrint ? figureHTML(true) : ''}

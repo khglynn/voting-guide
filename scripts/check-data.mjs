@@ -587,10 +587,10 @@ for (const x of secondCheckFindings(ROOT)) (x.sev === 'ERROR' ? err : warn)(x.ru
 /* ---------- 13. what people already saved (Dec 24, 2026) ----------
    Saved picks and save links point at ids and names in the data, and the page drops one it can't find without a word.
    scripts/never-lose.json lists every one of them; losing one blocks (scripts/never-lose.mjs says what to do). */
-if (report && fs.existsSync(INDEX_FILE)) {
+if (report && fs.existsSync(INDEX_FILE) && !found['bundle-missing'] && !found['bundle-unreadable']) {
   const { lost, fresh } = losses(kept(ROOT), holdings(ROOT));
   for (const l of lost) err('saved-pick-lost', l);
-  if (fresh) warn('saved-pick-unlisted', `${fresh} places, races or sources are new since scripts/never-lose.json was written: \`node scripts/never-lose.mjs --update\` protects them too`);
+  if (fresh) warn('saved-pick-unlisted', `${fresh} new (places, races or sources) since scripts/never-lose.json was written: \`node scripts/never-lose.mjs --update\` protects them too (not in an Add a source pull request)`);
 }
 
 /* ---------- report with the ratchet ---------- */

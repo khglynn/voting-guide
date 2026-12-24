@@ -105,6 +105,7 @@ const kindOf = (it) => {
   return 'decision';
 };
 /* Mirrors the documented rules (PROGRESS.md "Decisions made"), not the code in src/. */
+const strings = (v) => (typeof v === 'string' ? v : v && typeof v === 'object' ? Object.values(v).map(strings).join(' ') : '');
 async function oracle(st, placeIds) {
   const sb = await getJSON(`state-${st}.json`);
   const pbs = await Promise.all(placeIds.map((id) => getJSON(`place-${id}.json`)));
@@ -137,7 +138,8 @@ async function oracle(st, placeIds) {
   const seats = (m) => m.every((id) => SEAT.test((byId.get(id).district || '').trim())) && m.every((id) => scopeOf(id) && scopeOf(id) === scopeOf(m[0]));
   const groups = [...by].filter(([, m]) => m.length >= 2 && !seats(m)).map(([key, members]) => ({ key, members, sec: sectionOf(byId.get(members[0])) }));
   const here = pbs.flatMap((p) => [p.label, ...p.counties]).map((x) => x.replace(/\s*\(.*\)$/, '').replace(/\s+County$/i, '').toLowerCase());
-  return { items, byId, groups, kinds: Object.fromEntries(items.map((i) => [i.id, kindOf(i)])), titles: sheetTitles(items, here) };
+  const says = (id) => strings([byId.get(id), ...[sb, ...pbs].map((b) => b.endorsements[id])]);
+  return { items, byId, groups, says, kinds: Object.fromEntries(items.map((i) => [i.id, kindOf(i)])), titles: sheetTitles(items, here) };
 }
 /* Two seats of one district are one answer, and both show: "LD-32 Position 1" and "Position 2", a
    Dallas JP precinct's "Precinct 1, Place 1" and "Place 2". The same rule as the app's (model/maps.ts
@@ -564,6 +566,7 @@ const RESULTS = () => {
   }
   return out;
 };
+/* What a bug leaves in the text, unless the race's own data says the word ("vague and undefined" in a wording note). */
 const JUNK = /\bundefined\b|\bNaN\b|\[object |\bnull\b/;
 async function comesBack(browser, ballot, o, R) {
   const day = LATER[hashStr(ballot.name) % LATER.length];
@@ -601,7 +604,7 @@ async function comesBack(browser, ballot, o, R) {
         const mine = it.is_retention ? (p.v === 'YES' ? 'Keep' : 'Remove') : it.kind === 'measure' ? (it.outcome.options ? optionName(it.outcome, p.v === 'YES') : p.v === 'YES' ? 'Yes' : 'No') : (it.candidates.find((c) => c.name === p.v) || {}).short || p.v;
         if (!(r.pick === 'Your pick' ? r.main.includes(mine) : r.pick === `Your pick: ${mine}`)) unpicked.push(`${id}: "${r.pick}", not "${mine}"`);
       }
-      if (r.open === null) junk.push(`${id} does not open`); else if (JUNK.test(r.open)) junk.push(`${id}: ...${r.open.slice(Math.max(0, r.open.search(JUNK) - 40)).slice(0, 80)}`);
+      if (r.open === null) junk.push(`${id} does not open`); else if (JUNK.test(r.open) && !JUNK.test(o.says(id))) junk.push(`${id}: ...${r.open.slice(Math.max(0, r.open.search(JUNK) - 40)).slice(0, 80)}`);
     }
     if (wrong.length) R.fail(where, `${wrong.length} rows do not show the official result`, wrong.slice(0, 3).join(' | '));
     if (unpicked.length) R.fail(where, `${unpicked.length} rows do not show the pick beside the result`, unpicked.slice(0, 3).join(' | '));

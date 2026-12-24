@@ -9,13 +9,15 @@
  * happened, by care alone; this holds it.
  *
  *   node scripts/never-lose.mjs            compare public/data/ (built by `npm run data`) with scripts/never-lose.json
- *   node scripts/never-lose.mjs --update   write today's data into it: after adding a city or a source, or when a person
- *                                          has decided to let something go (the diff then shows exactly what)
+ *   node scripts/never-lose.mjs --update   write today's data into it: after adding a city, or when a person has decided
+ *                                          to let something go (the diff then shows exactly what). Never in an Add a
+ *                                          source pull request: a third file there costs it the fast lane in ci.yml
  *
  * check-data runs it, so CI does. Something gone blocks. Something new (a city just added) is only reported, since the
  * lanes that add cities and sources don't touch this list; it is protected once --update has been run.
  * Counts are floors, for whole files that go missing: a ballot's picks may shrink a little as sources are re-checked
- * (3% at most in one change so far), never by more than one in twenty; official results never shrink.
+ * (3% at most in one change so far), never by more than one in twenty, or one pick on a small ballot; official results
+ * never shrink.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -69,7 +71,7 @@ export function losses(kept, now) {
     const z = less(was.zips, is.zips);
     if (z.length) lost.push(`${key}: ${z.length} of its ZIPs no longer open it (${z.slice(0, 5).join(', ')})`);
     for (const q of less(was.questions, is.questions)) lost.push(`${key}: "which district?" for "${q.split('|')[1]}" is gone, so the answers saved for it are lost (was the office or level reworded?)`);
-    if (is.picks < was.picks - Math.max(3, was.picks * 0.05)) lost.push(`${key}: ${was.picks} picks from sources are down to ${is.picks}`);
+    if (is.picks < was.picks - Math.ceil(was.picks * 0.05)) lost.push(`${key}: ${was.picks} picks from sources are down to ${is.picks}`);
     if (is.official < was.official) lost.push(`${key}: ${was.official} official results are down to ${is.official}`);
   }
   for (const [id, names] of Object.entries(kept.races)) {
@@ -96,7 +98,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   } else {
     const { lost, fresh } = losses(kept(), now);
     for (const l of lost) console.log(`LOST  ${l}`);
-    console.log(`never-lose: ${lost.length ? `${lost.length} things people already saved would be lost` : 'nothing people saved is lost'}${fresh ? `; ${fresh} new ones aren't listed yet (--update adds them)` : ''}.`);
+    console.log(`never-lose: ${lost.length ? `${lost.length} ${lost.length === 1 ? 'thing' : 'things'} people already saved would be lost` : 'nothing people saved is lost'}${fresh ? `; ${fresh} new ones aren't listed yet (--update adds them)` : ''}.`);
     process.exit(lost.length ? 1 : 0);
   }
 }

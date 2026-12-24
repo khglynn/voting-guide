@@ -65,12 +65,13 @@ function sectionSub(sec: SectionKey): string {
 
 /* ---------- heads-up notes, each shown once where it applies ----------
    A note can wait on what we know about you (Kevin, Nov 3: a 645-character "which county" note under the
-   precinct his address had just found). `zips`: only for a voter whose ZIP is in the list, or whose ZIP we
+   precinct his address had just found). `until_close`: how to mark or bring the ballot, gone once the polls close
+   ("Your ballot has two cards. Check all four sides." sat over the results until Dec 24). `zips`: only for a voter whose ZIP is in the list, or whose ZIP we
    don't know. `until_address`: a note about which page or county you're on, gone once an address lookup has
    placed this ballot (S.b.addrNote, which only a lookup sets). At the top of the ballot such a note is a
    quiet line in the address box, beside the button that settles it (addrBoxHTML), not a callout. */
 export const headsShows = (h: HeadsUp, b: BallotState = S.b): boolean =>
-  !(h.until_address && b.addrNote) && !(h.zips && h.zips.length && b.zip && !h.zips.includes(b.zip));
+  !(h.until_address && b.addrNote) && !(h.until_close && afterPolls(S.ballot?.howto)) && !(h.zips && h.zips.length && b.zip && !h.zips.includes(b.zip));
 function headsAt(applies: string): HeadsUp[] {
   const b = S.ballot!;
   const all = [...(b.howto.heads_up || []), ...b.places.flatMap((p) => p.heads_up || [])];
@@ -474,7 +475,7 @@ function rowsHTML(sec: SectionKey, entries: Entry[]): string {
 }
 function judgeToolsHTML(): string {
   const jr = judicialReview();
-  const batch = judgeBatch();
+  const batch = afterPolls(S.ballot?.howto) ? null : judgeBatch(); // no filling in once the polls close
   const k = 'jr-more';
   const parts: string[] = [];
   // The plain answer first, the process and any section notes one tap away (the notes repeated
@@ -629,7 +630,9 @@ const useAddrHTML = (dark: boolean): string => `<button class="mini${dark ? ' da
 function addrParts(): AddrParts | null {
   const n = addressCount();
   const note = S.b.addrNote;
-  const sb = sampleBallot();
+  // Once the polls close there is no sample ballot to check: an address still finds your races, and that's all it offers.
+  const over = afterPolls(S.ballot?.howto);
+  const sb = over ? null : sampleBallot();
   const cov = covOf();
   const card = cardShows(cov);
   const asks = cardAsks(cov);
@@ -646,9 +649,10 @@ function addrParts(): AddrParts | null {
   if (!note) {
     if (!n) return null;
     const look = addressHelps();
+    if (over && !look) return null;
     // Before a lookup, what it can and can't do, so what's left after it is no surprise.
     const k = look ? addressRaces().filter((c) => addressSettles(c)).length : 0;
-    const tail = !look ? ' Your official sample ballot shows which are yours.' : k < n ? ` Your address can find ${k} of them. Your official sample ballot shows all ${n}.` : n > 1 ? ` Your address can find ${n === 2 ? 'both' : `all ${n}`}.` : '';
+    const tail = !look ? ' Your official sample ballot shows which are yours.' : k < n ? ` Your address can find ${k} of them.${over ? '' : ` Your official sample ballot shows all ${n}.`}` : n > 1 ? ` Your address can find ${n === 2 ? 'both' : `all ${n}`}.` : '';
     return { lines: `<p class="addr-n"><b>${n === 1 ? '1 race depends' : `${n} races depend`} on your address.</b>${tail}</p>`, form, btns: form ? [] : [look ? useAddrHTML(!asks) : '', sbLinkHTML(sb, !look && !card)].filter(Boolean) };
   }
   const found = S.ui.addrFound && !S.ui.addrOpen
@@ -662,7 +666,7 @@ function addrParts(): AddrParts | null {
   const mapLines = S.ui.addrMaps.map((t) => `<p class="addr-map"${t === CHECKING ? ' data-pending' : ''}>${esc(t)}</p>`).join('');
   if (none && !n) return found || near || moved || mapLines || form ? { lines: found + near + moved + mapLines, form, btns: [] } : null;
   // While the maps are still on their way, the races they'll settle aren't the sample ballot's yet.
-  const left = n && !S.ui.addrMapsPending ? rest(n) : '';
+  const left = n && !over && !S.ui.addrMapsPending ? rest(n) : '';
   const filledLine = S.ui.addrFilled ? `<p class="addr-fill">${esc(S.ui.addrFilled)}</p>` : '';
   return { lines: `${found}${near}${moved}${none ? '' : `<p class="addr-set">${esc(note)}</p>`}${mapLines}${filledLine}${left}`, form, btns: !form && (none || n) && sb ? [sbLinkHTML(sb, !card)] : [] };
 }

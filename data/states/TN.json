@@ -529,7 +529,8 @@
     {
       "text": "You can read your plan on your phone in the booth, with the sound off. No calls, photos or recording inside the polling place.",
       "applies_to": "ballot",
-      "source": "https://www.tn.gov/content/dam/tn/attorneygeneral/documents/ops/2016/op16-049.pdf"
+      "source": "https://www.tn.gov/content/dam/tn/attorneygeneral/documents/ops/2016/op16-049.pdf",
+      "until_close": true
     }
   ],
   "dated": [

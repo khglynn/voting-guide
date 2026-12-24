@@ -530,7 +530,8 @@
   "heads_up": [
     {
       "text": "Rank up to five candidates in ranked-choice races. Use one candidate per column and rank each candidate only once.",
-      "applies_to": "ballot"
+      "applies_to": "ballot",
+      "until_close": true
     },
     {
       "text": "Two at-large council members win, but your ballot counts for one candidate at a time. Rank candidates rather than choosing two equal first choices.",

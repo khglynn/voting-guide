@@ -160,7 +160,10 @@ export const S = {
     noteOpen: new Set(), reader: null, sheet: null, report: null, sheetFrom: null, sheetBack: null, addrOpen: false, addrBusy: false, addrMsg: null, addrFail: '', addrCounty: null, addrPoint: null, addrFound: null, addrMoved: null, addrWhich: null, addrMaps: [], addrMapsPending: false, saveOpen: false, copyFallback: null, bulk: null, bulkWhy: null, addrFilled: null, lensEmptied: false,
     setupFill: false, setupOnly: false, resume: false, covAsk: '', srcQ: '', wiQ: '',
   } as UI,
-  /* ?try=fresh|aunt|straight|sources: a scenario on whatever ballot opens, never saved. */
+  /* A visit that is never saved and never touches the picks this device has. ?try=fresh|aunt|straight|sources puts
+     a scenario on whatever ballot opens (`scenario` below). ?try=before is the guide as it was the Friday before the
+     election, working as it did then; "See how it landed" on it turns this to `after`: today, with the picks made
+     there beside the results (app.ts visitDay). `after` has no address of its own: a reload is an ordinary visit. */
   tryMode: null as string | null,
   /* ?on=<source id>, from a "Your source is in" reply (Oct 28): switched on once a ballot that has it shows
      (app.ts switchOnNow), then cleared. Read at boot and taken out of the address bar; never saved. */
@@ -179,6 +182,10 @@ export const S = {
      guide for everyone yet, so the page says it's still being checked. This visit only; never saved. */
   preview: null as null | { base: string; ids: string[]; zip: string },
 };
+
+export const asItWas = (): boolean => S.tryMode === 'before' || S.tryMode === 'after';
+/* The four scenarios fill the ballot in for you, so they skip the first page's step 2; the guide as it was doesn't. */
+export const scenario = (): string | null => (S.tryMode && /^(fresh|aunt|straight|sources)$/.test(S.tryMode) ? S.tryMode : null);
 
 /* ---------- saved state (localStorage, per ballot) ---------- */
 const KEY = 'vg2';

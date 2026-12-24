@@ -5,13 +5,14 @@
    something goes wrong: everything the v2 plan card held, one tap away. Every date is read from the state file. */
 import type { HowTo, HelpAction, OfficeLine, PlaceEarly } from '../types';
 import { S } from '../state';
-import { nextLine } from '../model/next-vote';
+import { nextLine, type NextLine } from '../model/next-vote';
 import { esc, fmtDate, todayISO, host, hash } from '../util';
 import { nextStep, registrationAlert, registerAction, isMailState, applyDated, countyKey, apStateURL, officialLines, COUNTING_HEAD, COUNTING_SUB, DONE_HEAD, DONE_SUB, DONE_OFFICIAL, DONE_PART, type Step } from '../model/plan';
 import { ext, isOpen, bulletsHTML, leadBulletsHTML, escP, srcLink, sentences, telHTML, wordCount, deshout } from './common';
 import { queryOf, textOf, best, type Item } from '../model/search';
 import { nearNow, fmtMiles, directionsURL, type NearNow } from '../model/sites';
 import { allLinksNow } from './figure';
+import { ballotBeforeURL } from './mast';
 import { R, resultsOn, resultsWaiting, unread, allFromDocs, checkedLine, ballotSources, sourceDown, fmtTime, figure } from '../model/results';
 
 /* What the strip last showed, so main.ts can repaint it when the step changes while the page
@@ -42,13 +43,23 @@ export function doneStep(h: HowTo, step: Step): Step {
   if (f.word === 'Counting') return { ...step, phase: 'results_counting', head: [[COUNTING_HEAD, false]], sub: [COUNTING_SUB] };
   return step;
 }
+/* The same news for What's next, a page with no counts on it, so no "these" and no "here": once the counts on this
+   ballot are official it says that, never "check your election office"; until then, when they become official
+   (plan.officialLines). */
+export function countLines(h: HowTo): string[] {
+  const s = doneStep(h, nextStep(h));
+  if (s.phase !== 'results_done' || s.sub[0] === DONE_SUB) return officialLines(h);
+  return [`${DONE_HEAD} ${s.sub[0] === DONE_OFFICIAL ? 'The results are official.' : 'The counts in this guide are official.'}`];
+}
 /* Once the counting is over: when this place votes next, and where to see that ballot, since the guide has none for it. */
 function nextVoteHTML(step: Step): string {
   const n = step.phase === 'results_done' ? nextLine() : null;
   if (!n) return '';
-  const link = n.lookup || { label: 'Where this date is from', url: n.day.source };
-  return `<p class="plan-next" data-next="${esc(n.day.date)}"><b>${esc(n.lead)} <span class="nw">${esc(n.when)}.</span></b> ${esc(n.rest).replace(/\b([A-Z][a-z]{2}) (\d{1,2})\b/g, '$1\u00a0$2')} <a href="${esc(link.url)}" target="_blank" rel="noopener" data-fk="plan-next">${esc(link.label)}</a></p>`;
+  const link = nextLink(n);
+  return `<p class="plan-next" data-next="${esc(n.day.date)}"><b>${esc(n.lead)} <span class="nw">${esc(n.when)}.</span></b> ${nextRest(n)} <a href="${esc(link.url)}" target="_blank" rel="noopener" data-fk="plan-next">${esc(link.label)}</a></p>`;
 }
+const nextLink = (n: NextLine): { label: string; url: string } => n.lookup || { label: 'Where this date is from', url: n.day.source };
+const nextRest = (n: NextLine): string => esc(n.rest).replace(/\b([A-Z][a-z]{2}) (\d{1,2})\b/g, '$1\u00a0$2');
 export function planHTML(): string {
   const b = S.ballot!;
   const h = b.howto;
@@ -63,6 +74,7 @@ export function planHTML(): string {
   const check = h.registration.check_url;
   const sub = planSub(step);
   const res = resultsActs(h, step);
+  const was = res ? ballotBeforeURL() : null;
   return `<section class="plan" id="plan" aria-labelledby="plan-h"><div class="wrap plan-in">
       <h2 class="vh" id="plan-k" tabindex="-1" data-fk="plan-k">Your next step</h2>
       <p class="plan-h" id="plan-h">${head}</p>
@@ -73,7 +85,8 @@ export function planHTML(): string {
         ${check ? `<a class="pbtn line" href="${esc(check)}" target="_blank" rel="noopener">Check my registration</a>` : ''}</div>`}
       ${closestHTML(h, step)}${waitsHTML(h, step)}
       ${check && !res && (h.situations || []).some((x) => x.id === 'lookup_cant_find') ? `<p class="plan-hint">Lookup can’t find you? <button class="linkbtn" data-act="whatif-sit" data-k="lookup_cant_find" data-fk="plan-cant-find">Try your name these ways</button></p>` : ''}
-      ${res ? `<div class="plan-row"><button class="whatif-tog" data-act="open" data-k="whatif" aria-expanded="${open}" data-fk="whatif"><span>Dates and ballot <span class="nw">help${CHEV}</span></span></button></div>
+      ${res ? `<div class="plan-row"><button class="whatif-tog" data-act="open" data-k="whatif" aria-expanded="${open}" data-fk="whatif"><span>Dates and ballot <span class="nw">help${CHEV}</span></span></button>${was ? `
+        <a class="voted" href="${esc(was)}" data-fk="plan-before">See it before the election</a>` : ''}</div>
       ${open ? nextFoldHTML(h) : ''}` : `<div class="plan-row"><button class="whatif-tog" data-act="open" data-k="whatif" aria-expanded="${open}" data-fk="whatif"><span>Dates, ID, and if you moved or lost <span class="nw">your ballot${CHEV}</span></span></button>
         <button class="voted" data-act="view" data-v="pass" data-voted="1" data-fk="voted">I already voted</button></div>
       ${open ? whatIfHTML(h) : ''}`}
@@ -362,7 +375,8 @@ function resultsActs(h: HowTo, step: Step): string {
     }).join('')
     : p ? a(p.url, isRes ? named(p.url, h.results_source || stName) : p.label, 'pbtn gold', ' data-fk="plan-results"') : '';
   const res = `<div class="plan-acts${links.length ? ' plan-ctys' : ''}">${btns}</div>`;
-  const track = two ? `<div class="plan-acts">${a(two.url, two.label, 'pbtn line', ' data-fk="plan-track"')}</div>` : '';
+  // Nothing left to track once the counting is over; What's next still says how to check it was counted.
+  const track = two && step.phase !== 'results_done' ? `<div class="plan-acts">${a(two.url, two.label, 'pbtn line', ' data-fk="plan-track"')}</div>` : '';
   const calls = `<p class="plan-hint plan-calls"><a href="${esc(apStateURL(h.state, stName))}" target="_blank" rel="noopener" data-fk="plan-ap">AP’s race calls</a>. AP reports who it expects to win. Election offices publish the counts.</p>`;
   return `${res}${track}${calls}`;
 }
@@ -394,7 +408,8 @@ function resultsNoteHTML(step: Step): string {
 
 /* "Dates and ballot help" (the strip's fold once the polls close) and the What's next page share one body (GPT copy
    pass, Nov 3): when the counts become official, as deadlines (plan.officialLines); "Check or fix your ballot" (the
-   questions that still apply after the election, then the election office); "Upcoming dates" (the dated steps after
+   questions that still apply after the election, then the election office; once the counting is over, only "was it
+   counted?", because every deadline to fix a ballot has passed); "Upcoming dates" (the dated steps after
    Election Day the data holds as verified or sourced; build-data leaves computed and unconfirmed ones out), each with
    its source; and the dates already past folded under "Earlier dates". "Takes office" and "Measures take effect" wait
    for Phase 2. `forPrint`: plain text, nothing to tap. */
@@ -423,12 +438,17 @@ export function nextBodyHTML(h: HowTo, forPrint = false, official = true): strin
     const open = isOpen(k);
     return `<li class="pd-i"><button class="pd-s" data-act="open" data-k="${k}" aria-expanded="${open}" data-fk="${k}"><span>${esc(r.short)}</span>${CHEV}</button>${open ? `<p class="pd-x">${withEnd(r.line, srcA(r.source, when(r)))}</p>` : ''}</li>`;
   };
-  const list = (rs: typeof rows) => {
+  // The next vote is the last of the upcoming dates, in the strip's own words, so this page never says "no more dates"
+  // under a strip that names one.
+  const nv = nextLine(t);
+  const vote = nv ? `<li><span class="pd-d">${esc(nv.when)}</span><ul class="pd-g"><li class="pd-i nx-vote"><b>${esc(nv.lead.replace(/ is$/, ''))}.</b> ${nextRest(nv)}${forPrint ? '' : ` ${ext(nextLink(nv).url, nextLink(nv).label)}`}</li></ul></li>` : '';
+  const list = (rs: typeof rows, last = '') => {
     const groups = new Map<string, typeof rows>();
     for (const r of rs) { const k = `${r.from || ''}|${r.date}`; const g = groups.get(k); if (g) g.push(r); else groups.set(k, [r]); }
-    return `<ol class="pdates nx-dates">${[...groups.values()].map((g) => `<li><span class="pd-d">${esc(when(g[0]))}</span><ul class="pd-g">${g.map(item).join('')}</ul></li>`).join('')}</ol>`;
+    return `<ol class="pdates nx-dates">${[...groups.values()].map((g) => `<li><span class="pd-d">${esc(when(g[0]))}</span><ul class="pd-g">${g.map(item).join('')}</ul></li>`).join('')}${last}</ol>`;
   };
-  const sits = AFTER_SITS.map((id) => sitsOf(h).find((x) => x.id === id)).filter((x): x is Situation => !!x);
+  const over = doneStep(h, nextStep(h, t)).phase === 'results_done';
+  const sits = (over ? AFTER_SITS.slice(0, 1) : AFTER_SITS).map((id) => sitsOf(h).find((x) => x.id === id)).filter((x): x is Situation => !!x);
   const o = S.ballot ? officeOf() : null;
   const fix = forPrint
     ? sits.map((x) => `<li><b>${esc(x.question)}</b> ${esc(x.short || sentences(x.answer)[0] || '')}</li>`).join('') + (o ? `<li><b>Your election office:</b> ${esc(o.name)}${o.phone ? `, ${esc(o.phone)}` : ''}</li>` : '')
@@ -436,9 +456,10 @@ export function nextBodyHTML(h: HowTo, forPrint = false, official = true): strin
   const k = 'nx-earlier';
   const earlier = !past.length ? '' : forPrint ? `<h3 class="wi-h">Earlier dates</h3>${list(past)}`
     : `<p class="nx-more"><button class="pd-more" data-act="open" data-k="${k}" data-fk="${k}" aria-expanded="${isOpen(k)}">Earlier dates</button></p>${isOpen(k) ? list(past) : ''}`;
-  return `${official ? officialLines(h, t).map((x) => `<p class="wi-sub nx-official">${esc(x)}</p>`).join('') : ''}
-    ${fix ? `<h3 class="wi-h">Check or fix your ballot</h3><ul class="wi-list nx-fix">${fix}</ul>` : ''}
-    <h3 class="wi-h">Upcoming dates</h3>${up.length ? list(up) : `<p class="wi-sub">No more dates here we’re sure of. ${link(h.official_site.url, h.official_site.name)} has the official ones.</p>`}
+  // Over the fold, the strip has just said the counting is over.
+  return `${official && !over ? countLines(h).map((x) => `<p class="wi-sub nx-official">${esc(x)}</p>`).join('') : ''}
+    ${fix ? `<h3 class="wi-h">${over ? 'Check' : 'Check or fix'} your ballot</h3><ul class="wi-list nx-fix">${fix}</ul>` : ''}
+    <h3 class="wi-h">Upcoming dates</h3>${up.length || vote ? list(up, vote) : `<p class="wi-sub">No more dates here we’re sure of. ${link(h.official_site.url, h.official_site.name)} has the official ones.</p>`}
     ${earlier}`;
 }
 function nextFoldHTML(h: HowTo): string {

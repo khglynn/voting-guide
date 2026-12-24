@@ -286,7 +286,7 @@
       "jurisdiction": "City of San Marcos (mayor and council)",
       "when": "After the city canvasses the vote, Nov 6 to Nov 17, 2026 (state rule; charter not read)",
       "line": "Can take office once the city canvasses the vote, between Nov 6 and Nov 17.",
-      "source": "https://www.sos.texas.gov/elections/laws/advisory2026-21-november-3-election-law-calendar.shtml ; https://www.sanmarcostx.gov/4111/About-City-Elections",
+      "source": "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-21 ; https://www.sanmarcostx.gov/4111/About-City-Elections",
       "confidence": "sourced"
     },
     {
@@ -297,7 +297,7 @@
       "jurisdiction": "City of Kyle (mayor)",
       "when": "State default only: after the city's canvass, Nov 6 to Nov 17, 2026; city rule not checked",
       "line": "Can likely take office once the city canvasses the vote, between Nov 6 and Nov 17.",
-      "source": "https://www.sos.texas.gov/elections/laws/advisory2026-21-november-3-election-law-calendar.shtml (general rule)",
+      "source": "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-21 (general rule)",
       "confidence": "unverified"
     },
     {
@@ -308,7 +308,7 @@
       "jurisdiction": "Pflugerville, Allen and other Texas cities",
       "when": "After the council canvasses the vote, Nov 6 to Nov 17, 2026; a charter may set a later swearing-in",
       "line": "Can take office once the city canvasses the vote, between Nov 6 and Nov 17.",
-      "source": "https://www.sos.texas.gov/elections/laws/advisory2026-21-november-3-election-law-calendar.shtml",
+      "source": "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-21",
       "confidence": "sourced"
     },
     {
@@ -319,7 +319,7 @@
       "jurisdiction": "Other Texas cities",
       "when": "After the council canvasses the vote, Nov 6 to Nov 17, 2026; a charter may set a later swearing-in",
       "line": "Can take office once the city canvasses the vote, between Nov 6 and Nov 17.",
-      "source": "https://www.sos.texas.gov/elections/laws/advisory2026-21-november-3-election-law-calendar.shtml",
+      "source": "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-21",
       "confidence": "sourced"
     },
     {
@@ -330,7 +330,7 @@
       "jurisdiction": "Texas independent school districts",
       "when": "After the board canvasses the vote, Nov 6 to Nov 17, 2026; each board sets its swearing-in meeting",
       "line": "Can take office once the school board canvasses the vote, between Nov 6 and Nov 17.",
-      "source": "https://statutes.capitol.texas.gov/Docs/ED/htm/ED.11.htm ; https://www.sos.texas.gov/elections/laws/advisory2026-21-november-3-election-law-calendar.shtml",
+      "source": "https://statutes.capitol.texas.gov/Docs/ED/htm/ED.11.htm ; https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-21",
       "confidence": "sourced"
     },
     {
@@ -341,7 +341,7 @@
       "jurisdiction": "Austin Community College District",
       "when": "State default: after ACC's canvass, Nov 6 to Nov 17, 2026; ACC's own rule not read",
       "line": "Can likely take office once ACC canvasses the vote, between Nov 6 and Nov 17.",
-      "source": "https://www.sos.texas.gov/elections/laws/advisory2026-21-november-3-election-law-calendar.shtml (general rule)",
+      "source": "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-21 (general rule)",
       "confidence": "unverified"
     },
     {
@@ -374,7 +374,7 @@
       "jurisdiction": "Other Texas special districts (MUDs, ESDs)",
       "when": "Varies by district law: after the canvass, or Jan 1 for some districts",
       "line": "Start date depends on the district's own law; we have not confirmed it.",
-      "source": "https://www.sos.texas.gov/elections/laws/advisory2026-21-november-3-election-law-calendar.shtml ; https://statutes.capitol.texas.gov/GetStatute.aspx?Code=SD&Value=8513.0702 (snippet)",
+      "source": "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-21 ; https://statutes.capitol.texas.gov/GetStatute.aspx?Code=SD&Value=8513.0702 (snippet)",
       "confidence": "unverified"
     },
     {
@@ -418,7 +418,7 @@
       "jurisdiction": "Austin A and B, Dallas A, Collin County A to D, Collin College A, school bond propositions",
       "when": "Authorized once the canvass declares a majority yes (Nov 6 to Nov 17, 2026); issuer then sells bonds on its own timeline",
       "line": "If it passed, the bonds are approved once the vote is canvassed, by Nov 17.",
-      "source": "https://www.sos.texas.gov/elections/laws/advisory2026-21-november-3-election-law-calendar.shtml",
+      "source": "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-21",
       "confidence": "sourced"
     },
     {
@@ -473,7 +473,7 @@
       "jurisdiction": "Texas, all counties",
       "when": "2026-11-04 5 PM",
       "line": "Mail ballots postmarked by 7 PM Nov 3 count if they arrive by 5 PM Nov 4.",
-      "source": "https://www.sos.texas.gov/elections/laws/advisory2026-21-november-3-election-law-calendar.shtml",
+      "source": "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-21",
       "confidence": "verified",
       "short": "Mail postmarked Nov 3 due 5 PM"
     },
@@ -485,7 +485,7 @@
       "jurisdiction": "Texas, all counties",
       "when": "2026-11-09",
       "line": "Overseas and military ballots sent by Nov 3 count if they arrive by Nov 9.",
-      "source": "https://www.sos.texas.gov/elections/laws/advisory2026-21-november-3-election-law-calendar.shtml ; https://www.sos.texas.gov/elections/laws/advisory2026-28.shtml",
+      "source": "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-21 ; https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-28",
       "confidence": "verified",
       "short": "Overseas, military ballots sent by Nov 3"
     },
@@ -497,7 +497,7 @@
       "jurisdiction": "Texas, all counties",
       "when": "2026-11-09",
       "line": "If your mail ballot had an ID or signature problem, fix it in person by Nov 9.",
-      "source": "https://www.sos.texas.gov/elections/laws/advisory2026-21-november-3-election-law-calendar.shtml",
+      "source": "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-21",
       "confidence": "verified",
       "short": "Fix an ID or signature problem"
     },
@@ -509,7 +509,7 @@
       "jurisdiction": "Texas, all counties (Dallas County lists Nov 10)",
       "when": "2026-11-09",
       "line": "Cast a provisional ballot because you lacked ID? Show photo ID at the voter registrar by Nov 9.",
-      "source": "https://www.sos.texas.gov/elections/laws/advisory2026-21-november-3-election-law-calendar.shtml ; conflict: https://www.dallascountyvotes.org/event/last-day-to-cure-provisional-ballot-6/",
+      "source": "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-21 ; conflict: https://www.dallascountyvotes.org/event/last-day-to-cure-provisional-ballot-6/",
       "confidence": "verified",
       "short": "Bring ID for a provisional ballot"
     },
@@ -545,7 +545,7 @@
       "jurisdiction": "Texas counties, cities, schools and districts",
       "when": "Between 2026-11-06 and 2026-11-17",
       "line": "Counties, cities and school boards make results official between Nov 6 and Nov 17.",
-      "source": "https://statutes.capitol.texas.gov/Docs/EL/htm/EL.67.htm ; https://www.sos.texas.gov/elections/laws/advisory2026-21-november-3-election-law-calendar.shtml",
+      "source": "https://statutes.capitol.texas.gov/Docs/EL/htm/EL.67.htm ; https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-21",
       "confidence": "verified",
       "short": "Counties and cities make results official"
     },
@@ -557,7 +557,7 @@
       "jurisdiction": "Texas, all counties",
       "when": "Within 10 days of the local canvass: Nov 16 to Nov 30, 2026",
       "line": "Provisional voters get a letter saying if their vote counted by Nov 30 at the latest.",
-      "source": "https://www.sos.texas.gov/elections/laws/advisory2026-21-november-3-election-law-calendar.shtml",
+      "source": "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-21",
       "confidence": "verified",
       "short": "You'll know if your provisional ballot counted"
     },
@@ -569,7 +569,7 @@
       "jurisdiction": "Texas county and precinct offices",
       "when": "5 PM on the third business day after the county canvass: Nov 12 to Nov 20, 2026",
       "line": "Candidates for county offices can ask for a recount until 5 PM, three business days after the canvass.",
-      "source": "https://www.sos.texas.gov/elections/laws/advisory2026-28.shtml",
+      "source": "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-28",
       "confidence": "verified",
       "short": "County recount requests due"
     },
@@ -581,7 +581,7 @@
       "jurisdiction": "Texas statewide, federal and district races",
       "when": "Between 2026-11-21 and 2026-12-07; SOS sets the date",
       "line": "The state makes statewide, congressional and district results official between Nov 21 and Dec 7.",
-      "source": "https://www.sos.texas.gov/elections/laws/advisory2026-28.shtml",
+      "source": "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-28",
       "confidence": "verified",
       "short": "The state makes results official"
     },
@@ -593,7 +593,7 @@
       "jurisdiction": "Texas statewide and district offices",
       "when": "5 PM on the third business day after the state canvass; date not set",
       "line": "Recount requests for statewide and district races are due three business days after the state canvass.",
-      "source": "https://www.sos.texas.gov/elections/laws/advisory2026-28.shtml",
+      "source": "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-28",
       "confidence": "verified",
       "short": "State and district recount requests due"
     },
@@ -605,7 +605,7 @@
       "jurisdiction": "Texas",
       "when": "Only an exact tie, after the official canvass",
       "line": "Texas recounts automatically only on an exact tie; otherwise a candidate must ask.",
-      "source": "https://www.sos.texas.gov/elections/laws/advisory2026-28.shtml",
+      "source": "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-28",
       "confidence": "sourced",
       "short": "Automatic recount only for an exact tie"
     },
@@ -617,7 +617,7 @@
       "jurisdiction": "Texas cities, counties, schools with bond measures",
       "when": "2026-11-23",
       "line": "Governments report bond vote totals to the state Bond Review Board by Nov 23.",
-      "source": "https://www.sos.texas.gov/elections/laws/advisory2026-21-november-3-election-law-calendar.shtml",
+      "source": "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-21",
       "confidence": "verified",
       "short": "Bond vote totals due to the state"
     },
@@ -629,7 +629,7 @@
       "jurisdiction": "Texas counties using electronic voting",
       "when": "Begins by 2026-11-23 if the risk-limiting audit is certified Nov 20; finishes by 2026-12-03 or a later SOS deadline",
       "line": "Counties hand count a sample of ballots to check the machines, finishing by about Dec 3.",
-      "source": "https://www.sos.texas.gov/elections/laws/advisory2026-21-november-3-election-law-calendar.shtml",
+      "source": "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-21",
       "confidence": "verified",
       "short": "Counties hand count a sample of ballots"
     },
@@ -641,7 +641,7 @@
       "jurisdiction": "Texas cities, schools and districts with Nov 3 races",
       "when": "2026-12-12",
       "line": "Local races that need a runoff hold it Sat Dec 12.",
-      "source": "https://www.sos.texas.gov/elections/laws/advisory2026-21-november-3-election-law-calendar.shtml",
+      "source": "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-21",
       "confidence": "verified",
       "short": "Local runoffs, where needed"
     },
@@ -653,7 +653,7 @@
       "jurisdiction": "Texas",
       "when": "After the canvass, and after any recount for that race",
       "line": "Winners can't be sworn in until the vote is canvassed and any recount is done.",
-      "source": "https://www.sos.texas.gov/elections/laws/advisory2026-21-november-3-election-law-calendar.shtml",
+      "source": "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-21",
       "confidence": "verified",
       "short": "Swearing in waits for the final count"
     },
@@ -665,7 +665,7 @@
       "jurisdiction": "Texas counties",
       "when": "Ballot images the day after the final canvass; original ballots 2027-01-03",
       "line": "Ballot images go public after the final canvass; paper ballots open for inspection Jan 3, 2027.",
-      "source": "https://www.sos.texas.gov/elections/laws/advisory2026-21-november-3-election-law-calendar.shtml",
+      "source": "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-21",
       "confidence": "verified",
       "short": "Ballot images and paper ballots go public"
     },
@@ -1897,7 +1897,7 @@
       "jurisdiction": "all counties",
       "when": "2026-12-03",
       "line": "Every county must make its results official by Dec 3.",
-      "source": "https://www.sos.ca.gov/elections/upcoming-elections/general-election-november-3-2026/key-dates-deadlines",
+      "source": "https://www.sos.ca.gov/elections/prior-elections/statewide-election-results/general-election-november-3-2026/key-dates-deadlines",
       "confidence": "verified",
       "short": "Counties must make results official"
     },
@@ -1909,7 +1909,7 @@
       "jurisdiction": "statewide",
       "when": "2026-12-04",
       "line": "Counties send final returns to the Secretary of State by Dec 4.",
-      "source": "https://www.sos.ca.gov/elections/upcoming-elections/general-election-november-3-2026/key-dates-deadlines",
+      "source": "https://www.sos.ca.gov/elections/prior-elections/statewide-election-results/general-election-november-3-2026/key-dates-deadlines",
       "confidence": "verified",
       "short": "Final county results due to the state"
     },
@@ -1921,7 +1921,7 @@
       "jurisdiction": "statewide",
       "when": "2026-12-11",
       "line": "The state makes results official Dec 11.",
-      "source": "https://www.sos.ca.gov/elections/upcoming-elections/general-election-november-3-2026/key-dates-deadlines",
+      "source": "https://www.sos.ca.gov/elections/prior-elections/statewide-election-results/general-election-november-3-2026/key-dates-deadlines",
       "confidence": "verified",
       "short": "The state makes results official"
     },

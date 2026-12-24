@@ -48,11 +48,12 @@ export interface Evaluation {
    including "no opinion", so yes and no need not add to 100. */
 export interface SurveyRow { yes_pct: number; no_pct: number | null; n: number | null }
 
-/* A short note on a known confusion point, shown once where it applies. Two optional fields hold it back
+/* A short note on a known confusion point, shown once where it applies. Three optional fields hold it back
    when it isn't yours (views/ledger.ts headsUp): `until_address`, a note about which page or county you're
-   on, hides once an address lookup has placed this ballot; `zips` shows it only to a voter whose ZIP is in
+   on, hides once an address lookup has placed this ballot; `until_close`, a note about filling in or bringing the
+   ballot, hides once the polls close; `zips` shows it only to a voter whose ZIP is in
    the list, or whose ZIP we don't know. */
-export interface HeadsUp { text: string; applies_to: string; source?: string | null; until_address?: boolean; zips?: string[] }
+export interface HeadsUp { text: string; applies_to: string; source?: string | null; until_address?: boolean; until_close?: boolean; zips?: string[] }
 
 /* How a race or measure ended, from the office that certified it (data/outcomes/<ST>.json through scripts/outcomes.mjs),
    shown over the results feed from `official_on` (model/results.ts outcomeOf). `parts`: the two offices that each

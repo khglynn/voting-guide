@@ -18,7 +18,7 @@
       "cadence": "Not stated; counties post rounds through the night; Election Day totals due to state within 24 hours",
       "count_window": "Domestic mail received by 5 PM Nov 4 if postmarked Nov 3; overseas by Nov 9; provisional and cured ballots before canvass",
       "certification_date": "State canvass Nov 21 to Dec 7, 2026; local canvass Nov 6 to Nov 17",
-      "certification_source": "https://www.sos.texas.gov/elections/laws/advisory2026-28.shtml",
+      "certification_source": "https://www.sos.texas.gov/elections/election-advisories/election-advisory-no-2026-28",
       "wait_line": "County sites may update sooner. Check your county for local races.",
       "confidence": "sourced",
       "verify_tonight": [
@@ -520,7 +520,7 @@
       "cadence": "As county data arrives; counties must report at least every two hours until the semifinal canvass is done",
       "count_window": "Mail postmarked by Nov 3 and received by Nov 10; signature cures (Nov 25 per some counties, conflicting); provisional, same-day registration and remade ballots; counting takes weeks",
       "certification_date": "Counties by Dec 3, 2026; returns to SOS by Dec 4; SOS certifies Dec 11, 2026",
-      "certification_source": "https://www.sos.ca.gov/elections/upcoming-elections/general-election-november-3-2026/key-dates-deadlines ; https://electionresults.sos.ca.gov/unprocessed-ballots-status",
+      "certification_source": "https://www.sos.ca.gov/elections/prior-elections/statewide-election-results/general-election-november-3-2026/key-dates-deadlines ; https://electionresults.sos.ca.gov/unprocessed-ballots-status",
       "wait_line": "California posts first numbers after 8 PM Pacific and keeps counting for weeks.",
       "confidence": "sourced",
       "verify_tonight": [

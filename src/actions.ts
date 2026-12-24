@@ -7,7 +7,7 @@ import { status, sectionOf, rankMax, ordinal, chosenIds, entriesBySection, pageW
 import { toast, hideToast, copyText, announce, hash, plural, topEdge } from './util';
 import { render, renderRow, renderSection, renderSummaries, renderOff, renderLens, flushLens, markBehind, renderBallot, renderAddr, rowEl, scrollRowIntoView, rowTop, holdRow, opensLow, anchored, $, withFocusKept } from './render';
 import { growOpen, inkRow, followFold, glideTo, land, stopGlide, shrinkAway, collapseRow, finishCollapse, glide } from './motion';
-import { openBallot, openChosen, go, openReader, runAddress, reopenAddr, repaintNear, useMatch, toDoor, showBallot, rechoose, openSaved, fillWhy, leaveBallot, viewed, switchOnNow, watchAdds, checkCity, openCityPreview, openCityLive } from './app';
+import { openBallot, openChosen, go, visitDay, openReader, runAddress, reopenAddr, repaintNear, useMatch, toDoor, showBallot, rechoose, openSaved, fillWhy, leaveBallot, viewed, switchOnNow, watchAdds, checkCity, openCityPreview, openCityLive } from './app';
 import { judgeBatch } from './model/judges';
 import { planAgree, planParty, planJudges, planSetup, applyFills, undoFills, emptyPlan, touchUndo, type Plan } from './model/bulk';
 import { toggleChip, setParty, setSources, noEndorsements, doorNone, chipState, unreadHere, backOn, CHIPS, type ChipKey } from './model/lens';
@@ -29,7 +29,7 @@ import { figureHTML, figHidden, setFigHidden } from './views/figure';
 import { hideDecidedNow, cmpSel, anyPick, anyChoice } from './model/results';
 import { chipMembers } from './model/lens';
 import { printPage } from './native';
-import { printTitle } from './views/mast';
+import { printTitle, electionOver } from './views/mast';
 
 export type Act = (d: DOMStringMap, el: HTMLElement) => void | Promise<void>;
 export const A: Record<string, Act> = {};
@@ -1000,6 +1000,9 @@ A.view = (d) => {
   go(d.v as View);
 };
 A.cheat = () => go('cheat');
+/* The guide as it was: on to the results with the picks made there, and back (app.ts visitDay). */
+A['see-landed'] = () => visitDay('after');
+A['see-before'] = () => visitDay('before');
 /* "Hide races I've decided", in the menu. In the rail the ballot repaints right away; under the menu
    sheet it repaints when the sheet closes, so the switch answers at once on a 200-row ballot. It is
    saved with the ballot (S.b.hideDecided), so it is still on after a reload. */
@@ -1127,7 +1130,10 @@ A.open = (d, el) => {
 A['choose-place'] = (d) => {
   const browse = d.from === 'browse';
   if (browse) fromList();
-  void openChosen(d.ids!.split('+'), !browse && S.zipChoice ? S.zipChoice.zip : '', browse ? 'list' : undefined);
+  const look = d.from === 'look';
+  const opening = openChosen(d.ids!.split('+'), !browse && S.zipChoice ? S.zipChoice.zip : '', browse || look ? 'list' : undefined);
+  // Once the election is over there's no step 2 to answer first, so a city opened to look at opens its results.
+  if (look && electionOver()) void opening.then(showBallot);
 };
 /* The place question's town the guide doesn't cover ("Pine Lawn, in St. Louis County"), or its "I'm not sure"
    when there is one: the state's races. The town is remembered as not being any place the ZIP offered

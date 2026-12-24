@@ -88,7 +88,8 @@
   "heads_up": [
     {
       "text": "For City Council, rank up to six candidates in your district; three win. Rank each person once, with one person per rank.",
-      "applies_to": "section:city"
+      "applies_to": "section:city",
+      "until_close": true
     }
   ],
   "district_finders": [

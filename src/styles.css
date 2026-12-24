@@ -141,7 +141,7 @@ b, strong { font-weight: 600; }
 .kick { font-size: 13.5px; color: var(--muted); }
 .host { font-size: 12.5px; color: var(--faint); }
 .dot { color: var(--faint); }
-.linkbtn { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; min-height: 44px; display: inline-flex; align-items: center; padding: 0 2px; margin: -10px 0; text-align: left; }
+.linkbtn { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; min-height: 44px; display: inline-flex; align-items: center; padding: 0 2px; margin: -10px -2px; text-align: left; }
 .mini { min-height: 44px; padding: 0 12px; border: 1.25px solid var(--ink); border-radius: 2px; font-weight: 600; font-size: 14.5px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; text-align: center; line-height: 1.2; }
 .mini.dark { background: var(--paper-green); color: var(--on-dusk); border-color: var(--paper-green); box-shadow: var(--lie); }
 .mini.quiet { border-color: transparent; background: none; font-weight: 400; text-decoration: underline; text-underline-offset: 3px; padding: 0 6px; color: var(--ink-2); }
@@ -170,6 +170,13 @@ b, strong { font-weight: 600; }
 .resume .row-btns, .adds .row-btns { margin-top: 8px; }
 .resume-x { position: absolute; top: 2px; right: 2px; color: var(--ink-2); }
 .trybar { margin: 6px 0 0; padding: 6px 10px; background: var(--dusk-tint); color: var(--dusk-ink); font-size: 13.5px; }
+/* The guide as it was (?try=before) says so, with the way on to the results and the way out. */
+div.trybar { padding: 9px 12px; font-size: 15px; line-height: 1.4; }
+.trybar .nw, .look .nw { white-space: nowrap; }
+.try-acts { display: flex; flex-wrap: wrap; column-gap: 20px; }
+.try-acts a, .try-acts .linkbtn { display: inline-flex; align-items: center; min-height: 44px; margin: 0 0 -8px; padding: 0; color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.try-acts .linkbtn { font-weight: 600; }
+.mast div.trybar { margin-bottom: 12px; }
 
 /* ---------- masthead and the front door ---------- */
 .mast { padding-top: 6px; padding-bottom: 12px; }
@@ -177,12 +184,13 @@ b, strong { font-weight: 600; }
 .mast-top { display: flex; align-items: center; justify-content: space-between; min-height: 30px; }
 .dateline { font-family: var(--f-display); font-weight: 600; font-variation-settings: "wdth" 88; letter-spacing: .015em; font-size: 13.5px; color: var(--muted); }
 .place { font-family: var(--f-display); font-weight: 800; font-size: clamp(44px, 15vw, 60px); line-height: .98; letter-spacing: -.01em; font-variation-settings: "wdth" 78; color: var(--print); margin-top: 4px; overflow-wrap: anywhere; }
-.front .place { font-size: clamp(40px, 12vw, 52px); }
+.place:focus { outline: none; }
+.front .place { font-size: clamp(40px, 12vw, 52px); text-wrap: balance; }
 .where { margin-top: 8px; font-size: 15.5px; color: var(--ink-2); display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 6px; }
 .phone a, a[href^="tel:"] { white-space: nowrap; }
 .where-note { font-size: 14.5px; color: var(--muted); margin-top: 4px; }
 .mast:not(.front) .where { display: block; }
-.where .chg { color: var(--ink-2); padding: 0; }
+.where .chg { color: var(--ink-2); margin-left: 0; margin-right: 0; padding: 0; }
 .office { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--rule-2); display: grid; gap: 2px; font-size: 15px; color: var(--ink-2); line-height: 1.35; }
 .office-k { font-family: var(--f-display); font-weight: 600; font-variation-settings: "wdth" 88; letter-spacing: .015em; font-size: 13px; color: var(--muted); }
 .office-v { display: flex; flex-wrap: wrap; column-gap: 16px; row-gap: 2px; }
@@ -219,6 +227,9 @@ b, strong { font-weight: 600; }
 .zipform label.zip-h { display: flex; margin: 0 0 12px; font-size: 22px; font-weight: 800; }
 .zip-h { --mx: 9px; --my: 27px; }
 .front .addr-cta { margin-top: 10px; font-size: 15.5px; }
+.look-wait { visibility: hidden; }
+.look { margin-top: 12px; font-size: 15.5px; line-height: 1.45; color: var(--ink-2); }
+.look .linkbtn { display: inline; min-height: 0; margin: -8px 0; padding: 8px 0; color: var(--ink); }
 .door-place { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 44px; margin-top: 6px; font-size: 16px; color: var(--ink-2); }
 .door-place b { color: var(--ink); }
 .door-place .linkbtn { margin: 0; flex: none; }
@@ -345,7 +356,7 @@ b, strong { font-weight: 600; }
 .pd-end { white-space: nowrap; }
 .pdates li.past { color: var(--muted); }
 .pd-d { font-weight: 600; font-variant-numeric: tabular-nums; }
-.pd-more { background: none; border: 0; padding: 4px 2px; margin: -4px 0; font: inherit; font-size: .9em; color: var(--gold-ink); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; min-height: 32px; }
+.pd-more { background: none; border: 0; padding: 4px 2px; margin: -4px -2px; font: inherit; font-size: .9em; color: var(--gold-ink); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; min-height: 32px; }
 .pd-x { display: block; margin-top: 4px; color: var(--ink-2); font-size: .95em; line-height: 1.45; }
 .passed { font-size: 12.5px; font-style: italic; }
 .bul { list-style: disc; padding-left: 20px; display: grid; gap: 4px; margin-top: 6px; }
@@ -723,6 +734,9 @@ body:has(#r-bar > .foot) { --rmb-places-room: calc(var(--foot-h) + 22px); }
   .rail .nv-sw .su-l b { font-size: 15px; }
   .rail .nv-t { font-size: 15.5px; }
   .rail .nv-n { font-size: 13.5px; }
+  /* "Endorsements" beside every source group that's on: the words wrap, never over the label. */
+  .rail .nv-next-step .nv { grid-template-columns: auto minmax(0, 1fr) 12px; }
+  .rail .nv-next-step .nv-n { white-space: normal; text-align: right; line-height: 1.25; }
 }
 
 /* ---------- toast ---------- */
@@ -1005,7 +1019,7 @@ details.rp-along ul { margin-top: 0; padding-bottom: 6px; }
 .trust { padding-top: 28px; padding-bottom: 12px; font-size: 15px; }
 .door-foot .trust { padding-top: 0; padding-bottom: 0; }
 .foot-line { line-height: 1.65; text-wrap: pretty; }
-.foot-line .linkbtn { min-height: 0; padding: 0; }
+.foot-line .linkbtn { min-height: 0; margin-left: 0; margin-right: 0; padding: 0; }
 .foot-acts { margin-top: 2px; }
 /* A link's words stay together: on a phone the line breaks between links, at a dot. */
 .foot-acts .linkbtn { white-space: nowrap; }
@@ -1099,14 +1113,17 @@ body.v-cheat .plan, body.v-pass .plan, body.v-cheat #r-mast, body.v-pass #r-mast
 .front.res .res-h { margin-top: 2px; }
 .res-sub { margin-top: 10px; font-size: 17px; line-height: 1.4; color: var(--ink-2); }
 .res-list { margin-top: 16px; border-top: 1px solid var(--rule); }
-.res-row { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--rule); }
-.res-st { font-family: var(--f-display); font-weight: 600; font-size: 18px; line-height: 1.3; padding: 6px 0; }
+.res-row { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 12px; padding: 2px 0; border-bottom: 1px solid var(--rule); }
+.res-st { font-family: var(--f-display); font-weight: 600; font-size: 18px; line-height: 1.3; padding: 10px 0; }
 a.res-st { color: var(--ink); text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .res-src { flex: 1 1 10em; font-size: 14.5px; line-height: 1.35; color: var(--muted); }
 .res-row.is-open .res-st { color: var(--ink-2); }
 .res-calls { margin-top: 12px; font-size: 15px; color: var(--muted); }
 .res-calls a { color: var(--ink); display: inline-block; padding: 6px 0; }
 .res-zip-h { margin-top: 28px; font-family: var(--f-display); font-weight: 600; font-size: 20px; line-height: 1.25; }
+.as-was { margin-top: 28px; }
+.as-was .res-zip-h { margin-top: 0; }
+.as-was .cbtn { margin-top: 14px; min-height: 52px; width: 100%; font-size: 16px; text-decoration: none; }
 .front.res [data-part="saved"]:not(:empty) { margin-top: 18px; }
 .front.res .door-saved { margin: 0; }
 .door-after { margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--rule); }

@@ -520,7 +520,8 @@
   "heads_up": [
     {
       "text": "Judges have party labels. A straight-party mark covers partisan races; ballot measures still need separate votes.",
-      "applies_to": "ballot"
+      "applies_to": "ballot",
+      "until_close": true
     }
   ],
   "dated": [

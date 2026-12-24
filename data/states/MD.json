@@ -572,7 +572,8 @@
     },
     {
       "text": "Some House of Delegates races let you choose up to three candidates. Check the limit for your district.",
-      "applies_to": "section:state"
+      "applies_to": "section:state",
+      "until_close": true
     }
   ],
   "dated": [

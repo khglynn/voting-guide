@@ -18,6 +18,7 @@
    Only in a production build with VITE_SENTRY_DSN set (Vercel's production and preview builds; CI and
    ship.sh build with a test one whose reports their checks catch). Until it loads, the first few errors
    wait here. Every report passes scrub.ts first: no address, no picks, no IP, nothing the person did. */
+import { inApp } from './native';
 export interface Caught { msg: string; at: string; time: string }
 const KEEP = 3;
 const MAX = 160;
@@ -49,7 +50,7 @@ function fileOf(u: string): string {
 const clock = (d: Date): string => `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
 /* Where an Error was thrown, from its stack's first line that names a file. */
 function whereFrom(e: Error): [string, number, number] {
-  const m = (e.stack || '').match(/((?:https?|blob|file):\/\/[^\s)]+?):(\d+):(\d+)/i);
+  const m = (e.stack || '').match(/((?:https?|blob|file|app):\/\/[^\s)]+?):(\d+):(\d+)/i);
   return m ? [m[1], Number(m[2]), Number(m[3])] : ['', 0, 0];
 }
 const words = (x: unknown): string => {
@@ -172,7 +173,7 @@ function startCrashReports(): void {
     .then((m) => {
       // Sentry's own window handlers go on inside start(), in the same task that turns ours off for
       // it, so no error falls between them.
-      send = m.start(early.splice(0), { words: privateWords, hashes: seenHashes, holds: holdsPrivate, bare: bareURLs, readings });
+      send = m.start(early.splice(0), { words: privateWords, hashes: seenHashes, holds: holdsPrivate, bare: bareURLs, readings, app: inApp });
       lastId = m.lastSentId;
     })
     .catch(() => { /* an ad blocker or a dropped connection ate the chunk: the guide works the same, we just hear nothing */ });

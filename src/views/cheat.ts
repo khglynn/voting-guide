@@ -11,6 +11,7 @@ import { cheatTitle, pickLabel } from '../model/labels';
 import { nextStep, afterPolls, officialLines } from '../model/plan';
 import { hoursLine, nextBodyHTML } from './planstrip';
 import { sectionTitle } from './ledger';
+import { pageURL } from '../native';
 
 /* maybe: a pick on a race the ballot marks "Maybe on your ballot", so the sheet says "if it's on
    your ballot" instead of presenting it as certain. */
@@ -85,7 +86,7 @@ export function saveLine(t = todayISO()): string | null {
 }
 
 export function shareURL(): string {
-  return `${location.origin}${location.pathname}#${encodeShare(S.ballot!, S.b)}`;
+  return `${pageURL()}#${encodeShare(S.ballot!, S.b)}`;
 }
 
 /* What's next (Nov 3, results Phase 0): once the polls close, My plan becomes the page of what still matters, the same

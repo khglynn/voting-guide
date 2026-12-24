@@ -14,6 +14,7 @@ import { passHTML } from './views/pass';
 import { trustHTML } from './views/trust';
 import { readerHTML } from './views/reader';
 import { shelfHTML } from './views/shelf';
+import { topEdge } from './util';
 import { foldAway, glideTo, sheetIn, sheetOut, land, nudgeGlide } from './motion';
 
 export type Region = 'mast' | 'restore' | 'plan' | 'ballot' | 'cheat' | 'pass' | 'trust' | 'bar' | 'sheet' | 'print';
@@ -212,7 +213,7 @@ export function renderRow(key: string | null, counts = true, shut = false): Anim
     anchored(() => renderSection(sec), `sec-${sec}`);
     const now = $(`#sec-${sec}`);
     if (now && now.classList.contains('folded')) {
-      if (top < 0) window.scrollBy(0, now.getBoundingClientRect().top);
+      if (top < topEdge()) window.scrollBy(0, now.getBoundingClientRect().top - topEdge());
       land(now);
     }
     return null;
@@ -295,7 +296,7 @@ export function scrollRowIntoView(key: string, force = false, then?: () => void)
   const el = rowEl(key);
   if (!el) return;
   const r = el.getBoundingClientRect();
-  if (force || r.top < 0 || r.top > window.innerHeight * 0.4) glideTo(el, 4, then);
+  if (force || r.top < topEdge() || r.top > window.innerHeight * 0.4) glideTo(el, 4, then);
   else then?.();
 }
 /* Where a row's header is on screen, while any of it is in view; null when it isn't. */

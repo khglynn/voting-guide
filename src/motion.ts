@@ -11,6 +11,7 @@
    Animations API: a repaint that replaces an element drops its animation, and the new element is
    already in its end state, so nothing restarts. With prefers-reduced-motion everything lands at
    once, in the same end state. */
+import { topEdge } from './util';
 
 /* Ease-out, the same curve in CSS terms and in the scroll tween, so a fold and the scroll that
    follows it move as one. */
@@ -202,10 +203,11 @@ export function nudgeGlide(d: number): void {
   if (tween) { span.from += d; span.to += d; }
 }
 
-/* Glide the page so `el` sits `offset` px below the top. A long way skips most of it and glides
+/* Glide the page so `el` sits `below` px under the top (and under the phone's clock, where it covers the page). A long way skips most of it and glides
    the last screenful, so every jump takes about the same short time. */
-export function glideTo(el: HTMLElement | null, offset = 0, done?: () => void): void {
+export function glideTo(el: HTMLElement | null, below = 0, done?: () => void): void {
   if (!el) { done?.(); return; }
+  const offset = below + topEdge();
   const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
   const to = Math.max(0, Math.min(max, window.scrollY + el.getBoundingClientRect().top - offset));
   let from = window.scrollY;
@@ -225,8 +227,8 @@ export function glideTo(el: HTMLElement | null, offset = 0, done?: () => void): 
    panel ended (never lower than 40% of the screen, never above its top). */
 export function followFold(row: HTMLElement | null, before: { top: number; bottom: number }, fold: Animation | null): void {
   const hd = row?.querySelector<HTMLElement>(':scope > .row-hd');
-  if (!hd || before.top >= 0) return;
-  const land = Math.max(8, Math.min(window.innerHeight * 0.4, before.bottom - hd.offsetHeight));
+  if (!hd || before.top >= topEdge()) return;
+  const land = Math.max(8 + topEdge(), Math.min(window.innerHeight * 0.4, before.bottom - hd.offsetHeight));
   const from = window.scrollY;
   const to = Math.max(0, from + before.top - land);
   if (!fold) { stopGlide(); window.scrollTo(0, to); return; }

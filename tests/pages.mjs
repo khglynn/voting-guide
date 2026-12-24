@@ -336,6 +336,15 @@ check('page titles and descriptions: no em dashes, no all caps', !bad.copy.lengt
   const nf = site.notFoundPage(data, A, TODAY);
   check('404 page: noindex, no canonical, no visit count', /<meta name="robots" content="noindex">/.test(nf) && !/rel="canonical"/.test(nf) && !nf.includes(A.js));
 }
+/* ---------- the App Store's two pages ---------- */
+{
+  const about = site.aboutPages(data, A, TODAY);
+  const [priv, help] = ['/privacy', '/help'].map((x) => about.find((p) => p.path === x)?.html || '');
+  const { PRIVACY } = await vite.ssrLoadModule('/src/views/shelf.ts');
+  check('/privacy: every promise the guide makes in How this guide works, and the app’s own', PRIVACY.length > 4 && PRIVACY.every((t) => priv.includes(t)) && /The app doesn’t count your visits/.test(priv));
+  check('/help: a way to write to us that needs no ballot, and the way to have a message deleted', /href="https:\/\/docs\.google\.com\/forms\/d\/e\/[^"]+\/viewform"/.test(help) && priv.includes('href="/help"'));
+  check('both: a canonical address, plain copy, no visit count, not in the sitemap', about.length === 2 && about.every((p) => p.html.includes(`<link rel="canonical" href="${site.ORIGIN}${p.path}">`) && !p.html.includes(A.js) && !/—|text-transform:\s*uppercase/.test(p.html) && !pages.some((x) => x.path === p.path)));
+}
 /* ---------- IndexNow: only what changed ---------- */
 {
   const after = { origin: site.ORIGIN, commit: 'b', pages: [{ path: '/', fp: '1' }, { path: '/texas', fp: '2' }, { path: '/austin-tx', fp: '3' }] };
@@ -368,7 +377,7 @@ if (fs.existsSync(path.join(DIST, 'sitemap.xml'))) {
   const asks = (cookie) => { const added = []; vm.runInNewContext(orbs[0][0].replace(/<\/?script>/g, ''), { document: { cookie, createElement: () => ({ dataset: {} }), head: { append: (el) => added.push(el) } } }); return added.map((el) => `${el.dataset.app} ${el.src}`).join(); };
   check('built: every page checks for Kevin\'s feedback orb once, and a visitor loads nothing', orbs.every((o) => o.length === 1) && !asks('') && !asks('gs-me=0; a=1') && asks('a=1; gs-me=1') === 'vote https://gabby.kevinhg.com/api/mark.js');
   // Kevin's own count (src/stats.ts): the guide asks for it itself, never a place's or a state's page, whose address is the place.
-  check('built: a static page never loads Kevin\'s own count of visits', !/beads/.test(visit) && ![...pages.map((p) => p.file), '404.html'].some((f) => /beads/.test(fs.readFileSync(path.join(DIST, f), 'utf8'))));
+  check('built: a static page never loads Kevin\'s own count of visits', !/beads/.test(visit) && ![...pages.map((p) => p.file), '404.html', 'privacy.html', 'help.html'].some((f) => /beads/.test(fs.readFileSync(path.join(DIST, f), 'utf8'))));
   const regions = [...html.matchAll(/id="r-([a-z]+)"([^>]*)>/g)].map(([, r, rest]) => [r, /data-quiet="[A-Z]/.test(rest)]);
   check('built home page: every region that shows a ballot, a pick or a sheet is quiet to that count', regions.length === 10 && regions.every(([r, quiet]) => quiet !== ['mast', 'trust', 'print'].includes(r)), JSON.stringify(regions));
   check('no source map in dist', !(fs.readdirSync(DIST, { recursive: true })).some((f) => String(f).endsWith('.map')));

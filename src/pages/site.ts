@@ -26,7 +26,8 @@ import { S } from '../state';
 import { cleanOffice, rowTitle } from '../model/labels';
 import { applyDated, clock, closeOf, isMailState, localHowto, PLAIN_TIME, zonesFor } from '../model/plan';
 import { esc, fmtDate } from '../util';
-import { escP, telHTML } from '../views/common';
+import { escP, FORM, telHTML } from '../views/common';
+import { PRIVACY } from '../views/shelf';
 
 export const ORIGIN = 'https://vote.kevinhg.com';
 /* The guide's name in breadcrumbs, structured data, og:site_name, the 404's title, robots.txt and llms.txt: the
@@ -353,9 +354,6 @@ function shell(s: Shell, a: Assets, footer: string): string {
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,600..800&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
 <link rel="stylesheet" href="${esc(a.css)}">
 <style>${PAGE_CSS}</style>
 <script type="application/ld+json">${jsonLd(s)}</script>
@@ -501,6 +499,52 @@ export function notFoundPage(d: SiteData, a: Assets, today: string): string {
     lastmod: today, crumbs: [[SITE_NAME, '/'], ['Page not found', null]], about: null,
     body: `<p class="pg-lede">We couldn't find that page in the guide.</p><p style="margin-top:18px"><a class="bigbtn" href="/">Open the guide</a></p>`,
   }, { ...a, js: null }, footerHTML(d, null)).replace(/<link rel="canonical"[^>]*>\n/, '<meta name="robots" content="noindex">\n').replace(/<script type="application\/ld\+json">[^<]*<\/script>\n/, '');
+}
+/* The two plain pages the App Store asks an app for (Dec 23): /privacy, whose first list is the guide's own (How this guide
+   works, in views/shelf.ts, one copy), and /help. Neither is a ballot, so neither is in the sitemap or counted. */
+export function aboutPages(d: SiteData, a: Assets, today: string): { path: string; file: string; html: string }[] {
+  const list = (xs: string[]): string => `<ul class="pg-bul">${xs.map((x) => `<li>${x}</li>`).join('')}</ul>`;
+  const page = (path: string, title: string, description: string, h1: string, body: string) => ({
+    path, file: `${path.slice(1)}.html`,
+    html: shell({ path, title: `${title}: ${SITE_NAME}`, description, h1, kicker: 'The voting guide and its iPhone app', lastmod: today, body, crumbs: [[SITE_NAME, '/'], [h1, null]], about: null }, { ...a, js: null }, footerHTML(d, null))
+      .replace(/<script type="application\/ld\+json">[^<]*<\/script>\n/, ''),
+  });
+  return [
+    page('/privacy', 'Your privacy', 'What the voting guide and its iPhone app keep, and what they never see.', 'Your privacy', `
+<p class="pg-lede">The guide works without knowing who you are.</p>
+<h2 class="pg-h2">On this site</h2>
+${list(PRIVACY.map(esc))}
+<h2 class="pg-h2">In the iPhone app, The Voting App</h2>
+${list([
+    'The app is this same guide with every ballot already inside, so it opens with no signal.',
+    'Your picks and notes stay on your phone. They leave it only in a save link you choose to share.',
+    'The app doesn’t count your visits, and it doesn’t ask for your location, contacts or photos.',
+    'When you open it with a signal, it asks this site for newer ballots and results. It never sends your picks.',
+    'An address you type goes only to the Census Bureau’s lookup. If the app breaks, it sends the same crash report as the site: no address, no picks, no IP address.',
+  ])}
+<h2 class="pg-h2">If you write to us</h2>
+${list([
+    'A request or a problem report goes to Kevin’s Google Form with what you typed, the page or race it’s about, and your place and ZIP code. You can add an email or phone number if you want an answer.',
+    'A problem report also carries your browser and device type, your screen’s width, and any errors the page caught. The form lists all of it under “What’ll be sent” before you send.',
+    'We use it to fix the guide and answer you.',
+    `To have one deleted, <a href="/help">ask us</a>.`,
+  ])}
+<p>Nobody is followed from site to site, and nothing is sold or shared for ads.</p>`),
+    page('/help', 'Help', 'How to reach the person who makes the voting guide, and fixes for common questions.', 'Help', `
+<p class="pg-lede">Something wrong, missing or confusing? Tell us and we’ll fix it.</p>
+<p style="margin-top:18px"><a class="bigbtn" href="${esc(FORM.view)}" target="_blank" rel="noopener">Write to us</a></p>
+<p class="fine">It’s a short Google Form. Add an email or phone number if you’d like an answer.</p>
+<h2 class="pg-h2">Common questions</h2>
+${list([
+    '<b>A fact looks wrong.</b> Open that race or measure in the guide and tap Report a problem. It tells us which one.',
+    '<b>My city isn’t here.</b> Enter your ZIP code, then ask for your city on the ballot that opens.',
+    '<b>My picks are gone.</b> They live on the phone or computer you made them on. To move them, tap Save a link to my picks and open that link on the other one.',
+    '<b>Starting over.</b> On an iPhone, deleting the app deletes your picks. In a browser, clear this site’s data.',
+    '<b>Can you tell me how to vote?</b> No. The guide shows what’s on your ballot and who endorsed whom, and you decide.',
+  ])}
+<p>For registration, your polling place or a ballot problem, ask your election office. <a href="https://vote.gov/" target="_blank" rel="noopener">vote.gov</a> links to every state’s.</p>
+<p>See also <a href="/privacy">your privacy</a>.</p>`),
+  ];
 }
 export function sitemapXML(pages: Page[]): string {
   return `<?xml version="1.0" encoding="UTF-8"?>

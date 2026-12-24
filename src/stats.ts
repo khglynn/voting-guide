@@ -27,6 +27,7 @@
    Off switch: turn Web Analytics off for the project in Vercel, or take startStats() out of main.ts.
    Kevin's own count (Dec 23), at the end of this file, is the second of the two, with rules of its own. */
 import type { BeforeSendEvent } from '@vercel/analytics';
+import { inApp } from './native';
 
 /* The dashboard's vocabulary. Keep names, keys and values stable. */
 export interface Events {
@@ -87,7 +88,8 @@ export const plainData = (data: Record<string, unknown>): boolean =>
 /* On a Vercel host, events from before the script has loaded wait here (a save link and a returning
    visitor's ballot both open during boot, before the page goes idle), a few at most, and go once it
    has. Without this nearly every ballot would count as "zip". */
-const wanted = typeof location !== 'undefined' && onVercel(location.hostname);
+// The iPhone app's page has the site's own name in its address, and isn't counted.
+const wanted = typeof location !== 'undefined' && !inApp && onVercel(location.hostname);
 const EARLY = 20;
 const early: [EventName, Record<string, string>][] = [];
 let settled = false; // the chunk has loaded, or failed to
@@ -145,7 +147,9 @@ function whenIdle(load: () => void): void {
    device, the site that sent them, and what broke. Each visit is deleted after 90 days. The script is
    khglynn/gabby's, pages/worker/src/beads-script.js, which says exactly what it sends: no cookie, nothing typed,
    and an address with its query and any save link gone. What this guide adds, so that no place, race or pick is in it:
-   - `data-private` on the script: it then sends no words at all, neither a control's nor an error's.
+   - `data-private="all"` on the script: it then sends no words at all, neither a control's nor an error's. And a tap
+     in or under a quiet part has no place on the page, and how far down is said in half screens: a ballot is as tall
+     as what's on it, so the middle of it would say which race is open (Dec 23: 25 races, 22 different numbers).
    - `data-quiet` around every part that shows a place, a race or a pick (index.html's regions, the first page's
      parts in views/mast.ts, util.ts toast): a tap in one counts as a tap on the whole part, never on which row or
      button, because an id names the race and a position is the pick. It goes around the whole set, never on each
@@ -153,16 +157,21 @@ function whenIdle(load: () => void): void {
    - Only the steps and screens below, fixed words with no value to fill in.
    - Only on vote.kevinhg.com, and only the guide itself (main.ts): a place's own page has the place in its
      address, so pages/visit.ts never starts this one.
+   - Never in the iPhone app, whose page has the site's own name (native.ts): its privacy list, /privacy and
+     Apple's privacy answers all say the app counts no visits.
+   With no signal the script just doesn't come: nothing waits for it, and the offline copy never holds it (another
+   site's file, which sw.js leaves alone), so that visit isn't counted.
    Off switch: take startOwnCount() out of main.ts. */
 export type OwnStep = 'Gave a ZIP' | 'Saw their ballot' | 'Opened a race';
 export type OwnScreen = '' | 'The ballot' | 'My plan' | 'Help friends vote' | 'Full details'; // '' is the first page
 declare global { interface Window { beads?: (kind: 'step' | 'screen', name: string) => void } }
 const OWN = 'https://gabby.kevinhg.com/api/beads.js';
+const own = typeof location !== 'undefined' && !inApp && location.hostname === 'vote.kevinhg.com';
 const waiting: ['step' | 'screen', string][] = []; // said before the script is here (a saved ballot opens during boot)
 const said = new Set<OwnStep>();
 function tell(kind: 'step' | 'screen', name: string): void {
   try {
-    if (typeof window === 'undefined') return;
+    if (!own) return;
     if (window.beads) window.beads(kind, name);
     else if (waiting.length < EARLY) waiting.push([kind, name]);
   } catch { /* counting must never break the page */ }
@@ -171,12 +180,12 @@ function tell(kind: 'step' | 'screen', name: string): void {
 export function tellStep(name: OwnStep): void { if (!said.has(name)) { said.add(name); tell('step', name); } }
 export function tellScreen(name: OwnScreen): void { tell('screen', name); }
 export function startOwnCount(): void {
-  if (typeof location === 'undefined' || location.hostname !== 'vote.kevinhg.com') return;
+  if (!own) return;
   whenIdle(() => {
     const s = document.createElement('script');
     s.src = OWN;
     s.dataset.app = 'vote';
-    s.dataset.private = '';
+    s.dataset.private = 'all';
     s.onload = () => { for (const [kind, name] of waiting.splice(0)) tell(kind, name); };
     document.head.append(s);
   });

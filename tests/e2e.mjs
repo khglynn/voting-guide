@@ -12,6 +12,7 @@
    tests/model.mjs; this file checks that the screens and taps carry them. */
 import fs from 'node:fs';
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const { chromium } = await import(process.env.PW_PATH || 'playwright');
@@ -34,8 +35,10 @@ const check = (name, ok, extra = '') => { results.push({ name, ok, extra }); con
 
 const browser = await chromium.launch();
 async function newPage(opts = {}) {
-  const ctx = await browser.newContext({ viewport: { width: W, height: 820 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true, ...opts });
-  // The bypass header goes only to the site under test, never to fonts or the Census lookup.
+  // No service worker in any check here (src/sw.js): a request one answers never reaches page.route. The offline
+  // copy has its own checks (tests/offline.mjs, run at the end).
+  const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: W, height: 820 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true, ...opts });
+  // The bypass header goes only to the site under test, never to the Census lookup.
   if (BYPASS) await ctx.route((u) => u.origin === new URL(BASE).origin, (route) => route.continue({ headers: { ...route.request().headers(), 'x-vercel-protection-bypass': BYPASS } }));
   // Nothing a check does may land in Kevin's form: its response sheet is the pipeline's queue. The report
   // sheet's own checks catch the post with page.route, which comes before this.
@@ -60,7 +63,7 @@ async function newPage(opts = {}) {
   });
   const page = await ctx.newPage();
   page.errors = [];
-  // Only our own origin counts: a slow Google Fonts request is not a bug in the guide.
+  // Only our own origin counts: another site's trouble is not a bug in the guide.
   page.on('console', (m) => { if (m.type() === 'error' && (!m.location().url || m.location().url.startsWith(new URL(BASE).origin))) page.errors.push(m.text()); });
   page.on('pageerror', (e) => page.errors.push(e.message));
   return { ctx, page };
@@ -796,6 +799,7 @@ async function mapsSettled(page, timeout = 10000) {
   await openBallot(page, '78702');
   await noSideScroll(page, 'Austin');
   check('Austin: Texas on Oct 19 says early voting starts today', (await text(page, '.plan-h')) === 'Early voting starts today, Oct 19.', await text(page, '.plan-h'));
+  check('Austin: its date stays on the page (the results figure\'s .d once made it a 13px dot and cut it off)', await page.$eval('.plan-h .d', (e) => e.getBoundingClientRect().right <= innerWidth && e.getBoundingClientRect().width > 40));
   await tap(page, '[data-act="open"][data-k="whatif"]');
   check('Austin: booth rules say notes allowed, phones not allowed', /notes allowed, phones not allowed/i.test(await text(page, '.whatifs')));
   await tap(page, '[data-act="open"][data-k="whatif"]');
@@ -3135,7 +3139,7 @@ const LOOKED = thinPlaces(true);
   // A stand-in for Kevin's own count (stats.ts startOwnCount): what the page tells it, and how it was loaded.
   const OWN = `(() => {
     const d = document.currentScript.dataset;
-    window.__own = { app: d.app, private: 'private' in d, told: [] };
+    window.__own = { app: d.app, private: d.private, told: [] };
     window.beads = (kind, name) => { window.__own.told.push([kind, name].join(': ')); };
   })();`;
   const { ctx, page } = await newPage();
@@ -3166,7 +3170,7 @@ const LOOKED = thinPlaces(true);
   await page.fill('#zip', '78704');
   await throughSetup(page);
   await page.waitForFunction(() => (window.__vaSeen || []).some(([t, e]) => t === 'event' && e.name === 'ballot'), null, { timeout: 5000 }).catch(() => {});
-  check('Kevin’s own count: loaded once idle, as the voting guide and with no words sent', JSON.stringify(await page.evaluate(() => window.__own && [window.__own.app, window.__own.private])) === '["vote",true]');
+  check('Kevin’s own count: loaded once idle, as the voting guide, asking for no words and no places on the ballot', JSON.stringify(await page.evaluate(() => window.__own && [window.__own.app, window.__own.private])) === '["vote","all"]');
   check('Kevin’s own count: a ZIP and the ballot are told as fixed words, with no ZIP, place or state', (await told()) === 'screen:  > step: Gave a ZIP > screen: The ballot > step: Saw their ballot', await told());
   check('Kevin’s own count: nothing on the ballot that names a place, a race or a pick is outside a quiet part', (await loud()).length === 0, JSON.stringify((await loud()).slice(0, 5)));
   await tap(page, '.ledger .row [data-act="row"]');
@@ -5295,6 +5299,17 @@ for (const [zip, label, county, place, x, y, first] of [
 }
 
 await browser.close();
+
+/* The offline copy (tests/offline.mjs) and the page as the iPhone app opens it (tests/app.mjs): suites of their own, on
+   the build in dist/, so only on a local run. */
+if (/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(BASE)) {
+  for (const [name, file] of [['offline', 'offline.mjs'], ['the iPhone app', 'app.mjs']]) {
+    const ran = spawnSync(process.execPath, [path.join(ROOT, 'tests', file)], { encoding: 'utf8', env: { ...process.env, SHOTS_DIR: path.join(SHOTS, 'offline') } });
+    const lines = `${ran.stdout}\n${ran.stderr}`.split('\n');
+    for (const l of lines.filter((x) => /^SKIP/.test(x))) console.log(l);
+    check(`${name}: ${lines.map((l) => l.match(/\d+ of \d+ (?:checks )?passed/)?.[0]).find(Boolean) || 'its suite did not finish'}`, ran.status === 0, lines.filter((l) => /^FAIL|Error/.test(l)).slice(0, 5).join(' | '));
+  }
+}
 const failed = results.filter((r) => !r.ok);
 console.log(`\n${results.length - failed.length} of ${results.length} checks passed.`);
 process.exit(failed.length ? 1 : 0);

@@ -53,6 +53,12 @@ views.scrub = await load('/src/scrub.ts'); // not a view: what a crash report ma
 
 const results = [];
 const check = (name, ok, extra = '') => { results.push({ name, ok }); console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${!ok && extra ? `  (${extra})` : ''}`); };
+{
+  // A crash while the page's own bundle starts up leaves that bundle unusable to anything that imports it, so the crash
+  // reporter takes what it needs from errors.ts by hand (Deps) and never imports the page's code (Dec 23: it did once).
+  const from = (f) => [...fs.readFileSync(path.join(ROOT, 'src', f), 'utf8').matchAll(/^(?:import|export)\b(?! type\b)[^;]*?from '([^']+)'/gm)].map((m) => m[1]);
+  check('crash reports: the reporter imports nothing of the page’s', from('sentry.ts').sort().join() === './scrub,@sentry/browser' && !from('scrub.ts').length, `${from('sentry.ts')} | ${from('scrub.ts')}`);
+}
 
 /* Build a ballot the way the app does and make it the current one. */
 function open(stCode, placeIds, b = null) {
@@ -954,7 +960,7 @@ function roundTrip(name, stCode, places, mutate) {
   const facts = ['<li>No accounts, no ads, no cookies.</li>', 'We count visits with Vercel’s cookie-free analytics.', 'the screens you open', 'when you send a form (never what’s in it)', 'which state your ballot is for', 'the site that sent you here', 'your rough location, browser, operating system and device type',
     'Neither count ever gets your address, ZIP or picks, or which races you open.', 'Neither keeps your IP address or can tell who you are.', '<li>Your picks stay on your device unless you share your save link.</li>', '<li>An address you type goes only to the Census Bureau’s lookup, and we never keep it.</li>', '<li>If the page breaks, it sends us a crash report with no address, no picks and no IP address.</li>',
     // Kevin's own count (Dec 23): what it keeps, and for how long.
-    'Kevin counts them on his own site too: which screens open, where people tap, how far they scroll and for how long', 'the town your connection is in (only the country in Europe)', 'He deletes each visit after 90 days.'];
+    'Kevin counts them on his own site too: which screens open, whether you gave a ZIP or opened a race, where people tap, how far they scroll and for how long', 'the town your connection is in (only the country in Europe)', 'how fast the page loads and what breaks', 'He deletes each visit after 90 days.'];
   check('stats: the How text says what is counted and what never is, one fact to a line', (priv.match(/<li>/g) || []).length === 7 && facts.every((f) => priv.includes(f)), facts.filter((f) => !priv.includes(f)).join(' | ') || priv.slice(0, 200));
   check('stats: no page says "no tracking" any more', !/no tracking/i.test(how) && !/no tracking/i.test(sup) && sup.includes('The guide is free, with no ads and no cookies.'));
 }

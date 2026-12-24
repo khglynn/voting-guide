@@ -4,7 +4,7 @@
 import type { Contest, Item } from './types';
 import { S, persist, emptyBallotState, type View, type Shelf, type ShelfKind } from './state';
 import { status, sectionOf, rankMax, ordinal, chosenIds, entriesBySection, pageWalk, sameSeat, OTH_KEY, type SectionKey } from './ballot';
-import { toast, hideToast, copyText, announce, hash, plural } from './util';
+import { toast, hideToast, copyText, announce, hash, plural, topEdge } from './util';
 import { render, renderRow, renderSection, renderSummaries, renderOff, renderLens, flushLens, markBehind, renderBallot, renderAddr, rowEl, scrollRowIntoView, rowTop, holdRow, opensLow, anchored, $, withFocusKept } from './render';
 import { growOpen, inkRow, followFold, glideTo, land, stopGlide, shrinkAway, collapseRow, finishCollapse, glide } from './motion';
 import { openBallot, openChosen, go, openReader, runAddress, reopenAddr, repaintNear, useMatch, toDoor, showBallot, rechoose, openSaved, fillWhy, leaveBallot, viewed, switchOnNow, watchAdds, checkCity, openCityPreview, openCityLive } from './app';
@@ -28,6 +28,8 @@ import { refreshResults, repaintResults } from './results';
 import { figureHTML, figHidden, setFigHidden } from './views/figure';
 import { hideDecidedNow, cmpSel, anyPick, anyChoice } from './model/results';
 import { chipMembers } from './model/lens';
+import { printPage } from './native';
+import { printTitle } from './views/mast';
 
 export type Act = (d: DOMStringMap, el: HTMLElement) => void | Promise<void>;
 export const A: Record<string, Act> = {};
@@ -109,7 +111,7 @@ function foldDone(sec: SectionKey): void {
   anchored(() => renderSection(sec), `sec-${sec}`);
   const now = $(`#sec-${sec}`);
   if (!now) return;
-  if (was && was.top < 0) window.scrollBy(0, now.getBoundingClientRect().top);
+  if (was && was.top < topEdge()) window.scrollBy(0, now.getBoundingClientRect().top - topEdge());
   else shrinkAway(now.querySelector<HTMLElement>(':scope > .sec-h'), ghost, h, 'sec-gone');
   land(now);
 }
@@ -164,7 +166,7 @@ A.row = (d) => {
   if (prev) renderRow(prev, false);
   renderRow(key, false);
   const el = rowEl(key);
-  if (top === null) { if (el) window.scrollBy(0, el.getBoundingClientRect().top - 4); }
+  if (top === null) { if (el) window.scrollBy(0, el.getBoundingClientRect().top - 4 - topEdge()); }
   else {
     holdRow(key, top);
     if (opensLow(key)) glideTo(el, 4);
@@ -1199,6 +1201,7 @@ A['adds-x'] = (d) => {
   focusFk('plan-k');
 };
 /* "Try again" under a load error. */
+A.latest = () => { persist(true); window.location.reload(); }; // the newer guide the offline copy's line offers (offline.ts)
 A.retry = () => { const f = S.retry; S.retry = null; if (f) f(); };
 A['restore-yes'] = () => { if (S.pending) { S.b = S.pending.incoming; S.pending = null; render(); persist(true); if (!switchOnNow('Using the picks from your link.')) toast('Using the picks from your link.'); } };
 /* A grid's lean dots, tapped: how that lean was placed, in a few words. */
@@ -1213,7 +1216,7 @@ A['shared-fresh'] = () => { const zip = S.b.zip; const hide = S.b.hideDecided; c
 A['restore-no'] = () => { S.pending = null; render(['restore']); if (!switchOnNow('Kept the picks on this device.')) toast('Kept the picks on this device.'); };
 
 /* ---------- cheat sheet, save link, pass it on ---------- */
-A.print = () => { render(['print']); window.print(); };
+A.print = () => { render(['print']); printPage(printTitle()); };
 A.copy = async () => {
   const text = cheatText();
   if (await copyText(text)) { S.ui.copyFallback = null; toast('Copied. Paste it into a note or a text.'); render(['cheat']); }

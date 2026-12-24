@@ -1,15 +1,17 @@
 /* Reading the results file (Nov 3, results Phase 1). Once a ballot's polls have closed and its state has a results
    source, the page reads /results/2026-11-03/{ST}.json (the site's rewrite to the results Worker): when the ballot
    opens, every 60 seconds while the tab is visible, and on Refresh. A fetch that fails, or a file the page can't
-   read, leaves the last good file in place and says so; nothing here ever throws into the page, and nothing from
-   results is saved (the storage contract is unchanged). The rules for what the rows say are in model/results.ts. */
+   read, leaves the last good file in place and says so; nothing here ever throws into the page. The last good file of each
+   state is kept on the device (offline.ts keepResults, never in vg2 or the link), for a ballot opened with no signal. The rules for what the rows say are in model/results.ts. */
 import { S } from './state';
 import { afterPolls } from './model/plan';
 import { R, resetResults, readable, fetchedSig, newestUpdate } from './model/results';
 import { render, anchored, renderRow } from './render';
 import { reportError } from './errors';
+import { live } from './native';
 import { figureHTML } from './views/figure';
 import { menuHTML } from './views/ledger';
+import { KEPT, keepResults, lastResults } from './offline';
 
 const ELECTION = '2026-11-03';
 const EVERY = 60_000;
@@ -39,11 +41,19 @@ export function loadResults(bust = false): Promise<boolean> {
   const run = async (): Promise<boolean> => {
     const before = R.file ? R.file.generated : '';
     const wasFailed = R.failed, wasNone = R.none;
+    // The numbers this device last had, marked as not checked: at once on a page from the offline copy, else when a
+    // first read fails.
+    const last = async (): Promise<void> => {
+      const f = R.file ? undefined : await lastResults(st);
+      if (!f || stale() || R.file || !readable(f, st)) return;
+      R.file = f; R.failed = true; R.none = false;
+    };
+    if (KEPT && !R.file) { await last(); if (stale()) return false; if (R.file) repaintResults(); }
     try {
       // A read that hangs counts as failed after 15 seconds, so the rows never wait on "Checking…" for good (overnight).
       const ac = typeof AbortController !== 'undefined' ? new AbortController() : null;
       const timer = ac ? setTimeout(() => ac.abort(), 15_000) : null;
-      const res = await fetch(`/results/${ELECTION}/${st}.json${bust ? `?t=${Date.now()}` : ''}`, { cache: bust ? 'no-store' : 'default', ...(ac ? { signal: ac.signal } : {}) })
+      const res = await fetch(live(`/results/${ELECTION}/${st}.json${bust ? `?t=${Date.now()}` : ''}`), { cache: bust ? 'no-store' : 'default', ...(ac ? { signal: ac.signal } : {}) })
         .finally(() => { if (timer) clearTimeout(timer); });
       if (stale()) return false; // another ballot, or a later read, owns the page now
       // No file for this state: nothing about results shows. After a good file, though, a 404 is a failed read: the
@@ -59,13 +69,16 @@ export function loadResults(bust = false): Promise<boolean> {
       R.none = false;
       R.failed = false;
       R.file = f;
+      if (!f.test && f.generated !== before) keepResults(st, f);
       return f.generated !== before || wasFailed;
     } catch (e) {
       if (stale()) return false;
       // A network blip is normal on a phone: say so on the page, keep the last numbers. An unreadable file is ours to fix.
       if (e instanceof Error && /unreadable/.test(e.message)) reportError(e);
+      await last();
+      if (stale()) return false;
       R.failed = true;
-      return !wasFailed;
+      return !wasFailed || before !== (R.file ? R.file.generated : '');
     }
   };
   const p = run().finally(() => { if (inflight && inflight.p === p) inflight = null; });

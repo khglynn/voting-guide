@@ -348,7 +348,7 @@ function citiesHTML(idx: Index): string {
 const NONE = 'No accounts, no ads, no cookies.';
 const COUNTED = [
   'We count visits with Vercel’s cookie-free analytics. It records the screens you open, when you send a form (never what’s in it), which state your ballot is for, and the site that sent you here. It also records your rough location, browser, operating system and device type.',
-  'Kevin counts them on his own site too: which screens open, whether you gave a ZIP or opened a race, where people tap, how far they scroll and for how long, the town your connection is in (only the country in Europe), the kind of device, the site that sent you, how fast the page loads and what breaks. He deletes each visit after 90 days.',
+  'Kevin counts them on his own site too: which screens open, whether you gave a ZIP or opened a race, where you tap, how far you scroll and for how long, the town your connection is in (only the country in Europe), the kind of device, the site that sent you, how fast the page loads and what breaks. He deletes each visit after 90 days.',
   'Neither count ever gets your address, ZIP or picks, or which races you open. Neither keeps your IP address or can tell who you are.',
 ];
 const YOURS = [

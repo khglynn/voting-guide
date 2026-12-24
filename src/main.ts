@@ -13,7 +13,9 @@ import { ensureIndex, openBallot, openChosen, zipTyped, offerResume, dismissResu
 import { A, runAddress, sendReport, reportInput, srcSearch, clearSearch, wiSearch, clearWi } from './actions';
 import { startStats } from './stats';
 import { startResults, tickResults } from './results';
+import { startOffline, takeNext, otherWay } from './offline';
 import { doorKey, doorShown } from './views/mast';
+import { painted } from './native';
 
 /* ---------- taps: pointerdown for mouse and pen; touch fires on a still pointerup so a
    scroll never counts as a tap; click covers the keyboard. Tuned on phones in v2.1; the e2e
@@ -201,13 +203,17 @@ async function boot(): Promise<void> {
     const place = q.get('place'), st = q.get('state');
     if (place && /^[a-z0-9][a-z0-9-]{1,79}$/.test(place)) entry = { place };
     else if (st && /^[A-Z]{2}$/.test(st)) entry = { state: st };
-    if (q.has('place') || q.has('state')) { q.delete('place'); q.delete('state'); const rest = q.toString(); history.replaceState(null, '', `${location.pathname}${rest ? `?${rest}` : ''}${location.hash}`); }
+    // ?saved: how the page asks the worker for the offline copy (offline.ts otherWay).
+    if (q.has('place') || q.has('state') || q.has('saved')) { q.delete('place'); q.delete('state'); q.delete('saved'); const rest = q.toString(); history.replaceState(null, '', `${location.pathname}${rest ? `?${rest}` : ''}${location.hash}`); }
   } catch { /* ignore */ }
   render();
   const head = parseShareHead(location.hash);
+  const next = takeNext(); // the ballot this page opened again to load (offline.ts otherWay)
+  if (next && !('st' in next)) entry = next;
   try { await ensureIndex(); } catch {
+    if (await otherWay(['index.json'], entry)) return; // the copy saved on this device opens instead
     S.loadErr = 'We couldn’t reach the guide’s data. Check your connection.';
-    S.retry = () => { S.loadErr = null; void boot(); };
+    S.retry = () => { S.loadErr = null; void start(); };
     render(); return;
   }
   if (head && S.index!.states[head.st]) {
@@ -219,6 +225,7 @@ async function boot(): Promise<void> {
   const go = entry; entry = null;
   if (go && 'place' in go && S.index!.places[go.place]) { await openChosen([go.place], '', 'page'); return; }
   if (go && 'state' in go && S.index!.states[go.state]) { await openBallot(go.state, [], '', { door: true, how: 'page' }); return; }
+  if (next && 'st' in next && S.index!.states[next.st]) { await openBallot(next.st, next.places.filter((p) => S.index!.places[p]), next.zip, next.door ? { door: true, how: 'zip' } : { how: 'returning' }); return; }
   const last = S.tryMode ? null : readSaved().last;
   if (last && !last.left) {
     const [st, placesStr] = last.key.split('|');
@@ -237,9 +244,13 @@ async function boot(): Promise<void> {
    them and any key brings them back. */
 document.addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch') document.documentElement.classList.add('touch'); }, { capture: true, passive: true });
 document.addEventListener('keydown', () => { document.documentElement.classList.remove('touch'); }, { capture: true });
-void boot();
+/* In the iPhone app, a page that got this far with nothing failing is a good copy of the site (native.ts). */
+const start = (): Promise<void> => boot().then(() => { if (!S.loadErr) painted(); });
+void start();
 /* Results (Nov 3, Phase 1): the once-a-minute read of the results file while the tab is visible (src/results.ts). */
 startResults();
+/* A page opened from the offline copy looks for the signal coming back (src/offline.ts). */
+startOffline();
 /* Visit counts (stats.ts): on the guide's Vercel hosts only, once the page has loaded and gone idle. */
 startStats();
 

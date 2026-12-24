@@ -26,6 +26,7 @@
    The How text's "Your privacy" item (views/shelf.ts) promises this: read it before changing anything here.
    Off switch: turn Web Analytics off for the project in Vercel, or take startStats() out of main.ts. */
 import type { BeforeSendEvent } from '@vercel/analytics';
+import { inApp } from './native';
 
 /* The dashboard's vocabulary. Keep names, keys and values stable. */
 export interface Events {
@@ -86,7 +87,8 @@ export const plainData = (data: Record<string, unknown>): boolean =>
 /* On a Vercel host, events from before the script has loaded wait here (a save link and a returning
    visitor's ballot both open during boot, before the page goes idle), a few at most, and go once it
    has. Without this nearly every ballot would count as "zip". */
-const wanted = typeof location !== 'undefined' && onVercel(location.hostname);
+// The iPhone app's page has the site's own name in its address, and isn't counted.
+const wanted = typeof location !== 'undefined' && !inApp && onVercel(location.hostname);
 const EARLY = 20;
 const early: [EventName, Record<string, string>][] = [];
 let settled = false; // the chunk has loaded, or failed to

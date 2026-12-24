@@ -7,12 +7,13 @@
     "data": "node scripts/build-data.mjs",
     "dev": "node scripts/build-data.mjs && vite",
     "typecheck": "tsc --noEmit",
-    "build": "node scripts/build-data.mjs && tsc --noEmit && vite build && node scripts/build-pages.mjs",
+    "build": "node scripts/build-data.mjs && tsc --noEmit && vite build && node scripts/build-pages.mjs && node scripts/build-offline.mjs && node scripts/app-release.mjs",
     "preview": "vite preview",
     "test:e2e": "node tests/e2e.mjs",
     "test:model": "node scripts/build-data.mjs && node tests/model.mjs",
     "test:second-check": "node tests/second-check.mjs",
     "check": "node scripts/check-addresses.mjs && node scripts/build-data.mjs && node scripts/check-data.mjs",
+    "test:offline": "node tests/offline.mjs",
     "sweep": "node tests/sweep.mjs",
     "shots": "node tests/shots.mjs",
     "playwright:install": "playwright install chromium",
@@ -25,6 +26,8 @@
     "vite": "^6.4.5"
   },
   "dependencies": {
+    "@fontsource-variable/archivo": "5.3.1",
+    "@fontsource-variable/source-serif-4": "5.3.2",
     "@sentry/browser": "11.8.0",
     "@vercel/analytics": "2.0.1"
   }

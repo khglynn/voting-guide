@@ -17,6 +17,7 @@ import { ballotCoverage, askedWord, type Ask } from '../model/coverage';
 import { esc, fmtDate } from '../util';
 import { afterPolls } from '../model/plan';
 import { lastErrors, lastErrorId } from '../errors';
+import { inApp } from '../native';
 import { FORM, formURL, ext, isOpen, kevinLink, reportWhere, BUY_ME_A_COFFEE_URL, UNDERWAY_SRC, shelfAttrs, afterClose } from './common';
 
 export const SHELF_TITLE: Record<ShelfKind, string> = {
@@ -352,6 +353,8 @@ export const PRIVACY = [
   'An address you type goes only to the Census Bureau’s lookup, and we never keep it.',
   'If the page breaks, it sends us a crash report with no address, no picks and no IP address.',
 ];
+/* The iPhone app counts no visits (stats.ts), so it says that instead. */
+const PRIVACY_APP = [PRIVACY[0], 'The app doesn’t count your visits.', ...PRIVACY.filter((t) => !/analytics/.test(t)).slice(1)];
 function howHTML(): string {
   const b = S.ballot;
   const idx = S.index;
@@ -368,7 +371,7 @@ function howHTML(): string {
       <li><b>Honest gaps.</b> “Took no stand” means a source looked and chose not to endorse. “No endorsement found” means we looked and found none. “Not checked yet” means we haven’t looked. We never fill gaps to look balanced.</li>
       <li><b>Judges.</b> A review comes from the official body or bar association that wrote it, worded as their rating, not ours.</li>
       ${after ? '<li class="how-res"><b>Results.</b> Results links open election offices’ own pages. Their counts can change until they make results official. We never call a race.</li>' : ''}
-      <li class="how-priv"><b>Your privacy.</b><ul class="how-sub">${PRIVACY.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></li>
+      <li class="how-priv"><b>Your privacy.</b><ul class="how-sub">${(inApp ? PRIVACY_APP : PRIVACY).map((t) => `<li>${esc(t)}</li>`).join('')}</ul></li>
       <li><b>Mistakes.</b> Open any race or measure and tap <button class="linkbtn" ${shelfAttrs({ kind: 'report', fk: 'how-report' })}>Report a problem</button>.</li>
     </ul>
     <div class="how-end">

@@ -5,6 +5,7 @@
  *
  *   {place id}.html, {state}.html   one page per place (/austin-tx) and per state (/texas); Vercel's
  *                                   cleanUrls serves them without the .html
+ *   privacy.html, help.html         the two pages the App Store asks the iPhone app for
  *   404.html                        Vercel serves it, with a 404, for any address that isn't a file
  *   sitemap.xml, robots.txt, llms.txt
  *   {indexNowKey}.txt               the IndexNow key file (scripts/discovery.json)
@@ -101,6 +102,10 @@ for (const p of pages) {
   fs.writeFileSync(path.join(DIST, p.file), withOrb(p.html));
 }
 fs.writeFileSync(path.join(DIST, '404.html'), withOrb(site.notFoundPage(data, assets, today)));
+for (const p of site.aboutPages(data, assets, today)) {
+  if (taken.has(p.file)) die(`two pages want ${p.file}.`);
+  fs.writeFileSync(path.join(DIST, p.file), withOrb(p.html));
+}
 
 /* ---------- the home page ---------- */
 const extras = site.homeExtras(data);

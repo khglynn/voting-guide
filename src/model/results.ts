@@ -1,6 +1,7 @@
 /* Election results on the ballot (Nov 3, results Phase 1): what each row's right column says, what an open row's count
    says, and the figure at the top of the ballot, all from the results Worker's file for the ballot's state. Pure rules
-   over the file in memory (`R`, which src/results.ts fills); nothing here fetches, and nothing from results is saved.
+   over the file in memory (`R`, which src/results.ts fills); nothing here fetches or saves
+   (src/results.ts does, and keeps the last file on the device for a ballot opened with no signal).
 
    The honesty rules (the workbench's claude-plans/2026-11-03-results/DESIGN.md, section 6) are built in:
    1. Three status words: counting, unofficial (the source itself marked the count complete), official. A fourth, last

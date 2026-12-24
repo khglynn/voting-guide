@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["63P283TPFT.com.kevinhg.voting"],
+        "components": [
+          { "/": "/", "#": "v1~*", "comment": "a save link: someone's picks" },
+          { "/": "/", "#": "v2~*", "comment": "a save link with ranked picks" }
+        ]
+      }
+    ]
+  }
+}

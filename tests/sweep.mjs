@@ -400,7 +400,7 @@ const warns = [];
 function warn(ballot, what, detail = '') { warns.push({ ballot, what, detail }); console.log(`WARN  ${ballot}: ${what}${detail ? `  (${detail})` : ''}`); }
 function fail(ballot, what, detail = '') { fails.push({ ballot, what, detail }); console.log(`FAIL  ${ballot}: ${what}${detail ? `  (${detail})` : ''}`); }
 async function open(browser, ballot, R) {
-  const ctx = await browser.newContext({ viewport: { width: W, height: 820 }, deviceScaleFactor: 1, hasTouch: true, isMobile: true });
+  const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: W, height: 820 }, deviceScaleFactor: 1, hasTouch: true, isMobile: true });
   try {
     if (BYPASS) await ctx.route((u) => u.origin === ORIGIN, (route) => route.continue({ headers: { ...route.request().headers(), 'x-vercel-protection-bypass': BYPASS } }));
     // Vercel's visit counts (src/stats.ts) load on a Vercel preview or production: an empty script stands in, so a
@@ -409,7 +409,7 @@ async function open(browser, ballot, R) {
     const page = await ctx.newPage();
     await page.addInitScript(PRESS);
     page.errs = [];
-    // Only our own origin counts. A slow Google Fonts request is not a bug in the guide.
+    // Only our own origin counts: another site's trouble is not a bug in the guide.
     page.on('console', (m) => { if (m.type() === 'error' && (!m.location().url || m.location().url.startsWith(ORIGIN))) page.errs.push(`console: ${m.text().slice(0, 160)}`); });
     page.on('pageerror', (e) => page.errs.push(`pageerror: ${e.message.slice(0, 160)}`));
     page.on('requestfailed', (r) => { if (r.url().startsWith(ORIGIN)) page.errs.push(`requestfailed: ${r.url()}`); });
@@ -490,7 +490,7 @@ const pressChange = (page, key) => page.locator(`[data-act="district-change"][da
    page is swept as a place on its own, so this checks only that chooser. */
 async function sweepSplit(browser, ballot) {
   const t0 = Date.now();
-  const ctx = await browser.newContext({ viewport: { width: W, height: 820 }, deviceScaleFactor: 1, hasTouch: true, isMobile: true });
+  const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: W, height: 820 }, deviceScaleFactor: 1, hasTouch: true, isMobile: true });
   let bad = 0;
   const no = (what, detail) => { bad++; fail(ballot.name, what, detail); };
   try {

@@ -103,6 +103,15 @@ export function hideToast(): void {
   window.clearTimeout(toastTimer);
 }
 
+/* How far the phone's clock and island reach down over the page (styles.css --edge): 0 in a browser. The page's own
+   scroll-padding carries it, resolved to pixels; read again when the phone's shape changes. */
+let edge: number | null = null;
+if (typeof window !== 'undefined' && 'addEventListener' in window) window.addEventListener('resize', () => { edge = null; });
+export function topEdge(): number {
+  if (edge === null) edge = Math.max(0, (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 12) - 12);
+  return edge;
+}
+
 export async function copyText(text: string): Promise<boolean> {
   try {
     if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); return true; }

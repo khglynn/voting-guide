@@ -9,6 +9,19 @@
      clay = your sources disagree    dusk = the frame: green paper, printed headings, official reviews (bottle green)
    No red, no blue: party is text, lean is a neutral five-step scale plus a word.
    No text-transform: uppercase anywhere (Kevin: no all caps). */
+/* The type, from our own site (Dec 2026; it came from Google Fonts before): Archivo with its width axis, Source Serif 4
+   with its optical sizes, latin and latin-ext. The files are the @fontsource-variable packages', so Vite gives each a
+   hashed name and none is checked in. The faces are written out here, not imported from the packages, because the
+   weights matter: Source Serif is held to 400 and 600 as it was from Google, so anything bolder still lands on 600 and
+   bold italic is still the browser's own. The offline copy keeps the latin files (src/offline.ts). */
+@font-face { font-family: "Archivo"; font-style: normal; font-weight: 600 800; font-stretch: 75% 100%; font-display: swap; src: url("@fontsource-variable/archivo/files/archivo-latin-ext-wdth-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Archivo"; font-style: normal; font-weight: 600 800; font-stretch: 75% 100%; font-display: swap; src: url("@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Source Serif 4"; font-style: italic; font-weight: 400; font-display: swap; src: url("@fontsource-variable/source-serif-4/files/source-serif-4-latin-ext-opsz-italic.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Source Serif 4"; font-style: italic; font-weight: 400; font-display: swap; src: url("@fontsource-variable/source-serif-4/files/source-serif-4-latin-opsz-italic.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Source Serif 4"; font-style: normal; font-weight: 400; font-display: swap; src: url("@fontsource-variable/source-serif-4/files/source-serif-4-latin-ext-opsz-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Source Serif 4"; font-style: normal; font-weight: 400; font-display: swap; src: url("@fontsource-variable/source-serif-4/files/source-serif-4-latin-opsz-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Source Serif 4"; font-style: normal; font-weight: 600; font-display: swap; src: url("@fontsource-variable/source-serif-4/files/source-serif-4-latin-ext-opsz-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Source Serif 4"; font-style: normal; font-weight: 600; font-display: swap; src: url("@fontsource-variable/source-serif-4/files/source-serif-4-latin-opsz-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 :root {
   --bone: #EFE9DA; --paper: #F7F3E8;
   --ink: #1F2623; --ink-2: #3B433F; --muted: #5C645F; --faint: #6E756F;
@@ -34,6 +47,7 @@
   --tear: max(640px, 125%);
   --f-display: "Archivo", "Arial Narrow", "Helvetica Neue", sans-serif;
   --f-body: "Source Serif 4", "Source Serif Pro", Georgia, serif;
+  --edge: env(safe-area-inset-top, 0px); /* the clock and the island, in the iPhone app and on a Home Screen; 0 in a browser */
   --g: max(16px, env(safe-area-inset-left, 0px));
   --foot-h: 68px;
   color-scheme: light;
@@ -76,13 +90,17 @@
 /* The page keeps its own place when rows open, close and repaint (render.ts anchored, holdRow).
    The browser's own scroll anchoring loses its anchor when a row is rebuilt, then follows something
    below and throws the page hundreds of pixels, so it is off. */
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: 12px; overflow-anchor: none; overscroll-behavior-y: none; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(12px + var(--edge)); overflow-anchor: none; overscroll-behavior-y: none; }
 html, body { margin: 0; }
 body {
   background-color: var(--bone); background-image: var(--tile); background-size: 256px; background-blend-mode: var(--tile-blend); color: var(--ink);
   font-family: var(--f-body); font-size: 16px; line-height: 1.5;
   font-optical-sizing: auto; text-rendering: optimizeLegibility; overflow-x: hidden;
 }
+/* Behind the clock: the page's own paper, so nothing scrolls through the time (Festival, Dec 21: "cut off at the top"). Under
+   the sheets and the full read, which bring their own. */
+body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: var(--edge); z-index: 50; background-color: var(--bone); background-image: var(--tile); background-size: 256px; background-blend-mode: var(--tile-blend); }
+body { padding-top: var(--edge); }
 body.has-bar { padding-bottom: calc(var(--foot-h) + env(safe-area-inset-bottom, 0px) + 20px); }
 body.v-pass.has-bar { padding-bottom: calc(var(--foot-h) + env(safe-area-inset-bottom, 0px)); }
 body.sheet-open { overflow: hidden; }
@@ -175,6 +193,9 @@ b, strong { font-weight: 600; }
 .zipform label { display: block; font-weight: 600; font-size: 15px; margin-bottom: 6px; }
 .zip-row { display: flex; gap: 8px; align-items: stretch; }
 .zip-input { font-size: 18px; width: 120px; min-height: 48px; padding: 0 12px; border: 1.5px solid var(--ink); background: var(--paper); border-radius: 2px; letter-spacing: .04em; }
+.offline { margin-top: 10px; padding: 7px 10px; background: var(--dusk-tint); color: var(--dusk-ink); font-size: 14.5px; }
+.front .offline { margin: 6px 0 14px; }
+.offline .linkbtn { margin: -12px 0; padding: 0; color: inherit; }
 .zip-err { color: var(--clay); font-size: 14.5px; margin-top: 8px; }
 .choose { margin-top: 18px; }
 .choose h2 { font-family: var(--f-display); font-size: 22px; font-weight: 800; line-height: 1.12; font-variation-settings: "wdth" 78; color: var(--print); }
@@ -822,7 +843,7 @@ details.rp-along ul { margin-top: 0; padding-bottom: 6px; }
 
 /* ---------- full read ---------- */
 .reader, .reader-gone { position: fixed; inset: 0; z-index: 70; background-color: var(--bone); background-image: var(--tile); background-size: 256px; background-blend-mode: var(--tile-blend); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
-.reader-bar { position: sticky; top: 0; z-index: 2; background-color: var(--bone); background-image: var(--tile); background-size: 256px; background-blend-mode: var(--tile-blend); border-bottom: 1px solid var(--rule-2); display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 16px; min-height: 56px; }
+.reader-bar { position: sticky; top: 0; z-index: 2; background-color: var(--bone); background-image: var(--tile); background-size: 256px; background-blend-mode: var(--tile-blend); border-bottom: 1px solid var(--rule-2); display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: var(--edge) 16px 0; min-height: calc(56px + var(--edge)); }
 .crumb { font-size: 13.5px; color: var(--muted); }
 .rd { padding-top: 22px; padding-bottom: 56px; }
 .rd h2 { font-family: var(--f-display); font-size: 36px; line-height: .98; font-weight: 800; letter-spacing: -.006em; font-variation-settings: "wdth" 78; color: var(--print); text-wrap: balance; overflow-wrap: anywhere; }
@@ -1050,6 +1071,7 @@ body.v-cheat .plan, body.v-pass .plan, body.v-cheat #r-mast, body.v-pass #r-mast
   }
   body { background: #fff; color: #000; font-size: 10.5pt; padding: 0 !important; }
   .screen-only, #app, #r-bar, #r-sheet, .toast, .skip { display: none !important; }
+  body::before { display: none; }
   .print-only { display: block !important; }
   span.print-only { display: inline !important; }
   a { color: #000; text-decoration: none; }

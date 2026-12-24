@@ -71,11 +71,13 @@ place, drop in its files and run the checks:
 5. `npm run check`, then `npm run build`, then `npm run test:e2e` and `npm run sweep`.
    The sweep finds the new place by itself from `data/index.json`, so it is checked
    with no test edits.
+6. `node scripts/never-lose.mjs --update`, so nothing people save on the new ballot can be
+   dropped later without a check failing.
 
 The state must already have `data/states/{ST}.json`. Statewide items come from
 `data/contests/{st}-statewide.json` and `data/measures/{st}-statewide.json`.
 
-Two guards you may trip, both on purpose:
+Three guards you may trip, all on purpose:
 
 - **Addresses.** `scripts/check-addresses.mjs` fails on anything shaped like a street
   address, in any capitalization. A public office or polling place is allowed by adding
@@ -84,6 +86,10 @@ Two guards you may trip, both on purpose:
   the data. The check is a best-effort tripwire behind the real rule (nobody writes a
   person's address anywhere, and a reviewer reads what ships), not a complete detector;
   its known limits are listed at the top of the script.
+- **Saved picks.** A saved ballot and a save link point at ids and names in the data, so
+  renaming a race or a candidate, or dropping a ZIP or a source, silently loses what
+  people saved. `check-data` compares the data with `scripts/never-lose.json` and says
+  what would go. Keep the old id or spelling; `--update` lets one go on purpose.
 - **Data rules.** `scripts/check-data.mjs` blocks dates after the election, broken
   measure links, bad endorsement states and similar, and anything the build dropped (a
   nameless candidate, a race a place lists but no file defines, a build warning it has

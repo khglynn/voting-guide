@@ -12,11 +12,11 @@ Node 20+. If `node --version` shows an old version, prefix commands with `export
 npm ci && npm run playwright:install
 npm run build                      # data bundles + typecheck + production build
 npx vite preview --port 4173       # then, against it:
-npm run test:model                 # contracts, no browser: save links, districts, lenses, verdicts, fills (~1s)
+npm run test:model                 # contracts, no browser: save links, districts, lenses, verdicts, fills, the results file (~12s)
 npm run test:second-check          # the second check: facts a new place brings, the gate, a fake model (~10s)
-npm run test:e2e                   # scripted taps at 380px (~2 min)
+npm run test:e2e                   # scripted taps at 380px (~17 min in CI, whose job stops at 25: keep additions short)
 npm run test:offline               # the offline copy: no signal, a second place, release A to B, the off switch (~1 min; the e2e runs it too)
-npm run sweep                      # every ballot the guide can show (74) checked against the data; MODE=full for every district variant
+npm run sweep                      # every ballot checked against the data, then again as a friend back after the election; MODE=full: every district variant
 node tests/app.mjs                 # the page as the iPhone app opens it, on five iPhones' screens (~20s; the e2e runs it too)
 node tests/perf.mjs                # biggest ballots at 4x CPU throttle: taps must paint under 250ms
 npm run shots                      # review screenshots of the test ballots into .tmp/shots/ledger/
@@ -53,7 +53,7 @@ Crash-report checks in the e2e need a build with a DSN: `VITE_SENTRY_DSN=https:/
   - `npm run test:offline` (Chromium, and WebKit where Playwright's is installed) serves two releases of `dist/` and takes the server away. The e2e runs it too. Every other browser test blocks service workers, since a request a worker answers never reaches `page.route`.
 - The type (Dec 2026) is served from the guide itself, not Google: the `@font-face` rules atop `src/styles.css` point at the `@fontsource-variable` packages, and Vite hashes the files.
 - The iPhone app (Dec 23, 2026; "The Voting App", `com.kevinhg.voting`). **Not out yet:** as of Dec 23 its repo, `khglynn/ios-apps`, is a draft that hasn't been made on GitHub, and no phone has the app; what follows is this repo's half, ready for it. Take this sentence out once it's in TestFlight. It is this same site, every state's ballots included, with its files on the phone. The app itself goes in `khglynn/ios-apps` (`apps/voting`, on the shell Kevin's iPhone apps share); this repo keeps the page's half. A merge here will reach the app by itself: the build writes `/app/release.json` (`scripts/app-release.mjs`: each file the app opens and its hash), and the app fetches what changed the next time it's opened. `src/native.ts` holds what the page does differently there; its address is `app://vote.kevinhg.com`, so ask `inApp`, never the host. A new kind of file the page fetches goes in `INSIDE` in that script, or the app gets a 404; a fetch that must be live goes through `live()`. The page draws under the phone's clock (`--edge` in `styles.css`, `topEdge()` in `util.ts`), so anything pinned to the top leaves room for it; `tests/app.mjs` walks the screens for that. `public/.well-known/apple-app-site-association` sends tapped save links, and nothing else, to the app.
-- `tests/`: `model.mjs` + `model-ledger.mjs`, `e2e.mjs`, `sweep.mjs`, `perf.mjs`, `shots.mjs`, `pages.mjs` + `pages-browser.mjs`, `offline.mjs` and `app.mjs` (above), `second-check.mjs` (the second check against a fake model, no browser; `model.mjs` runs it, so CI does).
+- `tests/`: listed under Run and test, one file each (`model.mjs` runs `model-ledger.mjs` and `second-check.mjs` too, so CI does).
 - The look is three materials: paper (Blender renders in `public/paper/`, made by `scripts/paper/`; the sheets' torn bottom `sheet-bot.webp` is `sheet.webp` flipped, and the bottom bar's torn top is cut from the same outline; its README says how to regenerate, and `bake.py` writes the block between `paper:start` and `paper:end` in `src/styles.css`, so don't hand-edit it), one printed green ink for headings (Archivo, with a speck mask), and pen for rules, boxes and ticks. Print and dark mode swap through tokens.
 - Before changing a screen, read what Kevin notices in the `hg-final-build` skill, and take the page through that skill before calling it done. This file's rules on the look and the words lead where they differ.
 
@@ -65,7 +65,7 @@ Branch, pull request, CI (`.github/workflows/ci.yml`: data gates, model tests, b
 
 Kevin, Oct 20: tests were costing a lot of time, money and compute. CI runs every gate on every pull request at no cost (the repo is public), so local runs only need to catch sooner what CI would catch, not repeat it. The expensive parts are multi-agent reviews and full local gate runs every round.
 
-- **Copy, CSS or data wording:** `npm run build` (the typecheck) and `npm run test:model` (about 1s). Push; CI does the rest.
+- **Copy, CSS or data wording:** `npm run build` (the typecheck) and `npm run test:model` (about 12s). Push; CI does the rest.
 - **A view or a flow:** those two, plus a short script or the e2e block that covers the change. Push; CI runs the full e2e and sweep.
 - **Ballot building (`ballot.ts`, `geo.ts`), the save link or storage, districts, or data shape:** the full local gates (`scripts/ship.sh --gates-only`, with `--full` for district changes) before pushing.
 - **`tests/perf.mjs`:** only when render or tap paths change.
@@ -91,6 +91,7 @@ The reasons are in the workbench's FOUNDATION.md.
 Changing any of this silently loses people's picks. `tests/model.mjs` pins it (a golden link, a real pre-ranked-choice link from the live site, round trips).
 
 - localStorage key `vg2`, ballots keyed `ST|place+place` (or `ST|-`). Add fields to `BallotState` only (old saves are back-filled); never rename or remove one. `away` (Oct 29: the places this ballot's ZIP opens that the voter isn't in, by their answer or their address's county; another ZIP clears it) is never in the link.
+- The data's own ids and names are part of it (Dec 24): a pick is a race's id and the candidate's name as spelled, and the page drops one it can't find without a word. `scripts/never-lose.json` lists every place, ZIP, race, name and source; check-data blocks an edit that loses one, saying what. So put the old id or spelling back; only when a person decides to let it go, and after adding a city or a source, run `node scripts/never-lose.mjs --update`.
 - `vg-asked` (Oct 25) is separate and holds no picks: one-tap requests from this device (`p:<place id>` or `z:<ZIP>` to the day sent; since Dec 21 a city's `z:` request to `day|code`, its random request code), dropped after three days (`model/coverage.ts`). Never put it in `vg2` or the link.
 - `vg-adds` (Oct 28), no picks either: Add a source requests from this device, five at most, three days (`model/adds.ts` has the fields; never the contact). Never in `vg2` or the link. A source one brings in before the merge comes from its branch preview, in memory only; its id sits in `sources` like any switch, and `decodeShare` reads a held id's hash back even before the preview answers (the link's format is unchanged).
 - `vg-open` and `vg-hop` (Dec 2026) are in sessionStorage, for this tab only: the ballot to open once the page comes back as the offline copy or from it, and when that last happened (`src/offline.ts`). No picks. The offline copy itself holds no picks either.

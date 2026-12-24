@@ -25,6 +25,8 @@
  *      candidates, yes and no, skips, rankings with a reorder, mixed judge answers), then the
  *      cheat sheet and the print sheet must show every race, in order, each with exactly that
  *      choice: the pick and party, the marked seats, each rank, each judge's answer
+ *   8  the same ballot again as a friend back after the election: a save from launch week, opened on a later day,
+ *      still holds every pick, and each row shows the official result with the pick beside it and opens (comesBack)
  * MODE=full repeats 3 and 6 for each district choice (every member of every group at least once).
  *
  * The run fails, rather than passing quietly, when it would check nothing: WORKERS that is not

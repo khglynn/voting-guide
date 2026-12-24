@@ -1415,6 +1415,57 @@ async function mapsSettled(page, timeout = 10000) {
   await orl.ctx.close();
 }
 
+/* ---------- what you carry away, and what stays on the phone (Dec 24): the plan's Copy, Copy link, Text and Email each hand
+   over the picks on the screen; the work message stays the work message; a pick made and one cleared just before the page
+   closes are both kept ---------- */
+{
+  const { ctx, page } = await newPage();
+  await page.addInitScript(() => { Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (t) => { window.__copied = t; } } }); });
+  const copiedBy = async (sel) => { await page.evaluate(() => { window.__copied = null; }); await tap(page, sel); await page.waitForFunction(() => window.__copied !== null, null, { timeout: 3000 }).catch(() => {}); return (await page.evaluate(() => window.__copied)) || ''; };
+  await openBallot(page, '80202');
+  const pickOn = async (id, v) => { await tap(page, `#i-${id} [data-act="row"]`); await tap(page, `#i-${id} [data-act="pick"][data-v="${v}"]`); };
+  await pickOn('co-amendment-81', 'NO');
+  await pickOn('co-amendment-82', 'YES');
+  await tap(page, '#i-co-amendment-81 [data-act="row"]');
+  // The next tap and the page closing land inside the quarter second the save waits for.
+  await page.evaluate(() => { document.querySelector('#i-co-amendment-81 [data-act="clear"]').dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, button: 0, pointerType: 'mouse' })); location.href = 'about:blank'; });
+  await page.waitForURL('about:blank');
+  await page.goto(`${BASE}/?today=${TODAY}`);
+  await page.waitForSelector('#plan', { timeout: 15000 });
+  const kept = await page.evaluate(() => ['81', '82'].map((n) => document.getElementById(`i-co-amendment-${n}`)?.hasAttribute('data-undecided')));
+  check('Closed right after a tap: the pick cleared is cleared, the one made before it is kept', kept.join() === 'true,false', kept.join());
+  await tap(page, '.foot [data-act="cheat"]');
+  await page.waitForSelector('#cheat');
+  const plan = await copiedBy('[data-act="copy"]');
+  check('My plan, Copy as text: the picks on the screen, and blanks for the rest', /^My ballot: Denver 80202\./.test(plan) && /^Amendment 82[^\n]*: Yes$/m.test(plan) && /^Amendment 81[^\n]*: ____$/m.test(plan), plan.slice(0, 300));
+  await tap(page, '[data-act="save-open"]');
+  const link = await copiedBy('[data-act="copy-link"]');
+  const hrefs = await page.$$eval('.save a[href]', (as) => as.map((a) => decodeURIComponent(a.getAttribute('href'))));
+  check('My plan: Copy link, Text it to me and Email it to me all carry the link on the screen', /#v[12]~CO~denver-co~80202~/.test(link) && link === (await page.inputValue('.save-url')) && /^sms:/.test(hrefs[0]) && /^mailto:/.test(hrefs[1]) && hrefs.every((h) => h.endsWith(link)), `${link} | ${hrefs.join(' | ')}`);
+  await tap(page, '#cheat [data-act="view"][data-v="pass"]');
+  await page.waitForSelector('#pass');
+  const [fam, pub] = [await copiedBy('[data-act="copy-msg"][data-k="fam"]'), await copiedBy('[data-act="copy-msg"][data-k="pub"]')];
+  const shows = async (sel) => (await text(page, sel)).replace(/\s+/g, ' ');
+  check('Share page: each Copy button copies the message above it, and only the friends one names this guide', fam.replace(/\s+/g, ' ').trim() === await shows('#msg-fam') && pub.replace(/\s+/g, ' ').trim() === await shows('#msg-pub') && fam.includes('vote.kevinhg.com') && !!pub && !pub.includes('kevinhg.com'), `${fam.slice(0, 160)} || ${pub.slice(0, 160)}`);
+  noErrors(page, 'What you carry away');
+  await ctx.close();
+}
+/* ---------- a phone that blocks storage (a private window, cookies off): nothing can be saved, and everything still works ---------- */
+{
+  const { ctx, page } = await newPage();
+  await page.addInitScript(() => { for (const k of ['localStorage', 'sessionStorage']) Object.defineProperty(window, k, { configurable: true, get() { throw new DOMException('The operation is insecure.', 'SecurityError'); } }); });
+  await openBallot(page, '80202');
+  await tap(page, '#i-co-amendment-81 [data-act="row"]');
+  await tap(page, '#i-co-amendment-81 [data-act="pick"][data-v="NO"]');
+  await tap(page, '.foot [data-act="cheat"]');
+  await page.waitForSelector('#cheat');
+  await tap(page, '[data-act="save-open"]');
+  const link = await page.inputValue('.save-url');
+  check('Storage blocked: a ballot opens, takes a pick, and the plan and its link carry it', /Amendment 81[^|]*No/.test(await page.$$eval('#cheat tbody tr', (rs) => rs.map((r) => r.textContent.replace(/\s+/g, ' ')).join(' | '))) && !!link.split('~')[4], link);
+  noErrors(page, 'Storage blocked');
+  await ctx.close();
+}
+
 /* ---------- resume (flow, Oct 20): "Welcome back" on a started ballot, once per visit ---------- */
 {
   const { ctx, page } = await newPage();

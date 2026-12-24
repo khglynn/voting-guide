@@ -26,6 +26,7 @@ import { fileURLToPath } from 'node:url';
 import { isThin } from './coverage.mjs';
 import { secondCheckFindings } from './second-check-facts.mjs';
 import { registerProblem, earlyProblem } from './next-votes.mjs';
+import { holdings, kept, losses } from './never-lose.mjs';
 
 const ROOT = process.env.VG_ROOT || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = path.join(ROOT, 'data');
@@ -582,6 +583,15 @@ all.places.forEach((p) => (p.by_county || []).forEach((c) => {
    the place brings today, so any edit to them after the check needs the check again. Places already in the guide are
    left alone. A record for a place that doesn't exist is reported. */
 for (const x of secondCheckFindings(ROOT)) (x.sev === 'ERROR' ? err : warn)(x.rule, x.msg);
+
+/* ---------- 13. what people already saved (Dec 24, 2026) ----------
+   Saved picks and save links point at ids and names in the data, and the page drops one it can't find without a word.
+   scripts/never-lose.json lists every one of them; losing one blocks (scripts/never-lose.mjs says what to do). */
+if (report && fs.existsSync(INDEX_FILE) && !found['bundle-missing'] && !found['bundle-unreadable']) {
+  const { lost, fresh } = losses(kept(ROOT), holdings(ROOT));
+  for (const l of lost) err('saved-pick-lost', l);
+  if (fresh) warn('saved-pick-unlisted', `${fresh} new (places, races or sources) since scripts/never-lose.json was written: \`node scripts/never-lose.mjs --update\` protects them too (not in an Add a source pull request)`);
+}
 
 /* ---------- report with the ratchet ---------- */
 // WARN rules ratchet by count. ERROR rules ratchet by exact finding, so fixing one old problem

@@ -16,7 +16,8 @@
       every county count we hold leans, never as won or lost (acrossCounties, Nov 5). A statewide race held only as county shares
       shows a county's share only on that county's ballots; elsewhere it's the state's own page (viewFor).
    5. Unmatched is a link, never a guess. Results are ink; gold stays your pick.
-   An official ending the guide holds itself (data/outcomes.json: a runoff, a city's own canvass) wins over the file. */
+   An official ending the guide holds itself (data/outcomes/, from the office that certified the race) wins over the
+   file, and is all a ballot needs: a state with no file still shows its certified results (Dec 23). */
 import type { Contest, Item, ItemResult, ResultCand, ResultSlice, ResultsFile, ResultsSourceEntry, ResultsSource, Measure } from '../types';
 import { S } from '../state';
 import { isRCV, isMultiSeat, isMultiJudge, isPartisan, isMaybe, status, pageWalk, ranksOf, type SectionKey } from '../ballot';
@@ -67,31 +68,48 @@ export function readable(f: unknown, st: string): f is ResultsFile {
    results only, never the sources' tally, file or no file (Kevin's 9:24 PM screenshot: Colorado's amendments still read
    "No 6, Yes 1 / picks split" because the state's count wasn't in the file yet). The tally lives in the open row. */
 export const resultsMode = (): boolean => !!S.ballot && afterPolls(S.ballot.howto);
-/* Results show on a ballot once its polls have closed and the file for its state has been read. */
-export const resultsOn = (): boolean => !!S.ballot && !!R.file && R.st === S.ballot.st && afterPolls(S.ballot.howto);
-/* The official ending the guide holds for a race or measure (data/outcomes.json), from the day it was made official. */
+/* The file for this ballot's state has been read. */
+const fileOn = (): boolean => !!S.ballot && !!R.file && R.st === S.ballot.st && afterPolls(S.ballot.howto);
+/* Results show on a ballot once its polls have closed and the file for its state has been read, or the guide holds an
+   official ending for a race on it. */
+export const resultsOn = (): boolean => fileOn() || (resultsMode() && S.ballot!.items.some((it) => !!outcomeOf(it)));
+/* The official ending the guide holds for a race or measure (data/outcomes/), from the day it was made official. */
 export const outcomeOf = <T extends Item>(it: T): T['outcome'] | null => (it.outcome && resultsMode() && todayISO() >= it.outcome.official_on ? it.outcome : null);
+/* Every race on this ballot has its official ending, so no office is left to ask (results.ts wanted). */
+export const allEnded = (): boolean => !!S.ballot && S.ballot.items.length > 0 && S.ballot.items.every((it) => !!outcomeOf(it));
+/* The first read of the file failed, and a race here has no certified ending: those that have one show it, and the page
+   says it couldn't check the rest. */
+export const unread = (): boolean => resultsMode() && R.failed && !R.file && !allEnded();
 /* That ending as a result: the document's own totals and word, over the feed's November round or one county's count
-   (Dec 23: Austin's District 1 still read "Goodwin 34%, official" after Ramos won its Dec 12 runoff). No feed source, so
-   it never counts toward an office's numbers, times or progress words. */
+   (Dec 23: Austin's District 1 still read "Goodwin 34%, official" after Ramos won its Dec 12 runoff, and a California
+   Assembly race named the leader in one of its counties, who lost). No feed source, so it never counts toward an
+   office's numbers, times or progress words. */
+const shares = (v: Record<string, number>, sum: number): ResultCand[] => Object.entries(v).map(([name, votes]) => ({ name, votes, pct: sum ? (votes / sum) * 100 : 0 }));
+const added = (v: Record<string, number>): number => Object.values(v).reduce((a, n) => a + n, 0);
 function outcomeResult(it: Item): ItemResult | null {
-  const base = { source: '', status: 'official' as const, reporting: null, updated: null };
-  if (it.kind === 'measure') {
-    const e = outcomeOf(it);
-    return e ? { ...base, url: e.source, measure: { yes: e.for, no: e.against, yes_pct: (e.for / (e.for + e.against)) * 100 }, final: { passed: e.passed } } : null;
-  }
   const e = outcomeOf(it);
   if (!e) return null;
-  const sum = Object.values(e.votes).reduce((a, n) => a + n, 0);
-  return { ...base, url: e.source, total_votes: sum, candidates: Object.entries(e.votes).map(([name, votes]) => ({ name, votes, pct: (votes / sum) * 100 })), final: { winners: [e.winner] } };
+  const base = { source: '', status: 'official' as const, reporting: null, updated: null, url: e.source };
+  if ('judges' in e) return { ...base, judges: e.judges };
+  if ('passed' in e) {
+    const yes = e.for || 0, no = e.against || 0;
+    return { ...base, ...(e.no_totals ? { no_totals: true } : { measure: { yes, no, yes_pct: (yes / (yes + no)) * 100, ...(e.needs ? { threshold: e.needs } : {}) } }), final: { passed: e.passed } };
+  }
+  if (e.no_totals) return { ...base, no_totals: true, candidates: [], final: { winners: e.winners } };
+  if (!e.votes) return { ...base, unopposed: true, candidates: [], final: { winners: e.winners } };
+  const sum = added(e.votes) + (e.other || 0);
+  return { ...base, total_votes: sum, candidates: shares(e.votes, sum), final: { winners: e.winners }, ...(e.final_round ? { last: shares(e.final_round, added(e.final_round)) } : {}) };
 }
 /* For the lists of where this page's numbers come from, when a race on it shows one: those numbers aren't an office's
    feed, so no office's line speaks for them. */
-export const outcomeNote = (): string => (shownItems().some((it) => outcomeOf(it)) ? 'Some races show their final official count. Open the race for its document.' : '');
+export function outcomeNote(): string {
+  const on = shownItems(), n = on.filter((it) => outcomeOf(it)).length;
+  return !n ? '' : `${n === on.length ? 'Every race here shows its' : 'Some races show their'} final official count. Open ${n === on.length ? 'one' : 'the race'} for its document.`;
+}
 export function resultOf(it: Item): ItemResult | null {
   const ended = outcomeResult(it);
   if (ended) return ended;
-  if (!resultsOn()) return null;
+  if (!fileOn()) return null;
   const r = R.file!.items[it.id];
   // A multi-judge row is one item in the guide and several questions on the ballot: the file has no single answer.
   if (!r || (it.kind === 'contest' && isMultiJudge(it))) return null;
@@ -182,15 +200,16 @@ function officesOf(): Map<string, Set<string>> {
   return out;
 }
 /* Still waiting on the first read of this state's file (nothing to say yet, not even "not posted"). */
-export const resultsWaiting = (): boolean => resultsMode() && !!(S.ballot!.howto.results?.sources || []).length
+export const resultsWaiting = (): boolean => resultsMode() && !allEnded() && !!(S.ballot!.howto.results?.sources || []).length
   && (R.st !== S.ballot!.st || (!R.file && !R.none && !R.failed));
 
 /* ---------- small rules ---------- */
 function total(r: { candidates?: ResultCand[]; measure?: { yes: number; no: number }; total_votes?: number }): number {
   return r.measure ? r.measure.yes + r.measure.no : (r.candidates || []).reduce((a, c) => a + c.votes, 0);
 }
-/* Numbers to show: a count that isn't link_only or pending and has votes in it. */
-export const hasNumbers = (r: ItemResult | null): r is ItemResult => !!r && r.status !== 'link_only' && r.status !== 'pending' && total(r) > 0;
+/* Numbers to show: a count that isn't link_only or pending and has votes in it, or an official ending without one count
+   to add up (a line of judges, a winner no one ran against, an office that gave no totals). */
+export const hasNumbers = (r: ItemResult | null): r is ItemResult => !!r && r.status !== 'link_only' && r.status !== 'pending' && (total(r) > 0 || !!r.judges || !!r.unopposed || !!r.no_totals);
 export const isLink = (r: ItemResult | null): boolean => !!r && r.status === 'link_only';
 /* A race whose voters span counties: its numbers are one county's. */
 export const spans = (r: ItemResult): boolean => (r.slices || []).length > 1 || (r.missing || []).length > 0;
@@ -276,9 +295,11 @@ export function sideOf(it: Item, r: ItemResult): 'yes' | 'no' | 'at' | null {
   return lhs > rhs ? 'yes' : lhs < rhs ? 'no' : 'at';
 }
 const plainBar = (b: Bar | null): boolean => !!b && b.n * 2 === b.d;
-/* A yes share beside its bar: within a point of it, one decimal cut down (never rounded up), so 59.6% against 60% never
-   reads "60%" and 54.96% never reads "55.0%" (adversarial pass, Nov 3). */
-export const pctNear = (y: number, b: Bar | null): string => (b && !plainBar(b) && Math.abs(y - b.pct) < 1 ? `${(Math.floor(y * 10) / 10).toFixed(1)}%` : pct0(y));
+/* A yes share beside its bar: within a point of it, one decimal cut down (never rounded up), so 59.6% against 60% never reads
+   "60%" and 54.96% never reads "55.0%" (adversarial pass, Nov 3). Beside a plain majority, "Passed, Yes 50%" hides why
+   (Jeffco's 5A, by 322 votes), so a share that would round to 50 keeps the decimals it takes to leave it. */
+export const pctNear = (y: number, b: Bar | null): string => (b && plainBar(b) && y !== 50 && Math.abs(y - 50) < 0.5
+  ? `${y.toFixed(Math.abs(y - 50) < 0.05 ? 2 : 1)}%` : b && !plainBar(b) && Math.abs(y - b.pct) < 1 ? `${(Math.floor(y * 10) / 10).toFixed(1)}%` : pct0(y));
 /* Votes in the count for names the guide doesn't hold (unmatched names, a feed's write-in line). When they could match
    the leader, we can't honestly say who leads (rule 8). */
 export const otherVotes = (r: ItemResult): number => Math.max(0, (r.total_votes || 0) - (r.candidates || []).reduce((a, c) => a + c.votes, 0));
@@ -410,6 +431,7 @@ function numCol(it: Item, r: ItemResult): ResCol {
   const county = shownCounty(r);
   // The status word is the whole race's (viewOf keeps it); resCol adds the county line for a race across counties.
   const sub0 = word;
+  if (r.no_totals) return { main: isMeasureLike(it) ? (passedOf(r) ? 'Passed' : 'Did not pass') : (winnersOf(r) || []).map((n) => shortOf(it, n)).join(', '), sub: word, pick, kind: 'num' };
   if (isMeasureLike(it) && r.measure) {
     const y = yesShare(r.measure);
     const b = barOf(it, r);
@@ -421,24 +443,32 @@ function numCol(it: Item, r: ItemResult): ResCol {
     // A bar above a plain majority goes beside the share, or "Yes 53%" reads as passing (Florida, 2024: 57% failed).
     if (b && !plainBar(b)) return { main: yes, sub: `needs ${pct0(b.pct)}${judge ? ' to stay' : ' to pass'} · ${sub0}`, pick, kind: 'num' };
     // No rule we hold: the yes share alone, never "No N%" as if no were winning.
-    if (b && it.kind === 'measure' && sideOf(it, r) === 'no') return { main: `No ${pct0(100 - y)}`, sub: sub0, pick, kind: 'num' };
+    if (b && it.kind === 'measure' && sideOf(it, r) === 'no') return { main: `No ${pctNear(100 - y, b)}`, sub: sub0, pick, kind: 'num' };
     return { main: yes, sub: sub0, pick, kind: 'num' };
   }
   const c = it as Contest;
   const top = leaders(r);
   const cs = [...(r.candidates || [])].sort((a, b) => b.votes - a.votes);
   const w = winnersOf(r);
+  if (r.judges) { const n = r.judges.filter((j) => j.passed).length, of = r.judges.length; return { main: n === of ? `All ${of} stay` : `${n} of ${of} stay`, sub: word, pick, kind: 'num' }; }
+  if (r.unopposed && w) return { main: w.map((n) => shortOf(it, n)).join(', '), sub: `no opponent · ${word}`, pick, kind: 'num' };
   // A name we couldn't match could be leading: no leader named (rule 8); the column is the office's page, and the open
   // row says why.
   if (!w && unknownLead(r)) return linkCol(officeText(r.source), r.url);
   // Ranked choice: first choices until the file names the winner after the final round (the column never says "won").
+  // Its last round's share when the guide holds it, and a winner on first choices alone reads like any other race.
+  if (isRCV(c) && w && outcomeOf(c) && w.length === 1) {
+    const x = r.last?.find((k) => k.name === w[0]) || top[0];
+    return { main: `${shortOf(it, x.name)} ${pct0(x.pct)}`, sub: `${r.last ? 'final round · ' : ''}${word}`, pick, kind: 'num' };
+  }
   if (isRCV(c)) return w && !county ? { main: w.map((n) => shortOf(it, n)).join(', '), sub: `final round · ${word}`, pick, kind: 'num' } : { main: top.length === 1 ? `${shortOf(it, top[0].name)} ${pct0(top[0].pct)}` : 'Tied', sub: 'First choices only', pick, kind: 'num' };
   if (isMultiSeat(c)) {
     const n = r.seats || c.winners || c.vote_for;
     return { main: cs.slice(0, n).map((k) => shortOf(it, k.name)).join(', '), sub: `top ${n} · ${sub0}`, pick, kind: 'num' };
   }
   if (top.length > 1) return { main: `Tied: ${top.map((k) => shortOf(it, k.name)).join(', ')}`, sub: sub0, pick, kind: 'num' };
-  return { main: `${shortOf(it, top[0].name)} ${pct0(top[0].pct)}`, sub: outcomeOf(c)?.runoff ? `runoff · ${sub0}` : sub0, pick, kind: 'num' };
+  const e = outcomeOf(c);
+  return { main: `${shortOf(it, top[0].name)} ${pct0(top[0].pct)}`, sub: e && 'runoff' in e && e.runoff ? `runoff · ${sub0}` : sub0, pick, kind: 'num' };
 }
 
 /* ---------- comparing your pick ---------- */
@@ -454,7 +484,7 @@ export function compare(it: Item, r: ItemResult | null): Cmp {
 export function compareNames(it: Item, r: ItemResult | null, names: string[]): Cmp {
   if (!hasNumbers(r) || !names.length) return 'nc';
   if (spans(r)) return acrossCounties(it, r, names).cmp;
-  if (isMeasureLike(it) && r.measure) {
+  if (isMeasureLike(it) && (r.measure || r.no_totals)) {
     const side = names[0];
     if (side !== 'YES' && side !== 'NO') return 'nc';
     const pass = passedOf(r);
@@ -538,7 +568,7 @@ function acrossCounties(it: Item, r: ItemResult, names: string[]): { cmp: Cmp; w
 }
 
 /* ---------- an open row ---------- */
-export interface ResTableRow { name: string; party: string; votes: number; pct: number; mine: boolean; other?: boolean }
+export interface ResTableRow { name: string; party: string; votes: number; pct: number; mine: boolean; other?: boolean; /* what you marked, where "Your pick" isn't enough (a judge) */ said?: string }
 export interface ResOpen {
   /* "Counting." and the sentence after it */
   word: string; line: string;
@@ -570,6 +600,11 @@ function openLines(it: Item, r: ItemResult): ResOpen {
   const lead = county ? `In ${county}’s count, ` : '';
   const low = (t: string): string => (lead ? t.charAt(0).toLowerCase() + t.slice(1) : t);
   const out: ResOpen = { word, line: '', rows: [], unmatched: [...(r.unmatched || [])] };
+  if (r.no_totals) {
+    const w = (winnersOf(r) || []).map((n) => shortOf(it, n)).join(', ').replace(/, ([^,]*)$/, ' and $1');
+    out.line = `${isMeasureLike(it) ? (passedOf(r) ? 'It passed.' : 'It did not pass.') : `${w} won.`} The office’s notice gives no totals.`;
+    return out;
+  }
   if (isMeasureLike(it) && r.measure) {
     const y = yesShare(r.measure), b = barOf(it, r), pass = passedOf(r), at = sideOf(it, r);
     const judge = it.kind !== 'measure';
@@ -590,6 +625,20 @@ function openLines(it: Item, r: ItemResult): ResOpen {
     return out;
   }
   const c = it as Contest;
+  if (r.judges) {
+    const gone = r.judges.filter((j) => !j.passed);
+    out.line = gone.length ? `${gone.map((j) => j.name).join(', ').replace(/, ([^,]*)$/, ' and $1')} ${gone.length === 1 ? 'does' : 'do'} not stay. The other ${r.judges.length - gone.length} do.` : `All ${r.judges.length} judges stay.`;
+    out.rows = r.judges.map((j) => {
+      const p = S.b.picks[`${it.id}|${j.name}`];
+      return { name: j.name, party: j.passed ? '' : 'Doesn’t stay', votes: j.for, pct: (j.for / (j.for + j.against)) * 100, mine: p === 'YES' || p === 'NO', said: p === 'YES' ? 'You: keep' : p === 'NO' ? 'You: remove' : undefined };
+    });
+    return out;
+  }
+  if (r.unopposed) {
+    const w = (winnersOf(r) || []).map((n) => shortOf(it, n));
+    out.line = `${w.join(', ').replace(/, ([^,]*)$/, ' and $1')} had no opponent, so there were no votes to count.`;
+    return out;
+  }
   const names = new Set(pickNames(it));
   const cs = [...(r.candidates || [])].sort((a, b) => b.votes - a.votes);
   const party = (n: string): string => (c.candidates.find((k) => k.name === n)?.party || '');
@@ -602,6 +651,13 @@ function openLines(it: Item, r: ItemResult): ResOpen {
   if (rest > 0 && r.total_votes) out.rows.push({ name: 'Other names and write-ins', party: '', votes: rest, pct: (rest / r.total_votes) * 100, mine: false, other: true });
   const top = leaders(r);
   const w = winnersOf(r);
+  if (isRCV(c) && w && outcomeOf(c)) {
+    const won = `${w.map((n) => shortOf(it, n)).join(', ').replace(/, ([^,]*)$/, ' and $1')} won`;
+    const ups = r.last && w.length === 1 ? r.last.filter((k) => k.name !== w[0]).sort((a, b) => b.votes - a.votes).slice(0, 1) : [];
+    out.line = ups.length ? `${won} in the last round, ${r.last!.find((k) => k.name === w[0])!.votes.toLocaleString('en-US')} to ${ups[0].votes.toLocaleString('en-US')} for ${shortOf(it, ups[0].name)}. The table shows the first round.`
+      : w.length > 1 ? `${won} after the last round. The table shows the first round.` : `${won} with more than half of the votes in the first round.`;
+    return out;
+  }
   if (isRCV(c)) {
     out.line = w && !county ? `${w.map((n) => shortOf(it, n)).join(' and ')} won after the final round. The table shows first choices.` : 'First choices only. Ranked choice counts go in rounds, so the winner can be someone other than the first-choice leader.';
     return out;
@@ -647,7 +703,7 @@ export function shownItems(): Item[] {
   return pageWalk().filter((x) => !x.question && !x.folded).map((x) => b.byId.get(x.key)).filter((x): x is Item => !!x);
 }
 export function ballotSources(): ResultsSourceEntry[] {
-  if (!resultsOn()) return [];
+  if (!fileOn()) return [];
   const ids = new Set<string>();
   for (const it of shownItems()) {
     const r = outcomeOf(it) ? null : R.file!.items[it.id];
@@ -722,8 +778,8 @@ export function sourceLines(srcs = ballotSources()): string[] {
    behind most rows on this page; with none giving words, the voter's county's (so the age of the local numbers is on
    screen), else the one behind most rows. Our check time is in the menu. `kind`: 'wait' before the first read,
    'links' when nothing on this page has numbers here (it then carries the office's link), 'failed' when the first
-   read failed. */
-export interface FootInfo { kind: 'res' | 'wait' | 'links' | 'failed'; word: string; who: string; prog: string; progShort: string; at: string; down: boolean; link: { url: string; text: string } | null }
+   read failed, 'final' when every count is from an office's certified document (nothing to refresh). */
+export interface FootInfo { kind: 'res' | 'wait' | 'links' | 'failed' | 'final'; word: string; who: string; prog: string; progShort: string; at: string; down: boolean; link: { url: string; text: string } | null }
 export function footSource(): ResultsSourceEntry | null {
   const n = rowsBy();
   const fed = ballotSources().filter((x) => x.status !== 'link_only' && (n.get(x.id) || 0) > 0);
@@ -734,6 +790,8 @@ export function footSource(): ResultsSourceEntry | null {
   const worded = (x: ResultsSourceEntry | undefined): boolean => !!x && !sourceDown(x) && !!progressOf(x);
   return [home, state, most].find(worded) || home || most;
 }
+/* Every count on this page comes from an office's certified document, none from a feed: nothing here is left to check. */
+export const allFromDocs = (): boolean => !unread() && !footSource() && shownItems().some((it) => !!outcomeOf(it));
 /* The voter's county's office among these: the address or ZIP's county, else the place's first county. */
 function homeSource(srcs: ResultsSourceEntry[]): ResultsSourceEntry | undefined {
   const home = homeCounty();
@@ -783,9 +841,10 @@ export function footInfo(): FootInfo | null {
   const link = home ? { url: home.results_url, text: `${home.label || home.name} results` } : httpsOK(b.howto.results_url) ? { url: b.howto.results_url!, text: `${b.howto.results_source || b.stateName} results` } : null;
   const base: FootInfo = { kind: 'res', word: '', who: '', prog: '', progShort: '', at: '', down: false, link };
   if (resultsWaiting()) return { ...base, kind: 'wait' };
-  if (!resultsOn()) return { ...base, kind: R.failed ? 'failed' : 'links' };
+  if (!resultsOn() || unread()) return { ...base, kind: R.failed ? 'failed' : 'links' };
   const f = figure(null);
   const m = footSource();
+  if (f && f.posted && allFromDocs()) return { ...base, kind: 'final', word: f.word };
   if (!f || !f.posted || !m) return { ...base, kind: 'links' };
   const down = sourceDown(m);
   const p = down ? '' : progressOf(m);
@@ -950,14 +1009,17 @@ export function figure(sel: CmpSel | null = cmpSel()): Figure | null {
   // PR #160). A count the file still calls counting (an office we can't reach) still does, and the strip follows it.
   const over = countOver(b.howto);
   const open = links + pending;
+  // "Official" too when every count here is official and that date has passed for the rest: the line under it says
+  // where the rest are (Dec 23; most states' certified results are here, but some offices turn us away).
   const word: Figure['word'] = total && done === total ? (official === total ? 'Official' : 'Unofficial')
+    : over && posted && official === posted ? 'Official'
     : total && posted && done + lastPosted + (over ? open : 0) === total && (lastPosted || over) ? 'Last posted counts' : 'Counting';
   // One short sentence under the status word, and nothing else: offices and times are in the bar and the menu.
   const explain = !posted ? (links && !pending ? 'Results for these races are on the election offices’ own sites.' : 'No numbers posted yet. Offices post as they count.')
     : word === 'Counting' ? (done + lastPosted === posted ? 'These results are unofficial. Other races may still be counting.' : 'Offices are still counting. Numbers may change.')
     : word === 'Last posted counts' ? `These are the offices’ last posted counts. Their certification dates have passed, and this guide hasn’t seen every office mark its count official.${part ? ' Some races show only the counties this guide has for them.' : ''}${over && open ? ' Races with no count here are on the offices’ own pages.' : ''}`
     : word === 'Unofficial' ? 'Offices marked their counts complete. They become official later.'
-    : 'Offices made these counts official.';
+    : `Offices made these counts official.${open ? ` ${open === 1 ? 'One race with no count here is on its office’s own page.' : `${open} races with no count here are on the offices’ own pages.`}` : ''}`;
   // Why a pick with numbers reads "can't tell yet", one short line each, only for what this ballot has.
   const notes: string[] = [];
   if (why.has('rcv')) notes.push('Ranked choice: we can’t tell until the final round.');

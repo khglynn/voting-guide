@@ -6,12 +6,12 @@
 import type { HowTo, HelpAction, OfficeLine, PlaceEarly } from '../types';
 import { S } from '../state';
 import { esc, fmtDate, todayISO, host, hash } from '../util';
-import { nextStep, registrationAlert, registerAction, isMailState, applyDated, countyKey, apStateURL, officialLines, COUNTING_HEAD, COUNTING_SUB, DONE_HEAD, DONE_SUB, DONE_OFFICIAL, type Step } from '../model/plan';
+import { nextStep, registrationAlert, registerAction, isMailState, applyDated, countyKey, apStateURL, officialLines, COUNTING_HEAD, COUNTING_SUB, DONE_HEAD, DONE_SUB, DONE_OFFICIAL, DONE_PART, type Step } from '../model/plan';
 import { ext, isOpen, bulletsHTML, leadBulletsHTML, escP, srcLink, sentences, telHTML, wordCount, deshout } from './common';
 import { queryOf, textOf, best, type Item } from '../model/search';
 import { nearNow, fmtMiles, directionsURL, type NearNow } from '../model/sites';
 import { allLinksNow } from './figure';
-import { R, resultsOn, checkedLine, ballotSources, sourceDown, fmtTime, figure } from '../model/results';
+import { R, resultsOn, resultsWaiting, unread, allFromDocs, checkedLine, ballotSources, sourceDown, fmtTime, figure } from '../model/results';
 
 /* What the strip last showed, so main.ts can repaint it when the step changes while the page
    sits open (the polls close, midnight passes). */
@@ -23,19 +23,20 @@ export let nearKey = '';
 const keyOfNear = (n: NearNow | null): string => (n ? `${n.county}|${n.rows.map((r) => r.site.name).join('|')}` : '');
 export const nearKeyNow = (h: HowTo): string => { try { return S.ui.addrPoint ? keyOfNear(nearNow(h, nextStep(h))) : ''; } catch { return ''; } };
 /* After Election Day the strip and the results summary under it say the same thing (Dec 13; review, PR #160). With
-   counts from the results file on the ballot, the strip follows the summary's word: "Official" (every race's office
-   marked its count official) is "Counting is over. These are the official results.", whatever the dates say;
+   counts on the ballot, the strip follows the summary's word: "Official" (every count here is an office's official one)
+   is "Counting is over. These are the official results.", or "The counts here are official." where some races only link
+   to their office;
    "Last posted counts" (every race settled, its office past its date) is "Counting is over." and the dates line, even
    where the guide's own dates aren't sure (Portland, Philadelphia: the summary already says their dates passed); and
    "Counting" keeps the strip counting, even past every date (an office we can't reach, whose numbers are our last
    read). Without counts, the step's own dates decide (plan.countOver). The key main.ts compares stays nextStep's, so
    the minute tick doesn't repaint for this; the file's arrival repaints the strip itself (results.ts). */
 export function doneStep(h: HowTo, step: Step): Step {
-  if (!RESULTS_PHASES.includes(step.phase) || todayISO() <= h.election_date) return step;
+  if (!RESULTS_PHASES.includes(step.phase) || todayISO() <= h.election_date || resultsWaiting()) return step;
   const f = figure(null);
   if (!f || !f.posted) return step;
   const done = (sub: string): Step => ({ ...step, phase: 'results_done', head: [[DONE_HEAD, false]], sub: [sub], notes: [] });
-  if (f.word === 'Official') return done(DONE_OFFICIAL);
+  if (f.word === 'Official') return done(f.posted === f.total ? DONE_OFFICIAL : DONE_PART);
   if (f.word === 'Last posted counts') return done(DONE_SUB);
   if (f.word === 'Counting') return { ...step, phase: 'results_counting', head: [[COUNTING_HEAD, false]], sub: [COUNTING_SUB] };
   return step;
@@ -365,9 +366,9 @@ export function freshHTML(): string {
   if (!S.ballot || R.st !== S.ballot.st || R.none) return '';
   if (!R.file && !R.failed) return '';
   const btn = `<button class="linkbtn" data-act="results-refresh" data-fk="res-refresh"${R.checking ? ' aria-busy="true"' : ''}>${R.checking ? 'Checking…' : 'Refresh'}</button>`;
-  if (!resultsOn()) return `<p class="plan-fresh">Couldn’t check the election office’s results just now. ${btn}</p>`;
+  if (!resultsOn() || unread()) return `<p class="plan-fresh">Couldn’t check the election office’s results just now. ${btn}</p>`;
   // Every race a link (Manhattan): nothing of ours to check or refresh (DESIGN, link-only places).
-  if (allLinksNow()) return '';
+  if (allLinksNow() || allFromDocs()) return '';
   const srcs = ballotSources();
   const checked = checkedLine(srcs);
   const down = srcs.filter(sourceDown).map((x) => `Couldn’t reach ${x.name}. Showing its ${x.updated ? `${fmtTime(x.updated)} ` : 'last '}numbers.`);

@@ -405,6 +405,7 @@ export const COUNTING_SUB = 'Counting can take days, especially for mail ballots
 export const DONE_HEAD = 'Counting is over.';
 export const DONE_SUB = 'Each election office’s date to make its results official has passed.';
 export const DONE_OFFICIAL = 'These are the official results.';
+export const DONE_PART = 'The counts here are official. The rest are on the election offices’ own pages.';
 /* The one line under the strip's head on Election Day (Nov 3): the county's own line about when it posts, or on a
    statewide-only ballot the state's. A ballot across counties whose county isn't known shows none (each county's
    button names its office). After Election Day, none: most say "tonight". */

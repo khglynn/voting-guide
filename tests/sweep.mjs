@@ -538,12 +538,14 @@ const saveOf = (plan) => {
   }
   return { picks, ranks };
 };
+/* A measure that offered two choices, not yes and no, goes by each one's name ("Option 2" of "Option 2: three districts"). */
+const optionName = (e, first) => e.options[first ? 0 : 1].split(':')[0];
 /* What a row's result must say, from the race's own `outcome`: words that must all be in it, or null where the guide holds none yet. */
 function wantResult(it, day) {
   const e = it.outcome;
   if (!e || e.official_on > day) return null;
   if (e.judges) { const n = e.judges.filter((j) => j.passed).length; return [n === e.judges.length ? `All ${n} stay` : `${n} of ${e.judges.length} stay`]; }
-  if (e.options) return [e.options[e.passed ? 0 : 1]];
+  if (e.options) return [optionName(e, e.passed)];
   if (it.kind === 'measure') return [e.passed ? 'Passed' : 'Did not pass'];
   if (it.is_retention) return [e.no_totals ? (e.passed ? 'Passed' : 'Did not pass') : e.passed ? 'Stays' : 'Doesn\u2019t stay'];
   return e.winners.map((n) => (it.candidates.find((c) => c.name === n) || {}).short || n.split(' ').pop());
@@ -583,6 +585,8 @@ async function comesBack(browser, ballot, o, R) {
     const kept = await page.evaluate((k) => { const b = JSON.parse(localStorage.getItem('vg2')).ballots[k] || {}; return { picks: b.picks || {}, ranks: b.ranks || {} }; }, key);
     const lost = [...Object.keys(picks).filter((k) => kept.picks[k] !== picks[k]), ...Object.keys(ranks).filter((k) => String(kept.ranks[k]) !== String(ranks[k]))];
     if (lost.length) R.fail(where, `${lost.length} saved picks are gone`, lost.slice(0, 4).join(', '));
+    // A section you finished may come back folded to its band; a tap opens it, and every race must be there then.
+    await page.evaluate(() => { for (let i = 0; i < 20; i++) { const b = document.querySelector('.sec [data-act="sec-count"][aria-expanded="false"]'); if (!b) break; window.__press(b); } });
     await page.evaluate(OPEN_UNOPP);
     const snap = await page.evaluate(SNAPSHOT, W);
     const missing = o.items.filter((i) => !snap.ids.includes(i.id));
@@ -594,7 +598,7 @@ async function comesBack(browser, ballot, o, R) {
       const it = o.byId.get(id), want = wantResult(it, day), p = plan[id];
       if (want && !want.every((w) => r.main.includes(w))) wrong.push(`${id}: "${r.main}", not "${want.join(', ')}"`);
       if (want && p && p.t === 'pick') {
-        const mine = it.is_retention ? (p.v === 'YES' ? 'Keep' : 'Remove') : it.kind === 'measure' ? (p.v === 'YES' ? 'Yes' : 'No') : (it.candidates.find((c) => c.name === p.v) || {}).short || p.v;
+        const mine = it.is_retention ? (p.v === 'YES' ? 'Keep' : 'Remove') : it.kind === 'measure' ? (it.outcome.options ? optionName(it.outcome, p.v === 'YES') : p.v === 'YES' ? 'Yes' : 'No') : (it.candidates.find((c) => c.name === p.v) || {}).short || p.v;
         if (!(r.pick === 'Your pick' ? r.main.includes(mine) : r.pick === `Your pick: ${mine}`)) unpicked.push(`${id}: "${r.pick}", not "${mine}"`);
       }
       if (r.open === null) junk.push(`${id} does not open`); else if (JUNK.test(r.open)) junk.push(`${id}: ...${r.open.slice(Math.max(0, r.open.search(JUNK) - 40)).slice(0, 80)}`);

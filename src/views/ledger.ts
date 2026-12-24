@@ -740,6 +740,7 @@ export function barHTML(): string {
   if (S.ui.view !== 'ballot') {
     const last = S.ui.view === 'pass';
     const go = last ? (messages().fam ? '<button class="fcta" data-act="share-guide" data-fk="bar-share">Share the guide</button>' : '')
+      : S.tryMode === 'before' && !barAfter ? '<button class="fcta" data-act="see-landed" data-fk="bar-landed">See how it landed</button>' // as the page says (cheat.ts)
       : `<button class="fcta" data-act="view" data-v="pass" data-fk="bar-pass">${afterPolls(S.ballot.howto) ? 'Share the guide' : 'Help friends vote'}</button>`;
     return `<div class="foot screen-only" role="region" aria-label="Navigation"><div class="foot-in two">
       <button class="ftog" data-act="view" data-v="${last ? 'cheat' : 'ballot'}" data-fk="bar-back">${last ? (afterPolls(S.ballot.howto) ? 'Back to What’s next' : 'Back to my plan') : 'Back to the ballot'}</button>

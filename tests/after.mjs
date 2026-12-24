@@ -100,7 +100,7 @@ const quiet = (page, name) => check(`${name}: nothing threw`, !page.bad.length, 
   check('Back: the page and the address are on Oct 30 again', /^\?try=before/.test(await query(page)), await query(page));
   check('None of it touched the picks they had saved', (await saved(page)) === mine);
   // On to today again, then another city: no picks were made on that one, so the banner claims none.
-  await page.tap('.trybar [data-act="see-landed"]');
+  await page.tap('.foot [data-act="see-landed"]'); // Back came to My plan, whose bar leads on too
   await page.waitForSelector('#vz [data-act="fig-hide"]');
   await page.tap('#vz [data-act="fig-hide"]');
   check('Hiding the summary on this visit isn’t remembered', (await page.evaluate(() => localStorage.getItem('vg-tally'))) === null);
@@ -115,10 +115,11 @@ const quiet = (page, name) => check(`${name}: nothing threw`, !page.bad.length, 
 }
 {
   // A request to Kevin from the guide as it was would be a real one, dated Oct 30: it isn't sent.
+  // 65806: a state the guide covers, a city it doesn't.
   const { ctx, page } = await visit('/?try=before');
   const posts = [];
   page.on('request', (r) => { if (r.method() !== 'GET') posts.push(r.url()); });
-  await page.fill('#zip', '59601');
+  await page.fill('#zip', '65806');
   await page.waitForSelector('#door [data-act="cov-ask"]');
   await page.tap('#door [data-act="cov-ask"]');
   await page.waitForFunction(() => /Nothing is sent from this visit/.test(document.body.textContent || ''));

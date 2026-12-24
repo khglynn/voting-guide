@@ -233,6 +233,7 @@ export function visitDay(day: 'before' | 'after'): void {
 function turnDay(day: 'before' | 'after'): void {
   S.tryMode = day;
   if (day === 'after') S.b.hideDecided = false; // the races you decided are the ones you came to see
+  resetCompare(); // beside your picks first, whatever the last look compared with
   forgetUndo();
   hideToast();
   if (S.ballot) localize(S.ballot, S.b.zip, S.ui.addrCounty);

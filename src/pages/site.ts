@@ -496,7 +496,7 @@ export function homeExtras(d: SiteData): { jsonLd: string; noscript: string } {
     '@context': 'https://schema.org',
     '@graph': [{
       '@type': 'WebSite', '@id': `${ORIGIN}/#site`, url: `${ORIGIN}/`, name: SITE_NAME, inLanguage: 'en-US',
-      description: 'A nonpartisan guide to the Nov 3, 2026 general election ballot, in plain English: how to vote, what is on your ballot and who endorsed whom.',
+      description: 'A nonpartisan guide to the Nov 3, 2026 general election, in plain English: what was on your ballot, who endorsed whom, and how it landed.',
       publisher: { '@type': 'Person', name: 'Kevin HG', url: 'https://kevinhg.com' },
     }],
   }).replace(/</g, '\\u003c');

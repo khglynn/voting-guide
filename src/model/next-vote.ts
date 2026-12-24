@@ -25,10 +25,20 @@ export function nextDays(places: { next_vote?: NextVote }[], t = todayISO()): { 
 }
 const day = (iso: string): string => fmtDate(iso, { weekday: false });
 const upper = (s: string): string => `${s[0].toUpperCase()}${s.slice(1)}`;
-const register = (d: NextDay, t: string, sameDay: boolean): string[] => (d.register_by && t <= d.register_by ? [`Register by ${day(d.register_by)}${sameDay ? ', or in person after that' : ''}.`] : []);
+/* "Register by mail by Jan 26, online by Feb 7, or in person when you vote.": only the ways still open, so a deadline
+   that has passed never reads as the last chance in a state where it isn't. `sameDay`: the state registers people where
+   they vote, early voting and Election Day alike. */
+function register(d: NextDay, t: string, sameDay: boolean): string[] {
+  if (!d.register_by) return [];
+  const split = d.register_online && d.register_online !== d.register_by;
+  const open = [[d.register_by, split ? 'by mail by' : 'by'], ...(split ? [[d.register_online!, 'online by']] : [])].filter(([last]) => t <= last).map(([last, by]) => `${by} ${day(last)}`);
+  if (!open.length) return sameDay ? ['You can still register in person when you vote.'] : [];
+  if (sameDay) open.push('in person when you vote');
+  return [`Register ${open.length > 1 ? `${open.slice(0, -1).join(', ')}, or ` : ''}${open[open.length - 1]}.`];
+}
 /* "Early voting starts Apr 19. Register by Apr 1.": each only while it's still ahead or true. */
 function dates(d: NextDay, t: string, sameDay: boolean): string[] {
-  if (t >= d.date) return [];
+  if (t >= d.date) return register(d, t, sameDay);
   const out: string[] = [], on = d.early_start;
   if (on && d.mail) out.push(t >= on ? (d.mail === 'may' ? 'Ballots can go out by mail now.' : 'Voting by mail is under way.') : d.mail === 'will' ? `Ballots go out by mail ${day(on)}.` : d.mail === 'may' ? `Ballots can go out by mail from ${day(on)}.` : `Voting by mail starts ${day(on)}.`);
   else if (on && t < on) out.push(`Early voting starts ${day(on)}.`);

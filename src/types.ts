@@ -321,7 +321,7 @@ export interface PlaceElectionDay { polls_open: string; source: string; confiden
 export interface PlaceEarly { start: string; end: string; hours_note: string | null; hours_short?: string; lookup_url: string | null; source: string | null; confidence: string }
 
 /* When a place votes next (data/next-elections.json; the fields are explained atop scripts/next-votes.mjs) */
-export interface NextDay { date: string; what: string; who: 'all' | 'part' | 'party'; if_needed?: true; register_by?: string; early_start?: string; early_end?: string; mail?: 'will' | 'may' | 'starts'; source: string }
+export interface NextDay { date: string; what: string; who: 'all' | 'part' | 'party'; if_needed?: true; register_by?: string; register_online?: string; early_start?: string; early_end?: string; mail?: 'will' | 'may' | 'starts'; source: string }
 export interface NextVote { days: NextDay[]; lookup?: { label: string; url: string } }
 export interface PlaceBundle {
   id: string;

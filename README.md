@@ -54,9 +54,9 @@ open, with a banner, and never touches your saved picks.
 ## Add a place
 
 `data/` in this repo is the only copy of the research data: edit it here, and nothing
-else needs refreshing. The shapes of each file are in `scripts/build-data.mjs` and the
-check rules are in `scripts/check-data.mjs`. To add a place, drop in its files and run
-the checks:
+else needs refreshing (step 4 has the one exception). The shapes of each file are in
+`scripts/build-data.mjs` and the check rules are in `scripts/check-data.mjs`. To add a
+place, drop in its files and run the checks:
 
 1. `data/places/{place-id}.json`: label, state, counties, ZIPs, `contest_ids` (and
    optionally `measure_ids`). ZIPs that cross into another place make the app ask
@@ -65,7 +65,9 @@ the checks:
 3. `data/endorsers-{file}.json` and `data/endorsements-{file}.json`.
 4. `data/next-elections.json`: when the place votes next, from its own election office
    (the fields are atop `scripts/next-votes.mjs`). It can wait: with no entry the page says
-   nothing about the next vote, and `npm run check` lists the place.
+   nothing about the next vote, and `npm run check` lists the place. A new place's entry is
+   edited here; the first 63 places' are written from the workbench, so change those there
+   (the same file says how), or the next run overwrites the edit.
 5. `npm run check`, then `npm run build`, then `npm run test:e2e` and `npm run sweep`.
    The sweep finds the new place by itself from `data/index.json`, so it is checked
    with no test edits.
@@ -109,8 +111,9 @@ collisions are detected from the measure text.
 
 ## Rules the code keeps
 
-- Every date shown comes from `data/states/{ST}.json`. The plan strip leads with the next
-  step and its date (never a countdown), computed for every voting model.
+- The plan strip leads with the next step and its date (never a countdown), computed for
+  every voting model from `data/states/{ST}.json`. The day a place votes next comes from
+  its own entry in `data/next-elections.json`, never the state's calendar.
 - No red or blue. Party is text only. Lean is a neutral five-step scale plus words. Color
   has one job each: gold = your pick, sage = your sources agree, clay = they disagree,
   dusk = the frame and official judge reviews.

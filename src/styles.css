@@ -310,7 +310,7 @@ b, strong { font-weight: 600; }
 .plan-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; margin-top: 18px; border-top: 1px solid var(--dusk-rule); }
 .whatif-tog { min-height: 46px; display: flex; align-items: center; font-size: 15px; color: var(--on-dusk); text-align: left; }
 /* The arrow follows the last word, so it never floats in the middle of a wrapped line. */
-.whatif-tog .nw { white-space: nowrap; }
+.whatif-tog .nw, .plan-next .nw { white-space: nowrap; }
 .whatif-tog .chev { display: inline-block; vertical-align: -1px; margin-left: 9px; }
 .whatif-tog[aria-expanded="true"] .chev { transform: rotate(180deg); }
 .chev { width: 14px; height: 14px; flex: none; transition: transform .2s ease; }

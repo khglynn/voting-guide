@@ -25,6 +25,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isThin } from './coverage.mjs';
 import { secondCheckFindings } from './second-check-facts.mjs';
+import { registerProblem } from './next-votes.mjs';
 
 const ROOT = process.env.VG_ROOT || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = path.join(ROOT, 'data');
@@ -551,8 +552,10 @@ all.places.forEach((p) => (p.by_county || []).forEach((c) => {
 /* ---------- when each place votes next (Dec 23) ----------
    data/next-elections.json (the shape: scripts/next-votes.mjs; build-data refuses a bad entry, which is an error here).
    A wrong day could cost someone their vote, so a day that isn't one those elections fall on (a Tuesday, a Saturday in
-   Texas, a Thursday in Tennessee) is an error. A place with no entry says nothing on the page, and is reported, as is
-   one whose last day has passed or that no one has looked at in 90 days: cities call special elections all year. */
+   Texas, a Thursday in Tennessee) is an error, and so is a day to register by that the state's own rules don't bear
+   out (registerProblem: Illinois closes mail and online on different days). A place with no entry says nothing on the
+   page, and is reported, as is one whose last day has passed or that no one has looked at in 90 days: cities call
+   special elections all year. */
 {
   const nf = path.join(DATA, 'next-elections.json'), entries = (fs.existsSync(nf) && (load(nf) || {}).places) || {};
   for (const p of all.places) {
@@ -561,6 +564,8 @@ all.places.forEach((p) => (p.by_county || []).forEach((c) => {
     for (const d of e.days || []) {
       const wd = isoOk(d.date) ? new Date(`${d.date}T00:00:00Z`).getUTCDay() : null;
       if (wd !== null && !(wd === 2 || (p.state === 'TX' && wd === 6) || (p.state === 'TN' && wd === 4))) err('next-vote-weekday', `${p.id} ${d.date}: not a day elections fall on there`);
+      const how = all.states.find((s) => s.state === p.state), bad = how && registerProblem(d, how);
+      if (bad) err('next-vote-register', `${p.id} ${d.date}: ${bad}`);
     }
     if ((e.days || []).length && e.days.every((d) => d.date < TODAY)) warn('next-vote-past', `${p.id}: every day in data/next-elections.json has passed; find the next one`);
     if (isoOk(e.checked) && daysBetween(e.checked, TODAY) > 90) warn('next-vote-old', `${p.id}: last looked at ${e.checked}; look again for a special election or a moved date`);

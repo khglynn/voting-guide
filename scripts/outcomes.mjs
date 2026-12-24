@@ -15,9 +15,10 @@
      a day             `official_on`, when it was certified or canvassed; with `as_of`, only the day the official count
                        was posted or due, for an office whose page never says which day it certified
 
-   The numbers are the document's own totals. The one sum is `parts`, and the page says so. The winner must be the one its
-   own votes put first, so a slip in either never names the wrong person. One kind can't be checked that way: ranked choice
-   for several seats (Portland's council), where votes move between rounds, so its winners rest on the document alone. */
+   The numbers are the document's own, with three sums: a candidate's party lines (New York prints one for each), `other`,
+   and `parts`, which the page says is one. The winner must be the one its own votes put first, so a slip in either never
+   names the wrong person. One kind can't be checked that way: ranked choice for several seats (Portland's council), where
+   votes move between rounds, so its winners rest on the document alone. */
 const isUrl = (v) => typeof v === 'string' && /^https:\/\/\S+$/.test(v);
 const realDate = (v) => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(`${v}T00:00:00Z`)) && new Date(`${v}T00:00:00Z`).toISOString().slice(0, 10) === v;
 const whole = (n) => Number.isInteger(n) && n >= 0;

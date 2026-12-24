@@ -2036,9 +2036,9 @@
         "Write-in": "__other"
       },
       "reaches": [
-        "Los Angeles",
-        "other counties"
+        "Los Angeles"
       ],
+      "reaches_source": "https://results.lavote.gov/text-results/4348 (the county marks each contest it shares: Division 3 is \"Shared with Ventura County\", Division 1 isn't)",
       "item_url": null
     },
     {

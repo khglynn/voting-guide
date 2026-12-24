@@ -40,6 +40,7 @@ export function refuseOutcome(r, it) {
   if (r.no_totals && (r.votes || r.judges || r.for != null || r.against != null)) return 'says there are no totals, and gives some';
   if (it.kind === 'measure' && r.no_totals) return typeof r.passed === 'boolean' ? null : 'needs passed';
   if (r.options != null && !(it.kind === 'measure' && Array.isArray(r.options) && r.options.length === 2 && r.options.every((o) => typeof o === 'string' && o))) return 'has options that are not the two choices of a measure';
+  if (r.options != null && r.passed !== r.for > r.against) return 'names the option that did not get more votes';
   if (it.kind === 'measure') return yesNo(r) ? null : 'needs passed, for and against, and can only pass with more votes for';
   const names = new Set(it.candidates.length ? it.candidates.map((c) => c.name) : (r.winners || []).filter((n) => typeof n === 'string' && n));
   if (it.is_retention && it.candidates.length > 1) {

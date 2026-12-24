@@ -536,11 +536,11 @@ function measureHTML(m: Measure): string {
     </div>`;
 }
 
-/* ---------- info rows: the candidates depend on your exact address ---------- */
+/* ---------- info rows: the candidates depend on your exact address (until the office's count names who won) ---------- */
 function infoHTML(c: Contest): string {
   const sb = sampleBallot();
-  return `${c.office_explainer ? `<p class="ob-lede">${escP(c.office_explainer)}</p>` : ''}<p class="ob-meta">${escP(c.scope_plain)}</p>
-    <p class="ob-meta">The candidates depend on your exact address, so they aren’t in this guide.${sb ? ` ${ext(sb.url, sb.label)}.` : ''}</p>`;
+  return `${c.office_explainer ? `<p class="ob-lede">${escP(c.office_explainer)}</p>` : ''}<p class="ob-meta">${escP(c.scope_plain)}</p>${hasNumbers(resultOf(c)) ? '' : `
+    <p class="ob-meta">The candidates depend on your exact address, so they aren’t in this guide.${sb ? ` ${ext(sb.url, sb.label)}.` : ''}</p>`}`;
 }
 
 /* ---------- the foot of every open row ---------- */

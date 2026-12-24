@@ -321,7 +321,11 @@ export function leaders(r: ItemResult): ResultCand[] {
 }
 const winnersOf = (r: ItemResult): string[] | null => (r.final && 'winners' in r.final ? r.final.winners : null);
 /* The choice that got more votes, by the short name before its colon ("Option 2: three districts ..."). */
-const optionWon = (r: ItemResult): string => r.options![passedOf(r) ? 0 : 1].split(':')[0];
+const optionName = (r: ItemResult, first: boolean): string => r.options![first ? 0 : 1].split(':')[0];
+const optionWon = (r: ItemResult): string => optionName(r, !!passedOf(r));
+/* A pick beside a result, in the result's own words: on a choice between two options, "Option 2" and never "No". */
+const yesNo = (r: ItemResult | null, v: string): string => (r?.options ? optionName(r, v === 'YES') : v === 'YES' ? 'Yes' : 'No');
+const pickBeside = (it: Item, r: ItemResult | null): string => (r?.options && /^(YES|NO)$/.test(S.b.picks[it.id]) ? yesNo(r, S.b.picks[it.id]) : pickShort(it) || '');
 const passedOf = (r: ItemResult): boolean | null => (r.final && 'passed' in r.final ? r.final.passed : null);
 
 /* Whether the voter has a pick on this row (a skip is not one). */
@@ -414,8 +418,8 @@ export function resCol(it: Item, r: ItemResult): ResCol {
   // county's votes (Opus review, Nov 4: "Travis only" read as "this race is only in Travis"; GPT chose the words).
   const county = shownCounty(r);
   if (county && col.kind === 'num') col.area = `${shortCounty(county)} votes only`;
-  const pk = picked(it) ? pickShort(it) : '';
-  if (col.kind === 'num' && pk) col.pick = col.main.startsWith(`${pk} `) && !col.main.includes(',') ? 'Your pick' : `Your pick: ${pk}`;
+  const pk = picked(it) ? pickBeside(it, r) : '';
+  if (col.kind === 'num' && pk) col.pick = `${col.main} `.startsWith(`${pk} `) && !col.main.includes(',') ? 'Your pick' : `Your pick: ${pk}`;
   return col;
 }
 /* The column when the file has nothing for this row, once the polls have closed: "Checking…" until the first read of
@@ -1071,8 +1075,8 @@ export function dotLine(it: Item, sel: CmpSel | null = cmpSel()): string {
   const r = resultOf(it);
   const ln = sel && sel.kind !== 'mine' ? lensNames(it, sel) : null;
   const pk = sel && sel.kind !== 'mine'
-    ? (ln === 'split' ? 'their picks differ' : Array.isArray(ln) && ln.length ? `their pick ${ln.map((n) => (n === 'YES' ? 'Yes' : n === 'NO' ? 'No' : shortOf(it, n))).join(', ')}` : null)
-    : picked(it) ? `your pick ${pickShort(it)}` : null;
+    ? (ln === 'split' ? 'their picks differ' : Array.isArray(ln) && ln.length ? `their pick ${ln.map((n) => (n === 'YES' || n === 'NO' ? yesNo(r, n) : shortOf(it, n))).join(', ')}` : null)
+    : picked(it) ? `your pick ${pickBeside(it, r)}` : null;
   const col = r ? resCol(it, r) : noResCol(it);
   if (!col) return pk ? `Not in this guide’s results · ${pk}` : 'Not in this guide’s results';
   const main = col.kind === 'num' ? `${col.main}${col.sub ? ` · ${col.sub}` : ''}${col.area ? ` · ${col.area}` : ''}` : col.main;

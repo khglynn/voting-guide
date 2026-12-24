@@ -1912,8 +1912,13 @@ function roundTrip(name, stCode, places, mutate) {
       check('official endings: before the day it was made official, the feed’s own count', /^Goodwin 50% official/.test(col(D1.id)), col(D1.id));
       const files = fs.readdirSync(path.join(ROOT, 'data', 'outcomes'));
       const all = files.flatMap((f) => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'outcomes', f), 'utf8')).rows);
-      const built = new Set(fs.readdirSync(path.join(ROOT, 'public', 'data')).filter((x) => /^(state|place)-.*\.json$/.test(x)).flatMap((x) => JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', x), 'utf8')).items.filter((i) => i.outcome).map((i) => i.id)));
+      const built = new Map(fs.readdirSync(path.join(ROOT, 'public', 'data')).filter((x) => /^(state|place)-.*\.json$/.test(x)).flatMap((x) => JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', x), 'utf8')).items.filter((i) => i.outcome).map((i) => [i.id, i])));
       check('official endings: every state has its file, and every row of data/outcomes/ reaches a bundle', Object.keys(read('index.json').states).every((s) => files.includes(`${s}.json`)) && files.every((f) => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'outcomes', f), 'utf8')).confidence === 'verified') && all.length > 1000 && all.every((r) => built.has(r.id)), all.filter((r) => !built.has(r.id)).map((r) => r.id).join(', '));
+      // The bar the page prints beside the count (55%, 60%, two-thirds): "Passed" never stands on a share short of it, nor
+      // "Did not pass" on one past it (the build only refuses a pass on fewer yes than no). A rule barOf can't read has no side.
+      const offBar = (i) => { const o = i.outcome, side = i.kind === 'measure' && o.for != null ? rm.sideOf(i, { measure: { yes: o.for, no: o.against } }) : null; return o.passed ? side === 'no' : side === 'yes'; };
+      const m85 = built.get('co-amendment-85'), high = [...built.values()].filter((i) => i.kind === 'measure' && i.outcome.for != null && rm.thresholdOf(i, {}) > 50);
+      check('official endings: every measure passed or failed by the bar the page prints for it', ![...built.values()].some(offBar) && high.length >= 10 && offBar({ ...m85, outcome: { ...m85.outcome, passed: true } }), `${[...built.values()].filter(offBar).map((i) => i.id).join(', ')} | ${high.length} above half`);
       const { refuseOutcome } = await import(path.join(ROOT, 'scripts', 'outcomes.mjs'));
       const row = (id, over = {}) => ({ ...all.find((r) => r.id === id), ...over });
       const bare = (it, over = {}) => ({ ...it, outcome: undefined, ...over });

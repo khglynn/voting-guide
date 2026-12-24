@@ -22,7 +22,8 @@ const isUrl = (v) => typeof v === 'string' && /^https:\/\/\S+$/.test(v);
 const realDate = (v) => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(`${v}T00:00:00Z`)) && new Date(`${v}T00:00:00Z`).toISOString().slice(0, 10) === v;
 const whole = (n) => Number.isInteger(n) && n >= 0;
 const tally = (o, names) => { const v = Object.entries(o || {}); return v.length > 0 && v.every(([n, x]) => whole(x) && names.has(n)) ? v.sort((a, b) => b[1] - a[1]) : null; };
-/* Yes and no, and whether it passed: never passed on fewer yes than no. Falling short of a bar above half is fine. */
+/* Yes and no, and whether it passed: never passed on fewer yes than no. A bar above half (60%, two-thirds) is held in
+   tests/model.mjs, by the page's own reading of the measure's rule (barOf). */
 const yesNo = (x) => !!x && typeof x.passed === 'boolean' && whole(x.for) && whole(x.against) && x.for + x.against > 0 && !(x.passed && x.for <= x.against);
 
 export function refuseOutcome(r, it) {

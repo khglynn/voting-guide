@@ -63,7 +63,10 @@ the checks:
    "Which of these is you?"
 2. `data/contests/{file}.json` and `data/measures/{file}.json` for the local items.
 3. `data/endorsers-{file}.json` and `data/endorsements-{file}.json`.
-4. `npm run check`, then `npm run build`, then `npm run test:e2e` and `npm run sweep`.
+4. `data/next-elections.json`: when the place votes next, from its own election office
+   (the fields are atop `scripts/next-votes.mjs`). It can wait: with no entry the page says
+   nothing about the next vote, and `npm run check` lists the place.
+5. `npm run check`, then `npm run build`, then `npm run test:e2e` and `npm run sweep`.
    The sweep finds the new place by itself from `data/index.json`, so it is checked
    with no test edits.
 

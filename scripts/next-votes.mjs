@@ -4,12 +4,14 @@
 
      days     each election day ahead that this place's voters have something to vote on
        date, what    the day, and what's on it, in a few plain words ("mayor and city council")
-       who           `all`: every voter here, or nearly. `part`: some of them (one council district), and `what` says which
+       who           `all`: every voter here, or nearly. `part`: some of them (one council district), and `what` says which.
+                     `party`: a primary only registered party voters pick in (Pennsylvania's); the page says so, and the day everyone votes
        if_needed     a runoff that may not happen: it shows only once the election before it has passed, as "There may be a runoff"
        register_by, early_start, early_end    only where a page gives them for that very election
        mail          every voter is sent a ballot, and early_start is the day they `will` go out, the first they `may`,
                      or the day voting by mail `starts`, in the office's own words
-       source, confidence    `verified`: the office's own page. `sourced`: the law's rule, or a copy of the calendar
+       source, confidence    `verified`: the office's own page. `sourced`: the law, where it sets that very election
+                     (a Colorado school board, New York's November day), or a copy of the office's calendar
      none     why no day is known through Nov 2027, with its source: the page then says nothing
      checked  the day someone last looked
      lookup   where a voter here sees their own ballot, for an election this guide doesn't cover
@@ -26,7 +28,7 @@ export function refuseNext(e) {
   for (const d of e.days) {
     if (!real(d.date) || !isStr(d.what)) return 'needs a real date and what is on it';
     if (/\u2014/.test(d.what) || d.what.length > 90) return `${d.date}: \`what\` has an em dash or is over 90 characters`;
-    if (!['all', 'part'].includes(d.who)) return `${d.date}: who is \`all\` or \`part\``;
+    if (!['all', 'part', 'party'].includes(d.who)) return `${d.date}: who is \`all\`, \`part\` or \`party\``;
     if (!url(d.source) || !['verified', 'sourced'].includes(d.confidence)) return `${d.date}: needs an https source, and verified or sourced`;
     if (d.if_needed != null && d.if_needed !== true) return `${d.date}: if_needed is true or absent`;
     if (['register_by', 'early_start', 'early_end'].some((k) => d[k] != null && !(real(d[k]) && d[k] <= d.date))) return `${d.date}: has a day that isn't real, or is after the election`;

@@ -2687,6 +2687,47 @@ function roundTrip(name, stCode, places, mutate) {
   }
 }
 
+/* ---------- the results Worker's file, as the page reads it (Dec 24, 2026) ----------
+   The Worker (results-worker/, deployed apart from the site) writes the file and the page reads it, each by its own copy
+   of the rules, and the page sets the whole file aside over one word or number it doesn't know: every race then says the
+   offices couldn't be checked, on every phone. So the Worker's own builder makes each state's file here, from its real
+   maps with made-up votes, at each stage a count goes through, and the page must take every one of them. */
+{
+  const worker = (f) => import(path.join(ROOT, 'results-worker', 'src', f));
+  const [{ MAPS }, { buildStateFile }, { validateResultsFile }, rm] = [await worker('maps.gen.js'), await worker('merge.js'), await worker('schema.js'), await load('/src/model/results.ts')];
+  const guide = new Map(fs.readdirSync(DATA).filter((f) => /^(state|place)-.*\.json$/.test(f)).flatMap((f) => read(f).items.map((i) => [i.id, i])));
+  const night = '2026-11-04T05:00:00.000Z', weeks = '2026-12-10T12:00:00.000Z';
+  const stages = {
+    'nothing read yet': [night, () => ({ checked: true })],
+    'zeros': [night, (m) => ({ checked: true, record: { fetched: night, read: made(m, 0) } })],
+    'counting': [night, (m) => ({ checked: true, record: { fetched: night, read: made(m, 100) } })],
+    'complete': [weeks, (m) => ({ checked: true, record: { fetched: weeks, read: { ...made(m, 100), source_status: m.complete_marker?.flag } } })],
+    'official': [weeks, (m) => ({ checked: true, record: { fetched: weeks, read: { ...made(m, 100), official: true } } })],
+    'an office that stopped answering': [night, (m) => ({ checked: true, sched: { failing_since: night }, record: { fetched: night, read: made(m, 100) } })],
+    'an office that refuses us': [night, () => ({ checked: true, sched: { stopped: 'refused' } })],
+    'an office not checked yet': [night, (m) => ({ checked: false, record: { fetched: night, read: made(m, 100) } })],
+  };
+  const made = (m, n) => ({ source_updated: night, reporting: '1 of 2 precincts reporting', contests: (m.contests || []).map((c) => ({ feed_id: String(c.feed_id), feed_name: c.feed_name, reporting: null, choices: Object.keys(c.choices || {}).map((name, i) => ({ name, votes: n * (i + 1) })) })) });
+  const refused = [], strangers = new Set(), said = new Set();
+  let files = 0;
+  for (const state of new Set(MAPS.map((m) => m.state))) {
+    const maps = MAPS.filter((m) => m.state === state);
+    for (const [stage, [now, srcOf]] of Object.entries(stages)) {
+      const f = JSON.parse(JSON.stringify(buildStateFile({ state, maps, srcs: Object.fromEntries(maps.map((m) => [m.id, srcOf(m)])), mode: 'public', now })));
+      files++;
+      const own = validateResultsFile(f);
+      if (own.length || !rm.readable(f, state)) refused.push(`${state}, ${stage}: ${own[0] || 'the page can’t read it'}`);
+      for (const [id, x] of Object.entries(f.items)) {
+        said.add(x.status);
+        const it = guide.get(id), names = new Set(it?.kind === 'contest' ? it.candidates.map((c) => c.name) : []);
+        if (!it) strangers.add(id); else for (const c of x.candidates || []) if (!names.has(c.name)) strangers.add(`${id}: ${c.name}`);
+      }
+    }
+  }
+  check(`results file: the page reads every file the Worker can build (${files}: each state, from first zeros to official)`, files >= 50 && ['pending', 'counting', 'complete', 'official', 'link_only'].every((x) => said.has(x)) && !refused.length, `${refused.slice(0, 4).join(' | ')} [${[...said]}]`);
+  check('results file: every race and candidate it names is the guide’s own, by the same spelling', !strangers.size, [...strangers].slice(0, 6).join(' | '));
+}
+
 /* ---------- extension points: run when the ledger's model modules exist ---------- */
 const extra = path.join(ROOT, 'tests', 'model-ledger.mjs');
 if (fs.existsSync(extra)) {

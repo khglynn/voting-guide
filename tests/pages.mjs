@@ -376,6 +376,16 @@ if (fs.existsSync(path.join(DIST, 'sitemap.xml'))) {
   const orbs = ['index.html', '404.html', ...pages.map((p) => p.file)].map((f) => fs.readFileSync(path.join(DIST, f), 'utf8').match(/<script>\s*if \(\/\(\?:\^\|; \)gs-me=1[\s\S]*?<\/script>/g) || []);
   const asks = (cookie) => { const added = []; vm.runInNewContext(orbs[0][0].replace(/<\/?script>/g, ''), { document: { cookie, createElement: () => ({ dataset: {} }), head: { append: (el) => added.push(el) } } }); return added.map((el) => `${el.dataset.app} ${el.src}`).join(); };
   check('built: every page checks for Kevin\'s feedback orb once, and a visitor loads nothing', orbs.every((o) => o.length === 1) && !asks('') && !asks('gs-me=0; a=1') && asks('a=1; gs-me=1') === 'vote https://gabby.kevinhg.com/api/mark.js');
+  /* Every file the built pages, styles and scripts ask this site for is in the build: a picture renamed in one place
+     leaves a page with no paper, or a link shared with friends with no preview, and nothing else would notice. */
+  const ORIGIN = site.ORIGIN, own = /(?:(?:href|src|content)=|url\()["']?((?:https:\/\/vote\.kevinhg\.com)?\/[^"')\s>]*)|["'`](\/(?:paper|assets)\/[\w./-]+)["'`]/g;
+  const asked = new Map();
+  for (const f of fs.readdirSync(DIST, { recursive: true }).map(String).filter((x) => /\.(html|css|js)$/.test(x))) {
+    for (const m of fs.readFileSync(path.join(DIST, f), 'utf8').matchAll(own)) asked.set((m[1] || m[2]).replace(ORIGIN, '').split(/[?#]/)[0] || '/', f);
+  }
+  const there = (u) => (u === '/' ? ['index.html'] : [u, `${u}.html`]).some((x) => { const at = path.join(DIST, decodeURI(x)); return fs.existsSync(at) && fs.statSync(at).isFile(); });
+  const absent = [...asked].filter(([u]) => !u.startsWith('//') && !there(u));
+  check(`built: all ${asked.size} pages, pictures, fonts and scripts the site asks itself for are in the build`, asked.size > 80 && ['/og.jpg', '/apple-touch-icon.png', '/austin-tx'].every((u) => asked.has(u)) && !absent.length, absent.slice(0, 5).map(([u, f]) => `${u} (in ${f})`).join(' | '));
   check('no source map in dist', !(fs.readdirSync(DIST, { recursive: true })).some((f) => String(f).endsWith('.map')));
   // The repo's own address guard, over every page and file a crawler reads: only allowlisted public offices.
   const shipped = fs.readdirSync(DIST).filter((f) => /\.(html|txt|xml)$/.test(f)).map((f) => path.join(DIST, f));
@@ -386,6 +396,11 @@ if (fs.existsSync(path.join(DIST, 'sitemap.xml'))) {
   const vj = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8'));
   const dataH = vj.headers.find((h) => h.source === '/data/(.*)');
   check('vercel.json: clean addresses, no trailing slash, and /data/ never a search result', vj.cleanUrls === true && vj.trailingSlash === false && !!dataH && dataH.headers.some((h) => h.key === 'X-Robots-Tag' && h.value === 'noindex'));
+  // Results reach the page only through this one line, which no local server follows, so no other check would miss it.
+  const worker = fs.readFileSync(path.join(ROOT, 'results-worker', 'wrangler.toml'), 'utf8').match(/^name = "([^"]+)"/m)[1];
+  check('vercel.json: /results/ goes to the results Worker by its own name, as the page asks for it', vj.rewrites.some((r) => r.source === '/results/:path*' && r.destination === `https://${worker}.kevinhg.workers.dev/results/:path*`));
+  const says = (at, key) => (vj.headers.find((h) => h.source === at)?.headers.find((h) => h.key === key) || {}).value;
+  check('vercel.json: a preview and the iPhone app may read /data/, save links open in the app, and a link out never says where it came from', says('/data/(.*)', 'Access-Control-Allow-Origin') === '*' && says('/.well-known/apple-app-site-association', 'Content-Type') === 'application/json' && says('/(.*)', 'Referrer-Policy') === 'no-referrer');
   check('index.html (source): no noindex, the canonical in place', (() => { const s = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'); return !/noindex/.test(s) && s.includes('<link rel="canonical" href="https://vote.kevinhg.com/">'); })());
 }
 

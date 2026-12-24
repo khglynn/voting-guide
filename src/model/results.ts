@@ -93,7 +93,7 @@ function outcomeResult(it: Item): ItemResult | null {
   if ('judges' in e) return { ...base, judges: e.judges };
   if ('passed' in e) {
     const yes = e.for || 0, no = e.against || 0;
-    return { ...base, ...(e.no_totals ? { no_totals: true } : { measure: { yes, no, yes_pct: (yes / (yes + no)) * 100, ...(e.needs ? { threshold: e.needs } : {}) } }), final: { passed: e.passed } };
+    return { ...base, ...(e.no_totals ? { no_totals: true } : { measure: { yes, no, yes_pct: (yes / (yes + no)) * 100, ...(e.needs ? { threshold: e.needs } : {}) } }), ...(e.options ? { options: e.options } : {}), final: { passed: e.passed } };
   }
   if (e.no_totals) return { ...base, no_totals: true, candidates: [], final: { winners: e.winners } };
   if (!e.votes) return { ...base, unopposed: true, candidates: [], final: { winners: e.winners } };
@@ -436,6 +436,8 @@ function numCol(it: Item, r: ItemResult): ResCol {
     const y = yesShare(r.measure);
     const b = barOf(it, r);
     const pass = passedOf(r);
+    // Two choices, not yes and no: the one that got more votes.
+    if (r.options) return { main: r.options[pass ? 0 : 1], sub: `${pctNear(pass ? y : 100 - y, { n: 1, d: 2, pct: 50 })} · ${word}`, pick, kind: 'num' };
     const judge = it.kind !== 'measure';
     const yes = !judge ? `Yes ${pctNear(y, b)}` : `Keep the judge: ${pctNear(y, b)}`;
     const need = b && !plainBar(b) ? ` · needs ${pct0(b.pct)}` : '';
@@ -610,8 +612,8 @@ function openLines(it: Item, r: ItemResult): ResOpen {
     const judge = it.kind !== 'measure';
     const p = S.b.picks[it.id];
     out.rows = [
-      { name: judge ? 'Keep' : 'Yes', party: '', votes: r.measure.yes, pct: r.measure.yes_pct, mine: p === 'YES' },
-      { name: judge ? 'Remove' : 'No', party: '', votes: r.measure.no, pct: 100 - r.measure.yes_pct, mine: p === 'NO' },
+      { name: r.options?.[0] || (judge ? 'Keep' : 'Yes'), party: '', votes: r.measure.yes, pct: r.measure.yes_pct, mine: p === 'YES' },
+      { name: r.options?.[1] || (judge ? 'Remove' : 'No'), party: '', votes: r.measure.no, pct: 100 - r.measure.yes_pct, mine: p === 'NO' },
     ];
     const bar = !b ? ' Passing takes more than a share of yes and no. See the office’s results.' : !plainBar(b) ? ` It needs ${pct0(b.pct)} yes to ${judge ? 'stay' : 'pass'}.` : '';
     const Y = judge ? 'keep' : 'yes', N = judge ? 'remove' : 'no';
@@ -619,7 +621,8 @@ function openLines(it: Item, r: ItemResult): ResOpen {
     const where = at === null ? `${Y} has ${pct0(y)}${sf}.`
       : !plainBar(b) ? (at === 'at' ? `${Y} is right at the ${pct0(b!.pct)} it needs${sf}.` : at === 'yes' ? `${Y} is above the ${pct0(b!.pct)} it needs${sf}.` : `${Y} is short of the ${pct0(b!.pct)} it needs${sf}.`)
       : at === 'at' ? `${Y} and ${N} are even${sf}.` : at === 'yes' ? `${Y} is ahead${sf}.` : `${N} is ahead${sf}.`;
-    if (pass !== null && !county) out.line = `${judge ? (pass ? 'The judge stays.' : 'The judge does not stay.') : pass ? 'It passed.' : 'It did not pass.'}${b && !plainBar(b) ? ` It needed ${pct0(b.pct)} yes.` : ''}`;
+    if (r.options) out.line = `${r.options[pass ? 0 : 1]} got more votes.`;
+    else if (pass !== null && !county) out.line = `${judge ? (pass ? 'The judge stays.' : 'The judge does not stay.') : pass ? 'It passed.' : 'It did not pass.'}${b && !plainBar(b) ? ` It needed ${pct0(b.pct)} yes.` : ''}`;
     else if (live) out.line = `${lead}${where}${b && !plainBar(b) ? '' : bar}`.replace(/^([a-z])/, (m) => m.toUpperCase());
     else out.line = `The office marks the count complete.${bar}`;
     return out;

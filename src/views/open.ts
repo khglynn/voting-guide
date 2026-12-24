@@ -3,7 +3,7 @@
 import type { Candidate, Contest, Endorser, Item, Measure } from '../types';
 import { S } from '../state';
 import { status, isRCV, isMultiSeat, isMultiJudge, isPartisan, rankMax, ranksOf, ordinal, chosen, chosenIds, contestDistrict, sameSeat } from '../ballot';
-import { esc, fmtDate, hash, plural, host } from '../util';
+import { andList, esc, fmtDate, hash, plural, host } from '../util';
 import { lineup, weighedIn, orderCandidates, type Lineup } from '../model/tally';
 import { candidateReview, judicialReview, judgesLead, surveyLines, surveySentence, pollsFor, raceRatings, hasRatings, type Review } from '../model/judges';
 import { seatLabel, cheatTitle, thresholdLabel } from '../model/labels';
@@ -585,15 +585,21 @@ function sourceLineHTML(r: ItemResult): string {
   const words = `${esc(labelWords(s))}${r.reporting ? ` “${esc(r.reporting.replace(/\.$/, ''))}.”` : ''}`;
   return `<p class="rs-src">${esc(when)}${words} ${officeLink(r, name)}</p>`;
 }
-/* Under an official ending the guide holds itself (data/outcomes/): the runoff that decided it, the two offices that
-   each count part of it (Cook's; Travis and Williamson for a school district in both), the document, and a note last,
-   since what it says can come after the count. */
+/* Under an official ending the guide holds itself (data/outcomes/): the runoff that decided it, the offices that each
+   count part of it (Cook's two; every county a district reaches) or the precincts that each counted the question, the
+   document, and a note last, since what it says can come after the count. */
+const COUNT_WORD = ['', '', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
 function outcomeHTML(it: Item): string {
   const e = outcomeOf(it)!;
   const day = (d: string): string => esc(fmtDate(d, { weekday: false }));
   const ran = 'runoff' in e && e.runoff ? `No one got more than half the vote on ${day(S.ballot!.howto.election_date)}, so the top two went to a runoff on ${day(e.runoff)}. ` : '';
   const made = e.as_of ? `The official count as of ${day(e.official_on)}.` : `Made official ${day(e.official_on)}.`, note = e.note ? ` ${esc(e.note.text)} ${ext(e.note.source, 'Source')}` : '';
-  if (e.parts) return `<p class="rs-src">${made} Two offices count this race, and these are their two official counts added together. ${e.parts.map((p) => ext(p.source, `${p.name}’s count`)).join(' and ')}.${note}</p>`;
+  if (e.parts) {
+    const n = COUNT_WORD[e.parts.length] || String(e.parts.length), N = n.charAt(0).toUpperCase() + n.slice(1);
+    // Parts that all stand in one document are precincts of one office, not offices.
+    const one = e.parts.every((p) => p.source === e.parts![0].source);
+    return `<p class="rs-src">${made} ${N} ${one ? 'precincts each voted on this question separately' : 'offices count this race'}, and these are their ${n} official counts added together. ${one ? ext(e.source, 'See the official count') : andList(e.parts.map((p) => ext(p.source, `${p.name}’s count`)))}.${note}</p>`;
+  }
   return `<p class="rs-src">${ran}${made} ${ext(e.source, 'no_totals' in e && e.no_totals ? 'See the official notice' : 'See the official count')}${note && `.${note}`}</p>`;
 }
 /* A race across counties: every county's slice we hold, each with its own numbers, words and time, and the counties we

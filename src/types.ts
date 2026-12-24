@@ -55,8 +55,9 @@ export interface SurveyRow { yes_pct: number; no_pct: number | null; n: number |
 export interface HeadsUp { text: string; applies_to: string; source?: string | null; until_address?: boolean; zips?: string[] }
 
 /* How a race or measure ended, from the office that certified it (data/outcomes/<ST>.json through scripts/outcomes.mjs),
-   shown over the results feed from `official_on` (model/results.ts outcomeOf). `parts`: the two offices that each
-   count part of a race (Cook: Chicago and the suburbs; a school district in two counties), each with its own document. `as_of`:
+   shown over the results feed from `official_on` (model/results.ts outcomeOf). `parts`: the offices that each count
+   part of a race (Cook: Chicago and the suburbs; a district in two or more counties), each with its own document, or the
+   precincts that each counted one question, all in the same document. `as_of`:
    `official_on` is the day the official count was posted or due, because no page says which day it was certified. */
 export interface Ended {
   official_on: string; as_of?: true; source: string; parts?: { name: string; source: string }[];
@@ -72,8 +73,9 @@ export interface RaceOutcome extends Ended {
   /* the runoff's day; ranked choice's last round, for one seat */
   runoff?: string; final_round?: Record<string, number>;
 }
-/* A measure, or one judge to keep; `needs`: the yes share a judge needs where that is more than half (Illinois, 60). */
-export interface YesNoOutcome extends Ended { passed: boolean; for?: number; against?: number; needs?: number; no_totals?: boolean }
+/* A measure, or one judge to keep; `needs`: the yes share a judge needs where that is more than half (Illinois, 60);
+   `options`: what "yes" and "no" stand for where the ballot offered two choices instead (Boulder County's 201). */
+export interface YesNoOutcome extends Ended { passed: boolean; for?: number; against?: number; needs?: number; options?: [string, string]; no_totals?: boolean }
 /* A line that holds several judges. */
 export interface JudgesOutcome extends Ended { judges: JudgeEnd[] }
 export interface JudgeEnd { name: string; passed: boolean; for: number; against: number }
@@ -494,11 +496,12 @@ export interface ItemResult {
   /* set by the Worker only when the source marks the count complete or official, never for a race across sources */
   final?: { winners: string[] } | { passed: boolean } | null;
   /* only from an official ending the guide holds: each judge on a line of several, ranked choice's last round, and a
-     winner no one ran against (no votes were counted) or an ending whose office gave no totals */
+     winner no one ran against (no votes were counted), an ending whose office gave no totals, and a measure's two choices */
   judges?: JudgeEnd[];
   last?: ResultCand[];
   unopposed?: boolean;
   no_totals?: boolean;
+  options?: [string, string];
   unmatched?: string[];
   /* a race whose voters span sources: one slice per source, largest first; the app never adds them up */
   slices?: ResultSlice[];

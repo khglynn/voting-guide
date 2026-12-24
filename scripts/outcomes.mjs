@@ -5,13 +5,14 @@
      a race            winners (one for each seat), votes for the guide's own names, `other` for write-ins and names the
                        guide doesn't carry; `runoff` when a later vote decided it, `final_round` for ranked choice
      never counted     winners and `unopposed`, where the office elects a lone candidate without counting
-     a measure, or a   passed (the judge stays), for, against; `needs` when a judge needs more than half (Illinois, 60)
-     judge to keep
+     a measure, or a   passed (the judge stays), for, against; `needs` when a judge needs more than half (Illinois, 60);
+     judge to keep     `options` when the ballot offered two choices, not yes and no: what `for` and `against` stand for
      several judges    judges: { name: { passed, for, against } }, for a line that holds them all
      no totals         `no_totals`: the office said who won or that it passed, and gave no totals for the whole race
      a note            `note: { text, source }`, one sentence the count alone doesn't say
-     parts             a race two offices each count part of (Cook: Chicago and the suburbs; a Texas school district or city
-                       in two counties), named with each one's own document
+     parts             a race several offices each count part of (Cook: Chicago and the suburbs; a district in two or more
+                       counties), or one question several precincts each counted, named with each one's own document
+     no one listed     a race the guide lists no candidate for takes its winner's name from the count (a write-in)
      a day             `official_on`, when it was certified or canvassed; with `as_of`, only the day the official count
                        was posted or due, for an office whose page never says which day it certified
 
@@ -38,8 +39,9 @@ export function refuseOutcome(r, it) {
   if (r.note != null && !(r.note && typeof r.note.text === 'string' && r.note.text.length <= 160 && /[.]$/.test(r.note.text) && isUrl(r.note.source))) return 'needs its note to be a sentence of 160 characters or fewer, with an https source';
   if (r.no_totals && (r.votes || r.judges || r.for != null || r.against != null)) return 'says there are no totals, and gives some';
   if (it.kind === 'measure' && r.no_totals) return typeof r.passed === 'boolean' ? null : 'needs passed';
+  if (r.options != null && !(it.kind === 'measure' && Array.isArray(r.options) && r.options.length === 2 && r.options.every((o) => typeof o === 'string' && o))) return 'has options that are not the two choices of a measure';
   if (it.kind === 'measure') return yesNo(r) ? null : 'needs passed, for and against, and can only pass with more votes for';
-  const names = new Set(it.candidates.map((c) => c.name));
+  const names = new Set(it.candidates.length ? it.candidates.map((c) => c.name) : (r.winners || []).filter((n) => typeof n === 'string' && n));
   if (it.is_retention && it.candidates.length > 1) {
     const j = Object.entries(r.judges || {});
     return j.length === names.size && j.every(([n, x]) => names.has(n) && yesNo(x)) ? null : 'needs every judge on the line, with passed, for and against';
@@ -69,7 +71,7 @@ export function refuseOutcome(r, it) {
 export function outcomeOf(r, it) {
   const some = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v != null));
   const end = { official_on: r.official_on, source: r.source, ...some({ as_of: r.as_of || null, no_totals: r.no_totals || null, note: r.note && { text: r.note.text, source: r.note.source }, parts: r.parts?.map(({ name, source }) => ({ name, source })) }) };
-  if (it.kind === 'measure' || (it.is_retention && it.candidates.length === 1)) return { passed: r.passed, ...some({ for: r.for, against: r.against, needs: r.needs }), ...end };
+  if (it.kind === 'measure' || (it.is_retention && it.candidates.length === 1)) return { passed: r.passed, ...some({ for: r.for, against: r.against, needs: r.needs, options: r.options }), ...end };
   if (it.is_retention) return { judges: it.candidates.map((c) => ({ name: c.name, ...r.judges[c.name] })), ...end };
   return { winners: r.winners, ...some({ votes: r.votes, other: r.other || null, runoff: r.runoff, final_round: r.final_round, unopposed: r.unopposed || null }), ...end };
 }

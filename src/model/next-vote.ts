@@ -16,8 +16,14 @@ export function nextDays(places: { next_vote?: NextVote }[], t = todayISO()): { 
   if (!places.length || !places.every((p) => p.next_vote)) return null;
   const lists = places.map((p) => p.next_vote!.days.filter((d, _, all) => d.date >= t && !(d.if_needed && !all.some((x) => !x.if_needed && x.date < t))));
   const everyone = lists.map((l) => l.find((d) => d.who !== 'part') || null), some = lists.map((l) => l.find((d) => d.who === 'part') || null);
-  // Two places whose next days differ: one line can't be right for both.
-  const same = (ds: (NextDay | null)[]): NextDay | null => (ds[0] && ds.every((d) => d && d.date === ds[0]!.date) ? { ...ds[0]!, what: ds.every((d) => d!.what === ds[0]!.what) ? ds[0]!.what : VARIES } : null);
+  // Two places whose next days differ: one line can't be right for both. Where only the days to register or to vote
+  // early differ, those go unsaid.
+  const same = (ds: (NextDay | null)[]): NextDay | null => {
+    const [a] = ds, agree = (...ks: (keyof NextDay)[]): boolean => ds.every((d) => d && ks.every((k) => d[k] === a![k]));
+    if (!a || !agree('date', 'who', 'if_needed')) return null;
+    const { register_by, register_online, early_start, early_end, mail, ...rest } = a;
+    return { ...rest, what: agree('what') ? a.what : VARIES, ...(agree('register_by', 'register_online') ? { register_by, register_online } : {}), ...(agree('early_start', 'early_end', 'mail') ? { early_start, early_end, mail } : {}) };
+  };
   const all = same(everyone), part = same(some);
   // After a party's primary, the day the rest vote too.
   if (all) return { day: all, sooner: part && part.date < all.date ? part : null, then: all.who === 'party' ? same(lists.map((l) => l.find((d) => d.who === 'all') || null)) : null };
@@ -51,11 +57,11 @@ export function nextLine(t = todayISO()): NextLine | null {
   if (!n) return null;
   const { day: d, sooner, then } = n, some = d.who === 'part', party = d.who === 'party', today = d.date === t, sameDay = !!b.stateHowto.registration.same_day_registration;
   const year = (iso: string): string => (iso.slice(0, 4) === t.slice(0, 4) ? '' : `, ${iso.slice(0, 4)}`);
-  const lookups = new Map(b.places.flatMap((p) => (p.next_vote!.lookup ? [[p.next_vote!.lookup.url, p.next_vote!.lookup] as const] : [])));
+  const lookup = b.places[0].next_vote!.lookup;
   return {
     day: d, lead: d.if_needed ? (today ? 'Any runoff is' : 'There may be a runoff') : party ? 'The next election is' : `${some ? 'Some voters here vote' : 'You vote'}${today ? '' : ' next'}`, when: today ? 'today' : `${fmtDate(d.date)}${year(d.date)}`,
     rest: [`${upper(d.what)}.`, ...(party ? [`Only voters registered in a party pick its candidates.${then ? ` Everyone votes ${day(then.date)}.` : ''}`] : []), ...dates(d, t, sameDay),
       ...(sooner ? [`Some voters here also vote ${sooner.date === t ? 'today' : day(sooner.date)}: ${sooner.what}.`, ...register(sooner, t, sameDay)] : [])].join(' '),
-    lookup: lookups.size === 1 ? [...lookups.values()][0] : null,
+    lookup: lookup && b.places.every((p) => p.next_vote!.lookup?.url === lookup.url) ? lookup : null,
   };
 }

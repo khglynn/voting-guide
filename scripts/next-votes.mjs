@@ -42,11 +42,30 @@ export function refuseNext(e) {
     if (!url(d.source) || !['verified', 'sourced'].includes(d.confidence)) return `${d.date}: needs an https source, and verified or sourced`;
     if (d.if_needed != null && d.if_needed !== true) return `${d.date}: if_needed is true or absent`;
     if (['register_by', 'register_online', 'early_start', 'early_end'].some((k) => d[k] != null && !(real(d[k]) && d[k] <= d.date))) return `${d.date}: has a day that isn't real, or is after the election`;
+    if (d.early_end && !(d.early_start && d.early_start <= d.early_end)) return `${d.date}: early_end needs early_start, on that day or before it`;
     if (d.register_online && !d.register_by) return `${d.date}: register_online needs register_by, the last day by mail`;
     if (d.dates_source != null && !url(d.dates_source)) return `${d.date}: dates_source is an https address or absent`;
     if (d.mail != null && !(['will', 'may', 'starts'].includes(d.mail) && d.early_start)) return `${d.date}: mail is \`will\`, \`may\` or \`starts\`, with early_start the day`;
   }
   return null;
+}
+const daysBefore = (day, election) => Math.round((Date.parse(election) - Date.parse(day)) / 864e5);
+/* Texas votes early through the day before the election from Nov 2, 2027 on: Oct 21 to Nov 1 that year. Those dates are
+   right, though they look like a mistake to anyone who knows the old rule (the gate's second review of #172 asked for
+   Oct 18 to 29). SB 2753 (2025) rewrote Election Code 85.001: early voting ran from the 17th day before to the fourth, and
+   runs from the 12th to the day before; for May's elections, from the 12th to the fourth, now the ninth to the day
+   before. The state's calendar, read Dec 23, 2026, has "Thursday October 21, 2027 (first day under SB 2753)" and "Monday
+   November 1, 2027 (last day under SB 2753)", and still the old rule for May 1, 2027:
+     https://www.sos.state.tx.us/elections/voter/important-election-dates.shtml
+     https://capitol.texas.gov/tlodocs/89R/billtext/html/SB02753F.htm (sections 15, 32 and 33)
+   Look again after Aug 1, 2027. The law covers elections ordered once the Secretary of State reports the counties ready,
+   due by that day, and the calendar says the 2027 legislature may change its November dates. If either moves the first
+   election, change TX_NEW_EARLY with the entries. */
+const TX_NEW_EARLY = '2027-11-02';
+export function earlyProblem(d, state) {
+  if (state !== 'TX' || !d.early_end) return null;
+  const now = d.date >= TX_NEW_EARLY, ends = daysBefore(d.early_end, d.date);
+  return ends === (now ? 1 : 4) ? null : `early voting ends ${ends} days before, and Texas's ends ${now ? 'the day before, by SB 2753 (from Nov 2, 2027 on)' : 'four days before, until SB 2753 starts on Nov 2, 2027'}: read the note at TX_NEW_EARLY in scripts/next-votes.mjs`;
 }
 /* A day's registration against the state's own rules (`how`, its data/states file): null, or what's wrong. Each way to
    register must close about as many days before this election as it did before the guide's own (three either way, for a
@@ -55,11 +74,10 @@ export function refuseNext(e) {
 export function registerProblem(d, how) {
   if (!d.register_by) return null;
   const due = (method) => ((how.registration.deadlines || []).find((x) => x.method === method) || {}).date;
-  const before = (day, election) => Math.round((Date.parse(election) - Date.parse(day)) / 864e5);
   const mail = due('mail'), online = due('online');
   if (mail && online && mail !== online && !d.register_online) return `the state closes mail (${mail}) and online (${online}) registration on different days, and this has one: add register_online`;
   for (const [way, rule, day] of [['mail', mail, d.register_by], ['online', online, d.register_online || d.register_by]]) {
-    if (rule && Math.abs(before(day, d.date) - before(rule, how.election_date)) > 3) return `${way} registration closes ${before(day, d.date)} days before this election and ${before(rule, how.election_date)} before the state's last one: read its calendar again`;
+    if (rule && Math.abs(daysBefore(day, d.date) - daysBefore(rule, how.election_date)) > 3) return `${way} registration closes ${daysBefore(day, d.date)} days before this election and ${daysBefore(rule, how.election_date)} before the state's last one: read its calendar again`;
   }
   return null;
 }

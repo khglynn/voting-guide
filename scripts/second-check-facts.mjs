@@ -159,7 +159,7 @@ function nextFacts(place, entry) {
     const what = `${about}: votes next ${d.date}`, says = { place: about, election_day: d.date };
     out.push({ id: `${base}/${d.date}`, kind: 'fact', what, says: { ...says, on_the_ballot: d.what, who_votes: WHO[d.who] || d.who, ...(d.if_needed ? { only_if_a_runoff_is_needed: true } : {}) }, cites: urls(d.source) });
     const dates = {
-      ...(d.register_by ? { [d.register_online ? 'last_day_to_register_by_mail' : 'last_day_to_register_by_mail_or_online']: d.register_by } : {}), ...(d.register_online ? { last_day_to_register_online: d.register_online } : {}),
+      ...(d.register_by ? { [d.register_online ? 'last_day_to_register_by_mail' : 'last_day_to_register_in_advance']: d.register_by } : {}), ...(d.register_online ? { last_day_to_register_online: d.register_online } : {}),
       ...(d.early_start ? { [MAIL[d.mail] || 'early_voting_starts']: d.early_start } : {}), ...(d.early_end ? { early_voting_ends: d.early_end } : {}),
     };
     if (Object.keys(dates).length) out.push({ id: `${base}/${d.date}/dates`, kind: 'fact', what: `${what}: registration and early voting`, says: { ...says, ...dates }, cites: urls(d.dates_source, d.source) });

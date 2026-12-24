@@ -58,6 +58,7 @@ check('webster-groves-mo: its facts carry no race another place lists', !gatherF
   const chi = gatherFacts('chicago-il', real), entry = real.next.get('chicago-il'), d = entry.days[0], fact = (id) => chi.find((f) => f.id === `place:chicago-il/next_vote/${id}`);
   check('chicago-il: its next election day and what is on it, cited by the office\'s calendar', fact(d.date)?.says.election_day === d.date && fact(d.date).says.on_the_ballot === d.what && fact(d.date).cites.join() === d.source);
   check('chicago-il: its days to register by mail and online are a fact of their own, on the page that gives them', fact(`${d.date}/dates`)?.says.last_day_to_register_by_mail === d.register_by && fact(`${d.date}/dates`).says.last_day_to_register_online === d.register_online && fact(`${d.date}/dates`).cites[0] === d.dates_source);
+  check('houston-tx: a state with no online sign-ups isn\'t said to have them', gatherFacts('houston-tx', real).filter((f) => f.id.endsWith('/dates')).every((f) => f.says.last_day_to_register_in_advance && !Object.keys(f.says).some((k) => k.includes('online'))));
   check('chicago-il: where to see the next ballot is a link fact', fact('lookup')?.kind === 'link');
   check('mobile-al: no day ahead, so no fact about one', real.next.get('mobile-al').days.length === 0 && !ids.some((id) => id.includes('/next_vote')));
   const moved = { ...loadData(ROOT), next: new Map([...real.next, ['chicago-il', { ...entry, days: [{ ...d, register_online: '2027-02-08' }, ...entry.days.slice(1)] }]]) };

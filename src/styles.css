@@ -277,6 +277,8 @@ b, strong { font-weight: 600; }
 .plan-h { font-family: var(--f-display); font-weight: 800; font-size: 31px; color: var(--on-dusk); line-height: 1.02; letter-spacing: -.004em; font-variation-settings: "wdth" 78; text-wrap: balance; margin-top: 2px; }
 .plan-h .d { display: inline; /* not the results figure's dot, .d below, which cut "Oct 19" off at the edge */ color: var(--gold-on-dusk); font-weight: 600; white-space: nowrap; }
 .plan-sub { margin-top: 6px; font-size: 14.5px; color: var(--on-dusk-2); line-height: 1.4; text-wrap: pretty; }
+.plan-next { margin: 12px 0 16px; padding-top: 12px; border-top: 1px solid var(--dusk-rule); font-size: 14.5px; line-height: 1.4; color: var(--on-dusk); text-wrap: pretty; }
+.plan-next a { color: var(--on-dusk); }
 .plan-reg { margin-top: 8px; font-size: 14px; line-height: 1.38; padding: 4px 0 4px 12px; border-left: 3px solid var(--gold-on-dusk); }
 .plan-reg a { color: var(--on-dusk); }
 .plan-reg .pbtn { display: inline-flex; margin-top: 8px; padding: 0 14px; min-height: 44px; }
@@ -308,7 +310,7 @@ b, strong { font-weight: 600; }
 .plan-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; margin-top: 18px; border-top: 1px solid var(--dusk-rule); }
 .whatif-tog { min-height: 46px; display: flex; align-items: center; font-size: 15px; color: var(--on-dusk); text-align: left; }
 /* The arrow follows the last word, so it never floats in the middle of a wrapped line. */
-.whatif-tog .nw { white-space: nowrap; }
+.whatif-tog .nw, .plan-next .nw { white-space: nowrap; }
 .whatif-tog .chev { display: inline-block; vertical-align: -1px; margin-left: 9px; }
 .whatif-tog[aria-expanded="true"] .chev { transform: rotate(180deg); }
 .chev { width: 14px; height: 14px; flex: none; transition: transform .2s ease; }

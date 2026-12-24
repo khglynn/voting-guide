@@ -8,6 +8,8 @@
  *   - its own fields that carry a URL: the county office and its phone lines (cited by `source`, or by `url`),
  *     early voting and mail facts, situations, heads-ups, and every link it hands a voter (sample ballot, lookups,
  *     district finders, its `sources` list), each a "link" fact: the page is what the field says it is;
+ *   - when it votes next (its entry in data/next-elections.json): each election day and what's on it, the days to
+ *     register and vote early, and its ballot lookup. An entry with no day says nothing on the page, so brings nothing;
  *   - the races and measures on its ballot that no place in GUIDE_PLACES already lists (a new state's statewide
  *     items count too): the ballot line and candidates, incumbency, scope_plain and why_it_matters, each
  *     candidate's background, own words, website and official reviews, a measure's title, summary, what yes and
@@ -49,7 +51,7 @@ export function loadData(root) {
   const DATA = path.join(root, 'data');
   const read = (f) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return null; } };
   const jsons = (dir) => (fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort().map((f) => path.join(dir, f)) : []);
-  const d = { places: new Map(), items: new Map(), endorsers: new Map(), rows: [] };
+  const d = { places: new Map(), next: new Map(Object.entries((read(path.join(DATA, 'next-elections.json')) || {}).places || {})), items: new Map(), endorsers: new Map(), rows: [] };
   for (const f of jsons(path.join(DATA, 'places'))) { const p = read(f); if (p && isStr(p.id) && !d.places.has(p.id)) d.places.set(p.id, p); }
   for (const kind of ['contests', 'measures']) {
     for (const f of jsons(path.join(DATA, kind))) {
@@ -147,6 +149,25 @@ function placeFacts(place) {
   return out;
 }
 
+/* When the place votes next (data/next-elections.json; the fields are atop scripts/next-votes.mjs). The day and what's
+   on it are one fact, the days to register and vote early another, since those are often on the state's calendar. */
+const WHO = { all: 'every voter in the place, or nearly', part: 'only some of its voters', party: 'only voters registered in a party (a primary)' };
+const MAIL = { will: 'ballots_are_mailed_on', may: 'first_day_ballots_may_be_mailed', starts: 'voting_by_mail_starts' };
+function nextFacts(place, entry) {
+  const out = [], about = `${place.label || place.id}, ${place.state}`, base = `place:${place.id}/next_vote`;
+  for (const d of (entry && entry.days) || []) {
+    const what = `${about}: votes next ${d.date}`, says = { place: about, election_day: d.date };
+    out.push({ id: `${base}/${d.date}`, kind: 'fact', what, says: { ...says, on_the_ballot: d.what, who_votes: WHO[d.who] || d.who, ...(d.if_needed ? { only_if_a_runoff_is_needed: true } : {}) }, cites: urls(d.source) });
+    const dates = {
+      ...(d.register_by ? { [d.register_online ? 'last_day_to_register_by_mail' : 'last_day_to_register_in_advance']: d.register_by } : {}), ...(d.register_online ? { last_day_to_register_online: d.register_online } : {}),
+      ...(d.early_start ? { [MAIL[d.mail] || 'early_voting_starts']: d.early_start } : {}), ...(d.early_end ? { early_voting_ends: d.early_end } : {}),
+    };
+    if (Object.keys(dates).length) out.push({ id: `${base}/${d.date}/dates`, kind: 'fact', what: `${what}: registration and early voting`, says: { ...says, ...dates }, cites: urls(d.dates_source, d.source) });
+  }
+  if (out.length && entry.lookup) out.push({ id: `${base}/lookup`, kind: 'link', what: `${about}: where to see the next ballot`, says: { place: about, is: entry.lookup.label }, cites: urls(entry.lookup.url) });
+  return out;
+}
+
 const raceName = (x) => (x._kind === 'measure'
   ? [x.jurisdiction, x.number].filter(isStr).join(' ')
   : [x.office, x.seat_label || x.district].filter(isStr).join(', ')) + (x.state ? ` (${x.state})` : '');
@@ -211,7 +232,7 @@ export function gatherFacts(placeId, data, guide = GUIDE_PLACES) {
   const freshSet = new Set(fresh);
   const sources = newEndorsersOf(place, data, guide);
   const ballot = ballotOf(place, data);
-  const facts = [...placeFacts(place), ...fresh.flatMap((id) => itemFacts(data.items.get(id)))];
+  const facts = [...placeFacts(place), ...nextFacts(place, data.next.get(placeId)), ...fresh.flatMap((id) => itemFacts(data.items.get(id)))];
   for (const r of data.rows) if (!r._sourceLane && (freshSet.has(r.target_id) || (sources.has(r.endorser_id) && ballot.has(r.target_id)))) { const f = rowFact(r, data); if (f) facts.push(f); }
   // Two rows with one id (a file repeats a row) are one fact: the first, as the build keeps it.
   const byId = new Map();

@@ -339,6 +339,9 @@ export interface PlaceElectionDay { polls_open: string; source: string; confiden
 /* `hours_short`: the county's early voting hours in one line ("Travis County sites are open 7 AM to 7 PM every day.") */
 export interface PlaceEarly { start: string; end: string; hours_note: string | null; hours_short?: string; lookup_url: string | null; source: string | null; confidence: string }
 
+/* When a place votes next (data/next-elections.json; the fields are explained atop scripts/next-votes.mjs) */
+export interface NextDay { date: string; what: string; who: 'all' | 'part' | 'party'; if_needed?: true; register_by?: string; register_online?: string; early_start?: string; early_end?: string; mail?: 'will' | 'may' | 'starts'; source: string }
+export interface NextVote { days: NextDay[]; lookup?: { label: string; url: string } }
 export interface PlaceBundle {
   id: string;
   label: string;
@@ -358,6 +361,8 @@ export interface PlaceBundle {
   /* a hard look for the place's own picks that came up empty: the day, and the papers and groups checked
      (Oct 29). While it stays thin the coverage card says we looked instead of offering to (model/coverage.ts) */
   local_picks_checked?: LocalPicksChecked;
+  /* when it votes next, once the guide's own election is over (model/next-vote.ts) */
+  next_vote?: NextVote;
   notes: string | null;
   county_label?: string | null;
   district_finders?: { office_match: string; label: string; url: string }[];

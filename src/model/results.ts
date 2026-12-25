@@ -24,7 +24,7 @@ import { isRCV, isMultiSeat, isMultiJudge, isPartisan, isMaybe, status, pageWalk
 import { lineup, agreed } from './tally';
 import { chipMembers, CHIPS, type ChipKey } from './lens';
 import { pickShort } from './labels';
-import { todayISO } from '../util';
+import { todayISO, ELECTION_DAY } from '../util';
 import { afterPolls, countOver, countyKey } from './plan';
 
 /* ---------- the file in memory ---------- */
@@ -199,8 +199,11 @@ function officesOf(): Map<string, Set<string>> {
   }
   return out;
 }
+/* The election the results Worker counts: November's. A later ballot has no file to wait for, so its rows go straight to
+   the office's own link (and to the certified ending, once the guide holds it). */
+export const COUNTED = ELECTION_DAY;
 /* Still waiting on the first read of this state's file (nothing to say yet, not even "not posted"). */
-export const resultsWaiting = (): boolean => resultsMode() && !allEnded() && !!(S.ballot!.howto.results?.sources || []).length
+export const resultsWaiting = (): boolean => resultsMode() && S.ballot!.howto.election_date === COUNTED && !allEnded() && !!(S.ballot!.howto.results?.sources || []).length
   && (R.st !== S.ballot!.st || (!R.file && !R.none && !R.failed));
 
 /* ---------- small rules ---------- */

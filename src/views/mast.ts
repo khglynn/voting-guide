@@ -235,6 +235,8 @@ function aheadHTML(): string {
 function overLine(lead: ResultsLead): string {
   const d = electionDate() || ELECTION_DAY;
   if (todayISO() <= d) return `Polls have closed. ${lead.head}`;
+  const p = S.ballot && !asItWas() ? laterOf(S.ballot.places) : null; // a later ballot's door names its own day
+  if (p && p.election! < todayISO()) return `The ${fmtDate(p.election, { weekday: false })}, ${p.election!.slice(0, 4)} election is over.`;
   const day = `The ${fmtDate(d, { weekday: false })}, ${d.slice(0, 4)} election is over`;
   return lead.head === DONE_HEAD ? `${day}, and so is the counting.` : `${day}. ${lead.head}`.trim();
 }

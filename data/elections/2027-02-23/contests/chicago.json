@@ -4320,29 +4320,44 @@
     "district": "District 1 (Near South Side, the Loop, Near West Side)",
     "scope_plain": "Only voters in Police District 1.",
     "office_explainer": "Three people from your police district who hold public meetings about policing there, and help pick who can serve on the citywide police oversight commission.",
-    "why_it_matters": null,
+    "why_it_matters": "Four people are running for three seats. Two of the three current members are running again.",
     "vote_for": 3,
-    "incumbent": null,
-    "open_seat": null,
+    "incumbent": "Sarah Kammerer, Adrienne Johnson and Jamie Brown",
+    "open_seat": false,
     "term_years": 4,
     "candidates": [
       {
         "name": "Adrienne Johnson",
         "party": null,
-        "incumbent": false,
+        "incumbent": true,
         "website": null,
         "website_confidence": "unverified",
-        "background": null,
-        "own_words": []
+        "background": "On the 1st District Council now. A pharmacist and field leader in the retail pharmacy business who lives in the South Loop.",
+        "own_words": [],
+        "own_words_status": "none_found",
+        "own_words_checked": {
+          "on": "2026-12-25",
+          "where": [
+            "the city's district council pages",
+            "The TRiiBE and Chicago Reader's 2023 guide",
+            "a web search for a campaign site"
+          ]
+        }
       },
       {
         "name": "Sarah Kammerer",
         "party": null,
-        "incumbent": false,
+        "incumbent": true,
         "website": null,
         "website_confidence": "unverified",
-        "background": null,
-        "own_words": []
+        "background": "Chairs the 1st District Council. Has worked in Congress and on Mitt Romney's 2008 presidential campaign, and co-founded ChiWomenVote.",
+        "own_words": [
+          {
+            "text": "In 2023, said the job was to be a liaison between the community and the police, to build relationships and trust.",
+            "is_quote": false,
+            "source": "https://thetriibe.com/2023/01/2023-chicago-police-district-councils-voter-guide/"
+          }
+        ]
       },
       {
         "name": "Paul Jacobs",
@@ -4351,7 +4366,16 @@
         "website": null,
         "website_confidence": "unverified",
         "background": null,
-        "own_words": []
+        "own_words": [],
+        "own_words_status": "none_found",
+        "own_words_checked": {
+          "on": "2026-12-25",
+          "where": [
+            "the city's district council pages",
+            "The TRiiBE and Chicago Reader's 2023 guide",
+            "a web search for a campaign site"
+          ]
+        }
       },
       {
         "name": "Lesley Skousen",
@@ -4360,13 +4384,34 @@
         "website": null,
         "website_confidence": "unverified",
         "background": null,
-        "own_words": []
+        "own_words": [],
+        "own_words_status": "none_found",
+        "own_words_checked": {
+          "on": "2026-12-25",
+          "where": [
+            "the city's district council pages",
+            "The TRiiBE and Chicago Reader's 2023 guide",
+            "a web search for a campaign site"
+          ]
+        }
       }
     ],
     "sources": [
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "City of Chicago, 1st District Council",
+        "url": "https://ccpsa.chicago.gov/district-council/1st-district-council/"
+      },
+      {
+        "name": "ccpsa.chicago.gov",
+        "url": "https://ccpsa.chicago.gov/member/adrienne-johnson/"
+      },
+      {
+        "name": "thetriibe.com",
+        "url": "https://thetriibe.com/2023/01/2023-chicago-police-district-councils-voter-guide/"
       }
     ],
     "confidence": "verified"
@@ -4379,20 +4424,29 @@
     "district": "District 2 (Grand Boulevard, Hyde Park, Washington Park)",
     "scope_plain": "Only voters in Police District 2.",
     "office_explainer": "Three people from your police district who hold public meetings about policing there, and help pick who can serve on the citywide police oversight commission.",
-    "why_it_matters": null,
+    "why_it_matters": "Five people are running for three seats. Two of the three current members are running again.",
     "vote_for": 3,
-    "incumbent": null,
-    "open_seat": null,
+    "incumbent": "Ephraim Lee, Marquinn McDonald and Alexander Perez",
+    "open_seat": false,
     "term_years": 4,
     "candidates": [
       {
         "name": "Ephraim Lee",
         "party": null,
-        "incumbent": false,
+        "incumbent": true,
         "website": null,
         "website_confidence": "unverified",
-        "background": null,
-        "own_words": []
+        "background": "Chairs the 2nd District Council. Served 26 years in the U.S. Navy and has a master's degree in social work.",
+        "own_words": [],
+        "own_words_status": "none_found",
+        "own_words_checked": {
+          "on": "2026-12-25",
+          "where": [
+            "the city's district council pages",
+            "The TRiiBE and Chicago Reader's 2023 guide",
+            "a web search for a campaign site"
+          ]
+        }
       },
       {
         "name": "Dartavous Dorsey",
@@ -4401,16 +4455,34 @@
         "website": null,
         "website_confidence": "unverified",
         "background": null,
-        "own_words": []
+        "own_words": [],
+        "own_words_status": "none_found",
+        "own_words_checked": {
+          "on": "2026-12-25",
+          "where": [
+            "the city's district council pages",
+            "The TRiiBE and Chicago Reader's 2023 guide",
+            "a web search for a campaign site"
+          ]
+        }
       },
       {
         "name": "Alexander Perez",
         "party": null,
-        "incumbent": false,
+        "incumbent": true,
         "website": null,
         "website_confidence": "unverified",
-        "background": null,
-        "own_words": []
+        "background": "On the 2nd District Council now. Has worked in communications for the City of Aurora and in community affairs for the West Aurora schools.",
+        "own_words": [],
+        "own_words_status": "none_found",
+        "own_words_checked": {
+          "on": "2026-12-25",
+          "where": [
+            "the city's district council pages",
+            "The TRiiBE and Chicago Reader's 2023 guide",
+            "a web search for a campaign site"
+          ]
+        }
       },
       {
         "name": "Coston Plummer",
@@ -4418,8 +4490,14 @@
         "incumbent": false,
         "website": null,
         "website_confidence": "unverified",
-        "background": null,
-        "own_words": []
+        "background": "As of 2023, a home care worker, SEIU member and Washington Park community organizer. Ran for this council in 2023.",
+        "own_words": [
+          {
+            "text": "In 2023: \"I want every neighborhood to have the policing it deserves.\"",
+            "is_quote": true,
+            "source": "https://thetriibe.com/2023/01/2023-chicago-police-district-councils-voter-guide/"
+          }
+        ]
       },
       {
         "name": "Sandie A. Norman",
@@ -4428,13 +4506,38 @@
         "website": null,
         "website_confidence": "unverified",
         "background": null,
-        "own_words": []
+        "own_words": [],
+        "own_words_status": "none_found",
+        "own_words_checked": {
+          "on": "2026-12-25",
+          "where": [
+            "the city's district council pages",
+            "The TRiiBE and Chicago Reader's 2023 guide",
+            "a web search for a campaign site"
+          ]
+        }
       }
     ],
     "sources": [
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "City of Chicago, 2nd District Council",
+        "url": "https://ccpsa.chicago.gov/district-council/2nd-district-council/"
+      },
+      {
+        "name": "ccpsa.chicago.gov",
+        "url": "https://ccpsa.chicago.gov/member/ephraim-lee/"
+      },
+      {
+        "name": "ccpsa.chicago.gov",
+        "url": "https://ccpsa.chicago.gov/member/alexander-perez/"
+      },
+      {
+        "name": "thetriibe.com",
+        "url": "https://thetriibe.com/2023/01/2023-chicago-police-district-councils-voter-guide/"
       }
     ],
     "confidence": "verified"
@@ -4447,20 +4550,26 @@
     "district": "District 3 (Woodlawn, Greater Grand Crossing, South Shore)",
     "scope_plain": "Only voters in Police District 3.",
     "office_explainer": "Three people from your police district who hold public meetings about policing there, and help pick who can serve on the citywide police oversight commission.",
-    "why_it_matters": null,
+    "why_it_matters": "Three people are on the ballot for three seats, so all three win unless a write-in candidate gets more votes than one of them. One of the two current members is running again, and the third seat is empty now.",
     "vote_for": 3,
-    "incumbent": null,
-    "open_seat": null,
+    "incumbent": "Kenya Franklin and Janice Jones",
+    "open_seat": false,
     "term_years": 4,
     "candidates": [
       {
         "name": "Kenya Franklin",
         "party": null,
-        "incumbent": false,
+        "incumbent": true,
         "website": null,
         "website_confidence": "unverified",
-        "background": null,
-        "own_words": []
+        "background": "Chairs the 3rd District Council. As of 2023, a political strategist who has always lived in the district.",
+        "own_words": [
+          {
+            "text": "In 2023, said police should be more open with residents, and backed a two-strike rule for officers with racial and violent complaints.",
+            "is_quote": false,
+            "source": "https://thetriibe.com/2023/01/2023-chicago-police-district-councils-voter-guide/"
+          }
+        ]
       },
       {
         "name": "Anthony Michael Williams",
@@ -4469,7 +4578,16 @@
         "website": null,
         "website_confidence": "unverified",
         "background": null,
-        "own_words": []
+        "own_words": [],
+        "own_words_status": "none_found",
+        "own_words_checked": {
+          "on": "2026-12-25",
+          "where": [
+            "the city's district council pages",
+            "The TRiiBE and Chicago Reader's 2023 guide",
+            "a web search for a campaign site"
+          ]
+        }
       },
       {
         "name": "Craig T. Carrington",
@@ -4477,8 +4595,17 @@
         "incumbent": false,
         "website": null,
         "website_confidence": "unverified",
-        "background": null,
-        "own_words": []
+        "background": "As of 2023, a case manager for the Restorative Justice Community Court in Englewood. Earlier, a community organizer and a paralegal for the Illinois Attorney General.",
+        "own_words": [],
+        "own_words_status": "none_found",
+        "own_words_checked": {
+          "on": "2026-12-25",
+          "where": [
+            "the city's district council pages",
+            "The TRiiBE and Chicago Reader's 2023 guide",
+            "a web search for a campaign site"
+          ]
+        }
       }
     ],
     "off_ballot": [
@@ -4491,6 +4618,14 @@
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "City of Chicago, 3rd District Council",
+        "url": "https://ccpsa.chicago.gov/district-council/3rd-district-council/"
+      },
+      {
+        "name": "thetriibe.com",
+        "url": "https://thetriibe.com/2023/01/2023-chicago-police-district-councils-voter-guide/"
       }
     ],
     "confidence": "verified"
@@ -4503,44 +4638,84 @@
     "district": "District 4 (South Deering, Hegewisch)",
     "scope_plain": "Only voters in Police District 4.",
     "office_explainer": "Three people from your police district who hold public meetings about policing there, and help pick who can serve on the citywide police oversight commission.",
-    "why_it_matters": null,
+    "why_it_matters": "Three people are on the ballot for three seats, so all three win if they stay on it. They're the same three people who hold the seats now.",
     "vote_for": 3,
-    "incumbent": null,
-    "open_seat": null,
+    "incumbent": "Lovie Bernard, Gloria Jenkins and Brenda Waters",
+    "open_seat": false,
     "term_years": 4,
     "candidates": [
       {
         "name": "Brenda D. Waters",
         "party": null,
-        "incumbent": false,
+        "incumbent": true,
         "website": null,
         "website_confidence": "unverified",
-        "background": null,
-        "own_words": []
+        "background": "On the 4th District Council now. As of 2023, a longtime health care worker and president of Friends of Merrill Park.",
+        "own_words": [
+          {
+            "text": "Says the goal is a community that feels safe, with police and neighbors working together and more openness in the district.",
+            "is_quote": false,
+            "source": "https://ccpsa.chicago.gov/member/brenda-waters/"
+          }
+        ]
       },
       {
         "name": "Gloria Jenkins",
         "party": null,
-        "incumbent": false,
+        "incumbent": true,
         "website": null,
         "website_confidence": "unverified",
-        "background": null,
-        "own_words": []
+        "background": "On the 4th District Council now, as its member on the nominating committee.",
+        "own_words": [],
+        "own_words_status": "none_found",
+        "own_words_checked": {
+          "on": "2026-12-25",
+          "where": [
+            "the city's district council pages",
+            "The TRiiBE and Chicago Reader's 2023 guide",
+            "a web search for a campaign site"
+          ]
+        }
       },
       {
         "name": "Lovie Bernard",
         "party": null,
-        "incumbent": false,
+        "incumbent": true,
         "website": null,
         "website_confidence": "unverified",
-        "background": null,
-        "own_words": []
+        "background": "Chairs the 4th District Council. Retired from the Chicago Mercantile Exchange after 20 years; a precinct captain and community liaison in the 7th Ward.",
+        "own_words": [],
+        "own_words_status": "none_found",
+        "own_words_checked": {
+          "on": "2026-12-25",
+          "where": [
+            "the city's district council pages",
+            "The TRiiBE and Chicago Reader's 2023 guide",
+            "a web search for a campaign site"
+          ]
+        }
       }
     ],
     "sources": [
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "City of Chicago, 4th District Council",
+        "url": "https://ccpsa.chicago.gov/district-council/4th-district-council/"
+      },
+      {
+        "name": "ccpsa.chicago.gov",
+        "url": "https://ccpsa.chicago.gov/member/brenda-waters/"
+      },
+      {
+        "name": "thetriibe.com",
+        "url": "https://thetriibe.com/2023/01/2023-chicago-police-district-councils-voter-guide/"
+      },
+      {
+        "name": "ccpsa.chicago.gov",
+        "url": "https://ccpsa.chicago.gov/member/lovie-bernard/"
       }
     ],
     "confidence": "verified"
@@ -4553,10 +4728,10 @@
     "district": "District 5 (West Pullman, Riverdale, Roseland)",
     "scope_plain": "Only voters in Police District 5.",
     "office_explainer": "Three people from your police district who hold public meetings about policing there, and help pick who can serve on the citywide police oversight commission.",
-    "why_it_matters": null,
+    "why_it_matters": "Only two people are on the ballot for three seats. The third seat could go to a write-in candidate. When a council seat is empty, the mayor picks someone to fill it, with the City Council's approval.",
     "vote_for": 3,
-    "incumbent": null,
-    "open_seat": null,
+    "incumbent": "Robert A. Mckay, Thomas McMahon and Ponchita Moore",
+    "open_seat": false,
     "term_years": 4,
     "candidates": [
       {
@@ -4566,22 +4741,49 @@
         "website": null,
         "website_confidence": "unverified",
         "background": null,
-        "own_words": []
+        "own_words": [],
+        "own_words_status": "none_found",
+        "own_words_checked": {
+          "on": "2026-12-25",
+          "where": [
+            "the city's district council pages",
+            "The TRiiBE and Chicago Reader's 2023 guide",
+            "a web search for a campaign site"
+          ]
+        }
       },
       {
         "name": "Ponchita Moore",
         "party": null,
-        "incumbent": false,
+        "incumbent": true,
         "website": null,
         "website_confidence": "unverified",
-        "background": null,
-        "own_words": []
+        "background": "On the 5th District Council now. As of 2023, handled workers' grievances for the union SEIU Healthcare Illinois.",
+        "own_words": [
+          {
+            "text": "In 2023, said all Chicagoans deserve fair policing and services that fit their communities.",
+            "is_quote": false,
+            "source": "https://thetriibe.com/2023/01/2023-chicago-police-district-councils-voter-guide/"
+          }
+        ]
       }
     ],
     "sources": [
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "City of Chicago, 5th District Council",
+        "url": "https://ccpsa.chicago.gov/district-council/5th-district-council/"
+      },
+      {
+        "name": "ccpsa.chicago.gov",
+        "url": "https://ccpsa.chicago.gov/member/ponchita-moore-2/"
+      },
+      {
+        "name": "thetriibe.com",
+        "url": "https://thetriibe.com/2023/01/2023-chicago-police-district-councils-voter-guide/"
       }
     ],
     "confidence": "verified"
@@ -4594,10 +4796,10 @@
     "district": "District 6 (Auburn Gresham, Chatham)",
     "scope_plain": "Only voters in Police District 6.",
     "office_explainer": "Three people from your police district who hold public meetings about policing there, and help pick who can serve on the citywide police oversight commission.",
-    "why_it_matters": null,
+    "why_it_matters": "Three people are on the ballot for three seats, so all three win unless a write-in candidate gets more votes than one of them. Of the three current members, only Ciera Whitaker is still on it. The board took David Boykin's name off after an objection, and Aisha Humphries withdrew.",
     "vote_for": 3,
-    "incumbent": null,
-    "open_seat": null,
+    "incumbent": "David Boykin, Aisha Humphries and Ciera Whitaker",
+    "open_seat": false,
     "term_years": 4,
     "candidates": [
       {
@@ -4607,7 +4809,16 @@
         "website": null,
         "website_confidence": "unverified",
         "background": null,
-        "own_words": []
+        "own_words": [],
+        "own_words_status": "none_found",
+        "own_words_checked": {
+          "on": "2026-12-25",
+          "where": [
+            "the city's district council pages",
+            "The TRiiBE and Chicago Reader's 2023 guide",
+            "a web search for a campaign site"
+          ]
+        }
       },
       {
         "name": "Robert E. Pincham Jr.",
@@ -4616,16 +4827,34 @@
         "website": null,
         "website_confidence": "unverified",
         "background": null,
-        "own_words": []
+        "own_words": [],
+        "own_words_status": "none_found",
+        "own_words_checked": {
+          "on": "2026-12-25",
+          "where": [
+            "the city's district council pages",
+            "The TRiiBE and Chicago Reader's 2023 guide",
+            "a web search for a campaign site"
+          ]
+        }
       },
       {
         "name": "Ciera Whitaker",
         "party": null,
-        "incumbent": false,
+        "incumbent": true,
         "website": null,
         "website_confidence": "unverified",
-        "background": null,
-        "own_words": []
+        "background": "On the 6th District Council now. Worked 16 years at the South Shore Chamber of Commerce and runs a firm that advises nonprofits.",
+        "own_words": [],
+        "own_words_status": "none_found",
+        "own_words_checked": {
+          "on": "2026-12-25",
+          "where": [
+            "the city's district council pages",
+            "The TRiiBE and Chicago Reader's 2023 guide",
+            "a web search for a campaign site"
+          ]
+        }
       }
     ],
     "off_ballot": [
@@ -4642,6 +4871,18 @@
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "City of Chicago, 6th District Council",
+        "url": "https://ccpsa.chicago.gov/district-council/6th-district-council/"
+      },
+      {
+        "name": "Chicago Board of Elections, objection decisions as of Dec 22, 2026",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/20261222%20Summary%20of%20Decisions.pdf"
+      },
+      {
+        "name": "ccpsa.chicago.gov",
+        "url": "https://ccpsa.chicago.gov/member/ciera-whitaker/"
       }
     ],
     "confidence": "verified"
@@ -4654,38 +4895,65 @@
     "district": "District 7 (West Englewood, Englewood)",
     "scope_plain": "Only voters in Police District 7.",
     "office_explainer": "Three people from your police district who hold public meetings about policing there, and help pick who can serve on the citywide police oversight commission.",
-    "why_it_matters": null,
+    "why_it_matters": "Five people are running for three seats. All three current members are running again.",
     "vote_for": 3,
-    "incumbent": null,
-    "open_seat": null,
+    "incumbent": "Teresa Chandler, Dion McGill and Joseph Williams",
+    "open_seat": false,
     "term_years": 4,
     "candidates": [
       {
         "name": "Teresa R. Chandler",
         "party": null,
-        "incumbent": false,
+        "incumbent": true,
         "website": null,
         "website_confidence": "unverified",
-        "background": null,
-        "own_words": []
+        "background": "Chairs the 7th District Council. As of 2023, did community outreach for the Cook County Assessor's Office.",
+        "own_words": [],
+        "own_words_status": "none_found",
+        "own_words_checked": {
+          "on": "2026-12-25",
+          "where": [
+            "the city's district council pages",
+            "The TRiiBE and Chicago Reader's 2023 guide",
+            "a web search for a campaign site"
+          ]
+        }
       },
       {
         "name": "Joseph G. Williams",
         "party": null,
-        "incumbent": false,
+        "incumbent": true,
         "website": null,
         "website_confidence": "unverified",
-        "background": null,
-        "own_words": []
+        "background": "On the 7th District Council now. Started the nonprofit Mr. Dad's Father's Club in 2017 and has run for state representative.",
+        "own_words": [],
+        "own_words_status": "none_found",
+        "own_words_checked": {
+          "on": "2026-12-25",
+          "where": [
+            "the city's district council pages",
+            "The TRiiBE and Chicago Reader's 2023 guide",
+            "a web search for a campaign site"
+          ]
+        }
       },
       {
         "name": "Dion McGill",
         "party": null,
-        "incumbent": false,
+        "incumbent": true,
         "website": null,
         "website_confidence": "unverified",
-        "background": null,
-        "own_words": []
+        "background": "On the 7th District Council now. A licensed teacher and Army veteran who has worked for the Illinois Council Against Handgun Violence.",
+        "own_words": [],
+        "own_words_status": "none_found",
+        "own_words_checked": {
+          "on": "2026-12-25",
+          "where": [
+            "the city's district council pages",
+            "The TRiiBE and Chicago Reader's 2023 guide",
+            "a web search for a campaign site"
+          ]
+        }
       },
       {
         "name": "Robert Walker",
@@ -4694,7 +4962,16 @@
         "website": null,
         "website_confidence": "unverified",
         "background": null,
-        "own_words": []
+        "own_words": [],
+        "own_words_status": "none_found",
+        "own_words_checked": {
+          "on": "2026-12-25",
+          "where": [
+            "the city's district council pages",
+            "The TRiiBE and Chicago Reader's 2023 guide",
+            "a web search for a campaign site"
+          ]
+        }
       },
       {
         "name": "Patricia Williams",
@@ -4703,13 +4980,38 @@
         "website": null,
         "website_confidence": "unverified",
         "background": null,
-        "own_words": []
+        "own_words": [],
+        "own_words_status": "none_found",
+        "own_words_checked": {
+          "on": "2026-12-25",
+          "where": [
+            "the city's district council pages",
+            "The TRiiBE and Chicago Reader's 2023 guide",
+            "a web search for a campaign site"
+          ]
+        }
       }
     ],
     "sources": [
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "City of Chicago, 7th District Council",
+        "url": "https://ccpsa.chicago.gov/district-council/7th-district-council/"
+      },
+      {
+        "name": "thetriibe.com",
+        "url": "https://thetriibe.com/2023/01/2023-chicago-police-district-councils-voter-guide/"
+      },
+      {
+        "name": "ccpsa.chicago.gov",
+        "url": "https://ccpsa.chicago.gov/member/joseph-williams/"
+      },
+      {
+        "name": "ccpsa.chicago.gov",
+        "url": "https://ccpsa.chicago.gov/member/dion-mcgill/"
       }
     ],
     "confidence": "verified"
@@ -4722,29 +5024,44 @@
     "district": "District 8 (Ashburn, Garfield Ridge)",
     "scope_plain": "Only voters in Police District 8.",
     "office_explainer": "Three people from your police district who hold public meetings about policing there, and help pick who can serve on the citywide police oversight commission.",
-    "why_it_matters": null,
+    "why_it_matters": "Three people are on the ballot for three seats, so all three win unless a write-in candidate gets more votes than one of them. Two of the three current members are running again.",
     "vote_for": 3,
-    "incumbent": null,
-    "open_seat": null,
+    "incumbent": "Jason Huff, Al Cacciottolo and Mark Hamberlin",
+    "open_seat": false,
     "term_years": 4,
     "candidates": [
       {
         "name": "Mark Hamberlin",
         "party": null,
-        "incumbent": false,
+        "incumbent": true,
         "website": null,
         "website_confidence": "unverified",
-        "background": null,
-        "own_words": []
+        "background": "On the 8th District Council now. As of 2023, a technician and a union steward with Teamsters Local 781.",
+        "own_words": [
+          {
+            "text": "In 2023, said the aim was \"to ensure everyone is held accountable for solving problems.\"",
+            "is_quote": true,
+            "source": "https://thetriibe.com/2023/01/2023-chicago-police-district-councils-voter-guide/"
+          }
+        ]
       },
       {
         "name": "Jason Huff",
         "party": null,
-        "incumbent": false,
+        "incumbent": true,
         "website": null,
         "website_confidence": "unverified",
-        "background": null,
-        "own_words": []
+        "background": "Chairs the 8th District Council. Has worked for the City of Chicago for almost 20 years and runs a local neighborhood group.",
+        "own_words": [],
+        "own_words_status": "none_found",
+        "own_words_checked": {
+          "on": "2026-12-25",
+          "where": [
+            "the city's district council pages",
+            "The TRiiBE and Chicago Reader's 2023 guide",
+            "a web search for a campaign site"
+          ]
+        }
       },
       {
         "name": "Rosaura \"Ro\" Bocanegra",
@@ -4753,13 +5070,34 @@
         "website": null,
         "website_confidence": "unverified",
         "background": null,
-        "own_words": []
+        "own_words": [],
+        "own_words_status": "none_found",
+        "own_words_checked": {
+          "on": "2026-12-25",
+          "where": [
+            "the city's district council pages",
+            "The TRiiBE and Chicago Reader's 2023 guide",
+            "a web search for a campaign site"
+          ]
+        }
       }
     ],
     "sources": [
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "City of Chicago, 8th District Council",
+        "url": "https://ccpsa.chicago.gov/district-council/8th-district-council/"
+      },
+      {
+        "name": "thetriibe.com",
+        "url": "https://thetriibe.com/2023/01/2023-chicago-police-district-councils-voter-guide/"
+      },
+      {
+        "name": "ccpsa.chicago.gov",
+        "url": "https://ccpsa.chicago.gov/member/jason-huff/"
       }
     ],
     "confidence": "verified"
@@ -4772,10 +5110,10 @@
     "district": "District 9 (Back of the Yards, Brighton Park, Bridgeport)",
     "scope_plain": "Only voters in Police District 9.",
     "office_explainer": "Three people from your police district who hold public meetings about policing there, and help pick who can serve on the citywide police oversight commission.",
-    "why_it_matters": null,
+    "why_it_matters": "Three people are on the ballot for three seats, so all three win if they stay on it. None of the three current members is running, so the whole council will be new.",
     "vote_for": 3,
-    "incumbent": null,
-    "open_seat": null,
+    "incumbent": "Carlos Sanchez, Denise E. McBroom and Erin Vogel",
+    "open_seat": false,
     "term_years": 4,
     "candidates": [
       {
@@ -4785,7 +5123,16 @@
         "website": null,
         "website_confidence": "unverified",
         "background": null,
-        "own_words": []
+        "own_words": [],
+        "own_words_status": "none_found",
+        "own_words_checked": {
+          "on": "2026-12-25",
+          "where": [
+            "the city's district council pages",
+            "The TRiiBE and Chicago Reader's 2023 guide",
+            "a web search for a campaign site"
+          ]
+        }
       },
       {
         "name": "Evelyn Aguayo",
@@ -4794,7 +5141,16 @@
         "website": null,
         "website_confidence": "unverified",
         "background": null,
-        "own_words": []
+        "own_words": [],
+        "own_words_status": "none_found",
+        "own_words_checked": {
+          "on": "2026-12-25",
+          "where": [
+            "the city's district council pages",
+            "The TRiiBE and Chicago Reader's 2023 guide",
+            "a web search for a campaign site"
+          ]
+        }
       },
       {
         "name": "Jennifer Alvares",
@@ -4803,13 +5159,26 @@
         "website": null,
         "website_confidence": "unverified",
         "background": null,
-        "own_words": []
+        "own_words": [],
+        "own_words_status": "none_found",
+        "own_words_checked": {
+          "on": "2026-12-25",
+          "where": [
+            "the city's district council pages",
+            "The TRiiBE and Chicago Reader's 2023 guide",
+            "a web search for a campaign site"
+          ]
+        }
       }
     ],
     "sources": [
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "City of Chicago, 9th District Council",
+        "url": "https://ccpsa.chicago.gov/district-council/9th-district-council/"
       }
     ],
     "confidence": "verified"
@@ -4822,10 +5191,10 @@
     "district": "District 10 (Little Village, North Lawndale)",
     "scope_plain": "Only voters in Police District 10.",
     "office_explainer": "Three people from your police district who hold public meetings about policing there, and help pick who can serve on the citywide police oversight commission.",
-    "why_it_matters": null,
+    "why_it_matters": "Six people are running for three seats. One of the three current members is running again.",
     "vote_for": 3,
-    "incumbent": null,
-    "open_seat": null,
+    "incumbent": "Kiisha Smith, Elianne Bahena and Rosemarie Dominguez",
+    "open_seat": false,
     "term_years": 4,
     "candidates": [
       {
@@ -4835,7 +5204,16 @@
         "website": null,
         "website_confidence": "unverified",
         "background": null,
-        "own_words": []
+        "own_words": [],
+        "own_words_status": "none_found",
+        "own_words_checked": {
+          "on": "2026-12-25",
+          "where": [
+            "the city's district council pages",
+            "The TRiiBE and Chicago Reader's 2023 guide",
+            "a web search for a campaign site"
+          ]
+        }
       },
       {
         "name": "Alexia Luna",
@@ -4844,7 +5222,16 @@
         "website": null,
         "website_confidence": "unverified",
         "background": null,
-        "own_words": []
+        "own_words": [],
+        "own_words_status": "none_found",
+        "own_words_checked": {
+          "on": "2026-12-25",
+          "where": [
+            "the city's district council pages",
+            "The TRiiBE and Chicago Reader's 2023 guide",
+            "a web search for a campaign site"
+          ]
+        }
       },
       {
         "name": "Ken Alvarado",
@@ -4853,7 +5240,16 @@
         "website": null,
         "website_confidence": "unverified",
         "background": null,
-        "own_words": []
+        "own_words": [],
+        "own_words_status": "none_found",
+        "own_words_checked": {
+          "on": "2026-12-25",
+          "where": [
+            "the city's district council pages",
+            "The TRiiBE and Chicago Reader's 2023 guide",
+            "a web search for a campaign site"
+          ]
+        }
       },
       {
         "name": "Crystal Redditt",
@@ -4862,7 +5258,16 @@
         "website": null,
         "website_confidence": "unverified",
         "background": null,
-        "own_words": []
+        "own_words": [],
+        "own_words_status": "none_found",
+        "own_words_checked": {
+          "on": "2026-12-25",
+          "where": [
+            "the city's district council pages",
+            "The TRiiBE and Chicago Reader's 2023 guide",
+            "a web search for a campaign site"
+          ]
+        }
       },
       {
         "name": "Manuel Andrés Beltrán",
@@ -4871,22 +5276,49 @@
         "website": null,
         "website_confidence": "unverified",
         "background": null,
-        "own_words": []
+        "own_words": [],
+        "own_words_status": "none_found",
+        "own_words_checked": {
+          "on": "2026-12-25",
+          "where": [
+            "the city's district council pages",
+            "The TRiiBE and Chicago Reader's 2023 guide",
+            "a web search for a campaign site"
+          ]
+        }
       },
       {
         "name": "Kiisha Smith",
         "party": null,
-        "incumbent": false,
+        "incumbent": true,
         "website": null,
         "website_confidence": "unverified",
-        "background": null,
-        "own_words": []
+        "background": "Chairs the 10th District Council. As of 2023, a youth and community advocate from Lawndale.",
+        "own_words": [
+          {
+            "text": "Says the mission is real solutions that protect everyone in the community, not just some, and pushes for policy change and accountability.",
+            "is_quote": false,
+            "source": "https://ccpsa.chicago.gov/member/kiisha-smith/"
+          }
+        ]
       }
     ],
     "sources": [
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "City of Chicago, 10th District Council",
+        "url": "https://ccpsa.chicago.gov/district-council/10th-district-council/"
+      },
+      {
+        "name": "ccpsa.chicago.gov",
+        "url": "https://ccpsa.chicago.gov/member/kiisha-smith/"
+      },
+      {
+        "name": "thetriibe.com",
+        "url": "https://thetriibe.com/2023/01/2023-chicago-police-district-councils-voter-guide/"
       }
     ],
     "confidence": "verified"
@@ -4899,38 +5331,62 @@
     "district": "District 11 (Humboldt Park, East Garfield Park, West Garfield Park)",
     "scope_plain": "Only voters in Police District 11.",
     "office_explainer": "Three people from your police district who hold public meetings about policing there, and help pick who can serve on the citywide police oversight commission.",
-    "why_it_matters": null,
+    "why_it_matters": "Three people are on the ballot for three seats, so all three win unless a write-in candidate gets more votes than one of them. They're the same three people who hold the seats now.",
     "vote_for": 3,
-    "incumbent": null,
-    "open_seat": null,
+    "incumbent": "Bryan Ramson, Jr., Jocelyn Woodards and Alees Edwards",
+    "open_seat": false,
     "term_years": 4,
     "candidates": [
       {
         "name": "Jocelyn A. Woodards",
         "party": null,
-        "incumbent": false,
+        "incumbent": true,
         "website": null,
         "website_confidence": "unverified",
-        "background": null,
-        "own_words": []
+        "background": "On the 11th District Council now. A senior field representative for the AFL-CIO who has worked on five presidential campaigns.",
+        "own_words": [],
+        "own_words_status": "none_found",
+        "own_words_checked": {
+          "on": "2026-12-25",
+          "where": [
+            "the city's district council pages",
+            "The TRiiBE and Chicago Reader's 2023 guide",
+            "a web search for a campaign site"
+          ]
+        }
       },
       {
         "name": "Bryan J. Ramson, Jr.",
         "party": null,
-        "incumbent": false,
+        "incumbent": true,
         "website": null,
         "website_confidence": "unverified",
-        "background": null,
-        "own_words": []
+        "background": "Chairs the 11th District Council. A physicist at Fermilab with a Ph.D. from the University of Michigan.",
+        "own_words": [
+          {
+            "text": "In 2023, said police are both overused and not effective enough on the West Side, and promised to look for solutions.",
+            "is_quote": false,
+            "source": "https://thetriibe.com/2023/01/2023-chicago-police-district-councils-voter-guide/"
+          }
+        ]
       },
       {
         "name": "Alees Edwards",
         "party": null,
-        "incumbent": false,
+        "incumbent": true,
         "website": null,
         "website_confidence": "unverified",
-        "background": null,
-        "own_words": []
+        "background": "On the 11th District Council now. Founded Drawn-Out Ministries, a transitional home for women coming out of prison.",
+        "own_words": [],
+        "own_words_status": "none_found",
+        "own_words_checked": {
+          "on": "2026-12-25",
+          "where": [
+            "the city's district council pages",
+            "The TRiiBE and Chicago Reader's 2023 guide",
+            "a web search for a campaign site"
+          ]
+        }
       }
     ],
     "off_ballot": [
@@ -4943,6 +5399,22 @@
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "City of Chicago, 11th District Council",
+        "url": "https://ccpsa.chicago.gov/district-council/11th-district-council/"
+      },
+      {
+        "name": "ccpsa.chicago.gov",
+        "url": "https://ccpsa.chicago.gov/member/jocelyn-woodards/"
+      },
+      {
+        "name": "ccpsa.chicago.gov",
+        "url": "https://ccpsa.chicago.gov/member/bryan-ramson-jr/"
+      },
+      {
+        "name": "ccpsa.chicago.gov",
+        "url": "https://ccpsa.chicago.gov/member/alees-edwards/"
       }
     ],
     "confidence": "verified"
@@ -4955,10 +5427,10 @@
     "district": "District 12 (Near West Side, West Town, Pilsen)",
     "scope_plain": "Only voters in Police District 12.",
     "office_explainer": "Three people from your police district who hold public meetings about policing there, and help pick who can serve on the citywide police oversight commission.",
-    "why_it_matters": null,
+    "why_it_matters": "Three people are on the ballot for three seats, so all three win if they stay on it. Neither of the two current members is running, so the whole council will be new.",
     "vote_for": 3,
-    "incumbent": null,
-    "open_seat": null,
+    "incumbent": "Leonardo Quintero and Michelle D. Page",
+    "open_seat": false,
     "term_years": 4,
     "candidates": [
       {
@@ -4968,7 +5440,16 @@
         "website": null,
         "website_confidence": "unverified",
         "background": null,
-        "own_words": []
+        "own_words": [],
+        "own_words_status": "none_found",
+        "own_words_checked": {
+          "on": "2026-12-25",
+          "where": [
+            "the city's district council pages",
+            "The TRiiBE and Chicago Reader's 2023 guide",
+            "a web search for a campaign site"
+          ]
+        }
       },
       {
         "name": "Rolando Cabrera",
@@ -4977,7 +5458,16 @@
         "website": null,
         "website_confidence": "unverified",
         "background": null,
-        "own_words": []
+        "own_words": [],
+        "own_words_status": "none_found",
+        "own_words_checked": {
+          "on": "2026-12-25",
+          "where": [
+            "the city's district council pages",
+            "The TRiiBE and Chicago Reader's 2023 guide",
+            "a web search for a campaign site"
+          ]
+        }
       },
       {
         "name": "Andres Guzman",
@@ -4986,13 +5476,26 @@
         "website": null,
         "website_confidence": "unverified",
         "background": null,
-        "own_words": []
+        "own_words": [],
+        "own_words_status": "none_found",
+        "own_words_checked": {
+          "on": "2026-12-25",
+          "where": [
+            "the city's district council pages",
+            "The TRiiBE and Chicago Reader's 2023 guide",
+            "a web search for a campaign site"
+          ]
+        }
       }
     ],
     "sources": [
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "City of Chicago, 12th District Council",
+        "url": "https://ccpsa.chicago.gov/district-council/12th-district-council/"
       }
     ],
     "confidence": "verified"
@@ -5005,71 +5508,123 @@
     "district": "District 14 (Logan Square, West Town)",
     "scope_plain": "Only voters in Police District 14.",
     "office_explainer": "Three people from your police district who hold public meetings about policing there, and help pick who can serve on the citywide police oversight commission.",
-    "why_it_matters": null,
+    "why_it_matters": "Six people are running for three seats, as two teams of three: Laurent, Jensen and Villafuerte, and Armstrong, Canario and Peterson-Quinn. You can still pick any three. One of the three current members is running again.",
     "vote_for": 3,
-    "incumbent": null,
-    "open_seat": null,
+    "incumbent": "Ashley Vargas, David Orlikoff and Christopher Laurent",
+    "open_seat": false,
     "term_years": 4,
     "candidates": [
       {
         "name": "Christopher M. Laurent",
         "party": null,
-        "incumbent": false,
-        "website": null,
-        "website_confidence": "unverified",
-        "background": null,
-        "own_words": []
+        "incumbent": true,
+        "website": "https://www.districtcouncil14.com/",
+        "website_confidence": "verified",
+        "background": "On the 14th District Council now. A Navy veteran who served in Afghanistan and has worked at a law firm.",
+        "own_words": [
+          {
+            "text": "In 2023, said the goal was \"to provide the support and accountability to the police force.\"",
+            "is_quote": true,
+            "source": "https://thetriibe.com/2023/01/2023-chicago-police-district-councils-voter-guide/"
+          }
+        ]
       },
       {
         "name": "Steve Jensen",
         "party": null,
         "incumbent": false,
-        "website": null,
-        "website_confidence": "unverified",
-        "background": null,
-        "own_words": []
+        "website": "https://www.districtcouncil14.com/",
+        "website_confidence": "verified",
+        "background": "Has always lived in the 14th District. Has volunteered as a court advocate and led beat meetings between police and neighbors.",
+        "own_words": [
+          {
+            "text": "Says safety and strong teamwork with the district's police leaders and officers matter most.",
+            "is_quote": false,
+            "source": "https://www.districtcouncil14.com/"
+          }
+        ]
       },
       {
         "name": "Hector Villafuerte",
         "party": null,
         "incumbent": false,
-        "website": null,
-        "website_confidence": "unverified",
-        "background": null,
-        "own_words": []
+        "website": "https://www.districtcouncil14.com/",
+        "website_confidence": "verified",
+        "background": "Has always lived in Logan Square, and has been a public school counselor in the district for 20 years.",
+        "own_words": [
+          {
+            "text": "Names four priorities: openness, response times, youth programs and holding officers accountable.",
+            "is_quote": false,
+            "source": "https://www.districtcouncil14.com/"
+          }
+        ]
       },
       {
         "name": "Nia-Blessing S. Armstrong",
         "party": null,
         "incumbent": false,
-        "website": null,
-        "website_confidence": "unverified",
-        "background": null,
-        "own_words": []
+        "website": "https://www.thepeoplefor14.com/",
+        "website_confidence": "verified",
+        "background": "Born and raised in Bucktown and Logan Square. Has a degree in public policy and has worked in city and congressional offices.",
+        "own_words": [
+          {
+            "text": "With two running mates, wants more non-police teams for mental health and other calls, and answers when police work with immigration agents.",
+            "is_quote": false,
+            "source": "https://www.thepeoplefor14.com/platform"
+          }
+        ]
       },
       {
         "name": "David Canario",
         "party": null,
         "incumbent": false,
-        "website": null,
-        "website_confidence": "unverified",
-        "background": null,
-        "own_words": []
+        "website": "https://www.thepeoplefor14.com/",
+        "website_confidence": "verified",
+        "background": "A community organizer on the Northwest Side for most of the past decade. Has lived in Chicago for nearly 20 years.",
+        "own_words": [
+          {
+            "text": "With two running mates, wants more non-police teams for mental health and other calls, and answers when police work with immigration agents.",
+            "is_quote": false,
+            "source": "https://www.thepeoplefor14.com/platform"
+          }
+        ]
       },
       {
         "name": "Siobhan Peterson-Quinn",
         "party": null,
         "incumbent": false,
-        "website": null,
-        "website_confidence": "unverified",
-        "background": null,
-        "own_words": []
+        "website": "https://www.thepeoplefor14.com/",
+        "website_confidence": "verified",
+        "background": "A community organizer who has worked with the Grassroots Alliance for Police Accountability. Lives in Logan Square.",
+        "own_words": [
+          {
+            "text": "With two running mates, wants more non-police teams for mental health and other calls, and answers when police work with immigration agents.",
+            "is_quote": false,
+            "source": "https://www.thepeoplefor14.com/platform"
+          }
+        ]
       }
     ],
     "sources": [
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "City of Chicago, 14th District Council",
+        "url": "https://ccpsa.chicago.gov/district-council/14th-district-council/"
+      },
+      {
+        "name": "The three-candidate site for Laurent, Jensen and Villafuerte",
+        "url": "https://www.districtcouncil14.com/"
+      },
+      {
+        "name": "The site for Armstrong, Canario and Peterson-Quinn",
+        "url": "https://www.thepeoplefor14.com/meettheslate"
+      },
+      {
+        "name": "ccpsa.chicago.gov",
+        "url": "https://ccpsa.chicago.gov/member/christopher-laurent/"
       }
     ],
     "confidence": "verified"
@@ -5082,10 +5637,10 @@
     "district": "District 15 (Austin)",
     "scope_plain": "Only voters in Police District 15.",
     "office_explainer": "Three people from your police district who hold public meetings about policing there, and help pick who can serve on the citywide police oversight commission.",
-    "why_it_matters": null,
+    "why_it_matters": "Four people are running for three seats. Two of the three current members are running again.",
     "vote_for": 3,
-    "incumbent": null,
-    "open_seat": null,
+    "incumbent": "Arewa Najm Ekua, Carmelita Earls and Deondre Rutues",
+    "open_seat": false,
     "term_years": 4,
     "candidates": [
       {
@@ -5095,25 +5650,52 @@
         "website": null,
         "website_confidence": "unverified",
         "background": null,
-        "own_words": []
+        "own_words": [],
+        "own_words_status": "none_found",
+        "own_words_checked": {
+          "on": "2026-12-25",
+          "where": [
+            "the city's district council pages",
+            "The TRiiBE and Chicago Reader's 2023 guide",
+            "a web search for a campaign site"
+          ]
+        }
       },
       {
         "name": "Arewa Najm Ekua",
         "party": null,
-        "incumbent": false,
+        "incumbent": true,
         "website": null,
         "website_confidence": "unverified",
-        "background": null,
-        "own_words": []
+        "background": "Chairs the 15th District Council. A community organizer who was the first co-chair of the police department's Use of Force Working Group.",
+        "own_words": [],
+        "own_words_status": "none_found",
+        "own_words_checked": {
+          "on": "2026-12-25",
+          "where": [
+            "the city's district council pages",
+            "The TRiiBE and Chicago Reader's 2023 guide",
+            "a web search for a campaign site"
+          ]
+        }
       },
       {
         "name": "Deondre' Rutues (Dr. Dre')",
         "party": null,
-        "incumbent": false,
+        "incumbent": true,
         "website": null,
         "website_confidence": "unverified",
-        "background": null,
-        "own_words": []
+        "background": "On the 15th District Council now. Works on community engagement for NYU's Policing Project and has a Ph.D. in business psychology.",
+        "own_words": [],
+        "own_words_status": "none_found",
+        "own_words_checked": {
+          "on": "2026-12-25",
+          "where": [
+            "the city's district council pages",
+            "The TRiiBE and Chicago Reader's 2023 guide",
+            "a web search for a campaign site"
+          ]
+        }
       },
       {
         "name": "Oddis \"OJ\" Johnson",
@@ -5122,13 +5704,34 @@
         "website": null,
         "website_confidence": "unverified",
         "background": null,
-        "own_words": []
+        "own_words": [],
+        "own_words_status": "none_found",
+        "own_words_checked": {
+          "on": "2026-12-25",
+          "where": [
+            "the city's district council pages",
+            "The TRiiBE and Chicago Reader's 2023 guide",
+            "a web search for a campaign site"
+          ]
+        }
       }
     ],
     "sources": [
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "City of Chicago, 15th District Council",
+        "url": "https://ccpsa.chicago.gov/district-council/15th-district-council/"
+      },
+      {
+        "name": "ccpsa.chicago.gov",
+        "url": "https://ccpsa.chicago.gov/member/1624/"
+      },
+      {
+        "name": "ccpsa.chicago.gov",
+        "url": "https://ccpsa.chicago.gov/member/deondre-rutues/"
       }
     ],
     "confidence": "verified"
@@ -5141,20 +5744,29 @@
     "district": "District 16 (O'Hare)",
     "scope_plain": "Only voters in Police District 16.",
     "office_explainer": "Three people from your police district who hold public meetings about policing there, and help pick who can serve on the citywide police oversight commission.",
-    "why_it_matters": null,
+    "why_it_matters": "Three people are on the ballot for three seats, so all three win if they stay on it. One of the three current members is running again.",
     "vote_for": 3,
-    "incumbent": null,
-    "open_seat": null,
+    "incumbent": "Daniel Martin, Colleen Murphy and Colleen Mary Dillon",
+    "open_seat": false,
     "term_years": 4,
     "candidates": [
       {
         "name": "Colleen Murphy",
         "party": null,
-        "incumbent": false,
+        "incumbent": true,
         "website": null,
         "website_confidence": "unverified",
-        "background": null,
-        "own_words": []
+        "background": "On the 16th District Council now. As of 2023, president of the Jefferson Park Neighborhood Association.",
+        "own_words": [],
+        "own_words_status": "none_found",
+        "own_words_checked": {
+          "on": "2026-12-25",
+          "where": [
+            "the city's district council pages",
+            "The TRiiBE and Chicago Reader's 2023 guide",
+            "a web search for a campaign site"
+          ]
+        }
       },
       {
         "name": "Goran Davidovac",
@@ -5163,7 +5775,16 @@
         "website": null,
         "website_confidence": "unverified",
         "background": null,
-        "own_words": []
+        "own_words": [],
+        "own_words_status": "none_found",
+        "own_words_checked": {
+          "on": "2026-12-25",
+          "where": [
+            "the city's district council pages",
+            "The TRiiBE and Chicago Reader's 2023 guide",
+            "a web search for a campaign site"
+          ]
+        }
       },
       {
         "name": "Amelia Kabat",
@@ -5172,7 +5793,16 @@
         "website": null,
         "website_confidence": "unverified",
         "background": null,
-        "own_words": []
+        "own_words": [],
+        "own_words_status": "none_found",
+        "own_words_checked": {
+          "on": "2026-12-25",
+          "where": [
+            "the city's district council pages",
+            "The TRiiBE and Chicago Reader's 2023 guide",
+            "a web search for a campaign site"
+          ]
+        }
       }
     ],
     "off_ballot": [
@@ -5185,6 +5815,14 @@
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "City of Chicago, 16th District Council",
+        "url": "https://ccpsa.chicago.gov/district-council/16th-district-council/"
+      },
+      {
+        "name": "thetriibe.com",
+        "url": "https://thetriibe.com/2023/01/2023-chicago-police-district-councils-voter-guide/"
       }
     ],
     "confidence": "verified"
@@ -5197,38 +5835,56 @@
     "district": "District 17 (Irving Park, North Park, Albany Park)",
     "scope_plain": "Only voters in Police District 17.",
     "office_explainer": "Three people from your police district who hold public meetings about policing there, and help pick who can serve on the citywide police oversight commission.",
-    "why_it_matters": null,
+    "why_it_matters": "Five people are running for three seats. Rochford, Levy and Lindley are running as a team, but you can pick any three. One of the three current members is running again.",
     "vote_for": 3,
-    "incumbent": null,
-    "open_seat": null,
+    "incumbent": "Luis Bermudez, Elizabeth Rochford and Anthony Tamez",
+    "open_seat": false,
     "term_years": 4,
     "candidates": [
       {
         "name": "Elizabeth \"Beth\" Rochford",
         "party": null,
-        "incumbent": false,
-        "website": null,
-        "website_confidence": "unverified",
-        "background": null,
-        "own_words": []
+        "incumbent": true,
+        "website": "https://www.theteamfor17.com/beth-rochford",
+        "website_confidence": "verified",
+        "background": "On the 17th District Council now. A retired nurse who organized with ONE Northside and helped draft the law that created these councils.",
+        "own_words": [
+          {
+            "text": "Says the focus is on rules that keep people safer, partnerships with community groups, and openness about how policing works.",
+            "is_quote": false,
+            "source": "https://www.theteamfor17.com/beth-rochford"
+          }
+        ]
       },
       {
         "name": "Lisa Levy",
         "party": null,
         "incumbent": false,
-        "website": null,
-        "website_confidence": "unverified",
-        "background": null,
-        "own_words": []
+        "website": "https://www.theteamfor17.com/lisa-levy",
+        "website_confidence": "verified",
+        "background": "A bilingual teacher and licensed mental health counselor with more than 30 years of experience. A former Chicago Teachers Union delegate.",
+        "own_words": [
+          {
+            "text": "Wants more non-police crisis response, better language access at meetings, and police held to account on work with immigration agents.",
+            "is_quote": false,
+            "source": "https://www.theteamfor17.com/lisa-levy"
+          }
+        ]
       },
       {
         "name": "Patrick \"Paddy\" Lindley",
         "party": null,
         "incumbent": false,
-        "website": null,
-        "website_confidence": "unverified",
-        "background": null,
-        "own_words": []
+        "website": "https://www.theteamfor17.com/paddy-lindley",
+        "website_confidence": "verified",
+        "background": "An IT support worker from Old Irving Park and former chair of United Northwest Side, a political group. Has volunteered at a restorative justice court.",
+        "own_words": [
+          {
+            "text": "Wants answers from police leaders on neighbors' concerns, fewer risky police tactics, and care with surveillance technology.",
+            "is_quote": false,
+            "source": "https://www.theteamfor17.com/paddy-lindley"
+          }
+        ]
       },
       {
         "name": "John Murphy",
@@ -5237,7 +5893,16 @@
         "website": null,
         "website_confidence": "unverified",
         "background": null,
-        "own_words": []
+        "own_words": [],
+        "own_words_status": "none_found",
+        "own_words_checked": {
+          "on": "2026-12-25",
+          "where": [
+            "the city's district council pages",
+            "The TRiiBE and Chicago Reader's 2023 guide",
+            "a web search for a campaign site"
+          ]
+        }
       },
       {
         "name": "Christina Pilto",
@@ -5246,7 +5911,16 @@
         "website": null,
         "website_confidence": "unverified",
         "background": null,
-        "own_words": []
+        "own_words": [],
+        "own_words_status": "none_found",
+        "own_words_checked": {
+          "on": "2026-12-25",
+          "where": [
+            "the city's district council pages",
+            "The TRiiBE and Chicago Reader's 2023 guide",
+            "a web search for a campaign site"
+          ]
+        }
       }
     ],
     "off_ballot": [
@@ -5259,6 +5933,26 @@
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "City of Chicago, 17th District Council",
+        "url": "https://ccpsa.chicago.gov/district-council/17th-district-council/"
+      },
+      {
+        "name": "The Team for 17",
+        "url": "https://www.theteamfor17.com/"
+      },
+      {
+        "name": "theteamfor17.com",
+        "url": "https://www.theteamfor17.com/beth-rochford"
+      },
+      {
+        "name": "theteamfor17.com",
+        "url": "https://www.theteamfor17.com/lisa-levy"
+      },
+      {
+        "name": "theteamfor17.com",
+        "url": "https://www.theteamfor17.com/paddy-lindley"
       }
     ],
     "confidence": "verified"
@@ -5271,29 +5965,41 @@
     "district": "District 18 (Near North Side, Lincoln Park)",
     "scope_plain": "Only voters in Police District 18.",
     "office_explainer": "Three people from your police district who hold public meetings about policing there, and help pick who can serve on the citywide police oversight commission.",
-    "why_it_matters": null,
+    "why_it_matters": "Four people are running for three seats. Two of the three current members are running again.",
     "vote_for": 3,
-    "incumbent": null,
-    "open_seat": null,
+    "incumbent": "Brad Kessler, Karen Kane and Robert Johnson",
+    "open_seat": false,
     "term_years": 4,
     "candidates": [
       {
         "name": "Karen Kane",
         "party": null,
-        "incumbent": false,
+        "incumbent": true,
         "website": null,
         "website_confidence": "unverified",
-        "background": null,
-        "own_words": []
+        "background": "On the 18th District Council now. A certified public accountant.",
+        "own_words": [
+          {
+            "text": "In 2023, said police and residents should listen to each other.",
+            "is_quote": false,
+            "source": "https://thetriibe.com/2023/01/2023-chicago-police-district-councils-voter-guide/"
+          }
+        ]
       },
       {
         "name": "Brad Kessler",
         "party": null,
-        "incumbent": false,
+        "incumbent": true,
         "website": null,
         "website_confidence": "unverified",
-        "background": null,
-        "own_words": []
+        "background": "Chairs the 18th District Council. A lawyer who led an anti-gang task force for the Chicago Public Schools.",
+        "own_words": [
+          {
+            "text": "In 2023, said the city doesn't give police enough officers, resources, partnerships and training.",
+            "is_quote": false,
+            "source": "https://thetriibe.com/2023/01/2023-chicago-police-district-councils-voter-guide/"
+          }
+        ]
       },
       {
         "name": "Joe Vietri",
@@ -5302,7 +6008,16 @@
         "website": null,
         "website_confidence": "unverified",
         "background": null,
-        "own_words": []
+        "own_words": [],
+        "own_words_status": "none_found",
+        "own_words_checked": {
+          "on": "2026-12-25",
+          "where": [
+            "the city's district council pages",
+            "The TRiiBE and Chicago Reader's 2023 guide",
+            "a web search for a campaign site"
+          ]
+        }
       },
       {
         "name": "Saleshea M Peterson",
@@ -5311,7 +6026,16 @@
         "website": null,
         "website_confidence": "unverified",
         "background": null,
-        "own_words": []
+        "own_words": [],
+        "own_words_status": "none_found",
+        "own_words_checked": {
+          "on": "2026-12-25",
+          "where": [
+            "the city's district council pages",
+            "The TRiiBE and Chicago Reader's 2023 guide",
+            "a web search for a campaign site"
+          ]
+        }
       }
     ],
     "off_ballot": [
@@ -5324,6 +6048,14 @@
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "City of Chicago, 18th District Council",
+        "url": "https://ccpsa.chicago.gov/district-council/18th-district-council/"
+      },
+      {
+        "name": "thetriibe.com",
+        "url": "https://thetriibe.com/2023/01/2023-chicago-police-district-councils-voter-guide/"
       }
     ],
     "confidence": "verified"
@@ -5336,44 +6068,82 @@
     "district": "District 19 (Lake View, North Center, Uptown)",
     "scope_plain": "Only voters in Police District 19.",
     "office_explainer": "Three people from your police district who hold public meetings about policing there, and help pick who can serve on the citywide police oversight commission.",
-    "why_it_matters": null,
+    "why_it_matters": "Three people are on the ballot for three seats, so all three win if they stay on it. The three are running as a team, and two of them hold seats now.",
     "vote_for": 3,
-    "incumbent": null,
-    "open_seat": null,
+    "incumbent": "Maurilio Garcia, Sam Schoenburg and Jennifer Schaffer",
+    "open_seat": false,
     "term_years": 4,
     "candidates": [
       {
         "name": "Sam Schoenburg",
         "party": null,
-        "incumbent": false,
-        "website": null,
-        "website_confidence": "unverified",
-        "background": null,
-        "own_words": []
+        "incumbent": true,
+        "website": "https://www.19thtogether.com/",
+        "website_confidence": "verified",
+        "background": "On the 19th District Council now. A lawyer who has co-chaired a Cabrini Green Legal Aid board and worked on Barack Obama's 2008 campaign.",
+        "own_words": [
+          {
+            "text": "With two running mates, wants a more modern approach to safety, more openness from police, and fair and effective policing.",
+            "is_quote": false,
+            "source": "https://www.19thtogether.com/"
+          }
+        ]
       },
       {
         "name": "Jennifer Schaffer",
         "party": null,
-        "incumbent": false,
-        "website": null,
-        "website_confidence": "unverified",
-        "background": null,
-        "own_words": []
+        "incumbent": true,
+        "website": "https://www.19thtogether.com/",
+        "website_confidence": "verified",
+        "background": "On the 19th District Council now. A former special education teacher who leads her synagogue's public safety justice team.",
+        "own_words": [
+          {
+            "text": "With two running mates, wants a more modern approach to safety, more openness from police, and fair and effective policing.",
+            "is_quote": false,
+            "source": "https://www.19thtogether.com/"
+          }
+        ]
       },
       {
         "name": "Ridge Knapp",
         "party": null,
         "incumbent": false,
-        "website": null,
-        "website_confidence": "unverified",
-        "background": null,
-        "own_words": []
+        "website": "https://www.19thtogether.com/",
+        "website_confidence": "verified",
+        "background": "A data analyst and rowing coach who lives in Ravenswood. Has worked on campaigns for U.S. Rep. Lauren Underwood and Kamala Harris.",
+        "own_words": [
+          {
+            "text": "With two running mates, wants a more modern approach to safety, more openness from police, and fair and effective policing.",
+            "is_quote": false,
+            "source": "https://www.19thtogether.com/"
+          }
+        ]
       }
     ],
     "sources": [
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "City of Chicago, 19th District Council",
+        "url": "https://ccpsa.chicago.gov/district-council/19th-district-council/"
+      },
+      {
+        "name": "Schaffer, Schoenburg and Knapp for 19th District Council",
+        "url": "https://www.19thtogether.com/"
+      },
+      {
+        "name": "ccpsa.chicago.gov",
+        "url": "https://ccpsa.chicago.gov/member/sam-schoenburg/"
+      },
+      {
+        "name": "onepeoplescampaign.org",
+        "url": "https://onepeoplescampaign.org/2026/10/our-first-round-of-2027-chicago-municipal-election-endorsements/"
+      },
+      {
+        "name": "ccpsa.chicago.gov",
+        "url": "https://ccpsa.chicago.gov/member/jenny-schaffe/"
       }
     ],
     "confidence": "verified"
@@ -5386,38 +6156,56 @@
     "district": "District 20 (Lincoln Square, Edgewater, Uptown)",
     "scope_plain": "Only voters in Police District 20.",
     "office_explainer": "Three people from your police district who hold public meetings about policing there, and help pick who can serve on the citywide police oversight commission.",
-    "why_it_matters": null,
+    "why_it_matters": "Four people are running for three seats. Faulkner, Kling and Smith are running as a team, but you can pick any three. None of the current members is running, so the whole council will be new.",
     "vote_for": 3,
-    "incumbent": null,
-    "open_seat": null,
+    "incumbent": "Anna Rubin, Darrell Dacres and Deirdre O'Connor",
+    "open_seat": false,
     "term_years": 4,
     "candidates": [
       {
         "name": "Nassir Faulkner",
         "party": null,
         "incumbent": false,
-        "website": null,
-        "website_confidence": "unverified",
-        "background": null,
-        "own_words": []
+        "website": "https://www.dc20alliance.com/",
+        "website_confidence": "verified",
+        "background": "Has worked in state and county government for nearly a decade, and is secretary of the board of the nonprofit Care for Real.",
+        "own_words": [
+          {
+            "text": "With two running mates, wants more crime prevention and non-police crisis help, less police misconduct, and no extremists on the force.",
+            "is_quote": false,
+            "source": "https://www.dc20alliance.com/priorities"
+          }
+        ]
       },
       {
         "name": "Rebecca Kling",
         "party": null,
         "incumbent": false,
-        "website": null,
-        "website_confidence": "unverified",
-        "background": null,
-        "own_words": []
+        "website": "https://www.dc20alliance.com/",
+        "website_confidence": "verified",
+        "background": "An educator and community organizer who co-owns Better World Collaborative, a communications and organizing firm.",
+        "own_words": [
+          {
+            "text": "With two running mates, wants more crime prevention and non-police crisis help, less police misconduct, and no extremists on the force.",
+            "is_quote": false,
+            "source": "https://www.dc20alliance.com/priorities"
+          }
+        ]
       },
       {
         "name": "Eric Smith",
         "party": null,
         "incumbent": false,
-        "website": null,
-        "website_confidence": "unverified",
-        "background": null,
-        "own_words": []
+        "website": "https://www.dc20alliance.com/",
+        "website_confidence": "verified",
+        "background": "Has managed projects for more than 16 years, including for America Votes, the U.S. Census Bureau and Kim Foxx's campaign for state's attorney.",
+        "own_words": [
+          {
+            "text": "With two running mates, wants more crime prevention and non-police crisis help, less police misconduct, and no extremists on the force.",
+            "is_quote": false,
+            "source": "https://www.dc20alliance.com/priorities"
+          }
+        ]
       },
       {
         "name": "Timothy Kennedy",
@@ -5426,13 +6214,34 @@
         "website": null,
         "website_confidence": "unverified",
         "background": null,
-        "own_words": []
+        "own_words": [],
+        "own_words_status": "none_found",
+        "own_words_checked": {
+          "on": "2026-12-25",
+          "where": [
+            "the city's district council pages",
+            "The TRiiBE and Chicago Reader's 2023 guide",
+            "a web search for a campaign site"
+          ]
+        }
       }
     ],
     "sources": [
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "City of Chicago, 20th District Council",
+        "url": "https://ccpsa.chicago.gov/district-council/20th-district-council/"
+      },
+      {
+        "name": "DC 20 Alliance (Faulkner, Kling and Smith)",
+        "url": "https://www.dc20alliance.com/"
+      },
+      {
+        "name": "dc20alliance.com",
+        "url": "https://www.dc20alliance.com/about"
       }
     ],
     "confidence": "verified"
@@ -5445,20 +6254,26 @@
     "district": "District 22 (Beverly, Morgan Park, Washington Heights)",
     "scope_plain": "Only voters in Police District 22.",
     "office_explainer": "Three people from your police district who hold public meetings about policing there, and help pick who can serve on the citywide police oversight commission.",
-    "why_it_matters": null,
+    "why_it_matters": "Six people are running for three seats. One of the three current members is running again.",
     "vote_for": 3,
-    "incumbent": null,
-    "open_seat": null,
+    "incumbent": "Patrick Kennedy, Carisa Parker and Lee Bielecki",
+    "open_seat": false,
     "term_years": 4,
     "candidates": [
       {
         "name": "Lee Bielecki",
         "party": null,
-        "incumbent": false,
+        "incumbent": true,
         "website": null,
         "website_confidence": "unverified",
-        "background": null,
-        "own_words": []
+        "background": "On the 22nd District Council now. A retired Chicago police sergeant with 27 years on the job.",
+        "own_words": [
+          {
+            "text": "In 2023: \"the best results are when the community partners with the police.\"",
+            "is_quote": true,
+            "source": "https://thetriibe.com/2023/01/2023-chicago-police-district-councils-voter-guide/"
+          }
+        ]
       },
       {
         "name": "Paul Mulchrone",
@@ -5467,7 +6282,16 @@
         "website": null,
         "website_confidence": "unverified",
         "background": null,
-        "own_words": []
+        "own_words": [],
+        "own_words_status": "none_found",
+        "own_words_checked": {
+          "on": "2026-12-25",
+          "where": [
+            "the city's district council pages",
+            "The TRiiBE and Chicago Reader's 2023 guide",
+            "a web search for a campaign site"
+          ]
+        }
       },
       {
         "name": "Douglas Crowley",
@@ -5476,7 +6300,16 @@
         "website": null,
         "website_confidence": "unverified",
         "background": null,
-        "own_words": []
+        "own_words": [],
+        "own_words_status": "none_found",
+        "own_words_checked": {
+          "on": "2026-12-25",
+          "where": [
+            "the city's district council pages",
+            "The TRiiBE and Chicago Reader's 2023 guide",
+            "a web search for a campaign site"
+          ]
+        }
       },
       {
         "name": "Donald J McAvoy III",
@@ -5485,7 +6318,16 @@
         "website": null,
         "website_confidence": "unverified",
         "background": null,
-        "own_words": []
+        "own_words": [],
+        "own_words_status": "none_found",
+        "own_words_checked": {
+          "on": "2026-12-25",
+          "where": [
+            "the city's district council pages",
+            "The TRiiBE and Chicago Reader's 2023 guide",
+            "a web search for a campaign site"
+          ]
+        }
       },
       {
         "name": "Americia Huckabee",
@@ -5494,7 +6336,16 @@
         "website": null,
         "website_confidence": "unverified",
         "background": null,
-        "own_words": []
+        "own_words": [],
+        "own_words_status": "none_found",
+        "own_words_checked": {
+          "on": "2026-12-25",
+          "where": [
+            "the city's district council pages",
+            "The TRiiBE and Chicago Reader's 2023 guide",
+            "a web search for a campaign site"
+          ]
+        }
       },
       {
         "name": "Andre Pate",
@@ -5503,13 +6354,30 @@
         "website": null,
         "website_confidence": "unverified",
         "background": null,
-        "own_words": []
+        "own_words": [],
+        "own_words_status": "none_found",
+        "own_words_checked": {
+          "on": "2026-12-25",
+          "where": [
+            "the city's district council pages",
+            "The TRiiBE and Chicago Reader's 2023 guide",
+            "a web search for a campaign site"
+          ]
+        }
       }
     ],
     "sources": [
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "City of Chicago, 22nd District Council",
+        "url": "https://ccpsa.chicago.gov/district-council/22nd-district-council/"
+      },
+      {
+        "name": "ccpsa.chicago.gov",
+        "url": "https://ccpsa.chicago.gov/member/lee-bielecki/"
       }
     ],
     "confidence": "verified"
@@ -5522,10 +6390,10 @@
     "district": "District 24 (West Ridge, Rogers Park)",
     "scope_plain": "Only voters in Police District 24.",
     "office_explainer": "Three people from your police district who hold public meetings about policing there, and help pick who can serve on the citywide police oversight commission.",
-    "why_it_matters": null,
+    "why_it_matters": "Three people are on the ballot for three seats, so all three win if they stay on it. One of the three current members is running again.",
     "vote_for": 3,
-    "incumbent": null,
-    "open_seat": null,
+    "incumbent": "Veronica Arreola, Marilyn Pagan-Banks and Keola Jean-Joseph",
+    "open_seat": false,
     "term_years": 4,
     "candidates": [
       {
@@ -5534,17 +6402,35 @@
         "incumbent": false,
         "website": null,
         "website_confidence": "unverified",
-        "background": null,
-        "own_words": []
+        "background": "A retired operations director for the Chicago Teachers Union who co-chairs Network 49, a Rogers Park community group.",
+        "own_words": [],
+        "own_words_status": "none_found",
+        "own_words_checked": {
+          "on": "2026-12-25",
+          "where": [
+            "the city's district council pages",
+            "The TRiiBE and Chicago Reader's 2023 guide",
+            "a web search for a campaign site"
+          ]
+        }
       },
       {
         "name": "Keola Jean-Joseph",
         "party": null,
-        "incumbent": false,
+        "incumbent": true,
         "website": null,
         "website_confidence": "unverified",
-        "background": null,
-        "own_words": []
+        "background": "Has been on the 24th District Council since 2025. Works at an addiction research institute.",
+        "own_words": [],
+        "own_words_status": "none_found",
+        "own_words_checked": {
+          "on": "2026-12-25",
+          "where": [
+            "the city's district council pages",
+            "The TRiiBE and Chicago Reader's 2023 guide",
+            "a web search for a campaign site"
+          ]
+        }
       },
       {
         "name": "Ishmael Rufus",
@@ -5552,14 +6438,35 @@
         "incumbent": false,
         "website": null,
         "website_confidence": "unverified",
-        "background": null,
-        "own_words": []
+        "background": "Has lived and volunteered in the 24th District for 10 years, including block cleanups with the 49th Ward office.",
+        "own_words": [],
+        "own_words_status": "none_found",
+        "own_words_checked": {
+          "on": "2026-12-25",
+          "where": [
+            "the city's district council pages",
+            "The TRiiBE and Chicago Reader's 2023 guide",
+            "a web search for a campaign site"
+          ]
+        }
       }
     ],
     "sources": [
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "City of Chicago, 24th District Council",
+        "url": "https://ccpsa.chicago.gov/district-council/24th-district-council/"
+      },
+      {
+        "name": "onepeoplescampaign.org",
+        "url": "https://onepeoplescampaign.org/2026/10/our-first-round-of-2027-chicago-municipal-election-endorsements/"
+      },
+      {
+        "name": "ccpsa.chicago.gov",
+        "url": "https://ccpsa.chicago.gov/member/keola-jean-joseph/"
       }
     ],
     "confidence": "verified"
@@ -5572,10 +6479,10 @@
     "district": "District 25 (Belmont Cragin, Austin)",
     "scope_plain": "Only voters in Police District 25.",
     "office_explainer": "Three people from your police district who hold public meetings about policing there, and help pick who can serve on the citywide police oversight commission.",
-    "why_it_matters": null,
+    "why_it_matters": "Six people are running for three seats. One of the two current members is running again.",
     "vote_for": 3,
-    "incumbent": null,
-    "open_seat": null,
+    "incumbent": "Jacob Arena and Angelica P. Green",
+    "open_seat": false,
     "term_years": 4,
     "candidates": [
       {
@@ -5585,7 +6492,16 @@
         "website": null,
         "website_confidence": "unverified",
         "background": null,
-        "own_words": []
+        "own_words": [],
+        "own_words_status": "none_found",
+        "own_words_checked": {
+          "on": "2026-12-25",
+          "where": [
+            "the city's district council pages",
+            "The TRiiBE and Chicago Reader's 2023 guide",
+            "a web search for a campaign site"
+          ]
+        }
       },
       {
         "name": "Gumersindo \"David\" Rivera",
@@ -5594,16 +6510,34 @@
         "website": null,
         "website_confidence": "unverified",
         "background": null,
-        "own_words": []
+        "own_words": [],
+        "own_words_status": "none_found",
+        "own_words_checked": {
+          "on": "2026-12-25",
+          "where": [
+            "the city's district council pages",
+            "The TRiiBE and Chicago Reader's 2023 guide",
+            "a web search for a campaign site"
+          ]
+        }
       },
       {
         "name": "Angelica Green",
         "party": null,
-        "incumbent": false,
+        "incumbent": true,
         "website": null,
         "website_confidence": "unverified",
-        "background": null,
-        "own_words": []
+        "background": "On the 25th District Council now. Founded the youth group Proactive Youth and has worked with people with developmental disabilities for over 20 years.",
+        "own_words": [],
+        "own_words_status": "none_found",
+        "own_words_checked": {
+          "on": "2026-12-25",
+          "where": [
+            "the city's district council pages",
+            "The TRiiBE and Chicago Reader's 2023 guide",
+            "a web search for a campaign site"
+          ]
+        }
       },
       {
         "name": "Geary Yonker",
@@ -5612,7 +6546,16 @@
         "website": null,
         "website_confidence": "unverified",
         "background": null,
-        "own_words": []
+        "own_words": [],
+        "own_words_status": "none_found",
+        "own_words_checked": {
+          "on": "2026-12-25",
+          "where": [
+            "the city's district council pages",
+            "The TRiiBE and Chicago Reader's 2023 guide",
+            "a web search for a campaign site"
+          ]
+        }
       },
       {
         "name": "Allyssa Bujdoso",
@@ -5621,7 +6564,16 @@
         "website": null,
         "website_confidence": "unverified",
         "background": null,
-        "own_words": []
+        "own_words": [],
+        "own_words_status": "none_found",
+        "own_words_checked": {
+          "on": "2026-12-25",
+          "where": [
+            "the city's district council pages",
+            "The TRiiBE and Chicago Reader's 2023 guide",
+            "a web search for a campaign site"
+          ]
+        }
       },
       {
         "name": "Patrick J. Gibbons II",
@@ -5630,13 +6582,30 @@
         "website": null,
         "website_confidence": "unverified",
         "background": null,
-        "own_words": []
+        "own_words": [],
+        "own_words_status": "none_found",
+        "own_words_checked": {
+          "on": "2026-12-25",
+          "where": [
+            "the city's district council pages",
+            "The TRiiBE and Chicago Reader's 2023 guide",
+            "a web search for a campaign site"
+          ]
+        }
       }
     ],
     "sources": [
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "City of Chicago, 25th District Council",
+        "url": "https://ccpsa.chicago.gov/district-council/25th-district-council/"
+      },
+      {
+        "name": "ccpsa.chicago.gov",
+        "url": "https://ccpsa.chicago.gov/member/angelica-p-green/"
       }
     ],
     "confidence": "verified"

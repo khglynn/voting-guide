@@ -4,9 +4,8 @@
    read, leaves the last good file in place and says so; nothing here ever throws into the page. The last good file of each
    state is kept on the device (offline.ts keepResults, never in vg2 or the link), for a ballot opened with no signal. The rules for what the rows say are in model/results.ts. */
 import { S } from './state';
-import { ELECTION_DAY } from './util';
 import { afterPolls } from './model/plan';
-import { R, resetResults, readable, fetchedSig, newestUpdate, allEnded } from './model/results';
+import { R, resetResults, readable, fetchedSig, newestUpdate, allEnded, COUNTED } from './model/results';
 import { render, anchored, renderRow } from './render';
 import { reportError } from './errors';
 import { live } from './native';
@@ -14,7 +13,7 @@ import { figureHTML } from './views/figure';
 import { menuHTML } from './views/ledger';
 import { KEPT, keepResults, lastResults } from './offline';
 
-const ELECTION = ELECTION_DAY;
+const ELECTION = COUNTED;
 const EVERY = 60_000;
 /* ?results=test shows a hand-written file marked `test: true` (the Worker's plumbing check); otherwise it is ignored. */
 const testOK = (): boolean => { try { return new URLSearchParams(location.search).get('results') === 'test'; } catch { return false; } };
@@ -23,7 +22,7 @@ const testOK = (): boolean => { try { return new URLSearchParams(location.search
    race on it the guide has no certified ending for. */
 export function wanted(): string | null {
   const b = S.ballot;
-  if (!b || S.view !== 'ballot' || b.howto.election_date !== ELECTION) return null; // the Worker reads November's counts only
+  if (!b || S.view !== 'ballot' || b.howto.election_date !== ELECTION) return null;
   if (!afterPolls(b.howto) || !(b.howto.results?.sources || []).length || allEnded()) return null;
   return b.st;
 }

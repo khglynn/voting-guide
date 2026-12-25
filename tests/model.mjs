@@ -2829,6 +2829,15 @@ function roundTrip(name, stCode, places, mutate) {
   const h = head(st.encodeShare(st.S.ballot, st.S.b));
   const back = st.decodeShare(st.S.ballot, h);
   check('Later: a save link opens the election it was saved from, picks and all', h.places.join() === feb && back.state.picks[wards[0].id] === wards[0].candidates[0].name && !back.dropped, JSON.stringify(h.places));
+  // The day after: the live counts are November's, so its rows lead to the office instead of waiting on a file that never comes.
+  const rm = await load('/src/model/results.ts');
+  const loc = Object.getOwnPropertyDescriptor(globalThis, 'location');
+  Object.defineProperty(globalThis, 'location', { configurable: true, writable: true, value: { ...globalThis.location, search: '?today=2027-02-24' } });
+  const view = st.S.view; rm.resetResults(); openLater(); st.S.view = 'ballot';
+  const cols = st.S.ballot.items.map((i) => rm.noResCol(i));
+  check('Later: the day after, a row leads to the city’s count and never waits', !rm.resultsWaiting() && cols.every((c) => c && c.kind === 'link' && /^https:/.test(c.url)), JSON.stringify(cols[0]));
+  Object.defineProperty(globalThis, 'location', loc);
+  st.S.view = view; rm.resetResults();
   st.S.ballot = kept.ballot; st.S.b = kept.b;
 }
 

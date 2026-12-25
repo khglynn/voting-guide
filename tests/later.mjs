@@ -164,8 +164,9 @@ block('A ZIP on the city’s edge', async () => {
   check('City’s edge: "I’m not sure" says the ZIP is split, never that the city is in the guide now', /^60707 is split between Chicago and Elmwood Park/.test(await card(page)) && !(await page.$('.elect')), (await card(page)).slice(0, 120));
   await address(page);
   await page.waitForSelector('.elect');
-  await page.waitForFunction(() => document.querySelector('.ledger [data-item^="il-chicago-2027-ward-"]'));
-  check('City’s edge: a Chicago address there opens February’s ballot with its ward, and says why', /^City election, Tue, Feb 23, 2027/.test(await text(page, '.elect')) && /Your address is in Chicago, so here is its Feb 23 ballot\./.test(await text(page, '.addr-moved')) && !(await page.$('.asked')), await text(page, '.addr-moved'));
+  await page.waitForSelector('.addr-set');
+  await page.waitForFunction(() => !document.querySelector('.addr-map[data-pending], .is-q'));
+  check('City’s edge: a Chicago address there opens February’s ballot with its ward, and says why', /^City election, Tue, Feb 23, 2027/.test(await text(page, '.elect')) && /Your address is in Chicago, so here is its Feb 23 ballot\./.test(await text(page, '.addr-moved')) && /Ward \d+/.test(await text(page, '.addr-set')) && !(await page.$('.asked')), `${await text(page, '.addr-moved')} ${await text(page, '.addr-set')}`);
   quiet(page, 'City’s edge'); await ctx.close();
   const two = await visit('/', { census: PARK });
   await unsure(two.page);
@@ -181,7 +182,7 @@ block('A ward the map couldn’t give', async () => {
   await address(page);
   await toBallot(page);
   await page.waitForSelector('.asked [data-act="goto"]');
-  await page.locator('.is-q').first().evaluate((q) => q.closest('.sec').querySelector('[data-act="sec"]').click());
+  await page.tap('.sec:has(.is-q) [data-act="sec-count"]');
   await page.waitForFunction(() => !document.querySelector('.is-q'));
   await page.tap('.asked [data-act="goto"]');
   await page.waitForSelector('.is-q .ob');

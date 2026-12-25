@@ -659,9 +659,12 @@ function addrParts(): AddrParts | null {
     ? ` ${andList(left3.map((x) => `<button class="linkbtn" data-act="goto" ${x.act}>${esc(x.name)}</button>`))}.` : '';
   const rest = (k: number): string => `<p class="addr-n"><b>${k === 1 ? '1 race needs' : `${k} races need`} your official sample ballot${named ? ':' : '.'}</b>${named || why}</p>`;
   if (!note) {
-    if (!n) return null;
+    // With no race here waiting on an address, the form alone, when it's open: the coverage card asks for one to find
+    // the voter's city (a split ZIP on Illinois's statewide races, none of which depend on it).
+    const asked = form ? { lines: '', form, btns: [] } : null;
+    if (!n) return asked;
     const look = addressHelps();
-    if (over && !look) return null;
+    if (over && !look) return asked;
     // Before a lookup, what it can and can't do, so what's left after it is no surprise.
     const k = look ? addressRaces().filter((c) => addressSettles(c)).length : 0;
     const tail = !look ? ' Your official sample ballot shows which are yours.' : k < n ? ` Your address can find ${k} of them.${over ? '' : ` Your official sample ballot shows all ${n}.`}` : n > 1 ? ` Your address can find ${n === 2 ? 'both' : `all ${n}`}.` : '';

@@ -21,6 +21,11 @@
         "website": "https://johnkellyforchi.com/",
         "website_confidence": "verified",
         "background": "Runs All-Circo, a lobbying firm whose clients have included Bally's and the United Center. Earlier he worked for the Illinois Attorney General's office and ran James Houlihan's 1998 campaign for Cook County assessor.",
+        "background_sources": [
+          "https://johnkellyforchi.com/about/",
+          "https://www.pbs.org/video/longtime-lobbyist-john-kelly-on-his-bid-for-chicago-mayor-31nytj/",
+          "https://www.bisnow.com/news/chicago/commercial-real-estate/what-chicago-2027-mayoral-candidates-think-about-commercial-real-estate"
+        ],
         "own_words": [
           {
             "text": "My first budget freezes the property tax levy.",
@@ -46,6 +51,10 @@
         "website": "https://alexiforchi.com/",
         "website_confidence": "verified",
         "background": "Illinois Secretary of State since 2023, and state treasurer from 2007 to 2011. Earlier he was a vice president of Broadway Bank in Chicago, and he ran for U.S. Senate in 2010.",
+        "background_sources": [
+          "https://www.cbsnews.com/chicago/news/chicago-mayor-election-candidates-2027-petitions-filed/",
+          "https://alexiforchi.com/about/"
+        ],
         "own_words": [
           {
             "text": "My goal is to build 50,000 more homes in Chicago by 2032.",
@@ -71,6 +80,10 @@
         "website": "https://www.mattbrewer.com/",
         "website_confidence": "verified",
         "background": "Trial lawyer who has been a commissioner, board chair and CEO of the Chicago Housing Authority over 13 years. He also co-owns the Grasshopper Club cannabis dispensary and the Wieners Circle hot dog stand.",
+        "background_sources": [
+          "https://www.mattbrewer.com/about",
+          "https://www.bisnow.com/news/chicago/commercial-real-estate/what-chicago-2027-mayoral-candidates-think-about-commercial-real-estate"
+        ],
         "own_words": [
           {
             "text": "Chicago cannot tax its way to prosperity.",
@@ -96,6 +109,10 @@
         "website": "https://williewilson2027.com/",
         "website_confidence": "verified",
         "background": "Businessman who owned McDonald's restaurants and has hosted a gospel television show. He ran for mayor in 2015, 2019 and 2023, for president in 2016 and for U.S. Senate in 2020.",
+        "background_sources": [
+          "https://williewilson2027.com/",
+          "https://www.cbsnews.com/chicago/news/chicago-mayor-election-candidates-2027-petitions-filed/"
+        ],
         "own_words": [
           {
             "text": "I view housing as a right.",
@@ -121,6 +138,11 @@
         "website": "https://www.quigleyforchicago.com/",
         "website_confidence": "verified",
         "background": "U.S. representative for Illinois' 5th District since 2009. He sits on the House Appropriations Committee. Before that he was a Cook County commissioner and an aide to a Chicago alderman.",
+        "background_sources": [
+          "https://news.ballotpedia.org/2026/12/08/an-early-look-at-the-chicago-mayoral-election-and-what-the-candidates-have-said-about-the-citys-budget/",
+          "https://www.bisnow.com/news/chicago/commercial-real-estate/what-chicago-2027-mayoral-candidates-think-about-commercial-real-estate",
+          "https://www.quigleyforchicago.com/about"
+        ],
         "own_words": [
           {
             "text": "Chicago cannot cut or tax its way out of a structural deficit.",
@@ -147,6 +169,10 @@
         "website": "https://www.brandonforchicago.com/",
         "website_confidence": "verified",
         "background": "Mayor since May 2023, and a Cook County commissioner before that, first elected in 2018. He taught in Chicago public schools and was an organizer for the Chicago Teachers Union.",
+        "background_sources": [
+          "https://www.brandonforchicago.com/about",
+          "https://www.bisnow.com/news/chicago/commercial-real-estate/what-chicago-2027-mayoral-candidates-think-about-commercial-real-estate"
+        ],
         "own_words": [
           {
             "text": "I made a commitment not to raise property taxes.",
@@ -172,6 +198,11 @@
         "website": "https://susanamendoza.com/",
         "website_confidence": "verified",
         "background": "Illinois comptroller, the official who pays the state's bills, first elected in 2016. Before that she was Chicago's city clerk, the first woman elected to that job, and served six terms in the Illinois House.",
+        "background_sources": [
+          "https://susanamendoza.com/bio/",
+          "https://chicagoexplainer.com/mayors/2027-election",
+          "https://www.cbsnews.com/chicago/news/chicago-mayor-election-candidates-2027-petitions-filed/"
+        ],
         "own_words": [
           {
             "text": "Chicago will never miss or delay a debt service payment on my watch.",
@@ -197,6 +228,10 @@
         "website": "https://lisaneeforchicago.com/",
         "website_confidence": "verified",
         "background": "Doctor who worked as a nurse and then as a heart specialist, and became a whistleblower at the Hines VA hospital. She later earned an MBA from Northwestern and has advised health care organizations.",
+        "background_sources": [
+          "https://www.lisaneeforchicago.com/about",
+          "https://www.pbs.org/video/mayoral-candidate-lisa-nee-on-plans-for-chicago-zluusq/"
+        ],
         "own_words": [
           {
             "text": "The permit process needs to be expedited.",
@@ -223,6 +258,11 @@
         "website": "https://www.quinlanforchicago.com/",
         "website_confidence": "verified",
         "background": "Lawyer who founded the Quinlan Law Firm and was general counsel to Gov. Rod Blagojevich from 2005 to 2008. He chairs the board of Lawrence Hall, an agency that serves children and teens who have been through trauma.",
+        "background_sources": [
+          "https://www.bisnow.com/news/chicago/commercial-real-estate/what-chicago-2027-mayoral-candidates-think-about-commercial-real-estate",
+          "https://www.cbsnews.com/chicago/news/chicago-mayor-election-candidates-2027-petitions-filed/",
+          "https://www.quinlanforchicago.com/about"
+        ],
         "own_words": [
           {
             "text": "Chicago needs a credible 10-year financial plan that addresses spending, pensions, debt, revenues and economic growth together.",
@@ -248,6 +288,10 @@
         "website": "https://www.pappasformayor.com/",
         "website_confidence": "verified",
         "background": "Cook County treasurer since 1998, the office that sends out property tax bills and collects the money. Before that she served eight years on the Cook County Board. She is a lawyer with a doctorate in counseling and psychology.",
+        "background_sources": [
+          "https://www.pappasformayor.com/",
+          "https://www.cbsnews.com/chicago/news/cook-county-treasurer-maria-pappas-mayoral-run"
+        ],
         "own_words": [
           {
             "text": "The city's salvageable. It can be fixed. But you need a plan.",
@@ -273,6 +317,10 @@
         "website": "https://joeforchicago.com/",
         "website_confidence": "verified",
         "background": "Founder of Spring, a financial wellness company that has since been bought by another firm. He also taught math on the West Side through AmeriCorps and worked on computer science education tools at Google.",
+        "background_sources": [
+          "https://joeforchicago.com/the-holberg-plan",
+          "https://www.cbsnews.com/chicago/news/chicago-mayor-election-candidates-2027-petitions-filed/"
+        ],
         "own_words": [
           {
             "text": "My plan is to freeze property taxes.",
@@ -299,6 +347,10 @@
         "website": "https://zoemaformayor.com/",
         "website_confidence": "verified",
         "background": "Real estate developer who manages affordable rental housing and has a master's degree in sociology and an MBA. She came to the city from China in 1994 and chairs the Cook County Green Party.",
+        "background_sources": [
+          "https://zoemaformayor.com/meet-zoe",
+          "https://chicago.suntimes.com/news/2026/11/13/chicago-mayoral-candidates-make-their-pitches-and-take-aim-at-brandon-johnson"
+        ],
         "own_words": [
           {
             "text": "Chicago cannot end segregation by policing poverty.",
@@ -325,6 +377,10 @@
         "website": "https://www.dannicformayor.com/",
         "website_confidence": "verified",
         "background": "Small business owner who co-founded Chicago Flips Red, a conservative group, and has worked as a fitness trainer. In 2025 she testified before Congress about how Chicago and Illinois responded to federal immigration enforcement.",
+        "background_sources": [
+          "https://www.bisnow.com/news/chicago/commercial-real-estate/what-chicago-2027-mayoral-candidates-think-about-commercial-real-estate",
+          "https://www.dannicformayor.com/"
+        ],
         "own_words": [
           {
             "text": "I will pursue a property tax freeze pending the completion of the forensic audit.",
@@ -332,7 +388,7 @@
             "source": "https://www.bisnow.com/news/chicago/commercial-real-estate/what-chicago-2027-mayoral-candidates-think-about-commercial-real-estate"
           },
           {
-            "text": "Says she would bring back ShotSpotter, a gunshot detection system, and push to end the Welcoming City ordinance, which limits police help with federal immigration enforcement.",
+            "text": "Says she would restore law and order, and that the city's immigration and sanctuary policy should put citizens and public safety first.",
             "is_quote": false,
             "source": "https://www.dannicformayor.com/"
           },
@@ -350,6 +406,10 @@
         "website": "https://cardenas4chicago.com/",
         "website_confidence": "verified",
         "background": "Commissioner on the Cook County Board of Review, which handles property tax appeals, since 2022. He was 12th Ward alderman for nearly 20 years, and before that served in the U.S. Navy and worked in auditing.",
+        "background_sources": [
+          "https://cardenas4chicago.com/",
+          "https://www.cbsnews.com/chicago/news/chicago-mayor-election-candidates-2027-petitions-filed/"
+        ],
         "own_words": [
           {
             "text": "Chicago cannot tax its way into prosperity.",
@@ -436,6 +496,9 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "City clerk since January 2017. Before that she ran the office that handled Mayor Rahm Emanuel's work with the City Council and other governments, and managed Sen. Dick Durbin's reelection campaign.",
+        "background_sources": [
+          "https://www.chicityclerk.com/about-office-city-clerk/about-clerk-valencia"
+        ],
         "own_words": [],
         "own_words_status": "none_found",
         "own_words_checked": {
@@ -489,6 +552,9 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "City treasurer since 2019. Before that she was a state representative for the 10th District and worked at Allstate Insurance for 15 years.",
+        "background_sources": [
+          "https://chicagocitytreasurer.com/meet-treasurer-conyears-ervin/"
+        ],
         "own_words": [],
         "own_words_status": "none_found",
         "own_words_checked": {
@@ -507,6 +573,9 @@
         "website": "https://bruceforchicago.com/",
         "website_confidence": "verified",
         "background": "Founded Tandem HR, a human resources company, in 1997 and sold it in 2024. He has been the 50th Ward's elected Democratic committeeperson since 2024.",
+        "background_sources": [
+          "https://www.bruceforchicago.com/about"
+        ],
         "own_words": [
           {
             "text": "Says he would post a public dashboard showing where the city's money is invested, what it earns and what it costs to manage.",
@@ -563,6 +632,11 @@
         "website": "https://www.daniellaspata.com/",
         "website_confidence": "verified",
         "background": "Alderperson since 2019. Chairs the City Council committee on pedestrian and traffic safety. Before that, was a community organizer and vice president of the Logan Square Neighborhood Association.",
+        "background_sources": [
+          "https://daniellaspata.com/",
+          "https://www.daniellaspata.com/meetdaniel",
+          "https://www.daniellaspata.com/issues"
+        ],
         "own_words": [
           {
             "text": "Says he would build more homes in every neighborhood by changing the city's rules on coach houses and basement apartments, so no ward can opt out.",
@@ -583,6 +657,10 @@
         "website": "https://www.yepezforchicago.com/",
         "website_confidence": "verified",
         "background": "Owns the Wicker Park Inn and used to own Alliance Bakery. Elected 1st Ward Democratic committeeperson in 2024. Has chaired the Local School Council at Lincoln Park High School.",
+        "background_sources": [
+          "https://www.yepezforchicago.com/meet",
+          "https://www.yepezforchicago.com/"
+        ],
         "own_words": [
           {
             "text": "Says she would repeal the part of the city's rules on added housing units, like coach houses, that lets wards opt out.",
@@ -603,6 +681,9 @@
         "website": "https://www.billfor1st.com/",
         "website_confidence": "verified",
         "background": "Owns the restaurant Greek Kitchen and helps run his family's restaurant, Hub's. Was chief of staff to City Treasurer Stephanie Neely and served on the Chicago Housing Authority board.",
+        "background_sources": [
+          "https://www.billfor1st.com/about"
+        ],
         "own_words": [
           {
             "text": "Says he supports more homes across the ward, especially near transit, with faster permits and updated zoning.",
@@ -623,6 +704,14 @@
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
       },
       {
+        "name": "Chicago Board of Elections: every ward and its alderperson",
+        "url": "https://chicagoelections.gov/districts-maps/ward-maps-electeds"
+      },
+      {
+        "name": "City of Chicago: the City Council",
+        "url": "https://www.chicago.gov/city/en/about/council.html"
+      },
+      {
         "name": "City of Chicago, Ward 1",
         "url": "https://www.chicago.gov/city/en/about/wards/01.html"
       },
@@ -641,14 +730,6 @@
       {
         "name": "yepezforchicago.com",
         "url": "https://www.yepezforchicago.com/meet"
-      },
-      {
-        "name": "yepezforchicago.com",
-        "url": "https://www.yepezforchicago.com/"
-      },
-      {
-        "name": "billfor1st.com",
-        "url": "https://www.billfor1st.com/about"
       }
     ],
     "confidence": "verified"
@@ -675,6 +756,11 @@
         "website": "https://www.hopkinsforchicago.com/",
         "website_confidence": "verified",
         "background": "Alderperson since 2015. Chairs the City Council committee on public safety. Before that, was chief of staff to Cook County Commissioner John P. Daley and president of a Streeterville residents' group.",
+        "background_sources": [
+          "https://www.hopkinsforchicago.com/about",
+          "https://www.hopkinsforchicago.com/new-priorties-page",
+          "https://www.aldermanhopkins.com/about-alderman-hopkins"
+        ],
         "own_words": [
           {
             "text": "Says he would support police with modern tools and technology, and push for closer work between Chicago police and other agencies.",
@@ -696,6 +782,9 @@
         "website": "https://www.richard4ward2.com/",
         "website_confidence": "verified",
         "background": "Attorney who lives in Streeterville and rents his home. Moved from Nigeria, grew up in St. Louis and went to the University of Chicago.",
+        "background_sources": [
+          "https://www.richard4ward2.com/"
+        ],
         "own_words": [
           {
             "text": "Says he would support more housing near transit and business streets, including more affordable and workforce housing.",
@@ -714,6 +803,14 @@
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "Chicago Board of Elections: every ward and its alderperson",
+        "url": "https://chicagoelections.gov/districts-maps/ward-maps-electeds"
+      },
+      {
+        "name": "City of Chicago: the City Council",
+        "url": "https://www.chicago.gov/city/en/about/council.html"
       },
       {
         "name": "City of Chicago, Ward 2",
@@ -759,6 +856,10 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "Alderperson since 2007. Chairs the City Council finance committee, which is seeking an outside review of the city's finances. Before that, was a city planner and led community development groups.",
+        "background_sources": [
+          "https://www.chicago.gov/city/en/sites/committee-on-finance/home.html",
+          "https://chicago.gov/city/en/about/wards/03/alderman_dowell_sbiography.html"
+        ],
         "own_words": [
           {
             "text": "Signed a November 2025 letter asking the mayor for budget plans without a head tax, a tax on employers.",
@@ -800,6 +901,14 @@
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
       },
       {
+        "name": "Chicago Board of Elections: every ward and its alderperson",
+        "url": "https://chicagoelections.gov/districts-maps/ward-maps-electeds"
+      },
+      {
+        "name": "City of Chicago: the City Council",
+        "url": "https://www.chicago.gov/city/en/about/council.html"
+      },
+      {
         "name": "City of Chicago, Ward 3",
         "url": "https://www.chicago.gov/city/en/about/wards/03.html"
       },
@@ -835,6 +944,10 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "Alderperson since 2023. Before that, was a state representative for the 5th District, starting in 2019.",
+        "background_sources": [
+          "https://columbiachronicle.com/metro/lamont-robinson-elected-as-4th-ward-alderperson/",
+          "https://www.fox32chicago.com/news/state-lawmaker-announces-run-for-ald-kings-seat-as-she-aims-for-lightfoots-job"
+        ],
         "own_words": [],
         "own_words_status": "none_found",
         "own_words_checked": {
@@ -853,6 +966,14 @@
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "Chicago Board of Elections: every ward and its alderperson",
+        "url": "https://chicagoelections.gov/districts-maps/ward-maps-electeds"
+      },
+      {
+        "name": "City of Chicago: the City Council",
+        "url": "https://www.chicago.gov/city/en/about/council.html"
       },
       {
         "name": "City of Chicago, Ward 4",
@@ -898,6 +1019,9 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "Alderperson since 2023. Before that, was director of community organizing for the Inner-City Muslim Action Network. Led the 2025 Jackson Park pilot ordinance on housing near the Obama Presidential Center.",
+        "background_sources": [
+          "https://www.hpherald.com/news/yancy-taylor-seek-new-terms-as-challengers-line-up-in-5th-and-20th-ward-races/article_ffab96ba-6311-4ef9-ac31-7060e4f9b13c.html"
+        ],
         "own_words": [
           {
             "text": "Opposes Mayor Brandon Johnson's proposed corporate head tax, a tax on employers.",
@@ -913,6 +1037,10 @@
         "website": "https://greenlawfor5.com/",
         "website_confidence": "verified",
         "background": "Worked in the city's planning department until September 2026 on neighborhood business districts. Before that, worked for Waymo and Lyft in New York.",
+        "background_sources": [
+          "https://www.hpherald.com/news/yancy-taylor-seek-new-terms-as-challengers-line-up-in-5th-and-20th-ward-races/article_ffab96ba-6311-4ef9-ac31-7060e4f9b13c.html",
+          "https://greenlawfor5.com/"
+        ],
         "own_words": [
           {
             "text": "Says he would let residents vote on how half of the ward's yearly infrastructure money is spent.",
@@ -931,6 +1059,14 @@
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "Chicago Board of Elections: every ward and its alderperson",
+        "url": "https://chicagoelections.gov/districts-maps/ward-maps-electeds"
+      },
+      {
+        "name": "City of Chicago: the City Council",
+        "url": "https://www.chicago.gov/city/en/about/council.html"
       },
       {
         "name": "City of Chicago, Ward 5",
@@ -968,6 +1104,9 @@
         "website": "https://voteforallyson.com/",
         "website_confidence": "verified",
         "background": "Founded the consulting firm Forward Planning in 2014. Was executive director of the Chicago Aldermanic Black Caucus Foundation, where she managed its scholarship fund.",
+        "background_sources": [
+          "https://voteforallyson.com/meet-allyson"
+        ],
         "own_words": [
           {
             "text": "Says she would fix up vacant storefronts and business streets and support small businesses.",
@@ -989,6 +1128,9 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "Alderperson since 2023. Was pastor at St. James Community Church when he was elected.",
+        "background_sources": [
+          "https://chicago.suntimes.com/elections/2023/4/4/23670355/6th-10th-21st-ward-runoff-sawyer-sadlowski-garza-brookins-mosley-hall-wooten-guajardo-chico"
+        ],
         "own_words": [
           {
             "text": "Proposed a city-run Office of Pharmacy Access, with 77 places across Chicago to fill prescriptions.",
@@ -1008,6 +1150,14 @@
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "Chicago Board of Elections: every ward and its alderperson",
+        "url": "https://chicagoelections.gov/districts-maps/ward-maps-electeds"
+      },
+      {
+        "name": "City of Chicago: the City Council",
+        "url": "https://www.chicago.gov/city/en/about/council.html"
       },
       {
         "name": "City of Chicago, Ward 6",
@@ -1045,6 +1195,10 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "Alderperson since 2015. Chaired the City Council transportation committee as of November 2025.",
+        "background_sources": [
+          "https://www.dnainfo.com/chicago/20150407/south-shore/gregory-mitchell-wins-7th-ward-election",
+          "https://thetriibe.com/2025/11/emanuel-killed-it-johnson-wants-it-back-chicagos-corporate-head-tax-debate-is-about-more-than-money/"
+        ],
         "own_words": [
           {
             "text": "Signed a November 2025 letter asking the mayor for budget plans without a head tax, a tax on employers.",
@@ -1061,6 +1215,9 @@
         "website": "https://www.votenatependleton.com/",
         "website_confidence": "verified",
         "background": "Chef who opened New Look Restaurant in South Chicago in 2016. His family started Hadiya's Promise, a violence prevention group, after his daughter Hadiya was killed in 2013.",
+        "background_sources": [
+          "https://www.votenatependleton.com/about-nate-pendleton"
+        ],
         "own_words": [
           {
             "text": "Proposes a real estate cooperative that would let 7th Ward residents buy shares in neighborhood property.",
@@ -1082,6 +1239,9 @@
         "website": "https://sparksforchicago.org/",
         "website_confidence": "verified",
         "background": "Founded The Brew, a South Shore coffee shop. Grew up in South Shore and has worked in youth programs for more than 15 years, his site says.",
+        "background_sources": [
+          "https://sparksforchicago.org/meetsam-bio"
+        ],
         "own_words": [
           {
             "text": "Says people who live in the ward should have the chance to buy homes on their block and invest in their own neighborhood.",
@@ -1098,6 +1258,9 @@
         "website": "https://www.electcher7thward.com/",
         "website_confidence": "verified",
         "background": "Has more than 20 years in operations management, her site says, and has worked in real estate. Owns a home in South Shore.",
+        "background_sources": [
+          "https://www.electcher7thward.com/meet-cher"
+        ],
         "own_words": [
           {
             "text": "Says she would support small businesses and draw new investment that creates jobs.",
@@ -1123,6 +1286,14 @@
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
       },
       {
+        "name": "Chicago Board of Elections: every ward and its alderperson",
+        "url": "https://chicagoelections.gov/districts-maps/ward-maps-electeds"
+      },
+      {
+        "name": "City of Chicago: the City Council",
+        "url": "https://www.chicago.gov/city/en/about/council.html"
+      },
+      {
         "name": "City of Chicago, Ward 7",
         "url": "https://www.chicago.gov/city/en/about/wards/07.html"
       },
@@ -1141,10 +1312,6 @@
       {
         "name": "sparksforchicago.org",
         "url": "https://sparksforchicago.org/meetsam-bio"
-      },
-      {
-        "name": "electcher7thward.com",
-        "url": "https://www.electcher7thward.com/meet-cher"
       }
     ],
     "confidence": "verified"
@@ -1170,6 +1337,11 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "Alderperson since 2006. Chaired the City Council rules committee as of November 2025. Before taking office, was chief of staff to Ald. Lorraine Dixon and secretary to the Cook County Board.",
+        "background_sources": [
+          "https://www.nbcchicago.com/news/politics/chicago-city-council-michelle-a-harris/2096612/",
+          "https://thetriibe.com/2025/11/emanuel-killed-it-johnson-wants-it-back-chicagos-corporate-head-tax-debate-is-about-more-than-money/",
+          "https://giftofhope.org/team/alderman-michelle-harris/"
+        ],
         "own_words": [
           {
             "text": "Signed a November 2025 letter asking the mayor for budget plans without a head tax, a tax on employers.",
@@ -1185,6 +1357,9 @@
         "website": "https://www.ruthiemoore.org/",
         "website_confidence": "verified",
         "background": "Youth advocate who has served on a Local School Council for more than six years. Has a sociology degree from DePaul University.",
+        "background_sources": [
+          "https://www.ruthiemoore.org/about-ruthie"
+        ],
         "own_words": [
           {
             "text": "Says major decisions in the ward should include a clear chance for residents to be heard before they are final.",
@@ -1205,6 +1380,9 @@
         "website": "https://voteforbee.com/",
         "website_confidence": "verified",
         "background": "Community developer who calls herself \"a daughter of the 8th Ward.\"",
+        "background_sources": [
+          "https://voteforbee.com/"
+        ],
         "own_words": [],
         "own_words_status": "none_found",
         "own_words_checked": {
@@ -1231,6 +1409,14 @@
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
       },
       {
+        "name": "Chicago Board of Elections: every ward and its alderperson",
+        "url": "https://chicagoelections.gov/districts-maps/ward-maps-electeds"
+      },
+      {
+        "name": "City of Chicago: the City Council",
+        "url": "https://www.chicago.gov/city/en/about/council.html"
+      },
+      {
         "name": "City of Chicago, Ward 8",
         "url": "https://www.chicago.gov/city/en/about/wards/08.html"
       },
@@ -1249,10 +1435,6 @@
       {
         "name": "ruthiemoore.org",
         "url": "https://www.ruthiemoore.org/about-ruthie"
-      },
-      {
-        "name": "voteforbee.com",
-        "url": "https://voteforbee.com/"
       }
     ],
     "confidence": "verified"
@@ -1279,6 +1461,9 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "Alderperson since 1999. Before that, was president of his block club in Roseland.",
+        "background_sources": [
+          "https://www.ward09.com/alderman"
+        ],
         "own_words": [
           {
             "text": "Wants the city to bring back gunshot detection technology, and criticized the mayor's plan for a pilot program.",
@@ -1299,6 +1484,9 @@
         "website": "https://www.people4kenny.com/",
         "website_confidence": "verified",
         "background": "Longtime Roseland resident who describes himself as a community advocate.",
+        "background_sources": [
+          "https://www.people4kenny.com/"
+        ],
         "own_words": [
           {
             "text": "Says he would work more closely with violence prevention groups and push for better street lighting.",
@@ -1323,6 +1511,14 @@
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "Chicago Board of Elections: every ward and its alderperson",
+        "url": "https://chicagoelections.gov/districts-maps/ward-maps-electeds"
+      },
+      {
+        "name": "City of Chicago: the City Council",
+        "url": "https://www.chicago.gov/city/en/about/council.html"
       },
       {
         "name": "City of Chicago, Ward 9",
@@ -1360,6 +1556,9 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "Alderperson since 2023. Before that, was a Chicago police officer, and earlier a child welfare case worker.",
+        "background_sources": [
+          "https://www.aldermanchico.org/office"
+        ],
         "own_words": [
           {
             "text": "Wants the city to bring back gunshot detection technology.",
@@ -1378,6 +1577,14 @@
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "Chicago Board of Elections: every ward and its alderperson",
+        "url": "https://chicagoelections.gov/districts-maps/ward-maps-electeds"
+      },
+      {
+        "name": "City of Chicago: the City Council",
+        "url": "https://www.chicago.gov/city/en/about/council.html"
       },
       {
         "name": "City of Chicago, Ward 10",
@@ -1415,6 +1622,9 @@
         "website": "https://votenicolelee.com/",
         "website_confidence": "verified",
         "background": "First woman to represent the 11th Ward and first Chinese American on the City Council. Grew up in Chinatown and Bridgeport.",
+        "background_sources": [
+          "https://votenicolelee.com/"
+        ],
         "own_words": [
           {
             "text": "Says she wants to keep the White Sox in the Bridgeport area.",
@@ -1433,6 +1643,14 @@
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "Chicago Board of Elections: every ward and its alderperson",
+        "url": "https://chicagoelections.gov/districts-maps/ward-maps-electeds"
+      },
+      {
+        "name": "City of Chicago: the City Council",
+        "url": "https://www.chicago.gov/city/en/about/council.html"
       },
       {
         "name": "City of Chicago, Ward 11",
@@ -1470,6 +1688,10 @@
         "website": "https://www.ramirezfor12.com/",
         "website_confidence": "verified",
         "background": "Alderperson since 2023. Before that, was a social worker and restorative justice practitioner in Chicago Public Schools.",
+        "background_sources": [
+          "https://www.ramirezfor12.com/about",
+          "https://www.ramirezfor12.com/"
+        ],
         "own_words": [
           {
             "text": "Says she is working to pass the Hazel Johnson ordinance, which would hold corporate polluters accountable to the community.",
@@ -1490,6 +1712,9 @@
         "website": "https://www.claudiafor12thward.com/",
         "website_confidence": "verified",
         "background": "Second-generation owner of Zuno Photographic, a family photography business. Has served with the Mexican Civic Society of Illinois.",
+        "background_sources": [
+          "https://www.claudiafor12thward.com/about"
+        ],
         "own_words": [
           {
             "text": "Says she would remove the bike lanes and concrete barriers on Kedzie and Archer avenues.",
@@ -1528,6 +1753,14 @@
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "Chicago Board of Elections: every ward and its alderperson",
+        "url": "https://chicagoelections.gov/districts-maps/ward-maps-electeds"
+      },
+      {
+        "name": "City of Chicago: the City Council",
+        "url": "https://www.chicago.gov/city/en/about/council.html"
       },
       {
         "name": "City of Chicago, Ward 12",
@@ -1569,6 +1802,11 @@
         "website": "https://www.citizensforal.com/",
         "website_confidence": "verified",
         "background": "Division superintendent for the city's Streets and Sanitation department. President of the Garfield Ridge Neighborhood Watch and an elected member of the 8th Police District Council.",
+        "background_sources": [
+          "https://southwestregionalpublishing.com/2026/12/07/cacciottolo-runs-unopposed-in-13th-ward-race/",
+          "https://southwestregionalpublishing.com/2026/08/20/cacciottolo-to-run-for-13th-ward-alderman-with-marty-quinns-blessing/",
+          "https://ccpsa.chicago.gov/?p=1616"
+        ],
         "own_words": [
           {
             "text": "Says he would keep fighting for a new 8th District police station at the Midway Armory.",
@@ -1597,6 +1835,14 @@
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "Chicago Board of Elections: every ward and its alderperson",
+        "url": "https://chicagoelections.gov/districts-maps/ward-maps-electeds"
+      },
+      {
+        "name": "City of Chicago: the City Council",
+        "url": "https://www.chicago.gov/city/en/about/council.html"
       },
       {
         "name": "City of Chicago, Ward 13",
@@ -1642,6 +1888,11 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "Alderperson since 2023. Before that, was district director for Cook County Commissioner Alma Anaya and worked for Chicago Public Schools.",
+        "background_sources": [
+          "https://ballotpedia.org/Jeyl%C3%BA_Guti%C3%A9rrez",
+          "https://www.cbsnews.com/chicago/news/14th-ward-candidates-jeylu-gutierrez-raul-reyes",
+          "https://abc7chicago.com/post/14th-ward-chicago-jeylu-gutierrez-raul-reyes-ed-burke/12868202/"
+        ],
         "own_words": [],
         "own_words_status": "none_found",
         "own_words_checked": {
@@ -1661,6 +1912,9 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "Was a staff assistant in the city clerk's office when he ran for this seat in 2023. Also ran for alderperson in the 15th Ward in 2015.",
+        "background_sources": [
+          "https://www.cbsnews.com/chicago/news/14th-ward-candidates-jeylu-gutierrez-raul-reyes"
+        ],
         "own_words": [],
         "own_words_status": "none_found",
         "own_words_checked": {
@@ -1678,6 +1932,14 @@
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "Chicago Board of Elections: every ward and its alderperson",
+        "url": "https://chicagoelections.gov/districts-maps/ward-maps-electeds"
+      },
+      {
+        "name": "City of Chicago: the City Council",
+        "url": "https://www.chicago.gov/city/en/about/council.html"
       },
       {
         "name": "City of Chicago, Ward 14",
@@ -1719,6 +1981,9 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "Alderperson since 2015. Before that, worked for Southwest Airlines.",
+        "background_sources": [
+          "https://www.dnainfo.com/chicago/20150407/englewood/raymond-lopez-wins-15th-ward-election/"
+        ],
         "own_words": [
           {
             "text": "Says his top priority would be money for lighting, street and alley repairs in areas without special funding.",
@@ -1737,6 +2002,14 @@
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "Chicago Board of Elections: every ward and its alderperson",
+        "url": "https://chicagoelections.gov/districts-maps/ward-maps-electeds"
+      },
+      {
+        "name": "City of Chicago: the City Council",
+        "url": "https://www.chicago.gov/city/en/about/council.html"
       },
       {
         "name": "City of Chicago, Ward 15",
@@ -1774,6 +2047,9 @@
         "website": "https://fletchercares.com/",
         "website_confidence": "verified",
         "background": "Small business owner in the 16th Ward.",
+        "background_sources": [
+          "https://fletchercares.com/"
+        ],
         "own_words": [
           {
             "text": "Says she would support local business owners with resources and policies that help them grow.",
@@ -1794,6 +2070,9 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "Alderperson since 2019. Chairs the Chicago Aldermanic Black Caucus. Her mother, Shirley Coleman, is a former alderperson.",
+        "background_sources": [
+          "https://www.16thward.org/meet-the-alderman"
+        ],
         "own_words": [
           {
             "text": "Signed a November 2025 letter asking the mayor for budget plans without a head tax, a tax on employers.",
@@ -1817,6 +2096,14 @@
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "Chicago Board of Elections: every ward and its alderperson",
+        "url": "https://chicagoelections.gov/districts-maps/ward-maps-electeds"
+      },
+      {
+        "name": "City of Chicago: the City Council",
+        "url": "https://www.chicago.gov/city/en/about/council.html"
       },
       {
         "name": "City of Chicago, Ward 16",
@@ -1854,6 +2141,10 @@
         "website": "https://citizensformoore.com/",
         "website_confidence": "verified",
         "background": "Alderperson since 2015. Before that, worked in accounting, for the city's aviation department and housing authority, and at the Cook County Board of Review.",
+        "background_sources": [
+          "https://www.17thwardalderman.com/?p=82",
+          "https://citizensformoore.com/"
+        ],
         "own_words": [
           {
             "text": "Supports gunshot detection technology, but voted against giving the city 30 days to finish a contract, saying he wanted to avoid a legal battle.",
@@ -1889,6 +2180,9 @@
         "website": "https://www.votegreenleaf.com/",
         "website_confidence": "verified",
         "background": "Founder of Greenleaf Motivation Inc., which runs the youth program Don't Shoot, Let's Hoop. Grew up in Auburn Gresham and went to Simeon High School.",
+        "background_sources": [
+          "https://www.votegreenleaf.com/"
+        ],
         "own_words": [
           {
             "text": "Says she would find out where the ward's TIF money, a kind of property tax fund for development, has gone.",
@@ -1935,6 +2229,14 @@
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
       },
       {
+        "name": "Chicago Board of Elections: every ward and its alderperson",
+        "url": "https://chicagoelections.gov/districts-maps/ward-maps-electeds"
+      },
+      {
+        "name": "City of Chicago: the City Council",
+        "url": "https://www.chicago.gov/city/en/about/council.html"
+      },
+      {
         "name": "City of Chicago, Ward 17",
         "url": "https://www.chicago.gov/city/en/about/wards/17.html"
       },
@@ -1974,6 +2276,10 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "Has held the seat since 2015. Before that, he was a longtime precinct captain, organizing neighbors to vote.",
+        "background_sources": [
+          "https://chicago.suntimes.com/graphics/city-hall/chicago-city-council/2023-2027/",
+          "https://chicago.suntimes.com/politics/18th-ward-candidate-alderman-office-derrick-curtis-2019-mayoral-election/"
+        ],
         "own_words": [
           {
             "text": "Says the closed Ford City Mall can't stay empty, and he supports a plan for four industrial buildings there.",
@@ -2009,6 +2315,10 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "An organizer with Southside Flourish, a neighborhood group. She has lived in the Ashburn area for more than 30 years.",
+        "background_sources": [
+          "https://www.cbsnews.com/chicago/news/ford-city-mall-redevelopment-industrial-complex-chicago-plan-commission/",
+          "https://www.wbez.org/public-safety/2026/12/20/ashburn-residents-call-for-traffic-safety-changes-after-woman-killed-in-hit-and-run"
+        ],
         "own_words": [
           {
             "text": "Said the city should stop and reconsider the plan for industrial buildings at Ford City Mall.",
@@ -2026,6 +2336,10 @@
         "website": "https://www.flowersfor18thward.com/",
         "website_confidence": "verified",
         "background": "A political science student who was vice president of student government at Richard J. Daley College. He co-founded Southside Flourish, a neighborhood group.",
+        "background_sources": [
+          "https://www.flowersfor18thward.com/about",
+          "https://www.cbsnews.com/chicago/news/ford-city-mall-redevelopment-industrial-complex-chicago-plan-commission/"
+        ],
         "own_words": [
           {
             "text": "Says he would turn the Ford City site into a mix of shops, entertainment and public space instead of a warehouse development.",
@@ -2069,6 +2383,14 @@
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "Chicago Board of Elections: every ward and its alderperson",
+        "url": "https://chicagoelections.gov/districts-maps/ward-maps-electeds"
+      },
+      {
+        "name": "City of Chicago: the City Council",
+        "url": "https://www.chicago.gov/city/en/about/council.html"
       },
       {
         "name": "chicago.suntimes.com",
@@ -2115,6 +2437,10 @@
         "website": "https://erinross19.com/",
         "website_confidence": "verified",
         "background": "Chief of staff to Ald. Matt O'Shea. Before that, she ran the 95th Street Business Association for 11 years and worked as an insurance broker.",
+        "background_sources": [
+          "https://erinross19.com/meet-erin/",
+          "https://www.beverlyreview.net/news/top_story/article_98b1f9cb-9530-4b29-be5f-671e73301a3a.html"
+        ],
         "own_words": [
           {
             "text": "Says public safety is her top priority, and she would work with police and other first responders.",
@@ -2133,9 +2459,12 @@
         "party": null,
         "incumbent": false,
         "challenged": true,
-        "website": "https://votejillianrobinson.org/",
+        "website": "https://tarathebard.wixsite.com/jillian-robinson-for",
         "website_confidence": "verified",
         "background": "A career journalist who grew up in Beverly and went to Whitney Young Magnet High School.",
+        "background_sources": [
+          "https://tarathebard.wixsite.com/jillian-robinson-for"
+        ],
         "own_words": [
           {
             "text": "Says she will focus on infrastructure, schools, small businesses, safety and beautification.",
@@ -2172,6 +2501,14 @@
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "Chicago Board of Elections: every ward and its alderperson",
+        "url": "https://chicagoelections.gov/districts-maps/ward-maps-electeds"
+      },
+      {
+        "name": "City of Chicago: the City Council",
+        "url": "https://www.chicago.gov/city/en/about/council.html"
       },
       {
         "name": "ABC7 Chicago",
@@ -2213,6 +2550,10 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "Has held the seat since 2019. Before that, she was an education organizer with the Kenwood-Oakland Community Organization.",
+        "background_sources": [
+          "https://ballotpedia.org/Jeanette_Taylor",
+          "https://chicagomaroon.com/38332/special-issue/local-politics-23/whos-running-for-20th-ward-alderman/"
+        ],
         "own_words": [],
         "own_words_status": "none_found",
         "own_words_checked": {
@@ -2233,6 +2574,10 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "A minister who founded the group Chicago Against Violence. He also ran for this seat in 2011, 2015, 2019 and 2023.",
+        "background_sources": [
+          "https://www.hpherald.com/evening_digest/andre-smith-gun-violence-prevention-group-founder-making-a-fourth-run-for-the-20th-ward/article_4568829c-a8e1-11ed-9e46-67bc913d463e.html",
+          "https://chicagomaroon.com/38332/special-issue/local-politics-23/whos-running-for-20th-ward-alderman/"
+        ],
         "own_words": [],
         "own_words_status": "none_found",
         "own_words_checked": {
@@ -2252,6 +2597,10 @@
         "website": "https://jenniferomaddox.com/",
         "website_confidence": "verified",
         "background": "A former Chicago police officer who founded Future Ties, an after-school program at the Parkway Gardens apartments. She also ran for this seat in 2019 and 2023.",
+        "background_sources": [
+          "https://chicagocrusader.com/decision-nears-for-candidates-seeking-to-run-in-chicago-elections/",
+          "https://chicagomaroon.com/38332/special-issue/local-politics-23/whos-running-for-20th-ward-alderman/"
+        ],
         "own_words": [
           {
             "text": "Says she would hold ward office hours every month in every 20th Ward neighborhood.",
@@ -2272,6 +2621,9 @@
         "website": "https://www.jarquettafor20.com/",
         "website_confidence": "verified",
         "background": "Leads workforce development programs and used to be executive director of the South Side YMCA. She has worked in education and community leadership for more than 20 years.",
+        "background_sources": [
+          "https://www.jarquettafor20.com/"
+        ],
         "own_words": [
           {
             "text": "Says she would connect more residents with job training, employers and careers that can support a family.",
@@ -2296,6 +2648,14 @@
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "Chicago Board of Elections: every ward and its alderperson",
+        "url": "https://chicagoelections.gov/districts-maps/ward-maps-electeds"
+      },
+      {
+        "name": "City of Chicago: the City Council",
+        "url": "https://www.chicago.gov/city/en/about/council.html"
       },
       {
         "name": "Ballotpedia",
@@ -2341,6 +2701,10 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "Has held the seat since 2023. Before that, he worked in Ald. Michelle Harris's office and co-founded a consulting firm.",
+        "background_sources": [
+          "https://ballotpedia.org/Ronnie_Mosley",
+          "https://chicago.suntimes.com/graphics/city-hall/chicago-city-council/2023-2027/"
+        ],
         "own_words": [],
         "own_words_status": "none_found",
         "own_words_checked": {
@@ -2357,6 +2721,14 @@
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "Chicago Board of Elections: every ward and its alderperson",
+        "url": "https://chicagoelections.gov/districts-maps/ward-maps-electeds"
+      },
+      {
+        "name": "City of Chicago: the City Council",
+        "url": "https://www.chicago.gov/city/en/about/council.html"
       },
       {
         "name": "Chicago Sun-Times",
@@ -2394,6 +2766,10 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "Chief of staff to Ald. Michael Rodriguez, who holds the seat now. She was elected to the 10th Chicago Police District Council in 2023.",
+        "background_sources": [
+          "https://chicago.suntimes.com/elections/2026/11/13/chicago-aldermanic-election-2027-11-wards-uncontested-races",
+          "https://www.ccclatinocaucus.org/2024-academy-fellows/elianne-bahena"
+        ],
         "own_words": [],
         "own_words_status": "none_found",
         "own_words_checked": {
@@ -2410,6 +2786,14 @@
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "Chicago Board of Elections: every ward and its alderperson",
+        "url": "https://chicagoelections.gov/districts-maps/ward-maps-electeds"
+      },
+      {
+        "name": "City of Chicago: the City Council",
+        "url": "https://www.chicago.gov/city/en/about/council.html"
       },
       {
         "name": "ABC7 Chicago",
@@ -2447,6 +2831,9 @@
         "website": "https://leonardofor23.com/",
         "website_confidence": "verified",
         "background": "An attorney who worked in the Illinois Governor's Office, most recently as assistant general counsel. He serves on the steering committee of the Southwest Action Network.",
+        "background_sources": [
+          "https://leonardofor23.com/"
+        ],
         "own_words": [
           {
             "text": "Says his office would connect families to legal and emergency help when immigration enforcement happens in the ward.",
@@ -2467,6 +2854,10 @@
         "website": "https://www.silvanafor23.com/",
         "website_confidence": "verified",
         "background": "Has held the seat since 2018. Before that, she was a state representative and an editor at a community newspaper.",
+        "background_sources": [
+          "https://ballotpedia.org/Silvana_Tabares",
+          "https://chicago.suntimes.com/graphics/city-hall/chicago-city-council/2023-2027/"
+        ],
         "own_words": [
           {
             "text": "Says she is committed to not raising property taxes.",
@@ -2485,6 +2876,14 @@
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "Chicago Board of Elections: every ward and its alderperson",
+        "url": "https://chicagoelections.gov/districts-maps/ward-maps-electeds"
+      },
+      {
+        "name": "City of Chicago: the City Council",
+        "url": "https://www.chicago.gov/city/en/about/council.html"
       },
       {
         "name": "leonardofor23.com",
@@ -2522,6 +2921,10 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "Has held the seat since 2022, when she was appointed. Before that, she was a park supervisor for the Chicago Park District.",
+        "background_sources": [
+          "https://chicago.suntimes.com/graphics/city-hall/chicago-city-council/2023-2027/",
+          "https://www.aldermanscott.com/meet-monique"
+        ],
         "own_words": [
           {
             "text": "Says she wants more housing at a range of prices, and fewer vacant lots and abandoned buildings.",
@@ -2543,6 +2946,9 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "Chair of the 10th Chicago Police District Council, an elected group that works on police oversight.",
+        "background_sources": [
+          "https://ccpsa.chicago.gov/district-council/10th-district-council/"
+        ],
         "own_words": [],
         "own_words_status": "none_found",
         "own_words_checked": {
@@ -2565,6 +2971,14 @@
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "Chicago Board of Elections: every ward and its alderperson",
+        "url": "https://chicagoelections.gov/districts-maps/ward-maps-electeds"
+      },
+      {
+        "name": "City of Chicago: the City Council",
+        "url": "https://www.chicago.gov/city/en/about/council.html"
       },
       {
         "name": "chicago.suntimes.com",
@@ -2602,6 +3016,10 @@
         "website": "https://www.leofor25.com/",
         "website_confidence": "verified",
         "background": "Chair of the 12th Chicago Police District Council, an elected group that works on police oversight. He is a community organizer who co-founded Peace in Pilsen, a mutual aid group.",
+        "background_sources": [
+          "https://www.leofor25.com/",
+          "https://ccpsa.chicago.gov/district-council/12th-district-council/"
+        ],
         "own_words": [
           {
             "text": "Says he would introduce a plan to raise Chicago's minimum wage to $25 in steps.",
@@ -2622,6 +3040,9 @@
         "website": "https://www.aidafor25.com/",
         "website_confidence": "verified",
         "background": "A teacher and principal for 15 years. Other principals elected her a vice president of the Chicago Principals and Administrators Association, their union.",
+        "background_sources": [
+          "https://www.aidafor25.com/25th_ward_about"
+        ],
         "own_words": [
           {
             "text": "Says she would open satellite and mobile ward offices, and send a team door to door to help families at risk of losing their homes.",
@@ -2642,6 +3063,9 @@
         "website": "https://www.chaconfor25.com/",
         "website_confidence": "verified",
         "background": "A licensed real estate broker who has bought and renovated apartment buildings in Pilsen, where he has lived for more than 20 years.",
+        "background_sources": [
+          "https://www.chaconfor25.com/meet-miguel"
+        ],
         "own_words": [
           {
             "text": "Says a staff member would follow every request to the ward office from the first call to the final fix.",
@@ -2662,6 +3086,10 @@
         "website": "https://sigchofor25.com/",
         "website_confidence": "verified",
         "background": "Has held the seat since 2019. Before that, he taught adult education at the University of Illinois Chicago and was director of the Pilsen Alliance.",
+        "background_sources": [
+          "https://sigchofor25.com/",
+          "https://sigchofor25.com/meet"
+        ],
         "own_words": [
           {
             "text": "Says he would push the state for a tax on millionaires, and to fully fund Chicago Public Schools.",
@@ -2683,6 +3111,9 @@
         "website": "https://nubiafor25.com/",
         "website_confidence": "verified",
         "background": "An immigration attorney who worked in legal aid. She led immigration policy and community engagement at Chicago City Hall.",
+        "background_sources": [
+          "https://nubiafor25.com/about-nubia"
+        ],
         "own_words": [
           {
             "text": "Says she will fight for affordable housing, tenant rights and protections that keep people from being pushed out.",
@@ -2713,6 +3144,14 @@
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
       },
       {
+        "name": "Chicago Board of Elections: every ward and its alderperson",
+        "url": "https://chicagoelections.gov/districts-maps/ward-maps-electeds"
+      },
+      {
+        "name": "City of Chicago: the City Council",
+        "url": "https://www.chicago.gov/city/en/about/council.html"
+      },
+      {
         "name": "Ballotpedia",
         "url": "https://ballotpedia.org/Aida_Flores"
       },
@@ -2731,14 +3170,6 @@
       {
         "name": "chaconfor25.com",
         "url": "https://www.chaconfor25.com/meet-miguel"
-      },
-      {
-        "name": "sigchofor25.com",
-        "url": "https://sigchofor25.com/"
-      },
-      {
-        "name": "sigchofor25.com",
-        "url": "https://sigchofor25.com/meet"
       }
     ],
     "confidence": "verified"
@@ -2764,6 +3195,9 @@
         "website": "https://www.jessiefor26thward.com/",
         "website_confidence": "verified",
         "background": "Has held the seat since 2023. Before that, she was a high school dean and a policy director at the Puerto Rican Cultural Center.",
+        "background_sources": [
+          "https://www.jessiefor26thward.com/meet-jessie"
+        ],
         "own_words": [
           {
             "text": "Says real safety comes from every block having the resources, opportunity and support that families need.",
@@ -2785,6 +3219,9 @@
         "website": "https://drangeefor26ward.com/",
         "website_confidence": "verified",
         "background": "Founder of two groups that advocate for survivors of domestic violence. She was elected 26th Ward Democratic committeeperson in 2020.",
+        "background_sources": [
+          "https://drangeefor26ward.com/"
+        ],
         "own_words": [
           {
             "text": "Says she would check every street in the ward and publish a schedule of repairs.",
@@ -2803,6 +3240,14 @@
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "Chicago Board of Elections: every ward and its alderperson",
+        "url": "https://chicagoelections.gov/districts-maps/ward-maps-electeds"
+      },
+      {
+        "name": "City of Chicago: the City Council",
+        "url": "https://www.chicago.gov/city/en/about/council.html"
       },
       {
         "name": "Ballotpedia",
@@ -2840,6 +3285,10 @@
         "website": "https://www.redfor27.com/",
         "website_confidence": "verified",
         "background": "Was appointed to the seat in 2025. Before that, he worked in real estate and finance at Goldman Sachs and started a consulting firm.",
+        "background_sources": [
+          "https://chicago.suntimes.com/city-hall/2025/09/05/mayor-brandon-johnson-walter-r-burnett-27th-ward-city-council",
+          "https://www.redfor27.com/about"
+        ],
         "own_words": [
           {
             "text": "Top priority is making sure that the ward continues to stay affordable.",
@@ -2878,6 +3327,9 @@
         "website": "https://natecornell27.com/",
         "website_confidence": "verified",
         "background": "A management consultant who worked at Huron, advising hospitals, and at Deloitte, advising state and local governments. He is president of a neighborhood group, H.O.W. United.",
+        "background_sources": [
+          "https://natecornell27.com/meet-nate"
+        ],
         "own_words": [
           {
             "text": "Says he would oppose unnecessary property tax increases and build more affordable housing.",
@@ -2898,6 +3350,9 @@
         "website": "https://www.danolas.com/",
         "website_confidence": "verified",
         "background": "Owner of Grand Ideas Staffing, a company that helps people find jobs. He volunteers on the community board of the University of Illinois Chicago hospital's cancer center.",
+        "background_sources": [
+          "https://www.danolas.com/meet-dan/"
+        ],
         "own_words": [
           {
             "text": "Says he would fight to lower property taxes for working families and small businesses.",
@@ -2922,6 +3377,14 @@
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "Chicago Board of Elections: every ward and its alderperson",
+        "url": "https://chicagoelections.gov/districts-maps/ward-maps-electeds"
+      },
+      {
+        "name": "City of Chicago: the City Council",
+        "url": "https://www.chicago.gov/city/en/about/council.html"
       },
       {
         "name": "Chicago Sun-Times",
@@ -2963,6 +3426,11 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "Has held the seat since 2011. He is a certified public accountant and chairs the City Council's Budget Committee.",
+        "background_sources": [
+          "https://ballotpedia.org/Jason_Ervin",
+          "https://chicago.suntimes.com/graphics/city-hall/chicago-city-council/2023-2027/",
+          "https://www.cbsnews.com/chicago/news/chicago-city-council-committees-meeting-2027-budget/"
+        ],
         "own_words": [],
         "own_words_status": "none_found",
         "own_words_checked": {
@@ -2986,6 +3454,14 @@
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "Chicago Board of Elections: every ward and its alderperson",
+        "url": "https://chicagoelections.gov/districts-maps/ward-maps-electeds"
+      },
+      {
+        "name": "City of Chicago: the City Council",
+        "url": "https://www.chicago.gov/city/en/about/council.html"
       },
       {
         "name": "ballotpedia.org",
@@ -3023,6 +3499,11 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "Has held the seat since 2015 and chairs the City Council's Police and Fire Committee. He is a former Chicago police sergeant and an attorney.",
+        "background_sources": [
+          "https://ballotpedia.org/Chris_Taliaferro",
+          "https://chicago.suntimes.com/graphics/city-hall/chicago-city-council/2023-2027/",
+          "https://www.cbsnews.com/chicago/news/deadline-mayor-brandon-johnson-new-chicago-police-superintendent/"
+        ],
         "own_words": [
           {
             "text": "Says police still fall short on court-ordered reforms, and the next superintendent has to focus on them.",
@@ -3039,6 +3520,10 @@
         "website": "https://www.jamesmorganfor29.com/",
         "website_confidence": "verified",
         "background": "Retired from the City of Chicago after more than 30 years as a city employee.",
+        "background_sources": [
+          "https://www.jamesmorganfor29.com/",
+          "https://www.jamesmorganfor29.com/about"
+        ],
         "own_words": [
           {
             "text": "Says he would hold regular town halls in every part of the ward.",
@@ -3063,6 +3548,14 @@
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "Chicago Board of Elections: every ward and its alderperson",
+        "url": "https://chicagoelections.gov/districts-maps/ward-maps-electeds"
+      },
+      {
+        "name": "City of Chicago: the City Council",
+        "url": "https://www.chicago.gov/city/en/about/council.html"
       },
       {
         "name": "ballotpedia.org",
@@ -3108,6 +3601,10 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "Has held the seat since 2023. Before that, she was an assistant director of admissions at Roosevelt University.",
+        "background_sources": [
+          "https://ballotpedia.org/Ruth_Cruz",
+          "https://chicago.suntimes.com/graphics/city-hall/chicago-city-council/2023-2027/"
+        ],
         "own_words": [],
         "own_words_status": "none_found",
         "own_words_checked": {
@@ -3127,6 +3624,9 @@
         "website": "https://www.judyvelezfor30th.com/",
         "website_confidence": "verified",
         "background": "A small business owner who held executive jobs at private companies. She has served on her child's Local School Council.",
+        "background_sources": [
+          "https://www.judyvelezfor30th.com/about"
+        ],
         "own_words": [
           {
             "text": "Says she would fight tax increases and demand more accountability for how tax dollars are spent.",
@@ -3145,6 +3645,14 @@
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "Chicago Board of Elections: every ward and its alderperson",
+        "url": "https://chicagoelections.gov/districts-maps/ward-maps-electeds"
+      },
+      {
+        "name": "City of Chicago: the City Council",
+        "url": "https://www.chicago.gov/city/en/about/council.html"
       },
       {
         "name": "ballotpedia.org",
@@ -3183,6 +3691,10 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "Has held the seat since 2019, when he beat the alderperson then in office. He has a bachelor's degree in criminal justice.",
+        "background_sources": [
+          "https://ballotpedia.org/Felix_Cardona_Jr.",
+          "https://chicago.suntimes.com/politics/31st-ward-candidate-office-alderman-felix-cardona-jr-2019-mayoral-election/"
+        ],
         "own_words": [],
         "own_words_status": "none_found",
         "own_words_checked": {
@@ -3227,6 +3739,14 @@
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
       },
       {
+        "name": "Chicago Board of Elections: every ward and its alderperson",
+        "url": "https://chicagoelections.gov/districts-maps/ward-maps-electeds"
+      },
+      {
+        "name": "City of Chicago: the City Council",
+        "url": "https://www.chicago.gov/city/en/about/council.html"
+      },
+      {
         "name": "ballotpedia.org",
         "url": "https://ballotpedia.org/Felix_Cardona_Jr."
       },
@@ -3258,6 +3778,10 @@
         "website": "https://www.scottforchicago.com/",
         "website_confidence": "verified",
         "background": "Has held the seat since 2007 and used to chair the City Council's Finance Committee. Before that, he was chief of staff to the mayor of Berwyn.",
+        "background_sources": [
+          "https://www.scottforchicago.com/about",
+          "https://www.scottforchicago.com/our-record"
+        ],
         "own_words": [
           {
             "text": "Says he has concerns about the mayor's push for more taxes and fees.",
@@ -3273,6 +3797,9 @@
         "website": "https://www.patrickfor32.com/home",
         "website_confidence": "verified",
         "background": "A lawyer who has worked for financial regulators, financial companies and law firms. He is on the board of the Chicago Coalition to End Homelessness.",
+        "background_sources": [
+          "https://www.patrickfor32.com/home"
+        ],
         "own_words": [
           {
             "text": "Says he would end the custom that lets an alderperson decide alone on projects in their ward, and use one citywide process.",
@@ -3301,6 +3828,14 @@
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "Chicago Board of Elections: every ward and its alderperson",
+        "url": "https://chicagoelections.gov/districts-maps/ward-maps-electeds"
+      },
+      {
+        "name": "City of Chicago: the City Council",
+        "url": "https://www.chicago.gov/city/en/about/council.html"
       },
       {
         "name": "scottforchicago.com",
@@ -3339,6 +3874,10 @@
         "website": "https://www.rossanafor33.org/",
         "website_confidence": "verified",
         "background": "Has held the seat since 2019. She is a youth educator with a master's degree in social work.",
+        "background_sources": [
+          "https://ballotpedia.org/Rossana_Rodriguez_Sanchez",
+          "https://www.rossanafor33.org/rossana-s-story"
+        ],
         "own_words": [
           {
             "text": "Says she would continue her work, like a city program that answers mental health calls without police.",
@@ -3354,6 +3893,9 @@
         "website": "https://friendsofmariagordils.com/",
         "website_confidence": "verified",
         "background": "Worked at the Cook County Public Defender's Office for 40 years, most of them as a sentencing advocate, and retired in 2026.",
+        "background_sources": [
+          "https://friendsofmariagordils.com/"
+        ],
         "own_words": [
           {
             "text": "Says she would oppose property tax increases.",
@@ -3375,6 +3917,9 @@
         "website": "https://www.moganfor33.com/",
         "website_confidence": "verified",
         "background": "A certified public accountant who has worked in taxes for more than 25 years. He has also worked part time as an attorney.",
+        "background_sources": [
+          "https://www.moganfor33.com/"
+        ],
         "own_words": [
           {
             "text": "Says the police and fire departments must always be fully funded.",
@@ -3393,6 +3938,14 @@
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "Chicago Board of Elections: every ward and its alderperson",
+        "url": "https://chicagoelections.gov/districts-maps/ward-maps-electeds"
+      },
+      {
+        "name": "City of Chicago: the City Council",
+        "url": "https://www.chicago.gov/city/en/about/council.html"
       },
       {
         "name": "ballotpedia.org",
@@ -3434,6 +3987,10 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "Has held the seat since 2023. He is a former Cook County prosecutor and a U.S. Navy Reserve intelligence officer, and he teaches at DePaul University.",
+        "background_sources": [
+          "https://ballotpedia.org/Bill_Conway",
+          "https://www.ward34.com/our-ward/about-the-alderman/"
+        ],
         "own_words": [],
         "own_words_status": "none_found",
         "own_words_checked": {
@@ -3453,6 +4010,9 @@
         "website": "https://www.votethebean.com/",
         "website_confidence": "verified",
         "background": "A paralegal who has lived in Chicago for 13 years.",
+        "background_sources": [
+          "https://www.votethebean.com/"
+        ],
         "own_words": [
           {
             "text": "Says he would encourage builders to add more homes with three and four bedrooms.",
@@ -3471,6 +4031,14 @@
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "Chicago Board of Elections: every ward and its alderperson",
+        "url": "https://chicagoelections.gov/districts-maps/ward-maps-electeds"
+      },
+      {
+        "name": "City of Chicago: the City Council",
+        "url": "https://www.chicago.gov/city/en/about/council.html"
       },
       {
         "name": "ballotpedia.org",
@@ -3508,6 +4076,10 @@
         "website": "https://www.tobonfor35.com/",
         "website_confidence": "verified",
         "background": "Attorney, business owner and Army veteran who was born in Colombia. He served on the Local School Council at Kelvyn Park High School and applied for this seat when it was vacant in 2025.",
+        "background_sources": [
+          "https://www.tobonfor35.com/about.html",
+          "https://www.cbsnews.com/chicago/news/chicago-city-council-anthony-quezada-35th-ward-alderman"
+        ],
         "own_words": [
           {
             "text": "Says he will push for a city charter, a written set of rules for how the mayor and City Council run Chicago.",
@@ -3528,6 +4100,10 @@
         "website": "https://www.anthonyquezada.org/",
         "website_confidence": "verified",
         "background": "Appointed by Mayor Brandon Johnson and approved by the City Council in April 2025. He was a Cook County commissioner and, before that, director of constituent services in the 35th Ward office.",
+        "background_sources": [
+          "https://www.cbsnews.com/chicago/news/chicago-city-council-anthony-quezada-35th-ward-alderman",
+          "https://www.ward35.org/team"
+        ],
         "own_words": [
           {
             "text": "Says he will work to raise the minimum wage for all workers and end the lower minimum for tipped workers.",
@@ -3548,6 +4124,10 @@
         "website": "https://www.omari-for-35.com/",
         "website_confidence": "verified",
         "background": "Works on building and preserving affordable housing as a senior project manager at a nonprofit. He taught in Chicago Public Schools and has a master's degree in urban planning and public policy from the University of Illinois Chicago.",
+        "background_sources": [
+          "https://www.omari-for-35.com/omari-bio",
+          "https://chi.streetsblog.org/2026/08/13/how-omari-bektembas-campaign-for-a-more-people-friendly-fullerton-inspired-him-to-run-for-35th-ward-alderperson"
+        ],
         "own_words": [
           {
             "text": "Says he would push for faster bus service, starting with bus rapid transit on Fullerton and Western avenues.",
@@ -3568,6 +4148,14 @@
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
       },
       {
+        "name": "Chicago Board of Elections: every ward and its alderperson",
+        "url": "https://chicagoelections.gov/districts-maps/ward-maps-electeds"
+      },
+      {
+        "name": "City of Chicago: the City Council",
+        "url": "https://www.chicago.gov/city/en/about/council.html"
+      },
+      {
         "name": "CBS News Chicago",
         "url": "https://www.cbsnews.com/chicago/news/chicago-city-council-anthony-quezada-35th-ward-alderman"
       },
@@ -3586,10 +4174,6 @@
       {
         "name": "omari-for-35.com",
         "url": "https://www.omari-for-35.com/omari-bio"
-      },
-      {
-        "name": "chi.streetsblog.org",
-        "url": "https://chi.streetsblog.org/2026/08/13/how-omari-bektembas-campaign-for-a-more-people-friendly-fullerton-inspired-him-to-run-for-35th-ward-alderperson"
       }
     ],
     "confidence": "verified"
@@ -3615,6 +4199,11 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "36th Ward alderperson since 2015 and a Marine veteran. Before that he was chief of staff at the Illinois Capital Development Board, which runs state building projects.",
+        "background_sources": [
+          "https://gilbertforchicago.com/about/",
+          "https://36thward.org/meet-gil-villegas",
+          "https://ballotpedia.org/Gilbert_Villegas"
+        ],
         "own_words": [],
         "own_words_status": "none_found",
         "own_words_checked": {
@@ -3637,6 +4226,14 @@
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "Chicago Board of Elections: every ward and its alderperson",
+        "url": "https://chicagoelections.gov/districts-maps/ward-maps-electeds"
+      },
+      {
+        "name": "City of Chicago: the City Council",
+        "url": "https://www.chicago.gov/city/en/about/council.html"
       },
       {
         "name": "Chicago Board of Election Commissioners, candidate list as of December 22, 2026",
@@ -3682,6 +4279,10 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "37th Ward alderperson since 2000. Before that she worked for the city, including as a special projects coordinator for street operations.",
+        "background_sources": [
+          "https://ballotpedia.org/Emma_Mitts",
+          "https://chicago.gov/city/en/about/wards/37/alderman_emma_mitts.html"
+        ],
         "own_words": [],
         "own_words_status": "none_found",
         "own_words_checked": {
@@ -3702,6 +4303,10 @@
         "website": "https://www.earlsfor37ward.com/",
         "website_confidence": "verified",
         "background": "Worked for the Chicago Fire Department for more than 31 years and was a deputy district chief. She is a member of the 15th Police District Council, an elected group that works with residents and police.",
+        "background_sources": [
+          "https://www.earlsfor37ward.com/",
+          "https://www.ballotready.org/people/carmelita-p-earls"
+        ],
         "own_words": [
           {
             "text": "Says she would hold a listening tour across the ward to find the most urgent street and safety problems.",
@@ -3722,6 +4327,11 @@
         "website": "https://howardrayforalderman.com/",
         "website_confidence": "verified",
         "background": "President of the West Humboldt Park Community Coalition. He worked in law enforcement for more than 28 years, including with the Chicago Police community program CAPS, and ran for this seat in 2023.",
+        "background_sources": [
+          "https://howardrayforalderman.com/meet-mr-37/",
+          "https://howardrayforalderman.com/",
+          "https://howardrayforalderman.com/the-better-way-plan/"
+        ],
         "own_words": [
           {
             "text": "Says he would press companies and developers coming into the ward to sign agreements that benefit nearby residents.",
@@ -3752,6 +4362,14 @@
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
       },
       {
+        "name": "Chicago Board of Elections: every ward and its alderperson",
+        "url": "https://chicagoelections.gov/districts-maps/ward-maps-electeds"
+      },
+      {
+        "name": "City of Chicago: the City Council",
+        "url": "https://www.chicago.gov/city/en/about/council.html"
+      },
+      {
         "name": "Ballotpedia",
         "url": "https://ballotpedia.org/Emma_Mitts"
       },
@@ -3770,14 +4388,6 @@
       {
         "name": "ballotready.org",
         "url": "https://www.ballotready.org/people/carmelita-p-earls"
-      },
-      {
-        "name": "howardrayforalderman.com",
-        "url": "https://howardrayforalderman.com/meet-mr-37/"
-      },
-      {
-        "name": "howardrayforalderman.com",
-        "url": "https://howardrayforalderman.com/"
       }
     ],
     "confidence": "verified"
@@ -3821,6 +4431,11 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "38th Ward alderperson since 2015. He represented the 36th Ward for the four years before that, and was a Chicago firefighter for 18 years.",
+        "background_sources": [
+          "https://www.aldermansposato.com/Alderman-Sposato.html",
+          "https://nadignewspapers.com/alderman-nicholas-sposato-wins-38th-ward-aldermanic-seat-defeats-six-challengers/",
+          "https://ballotpedia.org/Nicholas_Sposato"
+        ],
         "own_words": [],
         "own_words_status": "none_found",
         "own_words_checked": {
@@ -3838,6 +4453,14 @@
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "Chicago Board of Elections: every ward and its alderperson",
+        "url": "https://chicagoelections.gov/districts-maps/ward-maps-electeds"
+      },
+      {
+        "name": "City of Chicago: the City Council",
+        "url": "https://www.chicago.gov/city/en/about/council.html"
       },
       {
         "name": "City of Chicago, Ward 38",
@@ -3879,6 +4502,10 @@
         "website": "https://samanthanugent39.com/",
         "website_confidence": "verified",
         "background": "39th Ward alderperson since 2019. Before that she was chief of staff at Cook County's Department of Homeland Security and Emergency Management.",
+        "background_sources": [
+          "https://www.aldermannugent.com/alderman-nugent",
+          "https://www.samanthanugent39.com/our-safety"
+        ],
         "own_words": [
           {
             "text": "Says she supports Belding School's plan to expand its International Baccalaureate program.",
@@ -3892,6 +4519,14 @@
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "Chicago Board of Elections: every ward and its alderperson",
+        "url": "https://chicagoelections.gov/districts-maps/ward-maps-electeds"
+      },
+      {
+        "name": "City of Chicago: the City Council",
+        "url": "https://www.chicago.gov/city/en/about/council.html"
       },
       {
         "name": "Chicago Board of Election Commissioners, candidate list as of December 22, 2026",
@@ -3937,6 +4572,9 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "40th Ward alderperson since 2019. Before that he worked for AT&T and was a community organizer with The People's Lobby.",
+        "background_sources": [
+          "https://40thward.org/about-alderman-andre-vasquez"
+        ],
         "own_words": [],
         "own_words_status": "none_found",
         "own_words_checked": {
@@ -3952,6 +4590,14 @@
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "Chicago Board of Elections: every ward and its alderperson",
+        "url": "https://chicagoelections.gov/districts-maps/ward-maps-electeds"
+      },
+      {
+        "name": "City of Chicago: the City Council",
+        "url": "https://www.chicago.gov/city/en/about/council.html"
       },
       {
         "name": "Chicago Board of Election Commissioners, candidate list as of December 22, 2026",
@@ -3989,6 +4635,10 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "41st Ward alderperson since 2015. Before that he was a Chicago police officer from 2000 to 2005 and then a Chicago firefighter.",
+        "background_sources": [
+          "https://www.dnainfo.com/chicago/20141114/edison-park/firefighter-anthony-napolitano-run-for-41st-ward-alderman",
+          "https://ballotpedia.org/Anthony_V._Napolitano"
+        ],
         "own_words": [],
         "own_words_status": "none_found",
         "own_words_checked": {
@@ -4004,6 +4654,14 @@
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "Chicago Board of Elections: every ward and its alderperson",
+        "url": "https://chicagoelections.gov/districts-maps/ward-maps-electeds"
+      },
+      {
+        "name": "City of Chicago: the City Council",
+        "url": "https://www.chicago.gov/city/en/about/council.html"
       },
       {
         "name": "Chicago Board of Election Commissioners, candidate list as of December 22, 2026",
@@ -4049,6 +4707,10 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "42nd Ward alderperson since 2007 and the city's vice mayor from 2015 to 2019. He ran for Cook County Board president in the March 2026 primary and lost.",
+        "background_sources": [
+          "https://ward42chicago.com/?p=24",
+          "https://ballotpedia.org/Brendan_Reilly"
+        ],
         "own_words": [],
         "own_words_status": "none_found",
         "own_words_checked": {
@@ -4069,6 +4731,9 @@
         "website": "https://www.deborahlanefor42.com/",
         "website_confidence": "verified",
         "background": "Worked at the Chicago Transit Authority for 32 years and was secretary-treasurer of the transit union Local 308. She is a senior advisor to Illinois Treasurer Mike Frerichs.",
+        "background_sources": [
+          "https://www.deborahlanefor42.com/meet-deborah"
+        ],
         "own_words": [
           {
             "text": "Says she would target dangerous conditions on the CTA and design streets to prevent traffic deaths and injuries.",
@@ -4087,6 +4752,14 @@
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "Chicago Board of Elections: every ward and its alderperson",
+        "url": "https://chicagoelections.gov/districts-maps/ward-maps-electeds"
+      },
+      {
+        "name": "City of Chicago: the City Council",
+        "url": "https://www.chicago.gov/city/en/about/council.html"
       },
       {
         "name": "City of Chicago, Ward 42",
@@ -4128,6 +4801,10 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "43rd Ward alderperson since 2022, when Mayor Lori Lightfoot appointed him. He won a full term in 2023. Before that he was a lawyer and led the city's Zoning Board of Appeals.",
+        "background_sources": [
+          "https://www.ward43.org/about",
+          "https://depauliaonline.com/63602/news/ald-timmy-knudsen-wins-runoff-keeps-seat-in-43rd-ward"
+        ],
         "own_words": [],
         "own_words_status": "none_found",
         "own_words_checked": {
@@ -4150,6 +4827,14 @@
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "Chicago Board of Elections: every ward and its alderperson",
+        "url": "https://chicagoelections.gov/districts-maps/ward-maps-electeds"
+      },
+      {
+        "name": "City of Chicago: the City Council",
+        "url": "https://www.chicago.gov/city/en/about/council.html"
       },
       {
         "name": "Chicago Board of Election Commissioners, candidate list as of December 22, 2026",
@@ -4191,6 +4876,9 @@
         "website": "https://www.bennettfor44.com/",
         "website_confidence": "verified",
         "background": "44th Ward alderperson since 2023. Before that he spent nearly 15 years as chief of staff to the previous alderperson, Tom Tunney.",
+        "background_sources": [
+          "https://www.bennettfor44.com/meet-bennett"
+        ],
         "own_words": [
           {
             "text": "Says he will keep supporting Dine Out on Broadway and would like to bring it to more blocks and weekends.",
@@ -4211,6 +4899,9 @@
         "website": "https://www.djfor44.com/",
         "website_confidence": "verified",
         "background": "Real estate broker and head of a property development company who served in the Air Force. He founded Chicago Deserves Better, a nonprofit focused on holding city government accountable.",
+        "background_sources": [
+          "https://www.djfor44.com/about"
+        ],
         "own_words": [
           {
             "text": "Says safety means fewer thefts, faster police response and more work to prevent crime.",
@@ -4231,6 +4922,9 @@
         "website": "https://www.kalenfor44.com/",
         "website_confidence": "verified",
         "background": "Community organizer who helped start Lakeview Urbanists, a group that works for more homes, better transit and safer streets. He has also worked for Illinois state lawmakers.",
+        "background_sources": [
+          "https://www.kalenfor44.com/about"
+        ],
         "own_words": [
           {
             "text": "Says he would let residents vote on how to spend $1 million of ward money every year.",
@@ -4249,6 +4943,14 @@
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "Chicago Board of Elections: every ward and its alderperson",
+        "url": "https://chicagoelections.gov/districts-maps/ward-maps-electeds"
+      },
+      {
+        "name": "City of Chicago: the City Council",
+        "url": "https://www.chicago.gov/city/en/about/council.html"
       },
       {
         "name": "City of Chicago, Ward 44",
@@ -4290,6 +4992,10 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "45th Ward alderperson since 2019. He is on leave from the Chicago Fire Department and is a former special education teacher.",
+        "background_sources": [
+          "https://nadignewspapers.com/nw-side-aldermanic-races-already-heating-up/",
+          "https://nadignewspapers.com/first-challenger-to-ald-gardiner-in-2027-race-announces-candidacy/"
+        ],
         "own_words": [],
         "own_words_status": "none_found",
         "own_words_checked": {
@@ -4308,6 +5014,10 @@
         "website": "https://www.sgdfor45.com/",
         "website_confidence": "verified",
         "background": "Corporate attorney for 18 years and a founding member of Neighbors for Affordable Housing. They serve on the Schurz High School Local School Council.",
+        "background_sources": [
+          "https://www.sgdfor45.com/meet-s",
+          "https://nadignewspapers.com/first-challenger-to-ald-gardiner-in-2027-race-announces-candidacy/"
+        ],
         "own_words": [
           {
             "text": "Says they would bring back participatory budgeting, where residents vote on how to spend some ward money.",
@@ -4328,6 +5038,10 @@
         "website": "https://www.leah45.com/",
         "website_confidence": "verified",
         "background": "Policy researcher at the University of Illinois School of Social Work. She has served on the Local School Council and the park advisory council in Wildwood.",
+        "background_sources": [
+          "https://nadignewspapers.com/wildwood-resident-leah-cunningham-pouw-announces-candidacy-for-45th-ward-aldermanic-seat/",
+          "https://www.leah45.com/meet-leah"
+        ],
         "own_words": [
           {
             "text": "Says she would hold monthly ward nights and post a dashboard so residents can track projects.",
@@ -4348,6 +5062,14 @@
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
       },
       {
+        "name": "Chicago Board of Elections: every ward and its alderperson",
+        "url": "https://chicagoelections.gov/districts-maps/ward-maps-electeds"
+      },
+      {
+        "name": "City of Chicago: the City Council",
+        "url": "https://www.chicago.gov/city/en/about/council.html"
+      },
+      {
         "name": "Nadig Newspapers",
         "url": "https://nadignewspapers.com/first-challenger-to-ald-gardiner-in-2027-race-announces-candidacy/"
       },
@@ -4366,10 +5088,6 @@
       {
         "name": "nadignewspapers.com",
         "url": "https://nadignewspapers.com/wildwood-resident-leah-cunningham-pouw-announces-candidacy-for-45th-ward-aldermanic-seat/"
-      },
-      {
-        "name": "leah45.com",
-        "url": "https://www.leah45.com/meet-leah"
       }
     ],
     "confidence": "verified"
@@ -4395,6 +5113,9 @@
         "website": "https://www.abdallahforchicago.com/",
         "website_confidence": "verified",
         "background": "Emergency medical technician (EMT) and first responder who has worked on ambulances.",
+        "background_sources": [
+          "https://www.abdallahforchicago.com/"
+        ],
         "own_words": [
           {
             "text": "Says he would hold town halls in every corner of the ward and publish where every dollar of his budget goes.",
@@ -4415,6 +5136,10 @@
         "website": "https://clayfor46.com/",
         "website_confidence": "verified",
         "background": "46th Ward alderperson since 2023. She grew up in the ward and was president of Voice of the People in Uptown, an affordable housing nonprofit.",
+        "background_sources": [
+          "https://clayfor46.com/home-2/meet-angela/",
+          "https://46thward.com/new-folder"
+        ],
         "own_words": [
           {
             "text": "Says she would start a 46th Ward Youth Council.",
@@ -4469,6 +5194,14 @@
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
       },
       {
+        "name": "Chicago Board of Elections: every ward and its alderperson",
+        "url": "https://chicagoelections.gov/districts-maps/ward-maps-electeds"
+      },
+      {
+        "name": "City of Chicago: the City Council",
+        "url": "https://www.chicago.gov/city/en/about/council.html"
+      },
+      {
         "name": "Ballotpedia",
         "url": "https://ballotpedia.org/Angela_Clay"
       },
@@ -4512,6 +5245,10 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "47th Ward alderperson since 2019. Before that he was a civil rights lawyer in the Illinois Attorney General's Office.",
+        "background_sources": [
+          "https://www.matt47.com/",
+          "https://www.matt47.com/about"
+        ],
         "own_words": [],
         "own_words_status": "none_found",
         "own_words_checked": {
@@ -4527,6 +5264,14 @@
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "Chicago Board of Elections: every ward and its alderperson",
+        "url": "https://chicagoelections.gov/districts-maps/ward-maps-electeds"
+      },
+      {
+        "name": "City of Chicago: the City Council",
+        "url": "https://www.chicago.gov/city/en/about/council.html"
       },
       {
         "name": "Chicago Board of Election Commissioners, candidate list as of December 22, 2026",
@@ -4568,6 +5313,10 @@
         "website": "https://voteleni.com/",
         "website_confidence": "verified",
         "background": "48th Ward alderperson since 2023. She has worked as a physical therapist and ran a small business in Edgewater for more than 20 years.",
+        "background_sources": [
+          "https://voteleni.com/",
+          "https://ballotpedia.org/Leni_Manaa-Hoppenworth"
+        ],
         "own_words": [
           {
             "text": "Says she would build Chicago's first Green Social Housing development, with permanently affordable homes, in the ward.",
@@ -4588,6 +5337,9 @@
         "website": "https://www.troy48.com/",
         "website_confidence": "verified",
         "background": "Retired in 2026 from the Illinois Department of Employment Security, where she was a labor market economist. She has volunteered with block clubs, park councils and chambers of commerce in the ward.",
+        "background_sources": [
+          "https://www.troy48.com/meet-troy"
+        ],
         "own_words": [
           {
             "text": "Says she would hold town halls across the ward in her first 100 days.",
@@ -4608,6 +5360,9 @@
         "website": "https://www.just48.org/",
         "website_confidence": "verified",
         "background": "President of the Edgewater Beach Neighborhood Association since 2024. Worked as a contract designer for the Government Finance Officers Association from 2022 to 2026.",
+        "background_sources": [
+          "https://www.just48.org/"
+        ],
         "own_words": [
           {
             "text": "Promises to start a 48th Ward master plan with residents in the first months in office.",
@@ -4626,6 +5381,14 @@
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "Chicago Board of Elections: every ward and its alderperson",
+        "url": "https://chicagoelections.gov/districts-maps/ward-maps-electeds"
+      },
+      {
+        "name": "City of Chicago: the City Council",
+        "url": "https://www.chicago.gov/city/en/about/council.html"
       },
       {
         "name": "Ballotpedia",
@@ -4671,6 +5434,10 @@
         "website": "https://www.mariafor49.org/",
         "website_confidence": "verified",
         "background": "49th Ward alderperson since 2019. Before that she founded and led Our City Our Voice, a nonprofit that helps residents take part in local government decisions.",
+        "background_sources": [
+          "https://www.mariafor49.org/meet-maria",
+          "https://ballotpedia.org/Maria_Hadden"
+        ],
         "own_words": [],
         "own_words_status": "none_found",
         "own_words_checked": {
@@ -4688,6 +5455,9 @@
         "website": "https://www.billmorton49.com/",
         "website_confidence": "verified",
         "background": "Founder and president of the Rogers Park Chamber of Commerce. Served two terms on the Gale Community Academy Local School Council.",
+        "background_sources": [
+          "https://www.billmorton49.com/about"
+        ],
         "own_words": [
           {
             "text": "Promises to work to fill empty storefronts and connect residents to jobs and training.",
@@ -4708,6 +5478,9 @@
         "website": "https://www.pjnormandfor49.com/",
         "website_confidence": "verified",
         "background": "Community gardener at Pottawattomie Park.",
+        "background_sources": [
+          "https://www.pjnormandfor49.com/"
+        ],
         "own_words": [
           {
             "text": "Promises direct, accessible services for every resident and careful management of public money.",
@@ -4723,6 +5496,10 @@
         "website": "https://www.marksuforchicago.com/",
         "website_confidence": "verified",
         "background": "IT consultant and small business owner who also works in media. He ran for Congress in Illinois' 9th District in the March 2026 primary and lost.",
+        "background_sources": [
+          "https://www.marksuforchicago.com/",
+          "https://ballotpedia.org/Mark_Su"
+        ],
         "own_words": [
           {
             "text": "Says he would help business owners get city permits faster and fill vacant storefronts.",
@@ -4743,6 +5520,14 @@
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
       },
       {
+        "name": "Chicago Board of Elections: every ward and its alderperson",
+        "url": "https://chicagoelections.gov/districts-maps/ward-maps-electeds"
+      },
+      {
+        "name": "City of Chicago: the City Council",
+        "url": "https://www.chicago.gov/city/en/about/council.html"
+      },
+      {
         "name": "Ballotpedia",
         "url": "https://ballotpedia.org/Maria_Hadden"
       },
@@ -4761,14 +5546,6 @@
       {
         "name": "pjnormandfor49.com",
         "url": "https://www.pjnormandfor49.com/"
-      },
-      {
-        "name": "marksuforchicago.com",
-        "url": "https://www.marksuforchicago.com/"
-      },
-      {
-        "name": "ballotpedia.org",
-        "url": "https://ballotpedia.org/Mark_Su"
       }
     ],
     "confidence": "verified"
@@ -4794,6 +5571,9 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "50th Ward alderperson since 2011.",
+        "background_sources": [
+          "https://50thward.org/about/"
+        ],
         "own_words": [],
         "own_words_status": "none_found",
         "own_words_checked": {
@@ -4809,6 +5589,14 @@
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "Chicago Board of Elections: every ward and its alderperson",
+        "url": "https://chicagoelections.gov/districts-maps/ward-maps-electeds"
+      },
+      {
+        "name": "City of Chicago: the City Council",
+        "url": "https://www.chicago.gov/city/en/about/council.html"
       },
       {
         "name": "Chicago Board of Election Commissioners, candidate list as of December 22, 2026",
@@ -4846,6 +5634,9 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "On the 1st District Council now. A pharmacist and field leader in the retail pharmacy business who lives in the South Loop.",
+        "background_sources": [
+          "https://ccpsa.chicago.gov/member/adrienne-johnson/"
+        ],
         "own_words": [],
         "own_words_status": "none_found",
         "own_words_checked": {
@@ -4864,6 +5655,10 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "Chairs the 1st District Council. Has worked in Congress and on Mitt Romney's 2008 presidential campaign, and co-founded ChiWomenVote.",
+        "background_sources": [
+          "https://ccpsa.chicago.gov/district-council/1st-district-council/",
+          "https://thetriibe.com/2023/01/2023-chicago-police-district-councils-voter-guide/"
+        ],
         "own_words": [
           {
             "text": "In 2023, said the job was to be a liaison between the community and the police, to build relationships and trust.",
@@ -4915,6 +5710,10 @@
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
       },
       {
+        "name": "Chicago’s police oversight commission: the 2027 district council election",
+        "url": "https://ccpsa.chicago.gov/2027dcelection/"
+      },
+      {
         "name": "City of Chicago, 1st District Council",
         "url": "https://ccpsa.chicago.gov/district-council/1st-district-council/"
       },
@@ -4950,6 +5749,9 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "Chairs the 2nd District Council. Served 26 years in the U.S. Navy and has a master's degree in social work.",
+        "background_sources": [
+          "https://ccpsa.chicago.gov/member/ephraim-lee/"
+        ],
         "own_words": [],
         "own_words_status": "none_found",
         "own_words_checked": {
@@ -4986,6 +5788,9 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "On the 2nd District Council now. Has worked in communications for the City of Aurora and in community affairs for the West Aurora schools.",
+        "background_sources": [
+          "https://ccpsa.chicago.gov/member/alexander-perez/"
+        ],
         "own_words": [],
         "own_words_status": "none_found",
         "own_words_checked": {
@@ -5004,6 +5809,9 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "As of 2023, a home care worker, SEIU member and Washington Park community organizer. Ran for this council in 2023.",
+        "background_sources": [
+          "https://thetriibe.com/2023/01/2023-chicago-police-district-councils-voter-guide/"
+        ],
         "own_words": [
           {
             "text": "In 2023: \"I want every neighborhood to have the policing it deserves.\"",
@@ -5035,6 +5843,10 @@
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "Chicago’s police oversight commission: the 2027 district council election",
+        "url": "https://ccpsa.chicago.gov/2027dcelection/"
       },
       {
         "name": "City of Chicago, 2nd District Council",
@@ -5076,6 +5888,10 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "Chairs the 3rd District Council. As of 2023, a political strategist who has always lived in the district.",
+        "background_sources": [
+          "https://ccpsa.chicago.gov/district-council/3rd-district-council/",
+          "https://thetriibe.com/2023/01/2023-chicago-police-district-councils-voter-guide/"
+        ],
         "own_words": [
           {
             "text": "In 2023, said police should be more open with residents, and backed a two-strike rule for officers with racial and violent complaints.",
@@ -5109,6 +5925,9 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "As of 2023, a case manager for the Restorative Justice Community Court in Englewood. Earlier, a community organizer and a paralegal for the Illinois Attorney General.",
+        "background_sources": [
+          "https://thetriibe.com/2023/01/2023-chicago-police-district-councils-voter-guide/"
+        ],
         "own_words": [],
         "own_words_status": "none_found",
         "own_words_checked": {
@@ -5131,6 +5950,10 @@
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "Chicago’s police oversight commission: the 2027 district council election",
+        "url": "https://ccpsa.chicago.gov/2027dcelection/"
       },
       {
         "name": "City of Chicago, 3rd District Council",
@@ -5164,6 +5987,10 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "On the 4th District Council now. As of 2023, a longtime health care worker and president of Friends of Merrill Park.",
+        "background_sources": [
+          "https://ccpsa.chicago.gov/member/brenda-waters/",
+          "https://thetriibe.com/2023/01/2023-chicago-police-district-councils-voter-guide/"
+        ],
         "own_words": [
           {
             "text": "Says the goal is a community that feels safe, with police and neighbors working together and more openness in the district.",
@@ -5179,6 +6006,9 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "On the 4th District Council now, as its member on the nominating committee.",
+        "background_sources": [
+          "https://ccpsa.chicago.gov/district-council/4th-district-council/"
+        ],
         "own_words": [],
         "own_words_status": "none_found",
         "own_words_checked": {
@@ -5197,6 +6027,9 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "Chairs the 4th District Council. Retired from the Chicago Mercantile Exchange after 20 years; a precinct captain and community liaison in the 7th Ward.",
+        "background_sources": [
+          "https://ccpsa.chicago.gov/member/lovie-bernard/"
+        ],
         "own_words": [],
         "own_words_status": "none_found",
         "own_words_checked": {
@@ -5213,6 +6046,10 @@
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "Chicago’s police oversight commission: the 2027 district council election",
+        "url": "https://ccpsa.chicago.gov/2027dcelection/"
       },
       {
         "name": "City of Chicago, 4th District Council",
@@ -5272,6 +6109,10 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "On the 5th District Council now. As of 2023, handled workers' grievances for the union SEIU Healthcare Illinois.",
+        "background_sources": [
+          "https://ccpsa.chicago.gov/member/ponchita-moore-2/",
+          "https://thetriibe.com/2023/01/2023-chicago-police-district-councils-voter-guide/"
+        ],
         "own_words": [
           {
             "text": "In 2023, said all Chicagoans deserve fair policing and services that fit their communities.",
@@ -5285,6 +6126,10 @@
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "Chicago’s police oversight commission: the 2027 district council election",
+        "url": "https://ccpsa.chicago.gov/2027dcelection/"
       },
       {
         "name": "City of Chicago, 5th District Council",
@@ -5358,6 +6203,9 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "On the 6th District Council now. Worked 16 years at the South Shore Chamber of Commerce and runs a firm that advises nonprofits.",
+        "background_sources": [
+          "https://ccpsa.chicago.gov/member/ciera-whitaker/"
+        ],
         "own_words": [],
         "own_words_status": "none_found",
         "own_words_checked": {
@@ -5384,6 +6232,10 @@
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "Chicago’s police oversight commission: the 2027 district council election",
+        "url": "https://ccpsa.chicago.gov/2027dcelection/"
       },
       {
         "name": "City of Chicago, 6th District Council",
@@ -5421,6 +6273,10 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "Chairs the 7th District Council. As of 2023, did community outreach for the Cook County Assessor's Office.",
+        "background_sources": [
+          "https://ccpsa.chicago.gov/district-council/7th-district-council/",
+          "https://thetriibe.com/2023/01/2023-chicago-police-district-councils-voter-guide/"
+        ],
         "own_words": [],
         "own_words_status": "none_found",
         "own_words_checked": {
@@ -5439,6 +6295,9 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "On the 7th District Council now. Started the nonprofit Mr. Dad's Father's Club in 2017 and has run for state representative.",
+        "background_sources": [
+          "https://ccpsa.chicago.gov/member/joseph-williams/"
+        ],
         "own_words": [],
         "own_words_status": "none_found",
         "own_words_checked": {
@@ -5457,6 +6316,9 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "On the 7th District Council now. A licensed teacher and Army veteran who has worked for the Illinois Council Against Handgun Violence.",
+        "background_sources": [
+          "https://ccpsa.chicago.gov/member/dion-mcgill/"
+        ],
         "own_words": [],
         "own_words_status": "none_found",
         "own_words_checked": {
@@ -5511,6 +6373,10 @@
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
       },
       {
+        "name": "Chicago’s police oversight commission: the 2027 district council election",
+        "url": "https://ccpsa.chicago.gov/2027dcelection/"
+      },
+      {
         "name": "City of Chicago, 7th District Council",
         "url": "https://ccpsa.chicago.gov/district-council/7th-district-council/"
       },
@@ -5550,6 +6416,10 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "On the 8th District Council now. As of 2023, a technician and a union steward with Teamsters Local 781.",
+        "background_sources": [
+          "https://ccpsa.chicago.gov/district-council/8th-district-council/",
+          "https://thetriibe.com/2023/01/2023-chicago-police-district-councils-voter-guide/"
+        ],
         "own_words": [
           {
             "text": "In 2023, said the aim was \"to ensure everyone is held accountable for solving problems.\"",
@@ -5565,6 +6435,9 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "Chairs the 8th District Council. Has worked for the City of Chicago for almost 20 years and runs a local neighborhood group.",
+        "background_sources": [
+          "https://ccpsa.chicago.gov/member/jason-huff/"
+        ],
         "own_words": [],
         "own_words_status": "none_found",
         "own_words_checked": {
@@ -5599,6 +6472,10 @@
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "Chicago’s police oversight commission: the 2027 district council election",
+        "url": "https://ccpsa.chicago.gov/2027dcelection/"
       },
       {
         "name": "City of Chicago, 8th District Council",
@@ -5688,6 +6565,10 @@
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "Chicago’s police oversight commission: the 2027 district council election",
+        "url": "https://ccpsa.chicago.gov/2027dcelection/"
       },
       {
         "name": "City of Chicago, 9th District Council",
@@ -5807,6 +6688,10 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "Chairs the 10th District Council. As of 2023, a youth and community advocate from Lawndale.",
+        "background_sources": [
+          "https://ccpsa.chicago.gov/member/kiisha-smith/",
+          "https://thetriibe.com/2023/01/2023-chicago-police-district-councils-voter-guide/"
+        ],
         "own_words": [
           {
             "text": "Says the mission is real solutions that protect everyone in the community, not just some, and pushes for policy change and accountability.",
@@ -5820,6 +6705,10 @@
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "Chicago’s police oversight commission: the 2027 district council election",
+        "url": "https://ccpsa.chicago.gov/2027dcelection/"
       },
       {
         "name": "City of Chicago, 10th District Council",
@@ -5857,6 +6746,9 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "On the 11th District Council now. A senior field representative for the AFL-CIO who has worked on five presidential campaigns.",
+        "background_sources": [
+          "https://ccpsa.chicago.gov/member/jocelyn-woodards/"
+        ],
         "own_words": [],
         "own_words_status": "none_found",
         "own_words_checked": {
@@ -5875,6 +6767,9 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "Chairs the 11th District Council. A physicist at Fermilab with a Ph.D. from the University of Michigan.",
+        "background_sources": [
+          "https://ccpsa.chicago.gov/member/bryan-ramson-jr/"
+        ],
         "own_words": [
           {
             "text": "In 2023, said police are both overused and not effective enough on the West Side, and promised to look for solutions.",
@@ -5890,6 +6785,9 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "On the 11th District Council now. Founded Drawn-Out Ministries, a transitional home for women coming out of prison.",
+        "background_sources": [
+          "https://ccpsa.chicago.gov/member/alees-edwards/"
+        ],
         "own_words": [],
         "own_words_status": "none_found",
         "own_words_checked": {
@@ -5912,6 +6810,10 @@
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "Chicago’s police oversight commission: the 2027 district council election",
+        "url": "https://ccpsa.chicago.gov/2027dcelection/"
       },
       {
         "name": "City of Chicago, 11th District Council",
@@ -6007,6 +6909,10 @@
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
       },
       {
+        "name": "Chicago’s police oversight commission: the 2027 district council election",
+        "url": "https://ccpsa.chicago.gov/2027dcelection/"
+      },
+      {
         "name": "City of Chicago, 12th District Council",
         "url": "https://ccpsa.chicago.gov/district-council/12th-district-council/"
       }
@@ -6034,6 +6940,9 @@
         "website": "https://www.districtcouncil14.com/",
         "website_confidence": "verified",
         "background": "On the 14th District Council now. A Navy veteran who served in Afghanistan and has worked at a law firm.",
+        "background_sources": [
+          "https://ccpsa.chicago.gov/member/christopher-laurent/"
+        ],
         "own_words": [
           {
             "text": "In 2023, said the goal was \"to provide the support and accountability to the police force.\"",
@@ -6049,6 +6958,9 @@
         "website": "https://www.districtcouncil14.com/",
         "website_confidence": "verified",
         "background": "Has always lived in the 14th District. Has volunteered as a court advocate and led beat meetings between police and neighbors.",
+        "background_sources": [
+          "https://www.districtcouncil14.com/"
+        ],
         "own_words": [
           {
             "text": "Says safety and strong teamwork with the district's police leaders and officers matter most.",
@@ -6064,6 +6976,9 @@
         "website": "https://www.districtcouncil14.com/",
         "website_confidence": "verified",
         "background": "Has always lived in Logan Square, and has been a public school counselor in the district for 20 years.",
+        "background_sources": [
+          "https://www.districtcouncil14.com/"
+        ],
         "own_words": [
           {
             "text": "Names four priorities: openness, response times, youth programs and holding officers accountable.",
@@ -6079,6 +6994,9 @@
         "website": "https://www.thepeoplefor14.com/",
         "website_confidence": "verified",
         "background": "Born and raised in Bucktown and Logan Square. Has a degree in public policy and has worked in city and congressional offices.",
+        "background_sources": [
+          "https://www.thepeoplefor14.com/meettheslate"
+        ],
         "own_words": [
           {
             "text": "With two running mates, wants more non-police teams for mental health and other calls, and answers when police work with immigration agents.",
@@ -6094,6 +7012,9 @@
         "website": "https://www.thepeoplefor14.com/",
         "website_confidence": "verified",
         "background": "A community organizer on the Northwest Side for most of the past decade. Has lived in Chicago for nearly 20 years.",
+        "background_sources": [
+          "https://www.thepeoplefor14.com/meettheslate"
+        ],
         "own_words": [
           {
             "text": "With two running mates, wants more non-police teams for mental health and other calls, and answers when police work with immigration agents.",
@@ -6109,6 +7030,9 @@
         "website": "https://www.thepeoplefor14.com/",
         "website_confidence": "verified",
         "background": "A community organizer who has worked with the Grassroots Alliance for Police Accountability. Lives in Logan Square.",
+        "background_sources": [
+          "https://www.thepeoplefor14.com/meettheslate"
+        ],
         "own_words": [
           {
             "text": "With two running mates, wants more non-police teams for mental health and other calls, and answers when police work with immigration agents.",
@@ -6122,6 +7046,10 @@
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "Chicago’s police oversight commission: the 2027 district council election",
+        "url": "https://ccpsa.chicago.gov/2027dcelection/"
       },
       {
         "name": "City of Chicago, 14th District Council",
@@ -6181,6 +7109,9 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "Chairs the 15th District Council. A community organizer who was the first co-chair of the police department's Use of Force Working Group.",
+        "background_sources": [
+          "https://ccpsa.chicago.gov/member/1624/"
+        ],
         "own_words": [],
         "own_words_status": "none_found",
         "own_words_checked": {
@@ -6199,6 +7130,9 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "On the 15th District Council now. Works on community engagement for NYU's Policing Project and has a Ph.D. in business psychology.",
+        "background_sources": [
+          "https://ccpsa.chicago.gov/member/deondre-rutues/"
+        ],
         "own_words": [],
         "own_words_status": "none_found",
         "own_words_checked": {
@@ -6233,6 +7167,10 @@
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "Chicago’s police oversight commission: the 2027 district council election",
+        "url": "https://ccpsa.chicago.gov/2027dcelection/"
       },
       {
         "name": "City of Chicago, 15th District Council",
@@ -6270,6 +7208,10 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "On the 16th District Council now. As of 2023, president of the Jefferson Park Neighborhood Association.",
+        "background_sources": [
+          "https://ccpsa.chicago.gov/district-council/16th-district-council/",
+          "https://thetriibe.com/2023/01/2023-chicago-police-district-councils-voter-guide/"
+        ],
         "own_words": [],
         "own_words_status": "none_found",
         "own_words_checked": {
@@ -6330,6 +7272,10 @@
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
       },
       {
+        "name": "Chicago’s police oversight commission: the 2027 district council election",
+        "url": "https://ccpsa.chicago.gov/2027dcelection/"
+      },
+      {
         "name": "City of Chicago, 16th District Council",
         "url": "https://ccpsa.chicago.gov/district-council/16th-district-council/"
       },
@@ -6361,6 +7307,9 @@
         "website": "https://www.theteamfor17.com/beth-rochford",
         "website_confidence": "verified",
         "background": "On the 17th District Council now. A retired nurse who organized with ONE Northside and helped draft the law that created these councils.",
+        "background_sources": [
+          "https://www.theteamfor17.com/beth-rochford"
+        ],
         "own_words": [
           {
             "text": "Says the focus is on rules that keep people safer, partnerships with community groups, and openness about how policing works.",
@@ -6376,6 +7325,10 @@
         "website": "https://www.theteamfor17.com/lisa-levy",
         "website_confidence": "verified",
         "background": "A bilingual teacher and licensed mental health counselor with more than 30 years of experience. A former Chicago Teachers Union delegate.",
+        "background_sources": [
+          "https://www.theteamfor17.com/",
+          "https://www.theteamfor17.com/lisa-levy"
+        ],
         "own_words": [
           {
             "text": "Wants more non-police crisis response, better language access at meetings, and police held to account on work with immigration agents.",
@@ -6391,6 +7344,10 @@
         "website": "https://www.theteamfor17.com/paddy-lindley",
         "website_confidence": "verified",
         "background": "An IT support worker from Old Irving Park and former chair of United Northwest Side, a political group. Has volunteered at a restorative justice court.",
+        "background_sources": [
+          "https://www.theteamfor17.com/",
+          "https://www.theteamfor17.com/paddy-lindley"
+        ],
         "own_words": [
           {
             "text": "Wants answers from police leaders on neighbors' concerns, fewer risky police tactics, and care with surveillance technology.",
@@ -6448,6 +7405,10 @@
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
       },
       {
+        "name": "Chicago’s police oversight commission: the 2027 district council election",
+        "url": "https://ccpsa.chicago.gov/2027dcelection/"
+      },
+      {
         "name": "City of Chicago, 17th District Council",
         "url": "https://ccpsa.chicago.gov/district-council/17th-district-council/"
       },
@@ -6491,6 +7452,10 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "On the 18th District Council now. A certified public accountant.",
+        "background_sources": [
+          "https://ccpsa.chicago.gov/district-council/18th-district-council/",
+          "https://thetriibe.com/2023/01/2023-chicago-police-district-councils-voter-guide/"
+        ],
         "own_words": [
           {
             "text": "In 2023, said police and residents should listen to each other.",
@@ -6506,6 +7471,10 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "Chairs the 18th District Council. A lawyer who led an anti-gang task force for the Chicago Public Schools.",
+        "background_sources": [
+          "https://ccpsa.chicago.gov/district-council/18th-district-council/",
+          "https://thetriibe.com/2023/01/2023-chicago-police-district-councils-voter-guide/"
+        ],
         "own_words": [
           {
             "text": "In 2023, said the city doesn't give police enough officers, resources, partnerships and training.",
@@ -6563,6 +7532,10 @@
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
       },
       {
+        "name": "Chicago’s police oversight commission: the 2027 district council election",
+        "url": "https://ccpsa.chicago.gov/2027dcelection/"
+      },
+      {
         "name": "City of Chicago, 18th District Council",
         "url": "https://ccpsa.chicago.gov/district-council/18th-district-council/"
       },
@@ -6594,6 +7567,10 @@
         "website": "https://www.19thtogether.com/",
         "website_confidence": "verified",
         "background": "On the 19th District Council now. A lawyer who has co-chaired a Cabrini Green Legal Aid board and worked on Barack Obama's 2008 campaign.",
+        "background_sources": [
+          "https://ccpsa.chicago.gov/member/sam-schoenburg/",
+          "https://onepeoplescampaign.org/2026/10/our-first-round-of-2027-chicago-municipal-election-endorsements/"
+        ],
         "own_words": [
           {
             "text": "With two running mates, wants a more modern approach to safety, more openness from police, and fair and effective policing.",
@@ -6609,6 +7586,9 @@
         "website": "https://www.19thtogether.com/",
         "website_confidence": "verified",
         "background": "On the 19th District Council now. A former special education teacher who leads her synagogue's public safety justice team.",
+        "background_sources": [
+          "https://ccpsa.chicago.gov/member/jenny-schaffe/"
+        ],
         "own_words": [
           {
             "text": "With two running mates, wants a more modern approach to safety, more openness from police, and fair and effective policing.",
@@ -6624,6 +7604,9 @@
         "website": "https://www.19thtogether.com/",
         "website_confidence": "verified",
         "background": "A data analyst and rowing coach who lives in Ravenswood. Has worked on campaigns for U.S. Rep. Lauren Underwood and Kamala Harris.",
+        "background_sources": [
+          "https://onepeoplescampaign.org/2026/10/our-first-round-of-2027-chicago-municipal-election-endorsements/"
+        ],
         "own_words": [
           {
             "text": "With two running mates, wants a more modern approach to safety, more openness from police, and fair and effective policing.",
@@ -6637,6 +7620,10 @@
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "Chicago’s police oversight commission: the 2027 district council election",
+        "url": "https://ccpsa.chicago.gov/2027dcelection/"
       },
       {
         "name": "City of Chicago, 19th District Council",
@@ -6682,6 +7669,9 @@
         "website": "https://www.dc20alliance.com/",
         "website_confidence": "verified",
         "background": "Has worked in state and county government for nearly a decade, and is secretary of the board of the nonprofit Care for Real.",
+        "background_sources": [
+          "https://www.dc20alliance.com/about"
+        ],
         "own_words": [
           {
             "text": "With two running mates, wants more crime prevention and non-police crisis help, less police misconduct, and no extremists on the force.",
@@ -6697,6 +7687,9 @@
         "website": "https://www.dc20alliance.com/",
         "website_confidence": "verified",
         "background": "An educator and community organizer who co-owns Better World Collaborative, a communications and organizing firm.",
+        "background_sources": [
+          "https://www.dc20alliance.com/about"
+        ],
         "own_words": [
           {
             "text": "With two running mates, wants more crime prevention and non-police crisis help, less police misconduct, and no extremists on the force.",
@@ -6712,6 +7705,9 @@
         "website": "https://www.dc20alliance.com/",
         "website_confidence": "verified",
         "background": "Has managed projects for more than 16 years, including for America Votes, the U.S. Census Bureau and Kim Foxx's campaign for state's attorney.",
+        "background_sources": [
+          "https://www.dc20alliance.com/about"
+        ],
         "own_words": [
           {
             "text": "With two running mates, wants more crime prevention and non-police crisis help, less police misconduct, and no extremists on the force.",
@@ -6743,6 +7739,10 @@
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "Chicago’s police oversight commission: the 2027 district council election",
+        "url": "https://ccpsa.chicago.gov/2027dcelection/"
       },
       {
         "name": "City of Chicago, 20th District Council",
@@ -6780,6 +7780,9 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "On the 22nd District Council now. A retired Chicago police sergeant with 27 years on the job.",
+        "background_sources": [
+          "https://ccpsa.chicago.gov/member/lee-bielecki/"
+        ],
         "own_words": [
           {
             "text": "In 2023: \"the best results are when the community partners with the police.\"",
@@ -6866,7 +7869,10 @@
         "incumbent": false,
         "website": null,
         "website_confidence": "unverified",
-        "background": null,
+        "background": "Ran for this council in 2023.",
+        "background_sources": [
+          "https://ballotpedia.org/Andre_Pate"
+        ],
         "own_words": [],
         "own_words_status": "none_found",
         "own_words_checked": {
@@ -6885,12 +7891,20 @@
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
       },
       {
+        "name": "Chicago’s police oversight commission: the 2027 district council election",
+        "url": "https://ccpsa.chicago.gov/2027dcelection/"
+      },
+      {
         "name": "City of Chicago, 22nd District Council",
         "url": "https://ccpsa.chicago.gov/district-council/22nd-district-council/"
       },
       {
         "name": "ccpsa.chicago.gov",
         "url": "https://ccpsa.chicago.gov/member/lee-bielecki/"
+      },
+      {
+        "name": "ballotpedia.org",
+        "url": "https://ballotpedia.org/Andre_Pate"
       }
     ],
     "confidence": "verified"
@@ -6916,6 +7930,9 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "A retired operations director for the Chicago Teachers Union who co-chairs Network 49, a Rogers Park community group.",
+        "background_sources": [
+          "https://onepeoplescampaign.org/2026/10/our-first-round-of-2027-chicago-municipal-election-endorsements/"
+        ],
         "own_words": [],
         "own_words_status": "none_found",
         "own_words_checked": {
@@ -6934,6 +7951,10 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "Has been on the 24th District Council since 2025. Works at an addiction research institute.",
+        "background_sources": [
+          "https://onepeoplescampaign.org/2026/10/our-first-round-of-2027-chicago-municipal-election-endorsements/",
+          "https://ccpsa.chicago.gov/member/keola-jean-joseph/"
+        ],
         "own_words": [],
         "own_words_status": "none_found",
         "own_words_checked": {
@@ -6952,6 +7973,9 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "Has lived and volunteered in the 24th District for 10 years, including block cleanups with the 49th Ward office.",
+        "background_sources": [
+          "https://onepeoplescampaign.org/2026/10/our-first-round-of-2027-chicago-municipal-election-endorsements/"
+        ],
         "own_words": [],
         "own_words_status": "none_found",
         "own_words_checked": {
@@ -6968,6 +7992,10 @@
       {
         "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      },
+      {
+        "name": "Chicago’s police oversight commission: the 2027 district council election",
+        "url": "https://ccpsa.chicago.gov/2027dcelection/"
       },
       {
         "name": "City of Chicago, 24th District Council",
@@ -7041,6 +8069,9 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "On the 25th District Council now. Founded the youth group Proactive Youth and has worked with people with developmental disabilities for over 20 years.",
+        "background_sources": [
+          "https://ccpsa.chicago.gov/member/angelica-p-green/"
+        ],
         "own_words": [],
         "own_words_status": "none_found",
         "own_words_checked": {
@@ -7058,7 +8089,10 @@
         "incumbent": false,
         "website": null,
         "website_confidence": "unverified",
-        "background": null,
+        "background": "A longtime historic preservation advocate from Logan Square. In 2026, one of three finalists for an empty seat on this council.",
+        "background_sources": [
+          "https://www.austinweeklynews.com/?p=79308"
+        ],
         "own_words": [],
         "own_words_status": "none_found",
         "own_words_checked": {
@@ -7113,12 +8147,20 @@
         "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
       },
       {
+        "name": "Chicago’s police oversight commission: the 2027 district council election",
+        "url": "https://ccpsa.chicago.gov/2027dcelection/"
+      },
+      {
         "name": "City of Chicago, 25th District Council",
         "url": "https://ccpsa.chicago.gov/district-council/25th-district-council/"
       },
       {
         "name": "ccpsa.chicago.gov",
         "url": "https://ccpsa.chicago.gov/member/angelica-p-green/"
+      },
+      {
+        "name": "austinweeklynews.com",
+        "url": "https://www.austinweeklynews.com/?p=79308"
       }
     ],
     "confidence": "verified"

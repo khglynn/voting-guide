@@ -198,7 +198,7 @@ function itemFacts(x) {
       const who = `${race}: ${k.name.trim()}`;
       const kb = `${base}/${k.name.trim()}`;
       add(kb, 'fact', `${who} (party, incumbent)`, { race, name: k.name.trim(), ...pick(k, ['party', 'incumbent']), ...(k.challenged === true ? { an_objection_to_them_is_still_open: true } : {}) }, srcs);
-      if (isStr(k.background)) add(`${kb}/background`, 'fact', `${who}: background`, { name: k.name.trim(), background: k.background }, srcs);
+      if (isStr(k.background)) add(`${kb}/background`, 'fact', `${who}: background`, { name: k.name.trim(), background: k.background }, Array.isArray(k.background_sources) && k.background_sources.length ? urls(k.background_sources) : srcs);
       if (isUrl(k.website)) add(`${kb}/website`, 'link', `${who}: website`, { is: `the campaign or official website of ${k.name.trim()}, candidate for ${race}` }, [k.website.trim()]);
       (Array.isArray(k.own_words) ? k.own_words : []).forEach((o, i) => { if (o && isStr(o.text)) add(`${kb}/own_words[${i}]`, 'fact', `${who}: in their own words ${i + 1}`, { name: k.name.trim(), ...pick(o, ['text', 'is_quote', 'source_label']) }, urls(o.source)); });
       (Array.isArray(k.evaluations) ? k.evaluations : []).forEach((v, i) => {

@@ -426,9 +426,11 @@ export function placePage(d: SiteData, id: string, a: Assets, today: string): Pa
   const description = over ? `How the ${E} ballot landed in ${short}, in plain English: ${counts} and the official results.` : `Your ${short} ballot for ${E}, in plain English: ${summary}.`;
   const others = later ? [] : d.index.states[p.state].places.filter((x) => x !== id);
   const nextId = later ? null : nextBallot(d, id, today);
+  // What isn't settled about who's on it, said here as the ballot says it.
+  const still = later && !over ? (p.heads_up || []).filter((x) => x.applies_to === 'ballot' && x.until_close).map((x) => `\n<p>${esc(x.text)}</p>`).join('') : '';
   const body = `
 ${nextId ? `<p class="pg-lede"><b>${esc(short)} votes next on ${esc(year(laterPlaces(d)[nextId].election!))}.</b> <a href="${esc(placePath(nextId))}">See that ballot</a></p>
-` : ''}<p class="pg-lede">${over ? `The ${E} election is over. See how the races and measures on ${esc(short)} ballots landed, in plain English.` : `See the races and measures on ${esc(short)} ballots, plus when and where to vote, in plain English.`}${counties ? ` Covers ${esc(counties)}.` : ''}</p>
+` : ''}<p class="pg-lede">${over ? `The ${E} election is over. See how the races and measures on ${esc(short)} ballots landed, in plain English.` : `See the races and measures on ${esc(short)} ballots, plus when and where to vote, in plain English.`}${later ? ' Only people who live in the city vote in this one.' : counties ? ` Covers ${esc(counties)}.` : ''}</p>${still}
 <div class="pad">
 <span class="sheet-top" aria-hidden="true"></span><span class="sheet-fill" aria-hidden="true"></span><span class="sheet-bot" aria-hidden="true"></span>
 <a class="bigbtn" href="/?place=${esc(id)}">${over ? `See the ${esc(short)} results` : `Open your ${esc(short)} ballot`}</a>

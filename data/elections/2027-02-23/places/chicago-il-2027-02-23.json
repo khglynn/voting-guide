@@ -15,15 +15,18 @@
     "lines": [
       {
         "label": "Vote by mail",
-        "phone": "312-269-7967"
+        "phone": "312-269-7967",
+        "source": "https://chicagoelections.gov/voting/vote-mail"
       },
       {
         "label": "Early voting",
-        "phone": "312-263-1394"
+        "phone": "312-263-1394",
+        "source": "https://chicagoelections.gov/voting/how-vote"
       },
       {
         "label": "Election Day",
-        "phone": "312-269-7870"
+        "phone": "312-269-7870",
+        "source": "https://chicagoelections.gov/voting/how-vote"
       }
     ]
   },
@@ -206,7 +209,8 @@
     },
     {
       "text": "Every question on this ballot is advisory. It asks what you think and changes no law.",
-      "applies_to": "section:measures"
+      "applies_to": "section:measures",
+      "source": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/2027%20Advisory%20Referenda%20Guidelines-WEB.pdf"
     },
     {
       "text": "A few homes in 60638 are in Bedford Park or Forest View, and don’t vote in this election.",
@@ -220,12 +224,12 @@
   "district_finders": [
     {
       "office_match": "Alderperson",
-      "label": "Find your ward",
-      "url": "https://chicagoelections.gov/voting/your-voter-information"
+      "label": "Ward maps",
+      "url": "https://chicagoelections.gov/districts-maps/ward-maps-electeds"
     },
     {
       "office_match": "Police District Council",
-      "label": "Find your police district",
+      "label": "Your Voter Information",
       "url": "https://chicagoelections.gov/voting/your-voter-information"
     }
   ],

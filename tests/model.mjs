@@ -2020,6 +2020,8 @@ function roundTrip(name, stCode, places, mutate) {
       check('official endings: an office that gave no totals still says how it ended, over one county’s losing share', col(it.id) === 'Passed official' && /It passed\. The office’s notice gives no totals\./.test(openRow(it)) && /See the official notice/.test(openRow(it)) && !/<table/.test(op.resultsHTML(it, rm.resultOf(it))) && rm.compareNames(it, rm.resultOf(it), ['NO']) === 'lost', `${col(it.id)} | ${openRow(it)}`);
       it = ended('TX', ['austin-tx'])('tx-aisd-at-large-9');
       check('official endings: what the count alone doesn’t say is said, with its source', /Mathai won\./.test(openRow(it)) && /Cynthia Soliz conceded before the runoff, so Pamela Mathai takes the seat\. Source/.test(openRow(it)) && /austinisd\.org/.test(op.resultsHTML(it, rm.resultOf(it))), openRow(it));
+      it = ended('TX', ['dallas-tx'])('tx-dallas-uncontested-judges');
+      check('official endings: a box that elects every judge in it either way has a share, never "so far" and never a winner', /^Vote for All 69% official$/.test(col(it.id)) && /^Official\. Vote for All got 69%\. /.test(openRow(it)) && !/so far|won\b/.test(openRow(it)), `${col(it.id)} | ${openRow(it)}`);
       it = ended('OR', ['portland-or'])('wmswcd-zone-5');
       check('official endings: a district three counties count names all three', /^Riggsby 73% official$/.test(col(it.id)) && /Three offices count this race, and these are their three official counts added together\. Multnomah County’s count.*, Washington County’s count.* and Columbia County’s count/.test(openRow(it)), `${col(it.id)} | ${openRow(it)}`);
       it = ended('CO', ['boulder-co'])('boulder-county-201');
@@ -2037,7 +2039,7 @@ function roundTrip(name, stCode, places, mutate) {
       check('official endings: one question three precincts each counted is said to be that, with one link to the document that holds them all', /^Did not pass Yes 22% · official$/.test(col(it.id)) && /Three precincts each voted on this question separately, and these are their three official counts added together\. See the official count/.test(openRow(it)) && (op.resultsHTML(it, rm.resultOf(it)).match(/<a /g) || []).length === 1, `${col(it.id)} | ${openRow(it)}`);
       check('official endings: an Illinois judge’s 60% bar is beside the share', /^Stays Keep \d\d(\.\d)?% · needs 60% · official$/.test(col(judge.id)), col(judge.id));
       const f = rm.figure(null), foot = txt(led.footResHTML()), menu = txt(led.menuHTML('toc'));
-      check('official endings: a state with no results file still leads with its certified counts, says which races aren’t here, and offers nothing to refresh', f.word === 'Official' && f.posted > 70 && f.links > 0 && /races with no count here are on the offices’ own pages\./.test(f.explain) && /^Official · final counts$/.test(foot) && /Official Final counts/.test(menu) && !/Refresh/.test(foot + menu) && (await load('/src/views/planstrip.ts')).freshHTML() === '', `${f.word} ${f.posted}/${f.total} ${f.explain} | ${foot} | ${menu.slice(0, 160)}`);
+      check('official endings: a state with no results file still leads with its certified counts, says which races aren’t here, and offers nothing to refresh', f.word === 'Official' && f.posted > 70 && f.links > 0 && /(races with no count here are on the offices’ own pages|One race with no count here is on its office’s own page)\./.test(f.explain) && /^Official · final counts$/.test(foot) && /Official Final counts/.test(menu) && !/Refresh/.test(foot + menu) && (await load('/src/views/planstrip.ts')).freshHTML() === '', `${f.word} ${f.posted}/${f.total} ${f.explain} | ${foot} | ${menu.slice(0, 160)}`);
       const strip = async () => { const ps = await load('/src/views/planstrip.ts'), h = st.S.ballot.howto; return ps.doneStep(h, (await load('/src/model/plan.ts')).nextStep(h)).sub[0]; };
       const ilSub = await strip();
       {
@@ -2865,6 +2867,14 @@ await vite.close();
   const sc = spawnSync(process.execPath, [path.join(ROOT, 'tests', 'second-check.mjs')], { encoding: 'utf8' });
   const lines = `${sc.stdout}${sc.stderr}`.split('\n');
   check(`second check: ${(lines.find((l) => /^second-check tests:/.test(l)) || 'its suite did not finish').replace(/^second-check tests: /, '')}`, sc.status === 0, lines.filter((l) => /^FAIL/.test(l)).slice(0, 5).join(' | '));
+}
+
+/* The guide inside another page (tests/framed.mjs), run from here for the same reason. */
+{
+  const { spawnSync } = await import('node:child_process');
+  const fr = spawnSync(process.execPath, [path.join(ROOT, 'tests', 'framed.mjs')], { encoding: 'utf8' });
+  const lines = `${fr.stdout}${fr.stderr}`.split('\n');
+  check(`framed: ${lines.filter((l) => /^PASS/.test(l)).length} checks of the guide inside another page`, fr.status === 0, lines.filter((l) => /^FAIL/.test(l)).slice(0, 5).join(' | ') || 'its suite did not finish');
 }
 
 const failed = results.filter((r) => !r.ok);

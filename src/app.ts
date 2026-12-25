@@ -3,7 +3,7 @@
    "try as" scenarios. */
 import type { Index, PlaceBundle, StateBundle } from './types';
 import { resetCompare } from './model/results';
-import { S, emptyBallotState, noSections, persist, leaveLast, leftBallot, savedBallot, parseShareHead, decodeShare, normalizeRanks, settleSaved, scenario, asItWas, type BallotState, type View } from './state';
+import { S, emptyBallotState, noSections, persist, leaveLast, leftBallot, savedBallot, parseShareHead, decodeShare, normalizeRanks, settleSaved, scenario, asItWas, type BallotState, type Filled, type View } from './state';
 import { buildBallot, localize, entriesBySection, status, isRCV, isMultiSeat, isMultiJudge, rankMax, decisionItems, chosenIds, sectionOf, sameSeat, type Ballot } from './ballot';
 import { zipState, censusLookup, settleAddress, ballotFor, whichPlace, outsideOf, zipPlaces, placeName, withPlace, tidyAddress, type GeoResult } from './geo';
 import { toast, hideToast, topEdge, andList, fmtDate } from './util';
@@ -23,9 +23,10 @@ import { statusOf, addsHTML, addName, ADD_COPY } from './views/adds';
 import { stateFile, oneElection, withLater, lookupIndex } from './model/elections';
 import { onWantSites, putSites, retrySites } from './model/sites';
 import { doorFills } from './views/mast';
+import { framed, folder, dropStep, toFirst, query, pushStep, replaceStep, back, isBehind, onBack, firstStep, step, type Step, type Spot } from './address';
 
 /* ---------- data ---------- */
-const BASE = import.meta.env.BASE_URL || '/';
+const BASE = folder || import.meta.env.BASE_URL || '/';
 const cache = new Map<string, Promise<unknown>>();
 export function getJSON<T>(path: string): Promise<T> {
   if (!cache.has(path)) {
@@ -152,10 +153,11 @@ export function resetUI(): void {
 }
 export function go(view: View, push = true): void {
   if (S.ui.view === view) return;
+  if (push && isBehind({ vg: view })) { back(); return; }
   S.ui.view = view;
   S.ui.reader = null; S.ui.sheet = null; S.ui.sheetBack = null;
   hideToast(); // a toast belongs to the view it was raised on
-  if (push) { try { history.pushState({ vg: view }, '', location.pathname + location.search); } catch { /* ignore */ } }
+  if (push) pushStep({ vg: view });
   render();
   viewed();
   if (view === 'cheat') render(['print']);
@@ -164,7 +166,7 @@ export function go(view: View, push = true): void {
 }
 export function openReader(id: string, push = true): void {
   S.ui.reader = id;
-  if (push) { try { history.pushState({ vg: S.ui.view, reader: id }, '', location.pathname + location.search); } catch { /* ignore */ } }
+  if (push) pushStep({ vg: S.ui.view, reader: id });
   render(['sheet']);
   viewed();
   document.body.classList.add('sheet-open');
@@ -211,10 +213,8 @@ export async function openSaved(): Promise<void> {
    becomes the first page, so the phone's Back button returns to it instead of leaving the site. */
 function leftDoor(): void {
   S.doorSaved = null;
-  try {
-    history.replaceState({ vg: 'start' }, '', location.pathname + location.search);
-    history.pushState({ vg: 'ballot', door: 1 }, '', location.pathname + location.search);
-  } catch { /* ignore */ }
+  replaceStep({ vg: 'start' });
+  pushStep({ vg: 'ballot', door: 1 });
   viewed();
 }
 /* The guide as it was (?try=before) and today, one visit on two dates: "See how it landed" shows the same ballot and the
@@ -222,11 +222,13 @@ function leftDoor(): void {
    (util.ts todayISO), so the phone's Back does the same (popstate, below). */
 export function visitDay(day: 'before' | 'after'): void {
   if (!asItWas() || S.tryMode === day) return;
-  const q = new URLSearchParams(location.search);
+  const at: Step = { vg: S.view === 'ballot' ? 'ballot' : 'start' };
+  if (isBehind(at, day === 'before' ? 'before' : null)) { back(); return; }
+  const q = query();
   ['try', 'today', 'now'].forEach((k) => q.delete(k));
   if (day === 'before') q.set('try', 'before');
   const rest = q.toString();
-  try { history.pushState({ vg: S.view === 'ballot' ? 'ballot' : 'start' }, '', `${location.pathname}${rest ? `?${rest}` : ''}`); } catch { return; }
+  if (!pushStep(at, rest ? `?${rest}` : '')) return;
   S.ui.view = 'ballot'; S.ui.reader = null; S.ui.sheet = null; S.ui.sheetBack = null;
   turnDay(day);
   window.scrollTo(0, 0);
@@ -243,21 +245,56 @@ function turnDay(day: 'before' | 'after'): void {
   render();
   tickResults();
 }
-window.addEventListener('popstate', (e) => {
-  const st = (e.state || {}) as { vg?: View | 'start'; reader?: string };
-  const day = new URLSearchParams(location.search).get('try') === 'before' ? 'before' : 'after';
+/* Framed only (address.ts): the row at the top of the screen, for a step to come back to. */
+function spotNow(): Spot {
+  for (const r of document.querySelectorAll<HTMLElement>('.ledger .row[id]')) {
+    const b = r.getBoundingClientRect();
+    if (b.bottom > topEdge() + 4) return { y: window.scrollY, id: r.id, top: b.top };
+  }
+  return { y: window.scrollY };
+}
+function toSpot(at: Spot | null): void {
+  window.scrollTo(0, at?.y || 0);
+  const el = at?.id && at.y ? document.getElementById(at.id) : null;
+  if (el) window.scrollBy(0, el.getBoundingClientRect().top - at!.top!);
+}
+onBack((st, at) => {
+  const day = query().get('try') === 'before' ? 'before' : 'after';
   if (asItWas() && S.tryMode !== day) turnDay(day);
   if (st.vg === 'start') { if (S.view !== 'start' || S.ballot) toDoor(); return; }
-  if (!S.ballot || S.view !== 'ballot') return;
+  if (!S.ballot || S.view !== 'ballot') { if (framed) void reopen(st, at); return; } // back past the first page, which let the ballot go
   const view: View = st.vg || 'ballot';
   const fromReader = S.ui.reader;
   S.ui.reader = st.reader || null;
   S.ui.sheet = null; S.ui.sheetBack = null;
-  if (view !== S.ui.view) { S.ui.view = view; render(); window.scrollTo(0, 0); }
-  else render(['sheet']);
+  if (view !== S.ui.view) { S.ui.view = view; render(); toSpot(at); }
+  else { render(['sheet']); if (at && !fromReader) toSpot(at); }
   viewed();
   if (fromReader && !S.ui.reader) document.querySelector<HTMLElement>(`[data-fk="rd-${CSS.escape(fromReader)}"]`)?.focus({ preventScroll: true });
-});
+}, spotNow);
+
+/* Framed only (address.ts): leaving a ballot for the first page. Nothing is saved on that visit, so the step behind keeps
+   the ballot itself, picks and all, for Back. */
+interface Held { st: string; places: string[]; zip: string; b: BallotState; row: string | null; unfolded: string[]; folded: string[] }
+export function doorStep(): void {
+  if (!framed || S.view !== 'ballot' || !S.ballot) return;
+  if (isBehind({ vg: 'start' })) { dropStep(); return; } // the first page is already the step behind
+  step().held = { st: S.ballot.st, places: S.ballot.places.map((p) => p.id), zip: S.b.zip, b: structuredClone(S.b), row: S.ui.row, unfolded: [...S.ui.unfolded], folded: [...S.ui.folded] } satisfies Held;
+  pushStep({ vg: 'start' });
+}
+/* Framed only: the strip's "Back to Denver's ballot". */
+export function toOpened(): void { toFirst((h) => (h as Held).places.join() === S.filled?.place); }
+async function reopen(to: Step, at: Spot | null): Promise<void> {
+  const h = to.held as Held | undefined;
+  if (!h) { await openFilled(); return; }
+  if (!await openBallot(h.st, h.places, h.zip, { noSetup: true }) || !S.ballot) return;
+  S.b = structuredClone(h.b);
+  S.ui.view = to.vg && to.vg !== 'start' ? to.vg : 'ballot'; S.ui.row = h.row;
+  S.ui.unfolded = new Set(h.unfolded); S.ui.folded = new Set(h.folded);
+  localize(S.ballot, S.b.zip, S.ui.addrCounty);
+  render();
+  toSpot(at);
+}
 
 /* ---------- opening a ballot ---------- */
 /* An address on the first page that matched a ZIP with several places: kept in memory until a
@@ -477,6 +514,7 @@ export async function lookZip(v: string): Promise<void> {
   if ((S.zipChoice && S.zipChoice.zip === v) || (S.coverage && S.coverage.zip === v)) return;
   if (S.view === 'loading' && lookingUp === v) return;
   cancelLoad();
+  const mine = loadSeq;
   lookingUp = v;
   chooserGeo = null;
   S.view = 'start'; S.ballot = null;
@@ -487,7 +525,7 @@ export async function lookZip(v: string): Promise<void> {
     S.retry = () => { void lookZip(v); };
     render(['mast']); return;
   }
-  if (S.zip !== v) return; // typed on meanwhile
+  if (S.zip !== v || (framed && mine !== loadSeq)) return; // typed on, or gone back to a ballot, meanwhile
   // One place opens; several ask which. So does one place whose ZIP also reaches a town the guide doesn't
   // cover (zip_outside: 63120 is the City of St. Louis and Pine Lawn), where the other answer is the state's.
   const { ids: places, sure } = zipPlaces(idx, v);
@@ -1279,6 +1317,32 @@ function settleGeo(b: Ballot, r: GeoResult, results: MapResult[], pending: boole
   if (r0.top < 0 || r0.bottom > window.innerHeight) f.scrollIntoView({ block: 'center' });
   if (f.matches('[tabindex]')) f.focus({ preventScroll: true });
 }
+
+/* ---------- a filled ballot from a link ---------- */
+/* Framed only, ?ballot=<place id>[&zip=<ZIP>][&open=<item id>]: straight to that ballot as "Show my ballot" would give it to someone who
+   changed nothing on the first page, with one race or measure open and at the top of the screen. That site's visit
+   opens this way (address.ts), and comes back to it each time that page is left and opened again. */
+export async function openFilled(f: Filled | null = S.filled): Promise<boolean> {
+  if (!f || !S.index?.places[f.place]) return false;
+  S.filled = f;
+  if (framed) { firstStep(); S.tryMode = query().get('try') === 'before' ? 'before' : S.tryMode; S.ui.open.clear(); }
+  // A device with its own picks here keeps them as they are: loadBallot then turns the fill off (doorFromBallot).
+  S.door = { chips: { papers: true, progressive: false, conservative: false, unions: false }, party: null, fill: true, only: false };
+  if (!await openBallot(S.index.places[f.place].state, [f.place], f.zip, { door: true, how: 'page' })) return false;
+  await showBallot();
+  if (S.view !== 'ballot') return false;
+  if (framed) firstStep(); // the first page was never shown, so it isn't a step behind this one
+  const it = f.open ? S.ballot!.byId.get(f.open) : undefined;
+  if (it) { S.ui.unfolded.add(sectionOf(it)); S.ui.row = it.id; render(['ballot', 'bar']); }
+  toFilled();
+  return true;
+}
+/* The scroll it opens at: the open row under the page's top edge, or the top of the ballot. */
+export const filledAt = (): number => {
+  const el = S.filled?.open ? document.getElementById(`i-${S.filled.open}`) : null;
+  return el ? Math.max(0, Math.round(window.scrollY + el.getBoundingClientRect().top - topEdge() - 4)) : 0;
+};
+export function toFilled(): void { window.scrollTo(0, filledAt()); }
 
 /* ---------- "try as": scenarios for feeling the guide, never saved ---------- */
 function applyScenario(kind: string): void {

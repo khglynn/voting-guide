@@ -19,6 +19,7 @@ import { afterPolls } from '../model/plan';
 import { ahead } from '../model/elections';
 import { lastErrors, lastErrorId } from '../errors';
 import { inApp } from '../native';
+import { framed } from '../address';
 import { FORM, formURL, ext, isOpen, kevinLink, reportWhere, BUY_ME_A_COFFEE_URL, UNDERWAY_SRC, shelfAttrs, afterClose } from './common';
 
 export const SHELF_TITLE: Record<ShelfKind, string> = {
@@ -334,7 +335,7 @@ function citiesHTML(idx: Index): string {
   const states = Object.entries(idx.states).sort((a, b) => a[1].name.localeCompare(b[1].name));
   const onBallot = S.view === 'ballot' && !!S.ballot;
   const next = new Map(S.tryMode ? [] : ahead(idx).map(({ p }) => [p.of, fmtDate(p.election, { weekday: false })]));
-  return `<p class="sh-lede">${onBallot ? 'Pick a place to open its ballot. The one you have open stays saved.' : 'Pick a place to open its ballot.'}</p>
+  return `<p class="sh-lede">${onBallot && !(framed && S.tryMode) ? 'Pick a place to open its ballot. The one you have open stays saved.' : 'Pick a place to open its ballot.'}</p>
     <ul class="browse-list">${states.map(([st, s]) => `<li><b>${esc(s.name)}</b>
       ${s.places.map((id) => `<button class="linkbtn" data-act="choose-place" data-from="browse" data-ids="${esc(id)}">${esc(idx.places[id].label)}${next.has(id) ? `, voting ${esc(next.get(id)!)}` : ''}</button>`).join('')}
       <button class="linkbtn" data-act="choose-state" data-from="browse" data-st="${esc(st)}">${s.places.length ? 'Elsewhere in the state: statewide races only' : 'Statewide races'}</button></li>`).join('')}</ul>`;
@@ -357,6 +358,8 @@ export const PRIVACY = [
 ];
 /* The iPhone app counts no visits (stats.ts), so it says that instead. */
 const PRIVACY_APP = [PRIVACY[0], 'The app doesn’t count your visits.', ...PRIVACY.filter((t) => !/analytics/.test(t)).slice(1)];
+/* Inside Kevin's own site (framed.ts) nothing is counted, kept or sent. */
+const PRIVACY_FRAMED = [PRIVACY[0], 'This copy doesn’t count what you open, and your picks go when you leave.', PRIVACY[4]];
 function howHTML(): string {
   const b = S.ballot;
   const idx = S.index;
@@ -375,7 +378,7 @@ function howHTML(): string {
       <li><b>Honest gaps.</b> “Took no stand” means a source looked and chose not to endorse. “No endorsement found” means we looked and found none. “Not checked yet” means we haven’t looked. We never fill gaps to look balanced.</li>
       <li><b>Judges.</b> A review comes from the official body or bar association that wrote it, worded as their rating, not ours.</li>
       ${after ? '<li class="how-res"><b>Results.</b> Results links open election offices’ own pages. Their counts can change until they make results official. We never call a race.</li>' : ''}
-      <li class="how-priv"><b>Your privacy.</b><ul class="how-sub">${(inApp ? PRIVACY_APP : PRIVACY).map((t) => `<li>${esc(t)}</li>`).join('')}</ul></li>
+      <li class="how-priv"><b>Your privacy.</b><ul class="how-sub">${(inApp ? PRIVACY_APP : framed ? PRIVACY_FRAMED : PRIVACY).map((t) => `<li>${esc(t)}</li>`).join('')}</ul></li>
       <li><b>Mistakes.</b> Open any race or measure and tap <button class="linkbtn" ${shelfAttrs({ kind: 'report', fk: 'how-report' })}>Report a problem</button>.</li>
     </ul>
     <div class="how-end">

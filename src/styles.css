@@ -178,6 +178,23 @@ div.trybar { padding: 9px 12px; font-size: 15px; line-height: 1.4; }
 .try-acts .linkbtn { font-weight: 600; }
 .mast div.trybar { margin-bottom: 12px; }
 
+/* Inside Kevin's own site (views/strip.ts, framed.ts): one strip along the top, in the banner's own colors, says what this is and
+   goes on to step 1 or the results. --edge keeps every jump, the rail and the page's top clear of it. */
+.framed { --edge: 66px; }
+.framed .reader { --edge: 0px; }
+.framed .toast a { display: inline-flex; align-items: center; }
+#r-was { position: fixed; top: 0; left: 0; right: 0; height: var(--edge); z-index: 51; box-sizing: border-box; background: var(--dusk-tint); color: var(--dusk-ink); border-bottom: 1px solid var(--rule-2); }
+#r-was:empty { display: none; }
+.was-in { max-width: 640px; margin: 0 auto; padding: 7px 16px 0; font-size: 14.5px; line-height: 19px; }
+.was-acts { display: flex; column-gap: 22px; }
+.was-acts .linkbtn { min-height: 44px; margin: -3px 0 -4px; padding: 0; font-weight: 600; }
+.framed .rail { top: calc(20px + var(--edge)); max-height: calc(100vh - var(--foot-h) - 40px - var(--edge)); }
+@media (min-width: 700px) {
+  .framed { --edge: 44px; }
+  .was-in { display: flex; align-items: center; justify-content: space-between; gap: 22px; padding: 0; font-size: 15px; }
+  .was-acts .linkbtn { margin: 0; }
+}
+
 /* ---------- masthead and the front door ---------- */
 .mast { padding-top: 6px; padding-bottom: 12px; }
 .mast:not(.front) { padding-top: 22px; }
@@ -751,7 +768,7 @@ body:has(#r-bar > .foot) { --rmb-places-room: calc(var(--foot-h) + 22px); }
 
 /* ---------- toast ---------- */
 .toast { position: fixed; left: 12px; right: 12px; bottom: calc(var(--foot-h) + env(safe-area-inset-bottom, 0px) + 10px); z-index: 80; background: var(--paper-green); box-shadow: var(--lie); color: var(--on-dusk); border-radius: 3px; padding: 8px 6px 8px 14px; min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 14.5px; line-height: 1.35; max-width: 600px; margin: 0 auto; }
-.toast button { min-height: 44px; padding: 0 12px; color: var(--on-dusk); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; flex: none; }
+.toast button, .framed .toast a { min-height: 44px; padding: 0 12px; color: var(--on-dusk); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; flex: none; }
 
 /* ---------- sheets: more sources, party chooser ---------- */
 .scrim, .scrim-gone { position: fixed; inset: 0; background: var(--scrim); z-index: 60; }

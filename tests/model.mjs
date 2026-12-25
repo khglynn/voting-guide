@@ -2020,6 +2020,8 @@ function roundTrip(name, stCode, places, mutate) {
       check('official endings: an office that gave no totals still says how it ended, over one county’s losing share', col(it.id) === 'Passed official' && /It passed\. The office’s notice gives no totals\./.test(openRow(it)) && /See the official notice/.test(openRow(it)) && !/<table/.test(op.resultsHTML(it, rm.resultOf(it))) && rm.compareNames(it, rm.resultOf(it), ['NO']) === 'lost', `${col(it.id)} | ${openRow(it)}`);
       it = ended('TX', ['austin-tx'])('tx-aisd-at-large-9');
       check('official endings: what the count alone doesn’t say is said, with its source', /Mathai won\./.test(openRow(it)) && /Cynthia Soliz conceded before the runoff, so Pamela Mathai takes the seat\. Source/.test(openRow(it)) && /austinisd\.org/.test(op.resultsHTML(it, rm.resultOf(it))), openRow(it));
+      it = ended('TX', ['dallas-tx'])('tx-dallas-uncontested-judges');
+      check('official endings: a box that elects every judge in it either way has a share, never "so far" and never a winner', /^Vote for All 69% official$/.test(col(it.id)) && /^Official\. Vote for All got 69%\. /.test(openRow(it)) && !/so far|won\b/.test(openRow(it)), `${col(it.id)} | ${openRow(it)}`);
       it = ended('OR', ['portland-or'])('wmswcd-zone-5');
       check('official endings: a district three counties count names all three', /^Riggsby 73% official$/.test(col(it.id)) && /Three offices count this race, and these are their three official counts added together\. Multnomah County’s count.*, Washington County’s count.* and Columbia County’s count/.test(openRow(it)), `${col(it.id)} | ${openRow(it)}`);
       it = ended('CO', ['boulder-co'])('boulder-county-201');

@@ -672,7 +672,7 @@ function openLines(it: Item, r: ItemResult): ResOpen {
     return out;
   }
   if (!w && unknownLead(r)) { out.line = `${lead}A name in the office’s count isn’t in this guide, so we don’t say who’s ahead. See the office’s results.`.replace(/^In (.*?), A/, 'In $1, a'); return out; }
-  if (blockVote(it) && top.length === 1) { out.line = `${lead}${shortOf(it, top[0].name)} has ${pct0(top[0].pct)}${sf}.`; return out; }
+  if (blockVote(it) && top.length === 1) { out.line = `${lead}${shortOf(it, top[0].name)} ${live ? 'has' : 'got'} ${pct0(top[0].pct)}${live ? sf : ''}.`; return out; }
   if (w && !county) { out.line = `${w.map((n) => shortOf(it, n)).join(', ').replace(/, ([^,]*)$/, ' and $1')} won.`; return out; }
   if (isMultiSeat(c)) {
     const n = r.seats || c.winners || c.vote_for;

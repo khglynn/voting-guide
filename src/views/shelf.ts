@@ -21,7 +21,7 @@ import { inApp } from '../native';
 import { FORM, formURL, ext, isOpen, kevinLink, reportWhere, BUY_ME_A_COFFEE_URL, UNDERWAY_SRC, shelfAttrs, afterClose } from './common';
 
 export const SHELF_TITLE: Record<ShelfKind, string> = {
-  cities: 'Cities in the guide', how: 'How this guide works', report: 'Report a problem', city: 'Request a city', support: 'Support the guide', source: 'Add a source',
+  cities: 'Cities in the guide', how: 'How this guide works', report: 'Report a problem', city: 'Request a city', support: inApp ? 'Say thanks' : 'Support the guide', source: 'Add a source',
 };
 export const isForm = (k: ShelfKind): boolean => k === 'report' || k === 'city' || k === 'source';
 
@@ -394,12 +394,21 @@ function supportHTML(): string {
     <a class="bigbtn" href="${esc(BUY_ME_A_COFFEE_URL)}" target="_blank" rel="noopener" data-fk="coffee">Buy Kevin a coffee</a>
     <p class="sp-share">Or <button class="linkbtn" data-act="shelf-share" data-fk="shelf-share">send the guide to a friend</button>.</p></div>`;
 }
+/* The same sheet in the iPhone app (Kevin, Dec 24: "just recurring tips for now"). Apple sells the tip there, so there's no
+   coffee link. The app fills <tip-jar> with its button, prices and words, all of which Apple reviewed (khglynn/ios-apps,
+   kit/Shell/tips.js; the look is ours, styles.css), and leaves it empty when it has nothing to sell, so the words here
+   never point at it. They say thanks, never support, donate or fund: beside a ballot those mean a campaign. */
+function thanksHTML(): string {
+  return `<div class="sp"><p>The guide is free, with no ads and no cookies. It’s built for family and friends, and it stays that way.</p>
+    <tip-jar></tip-jar>
+    <p class="sp-share"><button class="linkbtn" data-act="shelf-share" data-fk="shelf-share">Send the guide to a friend</button></p></div>`;
+}
 
 export function shelfHTML(): string {
   const r = S.ui.report;
   if (!r) return '';
   const form = isForm(r.kind);
-  const body = form ? formHTML(r) : r.kind === 'cities' ? (S.index ? citiesHTML(S.index) : '') : r.kind === 'how' ? howHTML() : supportHTML();
+  const body = form ? formHTML(r) : r.kind === 'cities' ? (S.index ? citiesHTML(S.index) : '') : r.kind === 'how' ? howHTML() : inApp ? thanksHTML() : supportHTML();
   return `<div class="scrim shelf screen-only" data-act="sheet-close"></div>
   <div class="sheet-panel shelf screen-only" role="dialog" aria-modal="true" aria-labelledby="sh-h" data-kind="${r.kind}"${isFollow(r) ? ' data-hint="follow"' : isPaste(r) ? ' data-hint="paste"' : ''}>
     <div class="sheet-hd"><h2 id="sh-h">${esc(isFollow(r) ? followOf().title : SHELF_TITLE[r.kind])}</h2><button class="closebtn" data-act="sheet-close" data-fk="sheet-x">${form && r.state !== 'sent' ? 'Cancel' : 'Close'}</button></div>

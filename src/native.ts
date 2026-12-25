@@ -4,6 +4,7 @@
      - the results file comes from the live site, since the page's own address is the phone;
      - links the page hands out name the live site;
      - Print asks the app, because window.print() does nothing in one;
+     - Support is "Say thanks", with a monthly tip Apple sells in place of the coffee link (views/shelf.ts thanksHTML);
      - once the page has painted from good data it says `ready`, or the app goes back to its last good copy of the site.
    A save link someone taps opens in the app (public/.well-known/apple-app-site-association says which links are the
    app's); the app puts its hash on this page's address, and main.ts's hashchange opens it like any other. Visits aren't

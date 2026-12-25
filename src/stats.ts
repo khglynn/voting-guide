@@ -27,6 +27,7 @@
    Off switch: turn Web Analytics off for the project in Vercel, or take startStats() out of main.ts. */
 import type { BeforeSendEvent } from '@vercel/analytics';
 import { inApp } from './native';
+import { framed } from './address';
 
 /* The dashboard's vocabulary. Keep names, keys and values stable. */
 export interface Events {
@@ -88,7 +89,7 @@ export const plainData = (data: Record<string, unknown>): boolean =>
    visitor's ballot both open during boot, before the page goes idle), a few at most, and go once it
    has. Without this nearly every ballot would count as "zip". */
 // The iPhone app's page has the site's own name in its address, and isn't counted.
-const wanted = typeof location !== 'undefined' && !inApp && onVercel(location.hostname);
+const wanted = typeof location !== 'undefined' && !inApp && !framed && onVercel(location.hostname);
 const EARLY = 20;
 const early: [EventName, Record<string, string>][] = [];
 let settled = false; // the chunk has loaded, or failed to

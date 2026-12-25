@@ -19,6 +19,7 @@
    ship.sh build with a test one whose reports their checks catch). Until it loads, the first few errors
    wait here. Every report passes scrub.ts first: no address, no picks, no IP, nothing the person did. */
 import { inApp } from './native';
+import { framed } from './address';
 export interface Caught { msg: string; at: string; time: string }
 const KEEP = 3;
 const MAX = 160;
@@ -197,7 +198,7 @@ if (typeof window !== 'undefined') {
     note(e.reason instanceof Error ? e.reason : `Unhandled: ${words(e.reason)}`);
     if (!send) hold(e.reason);
   });
-  if (import.meta.env.PROD && import.meta.env.VITE_SENTRY_DSN) {
+  if (import.meta.env.PROD && import.meta.env.VITE_SENTRY_DSN && !framed) {
     const later = (): void => {
       if ('requestIdleCallback' in window) requestIdleCallback(startCrashReports, { timeout: 4000 });
       else setTimeout(startCrashReports, 2000);

@@ -11,6 +11,7 @@
     "preview": "vite preview",
     "test:e2e": "node tests/e2e.mjs",
     "test:model": "node scripts/build-data.mjs && node tests/model.mjs",
+    "test:framed": "node tests/framed.mjs",
     "test:second-check": "node tests/second-check.mjs",
     "check": "node scripts/check-addresses.mjs && node scripts/build-data.mjs && node scripts/check-data.mjs",
     "test:after": "node tests/after.mjs",

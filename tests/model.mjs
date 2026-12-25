@@ -2754,6 +2754,14 @@ await vite.close();
   check(`second check: ${(lines.find((l) => /^second-check tests:/.test(l)) || 'its suite did not finish').replace(/^second-check tests: /, '')}`, sc.status === 0, lines.filter((l) => /^FAIL/.test(l)).slice(0, 5).join(' | '));
 }
 
+/* The guide inside another page (tests/framed.mjs), run from here for the same reason. */
+{
+  const { spawnSync } = await import('node:child_process');
+  const fr = spawnSync(process.execPath, [path.join(ROOT, 'tests', 'framed.mjs')], { encoding: 'utf8' });
+  const lines = `${fr.stdout}${fr.stderr}`.split('\n');
+  check(`framed: ${lines.filter((l) => /^PASS/.test(l)).length} checks of the guide inside another page`, fr.status === 0, lines.filter((l) => /^FAIL/.test(l)).slice(0, 5).join(' | ') || 'its suite did not finish');
+}
+
 const failed = results.filter((r) => !r.ok);
 console.log(`\n${results.length - failed.length} of ${results.length} model checks passed.`);
 process.exit(failed.length ? 1 : 0);

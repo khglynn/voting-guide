@@ -7,7 +7,7 @@ import { status, sectionOf, rankMax, ordinal, chosenIds, entriesBySection, pageW
 import { toast, hideToast, copyText, announce, hash, plural, topEdge } from './util';
 import { render, renderRow, renderSection, renderSummaries, renderOff, renderLens, flushLens, markBehind, renderBallot, renderAddr, rowEl, scrollRowIntoView, rowTop, holdRow, opensLow, anchored, $, withFocusKept } from './render';
 import { growOpen, inkRow, followFold, glideTo, land, stopGlide, shrinkAway, collapseRow, finishCollapse, glide } from './motion';
-import { openBallot, openChosen, go, visitDay, openReader, runAddress, reopenAddr, repaintNear, useMatch, toDoor, showBallot, rechoose, openSaved, fillWhy, leaveBallot, viewed, switchOnNow, watchAdds, checkCity, openCityPreview, openCityLive } from './app';
+import { openBallot, openChosen, go, visitDay, openReader, runAddress, reopenAddr, repaintNear, useMatch, toDoor, showBallot, rechoose, openSaved, fillWhy, leaveBallot, viewed, openFilled, doorStep, toOpened, switchOnNow, watchAdds, checkCity, openCityPreview, openCityLive } from './app';
 import { judgeBatch } from './model/judges';
 import { planAgree, planParty, planJudges, planSetup, applyFills, undoFills, emptyPlan, touchUndo, type Plan } from './model/bulk';
 import { toggleChip, setParty, setSources, noEndorsements, doorNone, chipState, unreadHere, backOn, CHIPS, type ChipKey } from './model/lens';
@@ -28,7 +28,8 @@ import { refreshResults, repaintResults } from './results';
 import { figureHTML, figHidden, setFigHidden } from './views/figure';
 import { hideDecidedNow, cmpSel, anyPick, anyChoice } from './model/results';
 import { chipMembers } from './model/lens';
-import { printPage } from './native';
+import { printPage, SITE } from './native';
+import { framed, step, back, depth } from './address';
 import { printTitle, electionOver } from './views/mast';
 
 export type Act = (d: DOMStringMap, el: HTMLElement) => void | Promise<void>;
@@ -744,7 +745,20 @@ A['sheet-close'] = () => {
    paywalled source's "Send it to us", the statewide-only note and the first page's "not covered". It
    opens over the sheet it came from (all sources) and goes back to it; from the menu it takes the
    menu's place, as Quick picks does; over Full details, which waits behind it. */
+const cantSend = (how: string): void => {
+  toast(`This copy can’t send anything. ${how} at vote.kevinhg.com.`, { label: 'Open it', act: 'live' });
+  const t = $('.toast'); if (!t) return;
+  t.inert = false; // Full details may still be open under it
+  const go = t.querySelector('button'); // a link, since Safari can turn away a tab opened by a script
+  if (go) go.outerHTML = `<a href="${SITE}" target="_blank" rel="noopener" data-fk="toast-act">Open it</a>`;
+};
 A.shelf = (d, el) => {
+  // Shown inside Kevin's own site, the page can't send. Said before anyone types, with the way to the guide that can.
+  if (framed && isForm((d.kind || 'report') as ShelfKind)) {
+    if (S.ui.sheet) { S.ui.sheet = null; S.ui.sheetBack = null; render(['sheet']); flushLens(); } // a note over an open sheet is out of the keyboard's reach
+    cantSend((d.kind || 'report') === 'report' ? 'Report it' : 'Ask');
+    return;
+  }
   const from = S.ui.sheet;
   // Opened from inside the shelf (How this guide works' Report a problem, Oct 28): it takes that shelf's place,
   // so focus goes back to whatever opened that one.
@@ -891,6 +905,7 @@ A['cov-ask'] = async () => {
   const c = covOf();
   if (!c || !c.ask || c.state !== 'none' || S.ui.covAsk === 'sending') return;
   // The guide as it was, or a scenario, leaves nothing behind, a request to Kevin included.
+  if (framed) { cantSend('Ask'); return; }
   if (S.tryMode) { toast('Nothing is sent from this visit. Open today’s guide to ask.'); return; }
   const ask = c.ask;
   S.ui.covAsk = 'sending';
@@ -1005,6 +1020,8 @@ A.cheat = () => go('cheat');
 /* The guide as it was: on to the results with the picks made there, and back (app.ts visitDay). */
 A['see-landed'] = () => visitDay('after');
 A['see-before'] = () => visitDay('before');
+/* Framed only (views/strip.ts): back to the ballot the visit opened on, with what you did there. */
+A['see-filled'] = () => { if (depth()) toOpened(); else void openFilled(); };
 /* "Hide races I've decided", in the menu. In the rail the ballot repaints right away; under the menu
    sheet it repaints when the sheet closes, so the switch answers at once on a 200-row ballot. It is
    saved with the ballot (S.b.hideDecided), so it is still on after a reload. */
@@ -1021,7 +1038,7 @@ A.reader = (d) => openReader(d.id!);
 A['reader-close'] = () => {
   const id = S.ui.reader;
   if (!id) return;
-  if (history.state && history.state.reader) { history.back(); return; }
+  if (step().reader) { back(); return; }
   S.ui.reader = null;
   render(['sheet']);
   viewed();
@@ -1155,13 +1172,15 @@ A['choose-state'] = (d) => {
 function fromList(): void {
   S.ui.report = null;
   if (S.ui.sheet === 'shelf') S.ui.sheet = null;
+  doorStep();
   leaveBallot();
 }
 /* "Change" (the ballot's masthead, step 2's place line): back to the first page. When the first
    page is the history entry just behind this one, go back to it, so the phone's Back button then
    leaves the site instead of landing on the first page twice. */
 A['change-place'] = () => {
-  if (history.state && history.state.door && S.view !== 'start') { history.back(); return; }
+  if (step().door && S.view !== 'start') { back(); return; }
+  doorStep(); // framed: so Back returns to this ballot
   toDoor();
 };
 

@@ -17,13 +17,13 @@
         "method": "online",
         "date": "2026-10-19",
         "rule": "Register or update your registration at RegisterToVote.ca.gov by Monday, October 19, 2026 (15 days before the election). This is the last day to register and be mailed a ballot.",
-        "source": "https://www.sos.ca.gov/elections/upcoming-elections/general-election-november-3-2026/key-dates-deadlines"
+        "source": "https://www.sos.ca.gov/elections/prior-elections/statewide-election-results/general-election-november-3-2026/key-dates-deadlines"
       },
       {
         "method": "mail",
         "date": "2026-10-19",
         "rule": "Paper registration forms must be postmarked or delivered by Monday, October 19, 2026 to be processed as a regular registration.",
-        "source": "https://www.sos.ca.gov/elections/upcoming-elections/general-election-november-3-2026/key-dates-deadlines"
+        "source": "https://www.sos.ca.gov/elections/prior-elections/statewide-election-results/general-election-november-3-2026/key-dates-deadlines"
       },
       {
         "method": "in_person",
@@ -48,7 +48,7 @@
       "date": "2026-11-03",
       "rule": "postmarked_by",
       "time": "8:00 PM PT (drop box, vote center, polling place, or county office); mailed ballots must be postmarked by Nov 3 and received by Nov 10",
-      "source": "https://www.sos.ca.gov/elections/upcoming-elections/general-election-november-3-2026/key-dates-deadlines"
+      "source": "https://www.sos.ca.gov/elections/prior-elections/statewide-election-results/general-election-november-3-2026/key-dates-deadlines"
     },
     "return_options": [
       "any official ballot drop box in California, until 8 PM on Nov 3",
@@ -376,7 +376,7 @@
         "Mail ballots must be postmarked by Nov 3 and arrive by Nov 10."
       ],
       "deadline": "2026-11-03",
-      "source": "https://www.sos.ca.gov/elections/upcoming-elections/general-election-november-3-2026/key-dates-deadlines",
+      "source": "https://www.sos.ca.gov/elections/prior-elections/statewide-election-results/general-election-november-3-2026/key-dates-deadlines",
       "confidence": "verified"
     },
     {
@@ -449,7 +449,7 @@
   "sources": [
     {
       "name": "California SOS: Key Dates and Deadlines, November 3, 2026 General Election",
-      "url": "https://www.sos.ca.gov/elections/upcoming-elections/general-election-november-3-2026/key-dates-deadlines"
+      "url": "https://www.sos.ca.gov/elections/prior-elections/statewide-election-results/general-election-november-3-2026/key-dates-deadlines"
     },
     {
       "name": "California SOS press release PR26-125, Oct 6, 2026: ballots mailed, vote early",

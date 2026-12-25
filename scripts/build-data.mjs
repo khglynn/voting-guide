@@ -79,8 +79,8 @@ function evaluations(list, where) {
   return out;
 }
 const APPLIES = /^(ballot|section:(federal|state|judicial|county|city|school|special_district|measures)|item:\S+)$/;
-/* until_address (a "which page are you on" note, hidden once an address lookup places the ballot) and zips
-   (shown only to a voter whose ZIP is listed) are optional. A bad one is dropped with a warning, which
+/* until_address (a "which page are you on" note, hidden once an address lookup places the ballot), until_close (how to
+   mark or bring the ballot, hidden once the polls close) and zips (shown only to a voter whose ZIP is listed) are optional. A bad one is dropped with a warning, which
    check-data blocks on, and the note then shows to everyone: a wrong field never hides a note. */
 const ZIP5 = /^\d{5}$/;
 function headsUp(list, where) {
@@ -92,9 +92,10 @@ function headsUp(list, where) {
     return ok;
   }).map((h) => {
     const out = { text: h.text.trim(), applies_to: h.applies_to.trim(), source: safeUrl(h.source) };
-    if (h.until_address != null) {
-      if (typeof h.until_address === 'boolean') { if (h.until_address) out.until_address = true; }
-      else warn(`${where}: heads_up until_address is not true or false; dropped the field`);
+    for (const k of ['until_address', 'until_close']) {
+      if (h[k] == null) continue;
+      if (typeof h[k] === 'boolean') { if (h[k]) out[k] = true; }
+      else warn(`${where}: heads_up ${k} is not true or false; dropped the field`);
     }
     if (h.zips != null) {
       if (Array.isArray(h.zips) && h.zips.length && h.zips.every((z) => typeof z === 'string' && ZIP5.test(z))) out.zips = [...new Set(h.zips)];
@@ -1114,7 +1115,8 @@ else {
     // A date the research wrote wrong (2026-99-99) is a hole, not a judgment call: it blocks (check-data).
     if (m && ![m[1], m[2], m[3]].filter(Boolean).every(realDate)) { skipRec('whats-next.json', `${r.state} ${String(r.line || '').slice(0, 40)}`, `when "${r.when}" is not a real date`); continue; }
     const line = str(r.line);
-    const source = isStr(r.source) ? safeUrl(r.source.split(/\s+/)[0]) : null;
+    // The first address of several ("https://… ; https://…"), without the mark that parts them: "…/faqs," opened a 404.
+    const source = isStr(r.source) ? safeUrl(r.source.trim().split(/\s+/)[0].replace(/[;,]+$/, '')) : null;
     const ok = ['verified', 'sourced'].includes(String(r.confidence).trim()) && m && !SOFT.test(r.when) && line && !/\u2014/.test(line) && source && isStr(r.state) && ['state', 'county', 'city'].includes(r.level);
     if (!ok) { report.whatsNext.left_out++; continue; }
     report.whatsNext.kept++;

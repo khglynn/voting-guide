@@ -255,6 +255,14 @@ check('page titles and descriptions: no em dashes, no all caps', !bad.copy.lengt
   check('Atlanta built Oct 31: no county row without a link (Oct 28 still lists both counties\' links)', atl('2026-10-28').includes('class="pg-cty"') && !bareRows(atl('2026-10-28')) && !bareRows(atl('2026-10-31')));
   const bare = ['2026-10-31', '2026-11-01', '2026-11-02', '2026-11-03'].flatMap((day) => placeIds.filter((id) => bareRows(site.placePage(data, id, A, day).html)).map((id) => `${id} ${day}`));
   check('no place page built Oct 31 to Nov 3 has a county row without a link, or the heading alone', !bare.length, bare.join(' '));
+  // Built after the election, a page found by search says so, leads to the results, and has no way left to vote in it.
+  const late = site.allPages(data, A, '2026-12-24'), early = site.allPages(data, A, '2026-11-03');
+  const places = (ps) => ps.filter((x) => x.kind === 'place' || x.kind === 'state');
+  const over = /The Nov 3, 2026 election is over\. See how/;
+  const wayToVote = /Find your Election Day polling place|Find where to vote|Find early voting locations|Find a vote center|Find a ballot drop box|sample ballot<\/a>|On election night|make a voting plan you can print/;
+  check('built after the election: every page says it is over and leads to the results, on both its buttons', places(late).every((x) => over.test(textOf(x.html)) && (x.html.match(/class="bigbtn"[^>]*>See the [^<]+ results</g) || []).length === 2 && /landed/.test(x.description)));
+  check('built after the election: no page offers a way to vote in it', places(late).every((x) => !wayToVote.test(x.html)), places(late).filter((x) => wayToVote.test(x.html)).map((x) => `${x.path} ${x.html.match(wayToVote)[0]}`).slice(0, 4).join(' | '));
+  check('built on Election Day: every page still helps you vote', places(early).every((x) => !over.test(textOf(x.html)) && /class="bigbtn"[^>]*>Open your /.test(x.html)));
   // Dated text never goes on a page, whatever the build date (Codex on 217e8df): it can say "today", and a page keeps
   // it until the next deploy. The app shows it as it reads on the day.
   const dn = placeIds.filter((id) => (data.places[id].dated || []).some((x) => x.path === 'notes'));

@@ -217,7 +217,9 @@ function dateRows(h: HowTo, place: PlaceBundle | null): DateRow[] {
 const datesHTML = (rows: DateRow[]): string => `<ul class="pg-dates">${rows.map((r) => `<li>${r.when ? `${esc(r.lead)}<b>${esc(r.when).replace(/ to /, ' to&nbsp;')}</b>` : `<b>${esc(r.lead)}</b>`}${r.detail ? `<span>${escP(r.detail)}</span>` : ''}${r.list && r.list.length ? `<ul class="pg-bul pg-ways">${r.list.map((x) => `<li>${escP(x)}</li>`).join('')}</ul>` : ''}</li>`).join('')}</ul>`;
 const ext = (url: string, text: string): string => `<a href="${esc(url)}" rel="noopener">${esc(text)}</a>`;
 const LOOK_LABEL: [keyof Lookups, string][] = [['early_in_person', 'Early voting locations'], ['election_day', 'Election Day locations'], ['drop_box', 'Ballot drop boxes'], ['tracking', 'Track your mail ballot']];
-function whereHTML(h: HowTo, p: PlaceBundle | null): string {
+/* `over`: built after Election Day, so the ways to vote in it go, and what's left is the results, your own ballot's
+   tracker, your registration and the office. */
+function whereHTML(h: HowTo, p: PlaceBundle | null, over = false): string {
   const links: string[] = [];
   const mail = isMailState(h);
   // Once early voting has ended by the build day (h.day, Oct 30), its links go and the Election Day link stays;
@@ -227,8 +229,8 @@ function whereHTML(h: HowTo, p: PlaceBundle | null): string {
   const ep = h.early_in_person;
   const last = ep.latest_end || ep.end;
   const earlyOver = !!(last && h.day && h.day > last);
-  const early = ep.available && !earlyOver ? ep.lookup_url : null;
-  const day = h.election_day.lookup_url;
+  const early = ep.available && !earlyOver && !over ? ep.lookup_url : null;
+  const day = over ? null : h.election_day.lookup_url;
   // A place across county lines (Austin: Travis, Williamson, Hays): each county's own tools, labeled, as My plan
   // shows them before it knows your county; the state's statewide lookup stands in for none of them.
   const counties = h.county_links && h.county_links.length > 1 ? h.county_links.filter((c) => c && c.county) : [];
@@ -237,22 +239,22 @@ function whereHTML(h: HowTo, p: PlaceBundle | null): string {
   const shared = (k: keyof Lookups): string | null => (counties.length > 1 && counties.every((c) => c.lookups[k] && c.lookups[k] === counties[0].lookups[k]) ? counties[0].lookups[k]! : null);
   // Each county's links first: a county left with none (Atlanta's after Oct 30: early voting over, drop box links
   // dated) has no row, and with no row at all there's no heading.
-  const rows = counties.map((c) => ({ county: c.county, ls: LOOK_LABEL.filter(([k]) => c.lookups[k] && !shared(k) && !(k === 'early_in_person' && earlyOver)).map(([k, l]) => ext(c.lookups[k]!, l)) })).filter((r) => r.ls.length);
-  const byCounty = rows.length ? `<p class="pg-cty"><b>Find your county’s voting places:</b></p><ul class="pg-ctys">${rows.map((r) => `<li><b>${esc(`${r.county} County`)}</b> ${r.ls.join(' · ')}</li>`).join('')}</ul>` : '';
+  const rows = counties.map((c) => ({ county: c.county, ls: LOOK_LABEL.filter(([k]) => c.lookups[k] && !shared(k) && !(over ? k !== 'tracking' : k === 'early_in_person' && earlyOver)).map(([k, l]) => ext(c.lookups[k]!, l)) })).filter((r) => r.ls.length);
+  const byCounty = rows.length ? `<p class="pg-cty"><b>${over ? 'Track your mail ballot by county:' : 'Find your county’s voting places:'}</b></p><ul class="pg-ctys">${rows.map((r) => `<li><b>${esc(`${r.county} County`)}</b> ${r.ls.join(' · ')}</li>`).join('')}</ul>` : '';
   // The state's lookup stays for any kind not every county has (Atlanta's counties list no Election Day page).
   const own = (k: keyof Lookups): boolean => counties.length > 0 && counties.every((c) => !!c.lookups[k]) && !shared(k);
-  const e = own('early_in_person') || !early ? null : shared('early_in_person') || early;
-  const dd = own('election_day') ? null : shared('election_day') || day;
+  const e = over || own('early_in_person') || !early ? null : shared('early_in_person') || early;
+  const dd = over || own('election_day') ? null : shared('election_day') || day;
   if (e && e === dd) links.push(ext(e, 'Find where to vote'));
   else {
     if (e) links.push(ext(e, mail ? 'Find a vote center' : 'Find early voting locations'));
     if (dd) links.push(ext(dd, 'Find your Election Day polling place'));
   }
-  if (h.mail_ballot.drop_box_lookup_url) links.push(ext(h.mail_ballot.drop_box_lookup_url, 'Find a ballot drop box'));
+  if (h.mail_ballot.drop_box_lookup_url && !over) links.push(ext(h.mail_ballot.drop_box_lookup_url, 'Find a ballot drop box'));
   if (h.mail_ballot.tracking_url) links.push(ext(h.mail_ballot.tracking_url, 'Track your mail ballot'));
   if (h.registration.check_url) links.push(ext(h.registration.check_url, 'Check your registration'));
   const sample = (p && p.sample_ballot_url) || h.sample_ballot_url;
-  if (sample) links.push(ext(sample, p && p.sample_ballot_url ? 'See your official sample ballot' : 'See official sample ballots'));
+  if (sample && !over) links.push(ext(sample, p && p.sample_ballot_url ? 'See your official sample ballot' : 'See official sample ballots'));
   const office = p ? p.county_election_office : null;
   let officeHTML = '';
   if (office && office.name) {
@@ -271,7 +273,7 @@ function whereHTML(h: HowTo, p: PlaceBundle | null): string {
   // the state's) with its own line on when it posts, from data/results-sources.json, dated, since most say "tonight" and
   // a page keeps it until the next deploy (Codex, Nov 3). Links only, never a number.
   const res = h.results?.sources || [];
-  const resHTML = res.length ? `<p class="pg-resh"><b>Official results:</b></p><ul class="pg-res">${res.map((r) => `<li>${ext(r.results_url, r.name)}<span>On election night, Nov 3: ${esc(r.wait_line)}</span></li>`).join('')}</ul>` : '';
+  const resHTML = res.length ? `<p class="pg-resh"><b>Official results:</b></p><ul class="pg-res">${res.map((r) => `<li>${ext(r.results_url, r.name)}${over ? '' : `<span>On election night, Nov 3: ${esc(r.wait_line)}</span>`}</li>`).join('')}</ul>` : '';
   return `${byCounty}<ul class="pg-links">${links.map((l) => `<li>${l}</li>`).join('')}</ul>${resHTML}${note}${officeHTML}`;
 }
 /* The rule, and always what to do without an ID (Texas's "Photo ID required" has a way to vote without one); a state
@@ -382,6 +384,11 @@ function footerHTML(d: SiteData, checked: string | null): string {
 <ul class="pg-places">${states.map((st) => `<li><a href="${esc(statePath(d, st))}">${esc(d.index.states[st].name)}</a></li>`).join('')}</ul>`;
 }
 
+/* Built after Election Day, a page says so and leads to how its ballot landed: someone finding it by search in December
+   shouldn't read that they can still vote. The dates and rules stay, as what applied. */
+const isOver = (h: HowTo, today: string): boolean => !!h.election_date && today > h.election_date;
+const OVER_FINE = 'The guide shows who won, with links to each election office’s count. You can also open it the way it was before the election.';
+
 /* ---------- a place ---------- */
 export function placePage(d: SiteData, id: string, a: Assets, today: string): Page {
   const p0 = d.places[id];
@@ -403,26 +410,28 @@ export function placePage(d: SiteData, id: string, a: Assets, today: string): Pa
   const lastmod = newest([sb.howto.last_verified, ix.checked, d.index.states[p.state].checked], today);
   // A county in the name (Austin's pages) takes the room "your" had, to stay under a title's 65.
   const title = `${name} voting guide: ${short === shortLabel(p.label) ? 'your ' : ''}${ELECTION} ballot`;
-  const summary = `${plural(races, 'race')}, ${plural(measures, 'measure')}, key dates and where to vote`;
-  const description = `Your ${short} ballot for ${ELECTION}, in plain English: ${summary}.`;
+  const over = isOver(h, today);
+  const counts = `${plural(races, 'race')}, ${plural(measures, 'measure')}`;
+  const summary = over ? `${counts} and how they landed` : `${counts}, key dates and where to vote`;
+  const description = over ? `How the ${ELECTION} ballot landed in ${short}, in plain English: ${counts} and the official results.` : `Your ${short} ballot for ${ELECTION}, in plain English: ${summary}.`;
   const others = d.index.states[p.state].places.filter((x) => x !== id);
   const body = `
-<p class="pg-lede">See the races and measures on ${esc(short)} ballots, plus when and where to vote, in plain English.${counties ? ` Covers ${esc(counties)}.` : ''}</p>
+<p class="pg-lede">${over ? `The ${ELECTION} election is over. See how the races and measures on ${esc(short)} ballots landed, in plain English.` : `See the races and measures on ${esc(short)} ballots, plus when and where to vote, in plain English.`}${counties ? ` Covers ${esc(counties)}.` : ''}</p>
 <div class="pad">
 <span class="sheet-top" aria-hidden="true"></span><span class="sheet-fill" aria-hidden="true"></span><span class="sheet-bot" aria-hidden="true"></span>
-<a class="bigbtn" href="/?place=${esc(id)}">Open your ${esc(short)} ballot</a>
-<p class="fine">Enter your address in the guide to see your races and make a voting plan you can print. Your picks stay on your device.${ix.with_picks ? ` Compare endorsements from ${ix.with_picks} sources side by side, or hide them.` : ''}</p>
-<h2 class="pg-h2" id="dates">Key dates</h2>
+<a class="bigbtn" href="/?place=${esc(id)}">${over ? `See the ${esc(short)} results` : `Open your ${esc(short)} ballot`}</a>
+<p class="fine">${over ? OVER_FINE : 'Enter your address in the guide to see your races and make a voting plan you can print. Your picks stay on your device.'}${ix.with_picks ? ` Compare endorsements from ${ix.with_picks} sources side by side, or hide them.` : ''}</p>
+<h2 class="pg-h2" id="dates">Key dates${over ? ', as they were' : ''}</h2>
 ${datesHTML(dateRows(h, p))}
-<h2 class="pg-h2" id="where">Where to vote</h2>
-${whereHTML(h, p)}
+<h2 class="pg-h2" id="where">${over ? 'Results and your election office' : 'Where to vote'}</h2>
+${whereHTML(h, p, over)}
 <h2 class="pg-h2" id="id">What to bring</h2>
 ${idHTML(h, false)}<p><a href="${esc(statePath(d, p.state))}#id">What counts as ID in ${esc(stName)}</a></p>
 </div>
-<h2 class="pg-h2" id="ballot">What's on the ballot in ${esc(short)}</h2>
-<p>${plural(races, 'race')} and ${plural(measures, 'measure')} across ${esc(short)}.${b.groups.length || b.mayApply.size ? ' Your address decides which ones are on your ballot. Enter it in the guide to see yours.' : ''}</p>
+<h2 class="pg-h2" id="ballot">What${over ? ' was' : "'s"} on the ballot in ${esc(short)}</h2>
+<p>${plural(races, 'race')} and ${plural(measures, 'measure')} across ${esc(short)}.${b.groups.length || b.mayApply.size ? (over ? ' Your address decided which ones were on yours.' : ' Your address decides which ones are on your ballot. Enter it in the guide to see yours.') : ''}</p>
 ${ballotHTML(b, short)}
-<p style="margin-top:22px"><a class="bigbtn" href="/?place=${esc(id)}">Open your ${esc(short)} ballot</a></p>
+<p style="margin-top:22px"><a class="bigbtn" href="/?place=${esc(id)}">${over ? `See the ${esc(short)} results` : `Open your ${esc(short)} ballot`}</a></p>
 ${others.length ? `<h2 class="pg-h2">Other places in ${esc(stName)}</h2><ul class="pg-places">${others.map((x) => `<li><a href="${esc(placePath(x))}">${esc(pageLabel(d, x))}</a></li>`).join('')}</ul>` : ''}
 <p><a href="${esc(statePath(d, p.state))}">See the statewide ballot for ${esc(stName)}</a></p>`;
   const path = placePath(id);
@@ -445,27 +454,29 @@ export function statePage(d: SiteData, st: string, a: Assets, today: string): Pa
   const { races, measures } = countItems(b);
   const lastmod = newest([sb.howto.last_verified, s.checked], today);
   const title = `${s.name} voting guide: your ${ELECTION} ballot`;
-  const description = `Your ${s.name} ballot for ${ELECTION}, in plain English: statewide races and measures, key dates, ID rules, where to vote and local guides.`;
+  const over = isOver(h, today);
+  const description = over ? `How the ${ELECTION} ballot landed in ${s.name}, in plain English: statewide races and measures, official results and local guides.`
+    : `Your ${s.name} ballot for ${ELECTION}, in plain English: statewide races and measures, key dates, ID rules, where to vote and local guides.`;
   const body = `
-<p class="pg-lede">See the statewide races and measures on ${esc(s.name)} ballots, plus your voting dates and rules.</p>
+<p class="pg-lede">${over ? `The ${ELECTION} election is over. See how the statewide races and measures on ${esc(s.name)} ballots landed.` : `See the statewide races and measures on ${esc(s.name)} ballots, plus your voting dates and rules.`}</p>
 <div class="pad">
 <span class="sheet-top" aria-hidden="true"></span><span class="sheet-fill" aria-hidden="true"></span><span class="sheet-bot" aria-hidden="true"></span>
-<a class="bigbtn" href="/?state=${esc(st)}">Open your ${esc(s.name)} ballot</a>
-<p class="fine">Enter your ZIP code in the guide to add your local races. Your picks stay on your device.</p>
+<a class="bigbtn" href="/?state=${esc(st)}">${over ? `See the ${esc(s.name)} results` : `Open your ${esc(s.name)} ballot`}</a>
+<p class="fine">${over ? OVER_FINE : 'Enter your ZIP code in the guide to add your local races. Your picks stay on your device.'}</p>
 <h2 class="pg-h2">Local guides in ${esc(s.name)}</h2>
 <ul class="pg-places">${s.places.map((id) => `<li><a href="${esc(placePath(id))}">${esc(pageLabel(d, id))}</a></li>`).join('')}</ul>
-<h2 class="pg-h2" id="dates">Key dates</h2>
+<h2 class="pg-h2" id="dates">Key dates${over ? ', as they were' : ''}</h2>
 ${datesHTML(dateRows(h, null))}
 ${h.model_plain ? `<h2 class="pg-h2">How voting works in ${esc(s.name)}</h2><p>${escP(h.model_plain)}</p>` : ''}
-<h2 class="pg-h2" id="where">Where to vote</h2>
-${whereHTML(h, null)}
+<h2 class="pg-h2" id="where">${over ? 'Results' : 'Where to vote'}</h2>
+${whereHTML(h, null, over)}
 <h2 class="pg-h2" id="id">What to bring</h2>
 ${idHTML(h, true)}
 </div>
 <h2 class="pg-h2" id="ballot">Statewide races and measures</h2>
-<p>${plural(races, 'race')} and ${plural(measures, 'measure')} statewide. Your ballot also has races for where you live.</p>
+<p>${plural(races, 'race')} and ${plural(measures, 'measure')} statewide. ${over ? 'Ballots also had local races.' : 'Your ballot also has races for where you live.'}</p>
 ${ballotHTML(b, s.name)}
-<p style="margin-top:22px"><a class="bigbtn" href="/?state=${esc(st)}">Open your ${esc(s.name)} ballot</a></p>
+<p style="margin-top:22px"><a class="bigbtn" href="/?state=${esc(st)}">${over ? `See the ${esc(s.name)} results` : `Open your ${esc(s.name)} ballot`}</a></p>
 ${h.official_site && h.official_site.url && h.official_site.name ? `<p>Official voting info: ${ext(h.official_site.url, h.official_site.name)}.</p>` : ''}`;
   const path = statePath(d, st);
   const html = shell({
@@ -473,7 +484,7 @@ ${h.official_site && h.official_site.url && h.official_site.name ? `<p>Official 
     crumbs: [[SITE_NAME, '/'], [s.name, null]],
     about: { '@type': 'AdministrativeArea', name: s.name },
   }, a, footerHTML(d, sb.howto.last_verified));
-  return { path, file: `${path.slice(1)}.html`, title, description, lastmod, html, kind: 'state', name: s.name, summary: 'statewide races and measures, key dates, ID rules and where to vote' };
+  return { path, file: `${path.slice(1)}.html`, title, description, lastmod, html, kind: 'state', name: s.name, summary: over ? 'statewide races and measures and how they landed, key dates and ID rules' : 'statewide races and measures, key dates, ID rules and where to vote' };
 }
 
 /* ---------- the home page's additions, the 404, and the files for crawlers ---------- */
@@ -485,7 +496,7 @@ export function homeExtras(d: SiteData): { jsonLd: string; noscript: string } {
     '@context': 'https://schema.org',
     '@graph': [{
       '@type': 'WebSite', '@id': `${ORIGIN}/#site`, url: `${ORIGIN}/`, name: SITE_NAME, inLanguage: 'en-US',
-      description: 'A nonpartisan guide to the Nov 3, 2026 general election ballot, in plain English: how to vote, what is on your ballot and who endorsed whom.',
+      description: 'A nonpartisan guide to the Nov 3, 2026 general election, in plain English: what was on your ballot, who endorsed whom, and how it landed.',
       publisher: { '@type': 'Person', name: 'Kevin HG', url: 'https://kevinhg.com' },
     }],
   }).replace(/</g, '\\u003c');

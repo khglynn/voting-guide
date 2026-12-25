@@ -2028,6 +2028,13 @@ export async function run({ st, bl, geo, common, mods, views, open, head, read, 
     check('heads-up until_address: an item note shows before a lookup', ledger.headsUp(`item:${it.id}`).includes('Test: until an address.'));
     S.b.addrNote = address.FOUND_ONLY;
     check('heads-up until_address: and hides after one', !ledger.headsUp(`item:${it.id}`).includes('Test: until an address.'));
+    // How to mark or send this ballot leaves once its polls close (until_close); a note on what it means stays.
+    ab.places[0].heads_up.push({ text: 'Test: until the close.', applies_to: 'section:county', until_close: true });
+    const late = { search: '?today=2026-12-24' }, was = globalThis.location;
+    check('heads-up until_close: shows while people can still vote', sec().includes('Test: until the close.'), sec());
+    globalThis.location = { ...(was || {}), ...late };
+    check('heads-up until_close: and leaves once the polls have closed, the others staying', !sec().includes('Test: until the close.') && sec().includes('Test: twice.'), sec());
+    globalThis.location = was;
     // With no address box (nothing on the ballot turns on the address), a which-page note keeps the callout spot.
     const dc = open('DC', ['dc-ward-1']);
     dc.places[0].heads_up = [...(dc.places[0].heads_up || []), { text: 'Test: which page.', applies_to: 'ballot', until_address: true }];

@@ -27,7 +27,7 @@ scripts/ship.sh --gates-only       # all local gates in one go
 
 Crash-report checks in the e2e need a build with a DSN: `VITE_SENTRY_DSN=https://0e2e0e2e0e2e0e2e0e2e0e2e0e2e0e2e@o0.ingest.us.sentry.io/0 npm run build`, then `SENTRY_E2E=1 npm run test:e2e` (CI and `ship.sh` do both; project 0 takes nothing).
 
-`BASE` points any browser check at another server (a Vercel preview, production). `?today=2026-11-03` pretends it's that date. `?try=fresh|aunt|straight|sources` shows a scenario on whatever ballot opens and never saves anything.
+`BASE` points any browser check at another server (a Vercel preview, production). `?today=2026-11-03` pretends it's that date. `?try=fresh|aunt|straight|sources` shows a scenario on whatever ballot opens and never saves anything. `?try=before` is the guide as it was on Oct 30, 2026 (app.ts `visitDay`; `npm run test:after`).
 
 ## Where things live
 

@@ -3,7 +3,7 @@
    "try as" scenarios. */
 import type { Index, PlaceBundle, StateBundle } from './types';
 import { resetCompare } from './model/results';
-import { S, emptyBallotState, noSections, persist, leaveLast, leftBallot, savedBallot, parseShareHead, decodeShare, normalizeRanks, type BallotState, type View } from './state';
+import { S, emptyBallotState, noSections, persist, leaveLast, leftBallot, savedBallot, parseShareHead, decodeShare, normalizeRanks, scenario, asItWas, type BallotState, type View } from './state';
 import { buildBallot, localize, entriesBySection, status, isRCV, isMultiSeat, isMultiJudge, rankMax, decisionItems, chosenIds, sectionOf, sameSeat, type Ballot } from './ballot';
 import { zipState, censusLookup, settleAddress, ballotFor, whichPlace, outsideOf, zipPlaces, placeName, withPlace, tidyAddress, type GeoResult } from './geo';
 import { toast, hideToast, topEdge } from './util';
@@ -214,8 +214,36 @@ function leftDoor(): void {
   } catch { /* ignore */ }
   viewed();
 }
+/* The guide as it was (?try=before) and today, one visit on two dates: "See how it landed" shows the same ballot and the
+   same picks today, beside the results, and "Back to Oct 30" returns. The address says which date it is
+   (util.ts todayISO), so the phone's Back does the same (popstate, below). */
+export function visitDay(day: 'before' | 'after'): void {
+  if (!asItWas() || S.tryMode === day) return;
+  const q = new URLSearchParams(location.search);
+  ['try', 'today', 'now'].forEach((k) => q.delete(k));
+  if (day === 'before') q.set('try', 'before');
+  const rest = q.toString();
+  try { history.pushState({ vg: S.view === 'ballot' ? 'ballot' : 'start' }, '', `${location.pathname}${rest ? `?${rest}` : ''}`); } catch { return; }
+  S.ui.view = 'ballot'; S.ui.reader = null; S.ui.sheet = null; S.ui.sheetBack = null;
+  turnDay(day);
+  window.scrollTo(0, 0);
+  $('[data-fk="plan-k"]')?.focus({ preventScroll: true });
+}
+/* The date in the address changed: the visit's name, every line dated to change and the results follow it. */
+function turnDay(day: 'before' | 'after'): void {
+  S.tryMode = day;
+  if (day === 'after') S.b.hideDecided = false; // the races you decided are the ones you came to see
+  resetCompare(); // beside your picks first, whatever the last look compared with
+  forgetUndo();
+  hideToast();
+  if (S.ballot) localize(S.ballot, S.b.zip, S.ui.addrCounty);
+  render();
+  tickResults();
+}
 window.addEventListener('popstate', (e) => {
   const st = (e.state || {}) as { vg?: View | 'start'; reader?: string };
+  const day = new URLSearchParams(location.search).get('try') === 'before' ? 'before' : 'after';
+  if (asItWas() && S.tryMode !== day) turnDay(day);
   if (st.vg === 'start') { if (S.view !== 'start' || S.ballot) toDoor(); return; }
   if (!S.ballot || S.view !== 'ballot') return;
   const view: View = st.vg || 'ballot';
@@ -381,9 +409,10 @@ async function loadBallot(st: string, placeIds: string[], zip: string, opts: Ope
       }
       try { history.replaceState(null, '', location.pathname + location.search); } catch { /* ignore */ }
     }
-    if (S.tryMode) applyScenario(S.tryMode);
-    const door = !opts.share && !opts.noSetup && (!!opts.door || (!S.tryMode && needsSetup(existing)));
-    if (door && !S.tryMode && needsSetup(existing)) applyDoor(ballot);
+    const as = scenario();
+    if (as) applyScenario(as);
+    const door = !opts.share && !opts.noSetup && (!!opts.door || (!as && needsSetup(existing)));
+    if (door && !as && needsSetup(existing)) applyDoor(ballot);
     else if (door) doorFromBallot(ballot);
     if (door) S.zip = zip;
     S.view = door ? 'setup' : 'ballot';
@@ -515,7 +544,7 @@ export async function showBallot(): Promise<{ n: number; plan: ReturnType<typeof
   // you've since cleared. A new ZIP's ballot starts with it on again.
   if (plan) { S.door.fill = false; S.door.fillSet = false; }
   // Saved with the ballot, so a reload, a save link or a later visit on this device keeps it.
-  S.b.hideDecided = S.door.only && !S.tryMode;
+  S.b.hideDecided = S.door.only && !scenario();
   S.ui.row = null; S.ui.keep = null;
   S.ui.bulk = n ? String(n) : null;
   S.ui.takeWas = null; // a new batch: its Undo is about its own picks only
@@ -532,6 +561,8 @@ export async function showBallot(): Promise<{ n: number; plan: ReturnType<typeof
   shown(S.ballot!, doorHow);
   switchOnNow();
   window.scrollTo(0, 0);
+  // The page the reader was on is gone, so a screen reader starts at this one's name.
+  $('[data-fk="place"]')?.focus({ preventScroll: true });
   return plan && n ? { n, plan } : null;
 }
 /* A "Your source is in" reply links to ?on=<id> (main.ts boot): once a ballot that has that source shows, it is
@@ -943,7 +974,7 @@ export function dismissResume(): void {
    No places: the state's ballot, from a ZIP that also reaches a town the guide doesn't cover (`st0` names
    the state). `away`: the places the voter said they're not in ("Pine Lawn, in St. Louis County"), kept
    with that ballot so it never offers one as their city; "I'm not sure" leaves it empty. */
-export async function openChosen(ids: string[], zip: string, how?: How, st0?: string, away: string[] = []): Promise<void> {
+export async function openChosen(ids: string[], zip: string, how?: How, st0?: string, away: string[] = []): Promise<boolean> {
   const g = chooserGeo && chooserGeo.zip === zip ? chooserGeo.r : null;
   chooserGeo = null;
   const st = st0 || S.index!.places[ids[0]].state;
@@ -952,11 +983,11 @@ export async function openChosen(ids: string[], zip: string, how?: How, st0?: st
     if (!ids.length) S.b.away = [...away];
     if (g && g.state === st) await applyGeo(g);
   };
-  if (await openBallot(st, ids, zip, { door: true, how: how || (g ? 'address' : 'zip'), after })) {
-    S.picked = asked;
-    if (asked) render(['mast']);
-    doorFocus();
-  }
+  if (!await openBallot(st, ids, zip, { door: true, how: how || (g ? 'address' : 'zip'), after })) return false;
+  S.picked = asked;
+  if (asked) render(['mast']);
+  doorFocus();
+  return true;
 }
 /* "Change" on a place picked from the place question: ask it again. */
 export function rechoose(): void {

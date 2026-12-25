@@ -18,11 +18,19 @@ export function fmtDate(iso: string | null | undefined, opts: { weekday?: boolea
   if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return '';
   return parse(iso).toLocaleDateString('en-US', { weekday: opts.weekday === false ? undefined : 'short', month: 'short', day: 'numeric', timeZone: 'UTC' });
 }
-/* Today's date on this device, as YYYY-MM-DD. A ?today=2026-10-30 query overrides it for testing. */
+/* The election the guide is for. The ballots' data carries it too (election_date); this is for the moment before that
+   data arrives. */
+export const ELECTION_DAY = '2026-11-03';
+/* The day ?try=before opens the guide on: the Friday before the election, with four days still to vote. */
+export const BEFORE_DAY = '2026-10-30';
+/* Today's date on this device, as YYYY-MM-DD. A ?today=2026-10-30 query overrides it for testing, and ?try=before
+   (the guide as it was, app.ts visitDay) sets it to BEFORE_DAY when ?today= doesn't say. */
 export function todayISO(): string {
   try {
-    const q = new URLSearchParams(location.search).get('today');
+    const qs = new URLSearchParams(location.search);
+    const q = qs.get('today');
     if (q && /^\d{4}-\d{2}-\d{2}$/.test(q)) return q;
+    if (qs.get('try') === 'before') return BEFORE_DAY;
   } catch { /* ignore */ }
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;

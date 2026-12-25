@@ -261,7 +261,7 @@
         "It's too late to apply for a new mail ballot: applications had to arrive by Oct 23. Vote early in person through Friday, Oct 30, or on Election Day, Nov 3, 7 AM to 7 PM."
       ],
       "deadline": "2026-10-23",
-      "source": "https://www.sos.texas.gov/elections/forms/cancellation-of-ballot-by-mail-(2.10.22).pdf",
+      "source": "https://www.sos.texas.gov/sites/default/files/form-library/documents/6-7f.pdf",
       "confidence": "verified"
     },
     {
@@ -304,7 +304,7 @@
         "Can't find it? You can still vote in person, but it will be a provisional ballot."
       ],
       "deadline": "2026-11-03",
-      "source": "https://www.sos.texas.gov/elections/forms/cancellation-of-ballot-by-mail-(2.10.22).pdf",
+      "source": "https://www.sos.texas.gov/sites/default/files/form-library/documents/6-7f.pdf",
       "confidence": "verified"
     },
     {
@@ -529,7 +529,7 @@
     },
     {
       "name": "Texas SOS: Cancellation of Mail Ballots, Forms and Uses (surrender rules)",
-      "url": "https://www.sos.texas.gov/elections/forms/cancellation-of-mail-ballots-forms-and-uses-2-13-24.pdf"
+      "url": "https://www.sos.texas.gov/sites/default/files/form-library/documents/6-7.pdf"
     },
     {
       "name": "Texas SOS: Countywide Polling Place Program, Nov. 3, 2026 list",
@@ -649,7 +649,8 @@
     },
     {
       "text": "Bring your plan on paper. You can’t use your phone in the room where people vote.",
-      "applies_to": "ballot"
+      "applies_to": "ballot",
+      "until_close": true
     }
   ],
   "dated": [

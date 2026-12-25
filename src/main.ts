@@ -187,7 +187,7 @@ async function boot(): Promise<void> {
   try { const saved = readSaved(); S.prefs = { ...S.prefs, ...saved.prefs }; } catch { /* defaults */ }
   try {
     const t = new URLSearchParams(location.search).get('try');
-    if (t && /^(fresh|aunt|straight|sources)$/.test(t)) S.tryMode = t;
+    if (t && /^(fresh|aunt|straight|sources|before)$/.test(t)) S.tryMode = t;
   } catch { /* ignore */ }
   try {
     // ?on=<source id>: a "Your source is in" reply's link (the workbench's vg source, Oct 28). Read once, then

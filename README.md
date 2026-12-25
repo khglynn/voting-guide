@@ -50,6 +50,9 @@ it serves that commit. It never merges. After the review and the merge,
 `?today=2026-10-30` on the URL pretends it's that date, for checking the plan strip.
 `?try=fresh`, `aunt`, `straight` or `sources` shows that scenario on whatever ballot you
 open, with a banner, and never touches your saved picks.
+`?try=before` opens the whole guide as it was on Oct 30, 2026, four days before the election.
+It has a banner too, saves nothing, and its "See how it landed" shows today's results beside the
+picks. The first page links to it once the election is over. `npm run test:after` checks both.
 
 ## Add a place
 

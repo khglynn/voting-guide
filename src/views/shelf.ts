@@ -14,7 +14,7 @@
 import { S, type Shelf, type ShelfKind, type Along } from '../state';
 import type { Index } from '../types';
 import { ballotCoverage, askedWord, type Ask } from '../model/coverage';
-import { esc, fmtDate } from '../util';
+import { esc, fmtDate, todayISO } from '../util';
 import { afterPolls } from '../model/plan';
 import { lastErrors, lastErrorId } from '../errors';
 import { inApp } from '../native';
@@ -363,6 +363,8 @@ function howHTML(): string {
   // the registration check, and the line on where results come from.
   const after = !!b && afterPolls(b.howto);
   const res = after ? [b!.stateHowto.results_url ? ext(b!.stateHowto.results_url, `Official results: ${b!.stateHowto.results_source || b!.stateName}`) : '', b!.howto.results_url && b!.howto.results_url !== b!.stateHowto.results_url ? ext(b!.howto.results_url, `Official results: ${b!.howto.results_source || 'your county'}`) : ''] : [];
+  // The first page's one cited claim, while the first page makes it (mast.ts kickerHTML).
+  const underway = !!idx && Object.values(idx.states).some((s) => todayISO() <= s.election_date);
   const official = b ? [ext(b.howto.official_site.url, b.howto.official_site.name), ...(after ? res : [b.howto.registration.check_url ? ext(b.howto.registration.check_url, 'Check your registration') : ''])].filter(Boolean) : [];
   return `<div class="how-bd"><p>Built for family and friends. It never tells you how to vote. It shows what’s on your ballot in plain words, candidates in their own words, and who endorsed whom, with a source link for every claim.</p>
     <ul class="trust-list">
@@ -376,7 +378,7 @@ function howHTML(): string {
     </ul>
     <div class="how-end">
       ${official.length ? `<div class="how-grp"><h3 class="how-h">Official voting info for ${esc(b!.stateName)}</h3><ul class="how-ul">${official.map((a) => `<li>${a}</li>`).join('')}</ul></div>` : ''}
-      <div class="how-grp"><h3 class="how-h">Sources</h3><ol class="how-src"><li id="src-1">“Voting is underway in every state”: ${ext(UNDERWAY_SRC.url, UNDERWAY_SRC.name)}</li>
+      <div class="how-grp"><h3 class="how-h">Sources</h3><ol class="how-src">${underway ? `<li id="src-1">“Voting is underway in every state”: ${ext(UNDERWAY_SRC.url, UNDERWAY_SRC.name)}</li>` : ''}
         ${asOf.length ? `<li id="src-2"><button class="linkbtn" data-act="open" data-k="asof" data-fk="asof" aria-expanded="${isOpen('asof')}">When we last checked each state’s rules</button>, with links to their official sites.${isOpen('asof') ? `<ul class="asof">${asOf.map(([, s]) => `<li>${esc(s.name)}: ${esc(s.as_of || 'unknown')}. ${ext(s.official_site.url, 'Official site')}</li>`).join('')}</ul>` : ''}</li>` : ''}
         ${S.ballot ? '<li id="src-3"><button class="linkbtn" data-act="sheet" data-s="sources" aria-haspopup="dialog" data-fk="how-src">Every source on your ballot</button>. Choose whose picks you see.</li>' : ''}</ol></div>
       <p class="fine">Data built ${esc(idx ? idx.generated.slice(0, 10) : '')}. Made by ${kevinLink()}. Not affiliated with any campaign, party or government office.</p>

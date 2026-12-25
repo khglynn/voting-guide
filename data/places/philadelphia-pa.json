@@ -107,7 +107,8 @@
   "heads_up": [
     {
       "text": "Voting by mail? The two charter questions are on the back of the paper ballot, so vote both sides.",
-      "applies_to": "section:measures"
+      "applies_to": "section:measures",
+      "until_close": true
     }
   ],
   "district_finders": [

@@ -1119,9 +1119,8 @@ export async function runAddress(addr: string): Promise<void> {
 const ruledOut = (idx: Index, zip: string, st: string, r: GeoResult): string[] =>
   (idx.zips[zip] || []).filter((id) => idx.places[id]?.state === st && outsideOf(idx.places[id], r));
 /* Why an address opened another ballot than the one its ZIP (or the voter) had open (Oct 29). `left`: the
-   places it isn't in, by its county; with none, the place it is in (`to`). */
-function movedWhy(idx: Index, st: string, r: GeoResult, left: string[], to: string | null): string {
-  const n = lastCarried;
+   places it isn't in, by its county; with none, the place it is in (`to`). `n`: how many picks came along. */
+function movedWhy(idx: Index, st: string, r: GeoResult, left: string[], to: string | null, n = lastCarried): string {
   const kept = !n ? '' : n === 1 ? ' We kept your pick for a race on both ballots.' : ` We kept your ${n} picks for races on both ballots.`;
   if (to) {
     // Two pages with one city name (Austin and Austin (Williamson County)): name the county, or it reads like nothing moved.
@@ -1222,9 +1221,13 @@ export async function useMatch(r: GeoResult): Promise<void> {
     await openBallot(b.st, to, S.b.zip, { noSetup: true, carry: S.b, after });
     return;
   }
-  // Still the state's races, for an address in the town its ZIP shares with a city: the card stops asking which.
-  const not = here.length ? [] : ruledOut(idx, S.b.zip, b.st, r);
-  if (not.length) S.b.away = not;
+  // Still the state's races, for an address in the town its ZIP shares with a city: the same words as from the first
+  // page, and the card stops asking which town.
+  if (!here.length) {
+    const not = ruledOut(idx, S.b.zip, b.st, r);
+    if (not.length) S.b.away = not;
+    S.ui.addrMoved = not.length ? movedWhy(idx, b.st, r, not, null, 0) : null;
+  }
   await applyGeo(r);
 }
 /* The districts a Census match settles on this ballot (model/address.ts), and the line that names

@@ -172,7 +172,8 @@ block('A ZIP on the city’s edge', async () => {
   await unsure(two.page);
   await address(two.page);
   await two.page.waitForSelector('.addr-found');
-  check('City’s edge: an Elmwood Park address stays on Illinois’s races, and the card stops asking which town', !(await two.page.$('.elect')) && !/split between|in the guide now/.test(await card(two.page)) && /Ask Kevin to add my city/.test(await card(two.page)), (await card(two.page)).slice(0, 120));
+  check('City’s edge: an Elmwood Park address hears it has no vote on Feb 23', (await text(two.page, '.addr-moved')) === 'Your address isn’t in Chicago, so you don’t vote in its Feb 23 election. Here are Illinois’s statewide races from Nov 3.', await text(two.page, '.addr-moved'));
+  check('City’s edge: it stays on Illinois’s races, and the card stops asking which town', !(await two.page.$('.elect')) && !/split between|in the guide now/.test(await card(two.page)) && /Ask Kevin to add my city/.test(await card(two.page)), (await card(two.page)).slice(0, 120));
   quiet(two.page, 'City’s edge, from Elmwood Park'); await two.ctx.close();
 });
 

@@ -1933,7 +1933,7 @@
         "incumbent": false,
         "website": null,
         "website_confidence": "unverified",
-        "background": "Was a staff assistant in the city clerk's office when he ran for this seat in 2023. Also ran for alderperson in the 15th Ward in 2015.",
+        "background": "Worked in a government clerk's office when he ran for this seat in 2023. Also ran for alderperson in the 15th Ward in 2015.",
         "background_sources": [
           "https://www.cbsnews.com/chicago/news/14th-ward-candidates-jeylu-gutierrez-raul-reyes"
         ],
@@ -2382,20 +2382,21 @@
         "party": null,
         "incumbent": false,
         "challenged": true,
-        "website": null,
-        "website_confidence": "unverified",
-        "background": "Has worked at the Department of Veterans Affairs and been a vice president in the American Federation of Government Employees, a labor union, according to BallotReady.",
+        "website": "https://www.electnicoleallison.com/",
+        "website_confidence": "verified",
+        "background": "Military veteran who worked for federal agencies, including the Department of Veterans Affairs. She has been a vice president in the American Federation of Government Employees, a labor union.",
         "background_sources": [
+          "https://www.electnicoleallison.com/meet_nicole",
           "https://www.ballotready.org/people/nicole-allison"
         ],
         "own_words": [
           {
-            "text": "BallotReady lists her plans as including wider access to jobs, apprenticeships, job training and career help.",
+            "text": "Says her priorities include youth programs, neighborhood businesses, and help for seniors, veterans and people with disabilities.",
             "is_quote": false,
-            "source": "https://www.ballotready.org/people/nicole-allison"
+            "source": "https://www.electnicoleallison.com/meet_nicole"
           },
           {
-            "text": "BallotReady lists her plans as including support for small businesses, investment in neighborhoods and stable housing.",
+            "text": "BallotReady lists her plans as including wider access to jobs, apprenticeships, job training and career help.",
             "is_quote": false,
             "source": "https://www.ballotready.org/people/nicole-allison"
           }
@@ -2576,14 +2577,19 @@
         "name": "Jeanette B Taylor",
         "party": null,
         "incumbent": true,
-        "website": null,
-        "website_confidence": "unverified",
+        "website": "https://www.taylorfor20th.com/",
+        "website_confidence": "verified",
         "background": "Has held the seat since 2019. Before that, she was an education organizer with the Kenwood-Oakland Community Organization.",
         "background_sources": [
           "https://ballotpedia.org/Jeanette_Taylor",
           "https://chicagomaroon.com/38332/special-issue/local-politics-23/whos-running-for-20th-ward-alderman/"
         ],
         "own_words": [
+          {
+            "text": "Says she would add affordable housing and more ways to own a home, and protect residents from predatory development.",
+            "is_quote": false,
+            "source": "https://www.taylorfor20th.com/our-priorities"
+          },
           {
             "text": "Has said developers must get direct community approval before she will support a project.",
             "is_quote": false,
@@ -3713,14 +3719,19 @@
         "short": "Cardona",
         "party": null,
         "incumbent": true,
-        "website": null,
-        "website_confidence": "unverified",
+        "website": "https://felixcardonajr.com/",
+        "website_confidence": "verified",
         "background": "Has held the seat since 2019, when he beat the alderperson then in office. He has a bachelor's degree in criminal justice.",
         "background_sources": [
           "https://ballotpedia.org/Felix_Cardona_Jr.",
           "https://chicago.suntimes.com/politics/31st-ward-candidate-office-alderman-felix-cardona-jr-2019-mayoral-election/"
         ],
         "own_words": [
+          {
+            "text": "Says he will support local businesses, push for economic development and work with the ward's two police districts on safety.",
+            "is_quote": false,
+            "source": "https://felixcardonajr.com/"
+          },
           {
             "text": "Signed a November 2025 letter asking the mayor for budget plans without a head tax, a tax on employers.",
             "is_quote": false,

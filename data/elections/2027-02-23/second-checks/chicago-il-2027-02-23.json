@@ -3,20 +3,20 @@
  "checked_on": "2026-12-25",
  "checker": "gabby-gemini",
  "model": "gemini-3.8-flash",
- "facts_hash": "sha256:19e9cc87842426862cc85175a25232880264274d86c5539e3d3ad2d86e14f873",
+ "facts_hash": "sha256:f1eca9ec5341f57d28953ef1db4e4f58ed8a09af6158a0fac869dc818d2be72b",
  "verdict": "pass",
  "counts": {
-  "facts": 1509,
-  "supported": 1509,
+  "facts": 1514,
+  "supported": 1514,
   "not_supported": 0,
   "cant_tell": 0,
-  "carried": 1449
+  "carried": 1503
  },
  "not_confirmed": [],
  "usage": {
-  "calls": 39,
-  "tokens_in": 148243,
-  "tokens_out": 13472
+  "calls": 9,
+  "tokens_in": 20316,
+  "tokens_out": 1274
  },
  "pages": [
   {
@@ -1252,6 +1252,14 @@
    "chars": 4929
   },
   {
+   "url": "https://felixcardonajr.com/",
+   "from": "saved",
+   "file": "research/raw/chicago-il-2027-02-23/felixcardonajr-com-7cfb83--20261225-1614.txt",
+   "fetched": "2026-12-25T22:14:14.704Z",
+   "source_sha256": "7167e51fe9bb512576aa44d29b8852877eeb4c9f829723de34fc728809b03e62",
+   "chars": 1166
+  },
+  {
    "url": "https://fletchercares.com/",
    "from": "saved",
    "file": "research/raw/chicago-il-2027-02-23/fletchercares-com-408dd3--20261225-1427.txt",
@@ -1766,7 +1774,7 @@
   {
    "url": "https://voteforallyson.com/",
    "from": "live",
-   "fetched": "2026-12-25T22:11:32.079Z",
+   "fetched": "2026-12-25T22:15:07.028Z",
    "source_sha256": "9554a8e864d9dbe405dd2d1f5f072c6fbd19489db4c380fe151bfe5568b6b3b0",
    "chars": 42
   },
@@ -2803,6 +2811,22 @@
    "chars": 2105
   },
   {
+   "url": "https://www.electnicoleallison.com/",
+   "from": "saved",
+   "file": "research/raw/chicago-il-2027-02-23/electnicoleallison-com-73f799--20261225-1614.txt",
+   "fetched": "2026-12-25T22:14:09.522Z",
+   "source_sha256": "82208fa96fd9a5ca651072b5f6b7dd84e302174c7cdd1e3d9f3289a14edcfc3e",
+   "chars": 1559
+  },
+  {
+   "url": "https://www.electnicoleallison.com/meet_nicole",
+   "from": "saved",
+   "file": "research/raw/chicago-il-2027-02-23/electnicoleallison-com-meet-nicole-a55b84--20261225-1614.txt",
+   "fetched": "2026-12-25T22:14:12.161Z",
+   "source_sha256": "36c16499fc161f2a1cbfcec29c4f4036df424ef2a6292adb93ed4d298f06e1e2",
+   "chars": 5873
+  },
+  {
    "url": "https://www.emanuelcong.org/faqs",
    "from": "saved",
    "file": "research/raw/chicago-il-2027-02-23/emanuelcong-org-faqs-8c4a45--20261225-1430.txt",
@@ -3493,7 +3517,7 @@
   {
    "url": "https://www.scottforchicago.com/",
    "from": "live",
-   "fetched": "2026-12-25T22:11:31.945Z",
+   "fetched": "2026-12-25T22:15:06.817Z",
    "source_sha256": "8d29f660b15eb6f84e850b8b990687d6e1720fb018e14c03bad02cfb7e5e62d2",
    "chars": 1956
   },
@@ -3576,6 +3600,22 @@
    "fetched": "2026-12-25T20:56:01.000Z",
    "source_sha256": "785e3fd3da15545a465827ff38793d500add5f31c65d89eede6ead11eddca70b",
    "chars": 852
+  },
+  {
+   "url": "https://www.taylorfor20th.com/",
+   "from": "saved",
+   "file": "research/raw/chicago-il-2027-02-23/taylorfor20th-com-e40d48--20261225-1614.txt",
+   "fetched": "2026-12-25T22:14:23.350Z",
+   "source_sha256": "cbd934b02448962b06a5a6f212cc2fa4e833240c52ca3670cf670c4f395ef414",
+   "chars": 1517
+  },
+  {
+   "url": "https://www.taylorfor20th.com/our-priorities",
+   "from": "saved",
+   "file": "research/raw/chicago-il-2027-02-23/taylorfor20th-com-our-priorities-4c0f8c--20261225-1614.txt",
+   "fetched": "2026-12-25T22:14:32.856Z",
+   "source_sha256": "472e707950af5130b2350be99c1f49654b55118c026f544905b6b876bed645c8",
+   "chars": 4749
   },
   {
    "url": "https://www.thepeoplefor14.com/",
@@ -8440,7 +8480,7 @@
    "page": "https://www.cbsnews.com/chicago/news/14th-ward-candidates-jeylu-gutierrez-raul-reyes",
    "quote": "Reyes is a staff assistant in the city clerk's office, and a former Burke political operative. He ran for alderman in the 15th Ward in 2015 against Ald. Raymond Lopez, finishing fifth out of six candidates.",
    "note": "",
-   "h": "6a44ed170a55c5f7",
+   "h": "0a212485f1d849be",
    "checked_on": "2026-12-25"
   },
   {
@@ -8987,20 +9027,20 @@
    "id": "contest:il-chicago-2027-ward-18/Nicole Allison/background",
    "what": "Alderperson, Ward 18 (Ashburn) (IL): Nicole Allison: background",
    "verdict": "supported",
-   "page": "https://www.ballotready.org/people/nicole-allison",
-   "quote": "Professional Experience\nDepartment of Veterans Affairs\nAmerican Federation of Government Employees, Vice President",
+   "page": "https://www.electnicoleallison.com/meet_nicole",
+   "quote": "Nicole proudly served in the United States military and continued her career in public service through several federal agencies, including the Department of Veterans Affairs … Served as a Vice President of the American Federation of Government Employees (AFGE)",
    "note": "",
-   "h": "ed98090f9c039c86",
+   "h": "cbb16c1d0888d3cb",
    "checked_on": "2026-12-25"
   },
   {
    "id": "contest:il-chicago-2027-ward-18/Nicole Allison/own_words[0]",
    "what": "Alderperson, Ward 18 (Ashburn) (IL): Nicole Allison: in their own words 1",
    "verdict": "supported",
-   "page": "https://www.ballotready.org/people/nicole-allison",
-   "quote": "RISE 18 Jobs & Career Opportunity Initiative: Expanding access to employment, apprenticeships, vocational training, and career development.",
+   "page": "https://www.electnicoleallison.com/meet_nicole",
+   "quote": "Nicole's community priorities include supporting veterans and military families, expanding youth development programs, encouraging neighborhood business growth, assisting seniors and individuals with disabilities",
    "note": "",
-   "h": "f916ebe792eb60e0",
+   "h": "940535be7a2d529e",
    "checked_on": "2026-12-25"
   },
   {
@@ -9008,9 +9048,19 @@
    "what": "Alderperson, Ward 18 (Ashburn) (IL): Nicole Allison: in their own words 2",
    "verdict": "supported",
    "page": "https://www.ballotready.org/people/nicole-allison",
-   "quote": "Small Business and Housing Initiatives: Supporting entrepreneurship, neighborhood investment, responsible property ownership, and housing stability.",
+   "quote": "RISE 18 Jobs & Career Opportunity Initiative: Expanding access to employment, apprenticeships, vocational training, and career development.",
    "note": "",
-   "h": "ee4c8cb3b4780100",
+   "h": "81a4a644bc17d6d8",
+   "checked_on": "2026-12-25"
+  },
+  {
+   "id": "contest:il-chicago-2027-ward-18/Nicole Allison/website",
+   "what": "Alderperson, Ward 18 (Ashburn) (IL): Nicole Allison: website",
+   "verdict": "supported",
+   "page": "https://www.electnicoleallison.com/",
+   "quote": "Nicole Allison for 18th Ward Alderperson",
+   "note": "",
+   "h": "3732944525dceb93",
    "checked_on": "2026-12-25"
   },
   {
@@ -9447,10 +9497,30 @@
    "id": "contest:il-chicago-2027-ward-20/Jeanette B Taylor/own_words[0]",
    "what": "Alderperson, Ward 20 (Back of the Yards, Washington Park, Woodlawn) (IL): Jeanette B Taylor: in their own words 1",
    "verdict": "supported",
+   "page": "https://www.taylorfor20th.com/our-priorities",
+   "quote": "What's Next\nExpand affordable housing opportunities\nIncrease pathways to homeownership\nProtect residents from predatory development",
+   "note": "Page 1 directly lists expanding affordable housing opportunities, increasing pathways to homeownership, and protecting residents from predatory development under 'Housing & Community Development: What's Next'.",
+   "h": "f86000ff55b79431",
+   "checked_on": "2026-12-25"
+  },
+  {
+   "id": "contest:il-chicago-2027-ward-20/Jeanette B Taylor/own_words[1]",
+   "what": "Alderperson, Ward 20 (Back of the Yards, Washington Park, Woodlawn) (IL): Jeanette B Taylor: in their own words 2",
+   "verdict": "supported",
    "page": "https://www.hpherald.com/news/yancy-taylor-seek-new-terms-as-challengers-line-up-in-5th-and-20th-ward-races/article_ffab96ba-6311-4ef9-ac31-7060e4f9b13c.html",
    "quote": "Taylor has said developers must get direct community approval before she will support a project in City Council.",
    "note": "",
-   "h": "c5856c1ec5e721cb",
+   "h": "0d11e1cfb0625acc",
+   "checked_on": "2026-12-25"
+  },
+  {
+   "id": "contest:il-chicago-2027-ward-20/Jeanette B Taylor/website",
+   "what": "Alderperson, Ward 20 (Back of the Yards, Washington Park, Woodlawn) (IL): Jeanette B Taylor: website",
+   "verdict": "supported",
+   "page": "https://www.taylorfor20th.com/",
+   "quote": "Building a Stronger 20th Ward. Together\nFor more than two decades, Jeanette B. Taylor has stood alongside residents to fight for stronger neighborhoods, greater opportunity, and a government that listens. … Paid for by Friends of Jeanette B. Taylor for Chicago, a candidate political committee.",
+   "note": "Page is the campaign website of Jeanette B. Taylor for 20th Ward.",
+   "h": "84c30bd0fbf780ee",
    "checked_on": "2026-12-25"
   },
   {
@@ -11057,10 +11127,30 @@
    "id": "contest:il-chicago-2027-ward-31/Felix Cardona Jr./own_words[0]",
    "what": "Alderperson, Ward 31 (Belmont Cragin, Hermosa) (IL): Felix Cardona Jr.: in their own words 1",
    "verdict": "supported",
+   "page": "https://felixcardonajr.com/",
+   "quote": "“I will continue to be your public servant and fight for the\nresidents of the 31st Ward. I will continue to support local\nbusinesses, push for economic development, and continue to work closely with my two police districts for community safety.” - Alderman Felix Cardona, Jr.",
+   "note": "",
+   "h": "9b63091b519ba9d9",
+   "checked_on": "2026-12-25"
+  },
+  {
+   "id": "contest:il-chicago-2027-ward-31/Felix Cardona Jr./own_words[1]",
+   "what": "Alderperson, Ward 31 (Belmont Cragin, Hermosa) (IL): Felix Cardona Jr.: in their own words 2",
+   "verdict": "supported",
    "page": "https://thetriibe.com/2025/11/emanuel-killed-it-johnson-wants-it-back-chicagos-corporate-head-tax-debate-is-about-more-than-money/",
    "quote": "“We are gravely concerned that reinstating the head tax would discourage hiring, push employers outside city limits and make Chicago less competitive,” the letter reads. “We ask your administration to model alternative budget scenarios that exclude this jobs tax.” … Felix Cardona (31st Ward)",
    "note": "",
-   "h": "7e3146ee62f74faa",
+   "h": "b51935c123f27adc",
+   "checked_on": "2026-12-25"
+  },
+  {
+   "id": "contest:il-chicago-2027-ward-31/Felix Cardona Jr./website",
+   "what": "Alderperson, Ward 31 (Belmont Cragin, Hermosa) (IL): Felix Cardona Jr.: website",
+   "verdict": "supported",
+   "page": "https://felixcardonajr.com/",
+   "quote": "Working Hard Every Day for the 31st Ward and Its Residents … Paid for by Citizents to Elect Felix Cardona Jr",
+   "note": "",
+   "h": "89c5675e1ddbc1a8",
    "checked_on": "2026-12-25"
   },
   {

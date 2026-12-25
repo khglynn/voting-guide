@@ -90,6 +90,7 @@ try {
   app.doorStep();
   app.leaveBallot();
   await app.openChosen(['chicago-il'], '', 'list');
+  check('the strip never says your picks are beside the results on a ballot with none', !/your Oct 30 picks/.test(stripHTML()) && /This is today’s guide/.test(stripHTML()), stripHTML().slice(0, 160));
   check('a city from the list, over the results, is one more step', at.depth() === 2 && S.zip === '' && S.ballot?.key === 'IL|chicago-il', `${at.depth()} ${S.ballot?.key}`);
   at.back();
   await new Promise((r) => setTimeout(r, 300));

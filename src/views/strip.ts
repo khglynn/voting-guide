@@ -3,6 +3,7 @@
    said so. It takes the place of the "as it was" banner (mast.ts tryBanner). */
 import { S } from '../state';
 import { placeName } from './mast';
+import { anyPick } from '../model/results';
 import { esc, fmtDate, newEdge, BEFORE_DAY } from '../util';
 
 const DAY = fmtDate(BEFORE_DAY, { weekday: false }), DATE = `<span class="nw">${DAY}, ${BEFORE_DAY.slice(0, 4)}</span>`;
@@ -10,10 +11,10 @@ export function stripHTML(): string {
   const go = (act: string, text: string): string => `<button class="linkbtn" data-act="${act}" data-fk="was-${act}">${text}</button>`;
   const first = (S.filled && S.index?.places[S.filled.place]?.label.replace(/\s*\(.*\)$/, '')) || '';
   const onBallot = S.view === 'ballot' && !!S.ballot;
-  const says = S.tryMode === 'after' ? (onBallot ? `Today, with your ${DAY} picks beside the results` : 'This is today’s guide. Nothing you pick is saved.')
+  const says = S.tryMode === 'after' ? (onBallot && anyPick() ? `Today, with your ${DAY} picks beside the results` : 'This is today’s guide. Nothing you pick is saved.')
     : onBallot ? `<b>Kevin’s voting guide:</b> ${esc(placeName(S.ballot!))}, ${DATE}`
       : `It’s ${DATE}. Nothing you pick is saved.`;
-  const acts = !onBallot ? go('see-filled', first ? `Back to ${esc(first)}’s ballot` : 'Back to the ballot')
+  const acts = !onBallot ? (first ? go('see-filled', `Back to ${esc(first)}’s ballot`) : '')
     : S.tryMode === 'after' ? go('see-before', `Back to ${DAY}`) + go('change-place', 'Try your own ZIP')
       : go('change-place', 'Try your own ZIP') + go('see-landed', 'See how it landed');
   return `<div class="was-in"><p>${says}</p><p class="was-acts">${acts}</p></div>`;

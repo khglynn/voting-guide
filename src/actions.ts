@@ -747,7 +747,10 @@ A['sheet-close'] = () => {
    menu's place, as Quick picks does; over Full details, which waits behind it. */
 const cantSend = (how: string): void => {
   toast(`This copy can’t send anything. ${how} at vote.kevinhg.com.`, { label: 'Open it', act: 'live' });
-  const t = $('.toast'); if (t) t.inert = false; // Full details may still be open under it
+  const t = $('.toast'); if (!t) return;
+  t.inert = false; // Full details may still be open under it
+  const go = t.querySelector('button'); // a link, since Safari can turn away a tab opened by a script
+  if (go) go.outerHTML = `<a href="${SITE}" target="_blank" rel="noopener" data-fk="toast-act">Open it</a>`;
 };
 A.shelf = (d, el) => {
   // Shown inside Kevin's own site, the page can't send. Said before anyone types, with the way to the guide that can.
@@ -1017,7 +1020,6 @@ A.cheat = () => go('cheat');
 /* The guide as it was: on to the results with the picks made there, and back (app.ts visitDay). */
 A['see-landed'] = () => visitDay('after');
 A['see-before'] = () => visitDay('before');
-A.live = () => { hideToast(); window.open(SITE, '_blank', 'noopener'); };
 /* Framed only (views/strip.ts): back to the ballot the visit opened on, with what you did there. */
 A['see-filled'] = () => { if (depth()) toOpened(); else void openFilled(); };
 /* "Hide races I've decided", in the menu. In the rail the ballot repaints right away; under the menu

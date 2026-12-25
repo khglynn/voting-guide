@@ -463,6 +463,12 @@ export function normalizeRanks(ballot: Ballot, b: BallotState): number {
 }
 /* A name that has come off the ballot since it was picked (Contest.off_ballot; an objection upheld, a candidate out):
    the pick goes, so a plan never sends anyone to look for it. Returns the names, for the line that says so. */
+/* A saved ballot, read against today's data. In this order: normalizeRanks drops any name it doesn't know, so a ranked
+   name that came off the ballot has to be found, and told, first. */
+export function settleSaved(ballot: Ballot, b: BallotState): { gone: string[]; reopened: number } {
+  const gone = dropOff(ballot, b);
+  return { gone, reopened: normalizeRanks(ballot, b) };
+}
 export function dropOff(ballot: Ballot, b: BallotState): string[] {
   const gone: string[] = [];
   for (const it of ballot.items) {

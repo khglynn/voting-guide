@@ -2755,7 +2755,8 @@ if (INDEX.later) {
   check('Later: every ZIP November had still opens a ballot', Object.keys(INDEX.zips).every((z) => (el.lookupIndex(idx, null, false, '2026-12-25').zips[z] || []).length > 0));
   check('Later: a city on the list opens its current ballot', el.currentId(idx, nov, false, '2026-12-25') === feb && el.currentId(idx, nov, true, '2026-12-25') === nov);
   check('Later: the first page offers an election until its day is over', el.ahead(idx, '2027-02-23').some((x) => x.id === feb) && !el.ahead(idx, '2027-02-24').some((x) => x.id === feb));
-  check('Later: two elections never share a ballot', el.oneElection([feb, nov]).join() === feb && el.oneElection([nov, feb]).join() === nov);
+  check('Later: two elections never share a ballot', el.oneElection([feb, nov], '2027-02-24').join() === feb && el.oneElection([nov, feb], '2027-02-24').join() === nov);
+  check('Later: "I’m not sure" on a ZIP two cities share opens the election still ahead', el.oneElection(['aurora-co', 'denver-co-2027-04-06'], '2027-04-06').join() === 'denver-co-2027-04-06' && el.oneElection(['aurora-co', 'denver-co'], '2026-12-25').join() === 'aurora-co,denver-co' && !el.oneElection([]).length);
   check('Later: the state’s file is that day’s', el.stateFile('IL', [feb]) === 'state-IL-2027-02-23.json' && el.stateFile('IL', [nov]) === 'state-IL.json' && el.stateFile('IL', []) === 'state-IL.json');
   // Two later elections for one city: the next one ahead, then the last one past.
   const two = raw();
@@ -2818,6 +2819,12 @@ if (INDEX.later) {
   check('Off the ballot: another pick stays', !st.dropOff(off, s2).length && s2.picks[c0.id] === y);
   check('Off the ballot: one of several picks goes, the rest stay, and the race is open again', st.dropOff(off, s3).join() === x && !s3.picks[`${c0.id}|${x}`] && s3.picks[`${c0.id}|${y}`] === true && !s3.picks[c0.id]);
   check('Off the ballot: a ranking closes up around the name', st.dropOff(off, s4).join() === x && s4.ranks[c0.id].join() === [z, y].join());
+  // A ranked race read the way the app reads a saved ballot, where unknown names drop out too.
+  const ranked = { items: [{ ...c0, ranked_choice: true, candidates: c0.candidates.filter((c) => c.name !== x) }] };
+  const s5 = st.emptyBallotState(''); s5.ranks[c0.id] = [z, x, y]; s5.picks[c0.id] = 'DONE';
+  const s6 = st.emptyBallotState(''); s6.ranks[c0.id] = [x]; s6.picks[c0.id] = 'DONE';
+  check('Off the ballot: a saved ranking says whose name went, and keeps the rest', st.settleSaved(ranked, s5).gone.join() === x && s5.ranks[c0.id].join() === [z, y].join());
+  check('Off the ballot: a ranking of only that name leaves the race open', st.settleSaved(ranked, s6).gone.join() === x && !s6.ranks[c0.id] && !s6.picks[c0.id]);
 
   // A city's own election is only its voters'.
   const chi = idx.places[feb];

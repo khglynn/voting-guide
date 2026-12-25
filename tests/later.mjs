@@ -86,7 +86,7 @@ block('An address', async () => {
   const pick = bundle.items.find((i) => i.id === 'il-chicago-2027-mayor').candidates[1].name;
   await page.tap('.row-hd[data-id="il-chicago-2027-mayor"]');
   await page.waitForSelector('#i-il-chicago-2027-mayor .ob');
-  check('A race still open to challenge names who, and links the board’s list', /Challenged:/.test(await text(page, '#i-il-chicago-2027-mayor .roster')) && /^https:\/\/cboeprod\./.test(await page.$eval('#i-il-chicago-2027-mayor .roster a', (a) => a.href)), await text(page, '#i-il-chicago-2027-mayor .roster'));
+  check('A race still open to challenge names who, and links the board’s list', /Challenged:/.test(await text(page, '#i-il-chicago-2027-mayor .roster')) && /\/getting-ballot\/candidates$/.test(await page.$eval('#i-il-chicago-2027-mayor .roster a', (a) => a.href)), await text(page, '#i-il-chicago-2027-mayor .roster'));
   await page.locator(`#i-il-chicago-2027-mayor button[data-act="pick"][data-v="${pick}"]`).first().tap();
   await page.waitForTimeout(200);
   await page.reload(); await toBallot(page);

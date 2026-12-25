@@ -1,0 +1,633 @@
+[
+  {
+    "id": "il-chicago-2027-q-monument-chicago-s-global-contributions-music",
+    "state": "IL",
+    "level": "city",
+    "jurisdiction": "City of Chicago (every Chicago voter)",
+    "number": "Monument for Chicago's Global Contributions to Music and Arts",
+    "short_title": null,
+    "official_title": "Should the City create a permanent monument celebrating Chicago's global contributions to music and the arts?",
+    "plain_summary": null,
+    "yes_means": null,
+    "no_means": null,
+    "current_law": null,
+    "fiscal_impact": null,
+    "pass_threshold": "Simple majority, but advisory only: the result is not binding and doesn’t change any law.",
+    "referred_by": "other",
+    "confusing_wording_note": null,
+    "supporters_case": null,
+    "opponents_case": null,
+    "official_text_url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf",
+    "official_guide_url": null,
+    "explainers": [],
+    "confidence": "sourced"
+  },
+  {
+    "id": "il-chicago-2027-q-independent-legal-counsel-chicago-city-council",
+    "state": "IL",
+    "level": "city",
+    "jurisdiction": "City of Chicago (every Chicago voter)",
+    "number": "Independent Legal Counsel for the Chicago City Council",
+    "short_title": null,
+    "official_title": "Should the Chicago City Council establish and fully fund its own independent legal counsel separate from the City's Law Department?",
+    "plain_summary": null,
+    "yes_means": null,
+    "no_means": null,
+    "current_law": null,
+    "fiscal_impact": null,
+    "pass_threshold": "Simple majority, but advisory only: the result is not binding and doesn’t change any law.",
+    "referred_by": "other",
+    "confusing_wording_note": null,
+    "supporters_case": null,
+    "opponents_case": null,
+    "official_text_url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf",
+    "official_guide_url": null,
+    "explainers": [],
+    "confidence": "sourced"
+  },
+  {
+    "id": "il-chicago-2027-q-funding-sister-agencies-without-employee-debt",
+    "state": "IL",
+    "level": "city",
+    "jurisdiction": "City of Chicago (every Chicago voter)",
+    "number": "Funding Sister Agencies Without Employee Debt Repayment Plans",
+    "short_title": null,
+    "official_title": "Should the City of Chicago withhold funding from its sister agencies, namely, the Chicago Public Schools, Chicago Housing Authority, Chicago Park District, City Colleges, and the Chicago Transit Authority, that do not enforce employee debt repayment plans for outstanding debt owed to the City?",
+    "plain_summary": null,
+    "yes_means": null,
+    "no_means": null,
+    "current_law": null,
+    "fiscal_impact": null,
+    "pass_threshold": "Simple majority, but advisory only: the result is not binding and doesn’t change any law.",
+    "referred_by": "other",
+    "confusing_wording_note": null,
+    "supporters_case": null,
+    "opponents_case": null,
+    "official_text_url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf",
+    "official_guide_url": null,
+    "explainers": [],
+    "confidence": "sourced"
+  },
+  {
+    "id": "il-chicago-2027-q-housing-ordinance-ease-rising-housing-costs",
+    "state": "IL",
+    "level": "city",
+    "jurisdiction": "Parts of Chicago (only in the 5th Ward; 7th Ward, precincts 5, 6 and 7; 20th Ward, precincts 15 and 16)",
+    "only_in": [
+      {
+        "district": "Ward 5"
+      },
+      {
+        "district": "Ward 7",
+        "precincts": [
+          "07005",
+          "07006",
+          "07007"
+        ]
+      },
+      {
+        "district": "Ward 20",
+        "precincts": [
+          "20015",
+          "20016"
+        ]
+      }
+    ],
+    "number": "Housing Ordinance to Ease Rising Housing Costs and Displacement",
+    "short_title": null,
+    "official_title": "Shall elected officials at the State, County & City levels support a housing ordinance that helps renters, condo & homeowners deal with rising housing cost and prevent displacement by taking steps that include but are not limited to (1) funding home repair, increasing homeownership & property tax relief (2) rent control policies that cap increases in rent (3) Banning RUBS (Ratio Utility Billing System): RUBS allows landlords to change tenants’ rent every month, without transparency, by bundling utility bills for the entire building and dividing them amongst all residents & (4) local hiring and jobs programs.",
+    "plain_summary": null,
+    "yes_means": null,
+    "no_means": null,
+    "current_law": null,
+    "fiscal_impact": null,
+    "pass_threshold": "Simple majority, but advisory only: the result is not binding and doesn’t change any law.",
+    "referred_by": "other",
+    "confusing_wording_note": null,
+    "supporters_case": null,
+    "opponents_case": null,
+    "official_text_url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf",
+    "official_guide_url": null,
+    "explainers": [],
+    "confidence": "sourced"
+  },
+  {
+    "id": "il-chicago-2027-q-bus-rapid-transit-changes-western-ave",
+    "state": "IL",
+    "level": "city",
+    "jurisdiction": "Parts of Chicago (only in the 26th Ward; the 40th Ward)",
+    "only_in": [
+      {
+        "district": "Ward 26"
+      },
+      {
+        "district": "Ward 40"
+      }
+    ],
+    "number": "Bus Rapid Transit Changes to Western Ave. from Howard to 79th",
+    "short_title": null,
+    "official_title": "Should the City of Chicago utilize Western Avenue, from Howard to 79th, for Bus Rapid Transit – including dedicated lanes, robust stop amenities, and traffic signal modifications – to greatly improve commute time for buses and cars and access for bus riders?",
+    "plain_summary": null,
+    "yes_means": null,
+    "no_means": null,
+    "current_law": null,
+    "fiscal_impact": null,
+    "pass_threshold": "Simple majority, but advisory only: the result is not binding and doesn’t change any law.",
+    "referred_by": "other",
+    "confusing_wording_note": null,
+    "supporters_case": null,
+    "opponents_case": null,
+    "official_text_url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf",
+    "official_guide_url": null,
+    "explainers": [],
+    "confidence": "sourced"
+  },
+  {
+    "id": "il-chicago-2027-q-ranked-choice-voting-local-elections-eliminate",
+    "state": "IL",
+    "level": "city",
+    "jurisdiction": "Parts of Chicago (only in the 30th Ward)",
+    "only_in": [
+      {
+        "district": "Ward 30"
+      }
+    ],
+    "number": "Ranked-Choice Voting in Local Elections to Eliminate Runoffs",
+    "short_title": null,
+    "official_title": "Do the voters of the 30th Ward support the adoption of ranked-choice voting – a system that allows voters to rank multiple candidates so they can vote their true preferences and that eliminates the need for runoff elections which cost the City 20 million dollars – for those office-holders elected in the consolidated primary election, namely the Mayor, Treasurer, Clerk, Alderperson, and District Councilors of the City of Chicago?",
+    "plain_summary": null,
+    "yes_means": null,
+    "no_means": null,
+    "current_law": null,
+    "fiscal_impact": null,
+    "pass_threshold": "Simple majority, but advisory only: the result is not binding and doesn’t change any law.",
+    "referred_by": "other",
+    "confusing_wording_note": null,
+    "supporters_case": null,
+    "opponents_case": null,
+    "official_text_url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf",
+    "official_guide_url": null,
+    "explainers": [],
+    "confidence": "sourced"
+  },
+  {
+    "id": "il-chicago-2027-q-ranked-choice-voting-local-elections-eliminate-2",
+    "state": "IL",
+    "level": "city",
+    "jurisdiction": "Parts of Chicago (only in the 40th Ward)",
+    "only_in": [
+      {
+        "district": "Ward 40"
+      }
+    ],
+    "number": "Ranked-Choice Voting in Local Elections to Eliminate Runoffs",
+    "short_title": null,
+    "official_title": "Do the voters of the 40th Ward support the adoption of ranked-choice voting – a system that allows voters to rank multiple candidates so they can vote their true preferences and that eliminates the need for runoff elections which cost the City 20 Million Dollars – for those office-holders elected in the consolidated primary election, namely the Mayor, Treasurer, Clerk, Alderperson and District Councilors of the City of Chicago?",
+    "plain_summary": null,
+    "yes_means": null,
+    "no_means": null,
+    "current_law": null,
+    "fiscal_impact": null,
+    "pass_threshold": "Simple majority, but advisory only: the result is not binding and doesn’t change any law.",
+    "referred_by": "other",
+    "confusing_wording_note": null,
+    "supporters_case": null,
+    "opponents_case": null,
+    "official_text_url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf",
+    "official_guide_url": null,
+    "explainers": [],
+    "confidence": "sourced"
+  },
+  {
+    "id": "il-chicago-2027-q-idot-planning-future-north-dusable-lake",
+    "state": "IL",
+    "level": "city",
+    "jurisdiction": "Parts of Chicago (only in the 43rd Ward; the 46th Ward)",
+    "only_in": [
+      {
+        "district": "Ward 43"
+      },
+      {
+        "district": "Ward 46"
+      }
+    ],
+    "number": "IDOT Planning for the Future of North DuSable Lake Shore Drive",
+    "short_title": null,
+    "official_title": "Should the Illinois Department of Transportation conduct an open and transparent public process to determine the future of North DuSable Lake Shore Drive, with transit, safety, pollution reduction, lakefront access, and preservation of the lakefront as public open space taken into consideration as part of this process?",
+    "plain_summary": null,
+    "yes_means": null,
+    "no_means": null,
+    "current_law": null,
+    "fiscal_impact": null,
+    "pass_threshold": "Simple majority, but advisory only: the result is not binding and doesn’t change any law.",
+    "referred_by": "other",
+    "confusing_wording_note": null,
+    "supporters_case": null,
+    "opponents_case": null,
+    "official_text_url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf",
+    "official_guide_url": null,
+    "explainers": [],
+    "confidence": "sourced"
+  },
+  {
+    "id": "il-chicago-2027-q-idot-planning-future-north-dusable-lake-2",
+    "state": "IL",
+    "level": "city",
+    "jurisdiction": "Parts of Chicago (only in the 44th Ward)",
+    "only_in": [
+      {
+        "district": "Ward 44"
+      }
+    ],
+    "number": "IDOT Planning for the Future of North DuSable Lake Shore Drive",
+    "short_title": null,
+    "official_title": "Should the Illinois Department of Transportation conduct an open and transparent public process to determine the future of North DuSable Lake Shore Drive, with transit, safety, pollution reduction, lakefront access, and preservation of the lakefront as public open space as priorities in that process?",
+    "plain_summary": null,
+    "yes_means": null,
+    "no_means": null,
+    "current_law": null,
+    "fiscal_impact": null,
+    "pass_threshold": "Simple majority, but advisory only: the result is not binding and doesn’t change any law.",
+    "referred_by": "other",
+    "confusing_wording_note": null,
+    "supporters_case": null,
+    "opponents_case": null,
+    "official_text_url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf",
+    "official_guide_url": null,
+    "explainers": [],
+    "confidence": "sourced"
+  },
+  {
+    "id": "il-chicago-2027-q-idot-planning-future-north-dusable-lake-3",
+    "state": "IL",
+    "level": "city",
+    "jurisdiction": "Parts of Chicago (only in the 48th Ward)",
+    "only_in": [
+      {
+        "district": "Ward 48"
+      }
+    ],
+    "number": "IDOT Planning for the Future of North DuSable Lake Shore Drive",
+    "short_title": null,
+    "official_title": "Should the Illinois Department of Transportation conduct an open and transparent public process to determine the future of North DuSable Lake Shore Drive, with transit, safety, pollution reduction, lakefront access, and preservation of lakefront public open space taken into consideration as part of this process?",
+    "plain_summary": null,
+    "yes_means": null,
+    "no_means": null,
+    "current_law": null,
+    "fiscal_impact": null,
+    "pass_threshold": "Simple majority, but advisory only: the result is not binding and doesn’t change any law.",
+    "referred_by": "other",
+    "confusing_wording_note": null,
+    "supporters_case": null,
+    "opponents_case": null,
+    "official_text_url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf",
+    "official_guide_url": null,
+    "explainers": [],
+    "confidence": "sourced"
+  },
+  {
+    "id": "il-chicago-2027-q-galewood-montclare-community-project-mars-wrigley",
+    "state": "IL",
+    "level": "city",
+    "jurisdiction": "Parts of Chicago (only in 29th Ward, precincts 4, 5, 6, 7 and 8)",
+    "only_in": [
+      {
+        "district": "Ward 29",
+        "precincts": [
+          "29004",
+          "29005",
+          "29006",
+          "29007",
+          "29008"
+        ]
+      }
+    ],
+    "number": "Galewood Montclare Community Project for Mars-Wrigley Site",
+    "short_title": null,
+    "official_title": "Shall the City of Chicago approve the Galewood Montclare Community Organization’s community-driven project for the Mars-Wrigley site at 2019 North Oak Park Avenue, which includes a state-of-the-art library, a job training center, an indoor sports facility, a parking garage, a Mars museum, and retail grocery/restaurant/café, and does not contain a high-density residential development?",
+    "plain_summary": null,
+    "yes_means": null,
+    "no_means": null,
+    "current_law": null,
+    "fiscal_impact": null,
+    "pass_threshold": "Simple majority, but advisory only: the result is not binding and doesn’t change any law.",
+    "referred_by": "other",
+    "confusing_wording_note": null,
+    "supporters_case": null,
+    "opponents_case": null,
+    "official_text_url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf",
+    "official_guide_url": null,
+    "explainers": [],
+    "confidence": "sourced"
+  },
+  {
+    "id": "il-chicago-2027-q-public-mental-health-center-woodlawn-neighborhood",
+    "state": "IL",
+    "level": "city",
+    "jurisdiction": "Parts of Chicago (only in 5th Ward, precincts 14, 21 and 25; 20th Ward, precincts 16 and 17)",
+    "only_in": [
+      {
+        "district": "Ward 5",
+        "precincts": [
+          "05014",
+          "05021",
+          "05025"
+        ]
+      },
+      {
+        "district": "Ward 20",
+        "precincts": [
+          "20016",
+          "20017"
+        ]
+      }
+    ],
+    "number": "Public Mental Health Center in the Woodlawn Neighborhood",
+    "short_title": null,
+    "official_title": "Shall the City of Chicago reopen a Chicago Department of Public Health-operated public mental health center in the Woodlawn neighborhood?",
+    "plain_summary": null,
+    "yes_means": null,
+    "no_means": null,
+    "current_law": null,
+    "fiscal_impact": null,
+    "pass_threshold": "Simple majority, but advisory only: the result is not binding and doesn’t change any law.",
+    "referred_by": "other",
+    "confusing_wording_note": null,
+    "supporters_case": null,
+    "opponents_case": null,
+    "official_text_url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf",
+    "official_guide_url": null,
+    "explainers": [],
+    "confidence": "sourced"
+  },
+  {
+    "id": "il-chicago-2027-q-proposed-national-park-status-chicago-s",
+    "state": "IL",
+    "level": "city",
+    "jurisdiction": "Parts of Chicago (only in 5th Ward, precinct 23; 8th Ward, precinct 21; 49th Ward, precinct 5)",
+    "only_in": [
+      {
+        "district": "Ward 5",
+        "precincts": [
+          "05023"
+        ]
+      },
+      {
+        "district": "Ward 8",
+        "precincts": [
+          "08021"
+        ]
+      },
+      {
+        "district": "Ward 49",
+        "precincts": [
+          "49005"
+        ]
+      }
+    ],
+    "number": "Proposed National Park Status for Chicago's Lakefront",
+    "short_title": null,
+    "official_title": "Shall the City of Chicago support the nomination of a Chicago Lakefront National Park, consisting of all of Chicago's park and public lands adjacent to Lake Michigan including their harbors, lagoons, and inlets?",
+    "plain_summary": null,
+    "yes_means": null,
+    "no_means": null,
+    "current_law": null,
+    "fiscal_impact": null,
+    "pass_threshold": "Simple majority, but advisory only: the result is not binding and doesn’t change any law.",
+    "referred_by": "other",
+    "confusing_wording_note": null,
+    "supporters_case": null,
+    "opponents_case": null,
+    "official_text_url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf",
+    "official_guide_url": null,
+    "explainers": [],
+    "confidence": "sourced"
+  },
+  {
+    "id": "il-chicago-2027-q-public-funding-bears-stadium-contaminated-land",
+    "state": "IL",
+    "level": "city",
+    "jurisdiction": "Parts of Chicago (only in 7th Ward, precinct 7)",
+    "only_in": [
+      {
+        "district": "Ward 7",
+        "precincts": [
+          "07007"
+        ]
+      }
+    ],
+    "number": "Public Funding for Bears Stadium on Contaminated Land",
+    "short_title": null,
+    "official_title": "Shall the State, County & City give public money to a new Chicago Bears stadium on contaminated land?",
+    "plain_summary": null,
+    "yes_means": null,
+    "no_means": null,
+    "current_law": null,
+    "fiscal_impact": null,
+    "pass_threshold": "Simple majority, but advisory only: the result is not binding and doesn’t change any law.",
+    "referred_by": "other",
+    "confusing_wording_note": null,
+    "supporters_case": null,
+    "opponents_case": null,
+    "official_text_url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf",
+    "official_guide_url": null,
+    "explainers": [],
+    "confidence": "sourced"
+  },
+  {
+    "id": "il-chicago-2027-q-zoning-change-tax-break-lakefront-development",
+    "state": "IL",
+    "level": "city",
+    "jurisdiction": "Parts of Chicago (only in 48th Ward, precincts 8 and 22)",
+    "only_in": [
+      {
+        "district": "Ward 48",
+        "precincts": [
+          "48008",
+          "48022"
+        ]
+      }
+    ],
+    "number": "Zoning Change and Tax Break for Lakefront Development",
+    "short_title": null,
+    "official_title": "Shall the City grant a zoning change from “residential” to “community shopping district” and give a 30-year tax break to a multi-building high-rise development proposed to have approximately 600 units and retail businesses and to be built directly on the lakefront at the intersection of Sheridan Road and Thorndale, given that such development would exceed previously enacted Sheridan Road height and density zoning limitations designed to reduce traffic on busy Sheridan Road and that it would be the first private development constructed directly on Chicago’s Lake Michigan shore since the Chicago Lake Michigan and Lakefront Protection Ordinance was enacted in 1973?",
+    "plain_summary": null,
+    "yes_means": null,
+    "no_means": null,
+    "current_law": null,
+    "fiscal_impact": null,
+    "pass_threshold": "Simple majority, but advisory only: the result is not binding and doesn’t change any law.",
+    "referred_by": "other",
+    "confusing_wording_note": null,
+    "supporters_case": null,
+    "opponents_case": null,
+    "official_text_url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf",
+    "official_guide_url": null,
+    "explainers": [],
+    "confidence": "sourced"
+  },
+  {
+    "id": "il-chicago-2027-q-zoning-change-tax-break-lakefront-development-2",
+    "state": "IL",
+    "level": "city",
+    "jurisdiction": "Parts of Chicago (only in 48th Ward, precinct 18)",
+    "only_in": [
+      {
+        "district": "Ward 48",
+        "precincts": [
+          "48018"
+        ]
+      }
+    ],
+    "number": "Zoning Change and Tax Break for Lakefront Development",
+    "short_title": null,
+    "official_title": "Shall the City grant a zoning change and 30-year tax break for a 25-story tall, multi-building development with over 600 units to be built directly on the lakefront at the intersection of Sheridan Road and Thorndale Avenue given that such development would exceed previously enacted Sheridan Road height and density zoning limitations and that it would be the first private development constructed directly on Chicago’s Lake Michigan shore since the Chicago Lake Michigan and Lakefront Protection Ordinance was enacted in 1973?",
+    "plain_summary": null,
+    "yes_means": null,
+    "no_means": null,
+    "current_law": null,
+    "fiscal_impact": null,
+    "pass_threshold": "Simple majority, but advisory only: the result is not binding and doesn’t change any law.",
+    "referred_by": "other",
+    "confusing_wording_note": null,
+    "supporters_case": null,
+    "opponents_case": null,
+    "official_text_url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf",
+    "official_guide_url": null,
+    "explainers": [],
+    "confidence": "sourced"
+  },
+  {
+    "id": "il-chicago-2027-q-traffic-barriers-signage-removals-at-granville",
+    "state": "IL",
+    "level": "city",
+    "jurisdiction": "Parts of Chicago (only in 48th Ward, precinct 25)",
+    "only_in": [
+      {
+        "district": "Ward 48",
+        "precincts": [
+          "48025"
+        ]
+      }
+    ],
+    "number": "Traffic Barriers and Signage Removals at Granville Avenue",
+    "short_title": null,
+    "official_title": "Shall the City remove all barriers and signage installed in 2025 which prevent motor vehicle access to Granville Avenue from both Broadway and Clark Street and have resulted in a diversion of traffic, including trucks and first responder emergency vehicles, to 48th Ward side streets?",
+    "plain_summary": null,
+    "yes_means": null,
+    "no_means": null,
+    "current_law": null,
+    "fiscal_impact": null,
+    "pass_threshold": "Simple majority, but advisory only: the result is not binding and doesn’t change any law.",
+    "referred_by": "other",
+    "confusing_wording_note": null,
+    "supporters_case": null,
+    "opponents_case": null,
+    "official_text_url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf",
+    "official_guide_url": null,
+    "explainers": [],
+    "confidence": "sourced"
+  },
+  {
+    "id": "il-chicago-2027-q-traffic-barriers-signage-removals-at-granville-2",
+    "state": "IL",
+    "level": "city",
+    "jurisdiction": "Parts of Chicago (only in 48th Ward, precincts 30, 34 and 35)",
+    "only_in": [
+      {
+        "district": "Ward 48",
+        "precincts": [
+          "48030",
+          "48034",
+          "48035"
+        ]
+      }
+    ],
+    "number": "Traffic Barriers and Signage Removals at Granville Avenue",
+    "short_title": null,
+    "official_title": "Shall the City remove all barriers and signage installed in 2025 which prevent motor vehicle access to Granville Avenue from both Broadway and Clark Street and have resulted in a diversion of traffic, including trucks and first responder emergency vehicles, to nearby 48th Ward side streets?",
+    "plain_summary": null,
+    "yes_means": null,
+    "no_means": null,
+    "current_law": null,
+    "fiscal_impact": null,
+    "pass_threshold": "Simple majority, but advisory only: the result is not binding and doesn’t change any law.",
+    "referred_by": "other",
+    "confusing_wording_note": null,
+    "supporters_case": null,
+    "opponents_case": null,
+    "official_text_url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf",
+    "official_guide_url": null,
+    "explainers": [],
+    "confidence": "sourced"
+  },
+  {
+    "id": "il-chicago-2027-q-zoning-change-tax-break-lakefront-development-3",
+    "state": "IL",
+    "level": "city",
+    "jurisdiction": "Parts of Chicago (only in 48th Ward, precinct 33)",
+    "only_in": [
+      {
+        "district": "Ward 48",
+        "precincts": [
+          "48033"
+        ]
+      }
+    ],
+    "number": "Zoning Change and Tax Break for Lakefront Development",
+    "short_title": null,
+    "official_title": "Shall the City grant a zoning change from “residential” to a “community shopping district” and give a 30-year tax break to a multi-building high-rise development proposed to have approximately 600 units and retail stores and to be built directly on the lakefront at the intersection of Sheridan Road and Thorndale given that such development would exceed previously enacted Sheridan Road height and density zoning limitations designed to reduce traffic on busy Sheridan Road, and that it would be the first private development constructed directly on Chicago’s Lake Michigan shore since the Chicago Lake Michigan and Lakefront Protection Ordinance was enacted in 1973?",
+    "plain_summary": null,
+    "yes_means": null,
+    "no_means": null,
+    "current_law": null,
+    "fiscal_impact": null,
+    "pass_threshold": "Simple majority, but advisory only: the result is not binding and doesn’t change any law.",
+    "referred_by": "other",
+    "confusing_wording_note": null,
+    "supporters_case": null,
+    "opponents_case": null,
+    "official_text_url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf",
+    "official_guide_url": null,
+    "explainers": [],
+    "confidence": "sourced"
+  },
+  {
+    "id": "il-chicago-2027-q-alderperson-support-tax-big-corporations",
+    "state": "IL",
+    "level": "city",
+    "jurisdiction": "Parts of Chicago (only in 50th Ward, precincts 6, 7, 8, 13, 15, 19, 20 and 21)",
+    "only_in": [
+      {
+        "district": "Ward 50",
+        "precincts": [
+          "50006",
+          "50007",
+          "50008",
+          "50013",
+          "50015",
+          "50019",
+          "50020",
+          "50021"
+        ]
+      }
+    ],
+    "number": "Alderperson Support for a Tax on Big Corporations",
+    "short_title": null,
+    "official_title": "Shall our alderperson vote to pass a tax on big corporations that have 500 or more employees (would not apply to grocery stores or nonprofits), in order to fund youth jobs, public mental healthcare, and violence prevention services?",
+    "plain_summary": null,
+    "yes_means": null,
+    "no_means": null,
+    "current_law": null,
+    "fiscal_impact": null,
+    "pass_threshold": "Simple majority, but advisory only: the result is not binding and doesn’t change any law.",
+    "referred_by": "other",
+    "confusing_wording_note": null,
+    "supporters_case": null,
+    "opponents_case": null,
+    "official_text_url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf",
+    "official_guide_url": null,
+    "explainers": [],
+    "confidence": "sourced"
+  }
+]

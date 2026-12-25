@@ -6,6 +6,11 @@
       "source": "https://chicagoelections.gov/"
     },
     {
+      "address": "2019 North Oak Park Avenue",
+      "reason": "Not a residence: the old Mars-Wrigley factory site, named in the text of a Chicago advisory question (29th Ward, Feb 23, 2027).",
+      "source": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+    },
+    {
       "address": "2019 Harding Street",
       "reason": "False alarm: \"2019 Harding Street raid\" is the name of a 2019 police raid in a Houston measure summary, not an address.",
       "source": ""

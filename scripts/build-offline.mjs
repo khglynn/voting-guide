@@ -22,7 +22,7 @@ const hash = (b) => crypto.createHash('sha256').update(b).digest('hex').slice(0,
 
 /* The guide's own files. Not the static pages' visit count, the letters only a word or two uses (latin-ext), or the
    maps and vote centers an address lookup reads, which needs a signal anyway. */
-const KEEP = [/^\/assets\/(?!visit-)(?!.*-latin-ext-)/, /^\/paper\/.*\.webp$/, /^\/favicon/, /^\/data\/(index|get-involved|state-[A-Z]{2}|place-[a-z0-9-]+)\.json$/];
+const KEEP = [/^\/assets\/(?!visit-)(?!.*-latin-ext-)/, /^\/paper\/.*\.webp$/, /^\/favicon/, /^\/data\/(index|get-involved|state-[A-Z]{2}(?:-\d{4}-\d{2}-\d{2})?|place-[a-z0-9-]+)\.json$/];
 const files = {};
 for (const f of fs.readdirSync(DIST, { recursive: true }).map((x) => `/${String(x).split(path.sep).join('/')}`).sort()) {
   if (KEEP.some((re) => re.test(f))) files[f] = hash(fs.readFileSync(path.join(DIST, f)));

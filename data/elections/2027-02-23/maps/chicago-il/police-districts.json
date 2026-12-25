@@ -1,0 +1,71 @@
+{
+  "kind": "police-districts",
+  "name": "police district",
+  "title": "Chicago police districts",
+  "places": [
+    "chicago-il-2027-02-23"
+  ],
+  "source_url": "https://data.cityofchicago.org/resource/24zt-jpfn.geojson?$limit=5000",
+  "source_org": "City of Chicago",
+  "plan": "The city's current police districts, in effect since Dec 19, 2012.",
+  "plan_source": "https://data.cityofchicago.org/d/fthy-xz3r",
+  "layer_dated": "2013-02-12",
+  "layer_dated_from": "the data portal's last update",
+  "fetched": "2026-12-25",
+  "license": "none stated",
+  "label_property": "dist_num",
+  "features": 22,
+  "left_out": [
+    "31",
+    "31",
+    "31"
+  ],
+  "simplified": "Douglas-Peucker to 10 m, TopoJSON quantized to 100000 steps across the map",
+  "bytes": 15299,
+  "checked": {
+    "on": "2026-12-25",
+    "simplified_vs_original": {
+      "points": 1296,
+      "agree": 1296,
+      "more_than_m_from_a_line": 12
+    },
+    "public_buildings": [
+      {
+        "name": "Chicago City Hall",
+        "answer": "1",
+        "by": "both"
+      },
+      {
+        "name": "Harold Washington Library Center",
+        "answer": "1",
+        "by": "both"
+      },
+      {
+        "name": "Sulzer Regional Library",
+        "answer": "19",
+        "by": "both"
+      },
+      {
+        "name": "Woodson Regional Library",
+        "answer": "22",
+        "by": "both"
+      },
+      {
+        "name": "Logan Square Library",
+        "answer": "14",
+        "by": "both"
+      },
+      {
+        "name": "Edgewater Library",
+        "answer": "24",
+        "by": "both"
+      }
+    ]
+  },
+  "settles": [
+    {
+      "office": "^Police District Council$",
+      "district": "District {label}"
+    }
+  ]
+}

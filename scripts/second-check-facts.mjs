@@ -14,6 +14,7 @@
  *     items count too): the ballot line and candidates, incumbency, scope_plain and why_it_matters, each
  *     candidate's background, own words, website and official reviews, a measure's title, summary, what yes and
  *     no mean, current law, fiscal impact, threshold and both sides' cases, and explainer links;
+ *     (and, on a later election's ballot, who filed and is off it, and whose challenge is open);
  *   - endorsement rows that target one of those new items, and every row on its ballot from a source new with it
  *     (an endorser whose `geography` names the place, or its state, and no place in GUIDE_PLACES).
  * Left out on purpose: anything with no URL to check against (zip_caveats, notes, dated text, office_explainer,
@@ -40,15 +41,19 @@ export const GUIDE_PLACES = Object.freeze([
   'webster-groves-mo', 'west-hollywood-ca',
 ]);
 
-export const RECORDS_DIR = path.join('data', 'second-checks');
+/* A later election's places and their records sit in its own folder (data/elections/<day>/), and its day ends their ids. */
+export const dayOf = (id) => (/-(\d{4}-\d{2}-\d{2})$/.exec(id || '') || [])[1] || null;
+export const laterDays = (root) => { const d = path.join(root, 'data', 'elections'); return fs.existsSync(d) ? fs.readdirSync(d).filter((x) => /^\d{4}-\d{2}-\d{2}$/.test(x)).sort() : []; };
+const dataDir = (day) => path.join('data', ...(day ? ['elections', day] : []));
+export const recordsDir = (id) => path.join(dataDir(dayOf(id)), 'second-checks');
 
 const isStr = (v) => typeof v === 'string' && v.trim().length > 0;
 const isUrl = (v) => isStr(v) && /^https?:\/\/\S+\.\S+/i.test(v.trim());
 const listOf = (j, key) => (Array.isArray(j) ? j : j && Array.isArray(j[key]) ? j[key] : j && j.id ? [j] : []);
 
 /* ---------- the data, read the way check-data reads it ---------- */
-export function loadData(root) {
-  const DATA = path.join(root, 'data');
+export function loadData(root, day = null) {
+  const DATA = path.join(root, dataDir(day));
   const read = (f) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return null; } };
   const jsons = (dir) => (fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort().map((f) => path.join(dir, f)) : []);
   const d = { places: new Map(), next: new Map(Object.entries((read(path.join(DATA, 'next-elections.json')) || {}).places || {})), items: new Map(), endorsers: new Map(), rows: [] };
@@ -185,13 +190,14 @@ function itemFacts(x) {
     add(base, 'fact', `${race}: the race and its candidates`, { ...pick(x, ['office', 'district', 'seat_label', 'jurisdiction', 'vote_for', 'is_retention']), candidates: names }, srcs);
     add(`${base}/incumbent`, 'fact', `${race}: who holds it now`, pick(x, ['incumbent', 'open_seat', 'term_years']), srcs);
     for (const k of ['scope_plain', 'why_it_matters']) if (isStr(x[k])) add(`${base}/${k}`, 'fact', `${race}: ${k}`, { [k]: x[k] }, srcs);
+    if (Array.isArray(x.off_ballot) && x.off_ballot.length) add(`${base}/off_ballot`, 'fact', `${race}: filed, and off the ballot`, { off_the_ballot: x.off_ballot.map((o) => `${o.name}: ${o.why}`) }, srcs);
     if (x.ranked_choice === true) add(`${base}/ranked_choice`, 'fact', `${race}: ranked choice`, pick(x, ['ranked_choice', 'rank_up_to', 'winners']), urls(x.rcv_url, srcs));
     if (x.how_to_find_yours && isUrl(x.how_to_find_yours.url)) add(`${base}/how_to_find_yours`, 'link', `${race}: how to find yours`, { is: `a lookup for which ${x.office || 'district'} is yours`, ...pick(x.how_to_find_yours, ['label', 'text']) }, [x.how_to_find_yours.url.trim()]);
     for (const k of x.candidates || []) {
       if (!k || !isStr(k.name)) continue;
       const who = `${race}: ${k.name.trim()}`;
       const kb = `${base}/${k.name.trim()}`;
-      add(kb, 'fact', `${who} (party, incumbent)`, { race, name: k.name.trim(), ...pick(k, ['party', 'incumbent']) }, srcs);
+      add(kb, 'fact', `${who} (party, incumbent)`, { race, name: k.name.trim(), ...pick(k, ['party', 'incumbent']), ...(k.challenged === true ? { an_objection_to_them_is_still_open: true } : {}) }, srcs);
       if (isStr(k.background)) add(`${kb}/background`, 'fact', `${who}: background`, { name: k.name.trim(), background: k.background }, srcs);
       if (isUrl(k.website)) add(`${kb}/website`, 'link', `${who}: website`, { is: `the campaign or official website of ${k.name.trim()}, candidate for ${race}` }, [k.website.trim()]);
       (Array.isArray(k.own_words) ? k.own_words : []).forEach((o, i) => { if (o && isStr(o.text)) add(`${kb}/own_words[${i}]`, 'fact', `${who}: in their own words ${i + 1}`, { name: k.name.trim(), ...pick(o, ['text', 'is_quote', 'source_label']) }, urls(o.source)); });
@@ -253,18 +259,19 @@ export const factsHash = (facts) => `sha256:${sha(canon(facts.map((f) => ({ id: 
 
 /* check-data's `second-check` rule: every place not in `guide` needs a record that holds (recordProblem); a record
    for no place is reported. Returns [{sev, rule, msg}]. */
-export function secondCheckFindings(root, guide = GUIDE_PLACES) {
+export function secondCheckFindings(root, guide = GUIDE_PLACES, day = null) {
   const out = [];
+  const RECORDS_DIR = path.join(dataDir(day), 'second-checks');
   const recDir = path.join(root, RECORDS_DIR);
   const recs = fs.existsSync(recDir) ? fs.readdirSync(recDir).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5)) : [];
-  const data = loadData(root);
+  const data = loadData(root, day);
   for (const id of [...data.places.keys()].filter((x) => !guide.includes(x)).sort()) {
     const run = `node scripts/second-check.mjs ${id}`;
     const f = path.join(recDir, `${id}.json`);
     if (!fs.existsSync(f)) { out.push({ sev: 'ERROR', rule: 'second-check', msg: `places/${id}: new since Dec 21, 2026 and not checked by a second model yet: run \`${run}\` and commit ${RECORDS_DIR}/${id}.json` }); continue; }
     let rec = null;
     try { rec = JSON.parse(fs.readFileSync(f, 'utf8')); } catch { rec = null; }
-    const why = recordProblem(rec, gatherFacts(id, data, guide));
+    const why = recordProblem(rec, gatherFacts(id, data, guide), RECORDS_DIR);
     if (why) out.push({ sev: 'ERROR', rule: 'second-check', msg: `places/${id}: ${why}. Run \`${run}\`, fix what it can't confirm, and commit ${RECORDS_DIR}/${id}.json` });
   }
   for (const id of recs) if (!data.places.has(id)) out.push({ sev: 'WARN', rule: 'second-check-orphan', msg: `${RECORDS_DIR}/${id}.json: no place ${id}` });
@@ -275,22 +282,23 @@ export function secondCheckFindings(root, guide = GUIDE_PLACES) {
    `second-check.mjs --stale` checks just these again, so a lane that edits data can keep the gate green in one step
    (the review of #162). A place never checked, or one whose check failed, isn't stale: it needs its builder. */
 export function stalePlaces(root, guide = GUIDE_PLACES) {
-  const data = loadData(root);
-  const recDir = path.join(root, RECORDS_DIR);
-  return [...data.places.keys()].filter((x) => !guide.includes(x)).sort().filter((id) => {
-    let rec = null;
-    try { rec = JSON.parse(fs.readFileSync(path.join(recDir, `${id}.json`), 'utf8')); } catch { return false; }
-    return rec && rec.verdict === 'pass' && rec.facts_hash !== factsHash(gatherFacts(id, data, guide));
+  return [null, ...laterDays(root)].flatMap((day) => {
+    const data = loadData(root, day);
+    return [...data.places.keys()].filter((x) => !guide.includes(x)).sort().filter((id) => {
+      let rec = null;
+      try { rec = JSON.parse(fs.readFileSync(path.join(root, recordsDir(id), `${id}.json`), 'utf8')); } catch { return false; }
+      return rec && rec.verdict === 'pass' && rec.facts_hash !== factsHash(gatherFacts(id, data, guide));
+    });
   });
 }
 
 /* What check-data says about one record against the data today: null when it holds, else the reason. */
-export function recordProblem(record, facts) {
+export function recordProblem(record, facts, dir = path.join('data', 'second-checks')) {
   if (!record || typeof record !== 'object') return 'the record is not readable JSON';
   if (!isStr(record.model) || /claude|anthropic|opus|sonnet|haiku|fable/i.test(record.model)) return `it was checked by "${record.model || 'no model'}", not a second model family`;
   if (record.verdict !== 'pass') {
     const n = Array.isArray(record.facts) ? record.facts.filter((f) => f && f.verdict !== 'supported').length : 0;
-    return `its last check failed${n ? ` (${n} facts not confirmed: see ${RECORDS_DIR}/${record.place}.json)` : ''}`;
+    return `its last check failed${n ? ` (${n} facts not confirmed: see ${dir}/${record.place}.json)` : ''}`;
   }
   if (!Array.isArray(record.facts) || record.facts.some((f) => !f || f.verdict !== 'supported')) return 'it says pass but lists a fact that is not supported';
   if (record.facts_hash !== factsHash(facts)) return `its facts have changed since it was checked on ${record.checked_on || 'an unknown day'}`;

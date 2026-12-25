@@ -10,6 +10,7 @@ import { partiesOnBallot, CHIPS, noEndorsements, doorNone } from '../model/lens'
 import { planSetup, fillStands } from '../model/bulk';
 import { isOpen, FILL, HIDE, SHOW_ENDS } from './common';
 import { covOf } from './coverage';
+import { laterOf } from '../model/elections';
 
 /* "Austin, Texas", "Aurora or Denver, Colorado", "Ward 1, Washington, DC", or the state alone for
    statewide races. */
@@ -95,9 +96,11 @@ export function pickControlsHTML(inSheet = false): string {
     </div>`;
 }
 
+/* Step 2's name: no "or party" on a later election's ballot no party made picks on (Chicago's city election has none). */
+const pickBy = (): string => (S.ballot && laterOf(S.ballot.places) && !partiesOnBallot(S.ballot).length ? 'Pick by endorsements' : 'Pick by endorsements or party');
 /* Step 2 on the first page. */
 export function doorPicksHTML(): string {
-  return `<h2 class="step su-h" id="su-h" tabindex="-1" data-fk="su-h"><span class="step-n" aria-hidden="true">2</span>Pick by endorsements or party</h2>
+  return `<h2 class="step su-h" id="su-h" tabindex="-1" data-fk="su-h"><span class="step-n" aria-hidden="true">2</span>${pickBy()}</h2>
     ${pickControlsHTML()}`;
 }
 
@@ -106,6 +109,6 @@ export function doorPicksHTML(): string {
 export function picksSheetHTML(): string {
   return `<div class="scrim screen-only" data-act="sheet-close"></div>
   <div class="sheet-panel screen-only picks" role="dialog" aria-modal="true" aria-labelledby="sh-h">
-    <div class="sheet-hd"><h2 id="sh-h">Pick by endorsements or party</h2><button class="closebtn" data-act="sheet-close" data-fk="sheet-x">Done</button></div>
+    <div class="sheet-hd"><h2 id="sh-h">${pickBy()}</h2><button class="closebtn" data-act="sheet-close" data-fk="sheet-x">Done</button></div>
     <div class="sheet-bd setup" data-keep="picks">${pickControlsHTML(true)}</div></div>`;
 }

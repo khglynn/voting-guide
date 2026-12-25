@@ -69,7 +69,7 @@ export function readable(f: unknown, st: string): f is ResultsFile {
    "No 6, Yes 1 / picks split" because the state's count wasn't in the file yet). The tally lives in the open row. */
 export const resultsMode = (): boolean => !!S.ballot && afterPolls(S.ballot.howto);
 /* The file for this ballot's state has been read. */
-const fileOn = (): boolean => !!S.ballot && !!R.file && R.st === S.ballot.st && afterPolls(S.ballot.howto);
+const fileOn = (): boolean => !!S.ballot && !!R.file && R.st === S.ballot.st && S.ballot.howto.election_date === R.file.election && afterPolls(S.ballot.howto);
 /* Results show on a ballot once its polls have closed and the file for its state has been read, or the guide holds an
    official ending for a race on it. */
 export const resultsOn = (): boolean => fileOn() || (resultsMode() && S.ballot!.items.some((it) => !!outcomeOf(it)));

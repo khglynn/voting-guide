@@ -1,0 +1,128 @@
+{
+  "area": "chicago-il",
+  "election": "2027-02-23",
+  "about": "The City of Chicago's own layers, from its data portal. Pull with: node scripts/maps/pull.mjs chicago-il",
+  "simplify_m": 10,
+  "layers": [
+    {
+      "kind": "wards",
+      "name": "ward",
+      "title": "Chicago wards, with the precincts a Feb 23, 2027 question is asked in",
+      "places": [
+        "chicago-il-2027-02-23"
+      ],
+      "source_format": "geojson",
+      "source_url": "https://data.cityofchicago.org/resource/i8fv-xe4b.geojson?$limit=5000",
+      "source_count": 1291,
+      "source_org": "City of Chicago",
+      "plan": "The 2023 ward map, built from the ward precincts the Chicago Board of Election Commissioners approved on Dec 9, 2025.",
+      "plan_source": "https://data.cityofchicago.org/d/i8fv-xe4b",
+      "layer_dated": "2026-03-12",
+      "layer_dated_from": "the data portal's last update",
+      "apart": {
+        "asked": {
+          "field": "ward_precinct",
+          "values": [
+            "05014",
+            "05021",
+            "05023",
+            "05025",
+            "07005",
+            "07006",
+            "07007",
+            "08021",
+            "20015",
+            "20016",
+            "20017",
+            "29004",
+            "29005",
+            "29006",
+            "29007",
+            "29008",
+            "48008",
+            "48018",
+            "48022",
+            "48025",
+            "48030",
+            "48033",
+            "48034",
+            "48035",
+            "49005",
+            "50006",
+            "50007",
+            "50008",
+            "50013",
+            "50015",
+            "50019",
+            "50020",
+            "50021"
+          ]
+        }
+      },
+      "dissolve": [
+        "ward",
+        "asked"
+      ],
+      "label": {
+        "field": "ward",
+        "match": "^(\\d+)$"
+      },
+      "props": {
+        "asked": {
+          "field": "asked"
+        }
+      },
+      "agree": [
+        {
+          "what": "the city's own ward layer",
+          "source_format": "geojson",
+          "source_url": "https://data.cityofchicago.org/resource/p293-wvbd.geojson?$limit=5000",
+          "source_count": 50,
+          "label": {
+            "field": "ward",
+            "match": "^(\\d+)$"
+          },
+          "compare": "label"
+        }
+      ],
+      "settles": [
+        {
+          "office": "^Alderperson$",
+          "district": "Ward {label}"
+        }
+      ],
+      "asks": {
+        "district": "Ward {label}",
+        "precinct": "{asked}"
+      }
+    },
+    {
+      "kind": "police-districts",
+      "name": "police district",
+      "title": "Chicago police districts",
+      "places": [
+        "chicago-il-2027-02-23"
+      ],
+      "source_format": "geojson",
+      "source_url": "https://data.cityofchicago.org/resource/24zt-jpfn.geojson?$limit=5000",
+      "source_count": 25,
+      "source_org": "City of Chicago",
+      "plan": "The city's current police districts, in effect since Dec 19, 2012.",
+      "plan_source": "https://data.cityofchicago.org/d/fthy-xz3r",
+      "layer_dated": "2013-02-12",
+      "layer_dated_from": "the data portal's last update",
+      "label": {
+        "field": "dist_num",
+        "match": "^(?!31$)(\\d+)$"
+      },
+      "unique": true,
+      "settles": [
+        {
+          "office": "^Police District Council$",
+          "district": "District {label}"
+        }
+      ]
+    }
+  ],
+  "test_points": "test-points-chicago.json"
+}

@@ -1,0 +1,3905 @@
+[
+  {
+    "id": "il-chicago-2027-mayor",
+    "state": "IL",
+    "level": "city",
+    "office": "Mayor",
+    "district": null,
+    "scope_plain": "Every Chicago voter.",
+    "office_explainer": "Runs the city: picks the police superintendent and department heads, proposes the budget, and can veto what the City Council passes. If no one gets more than half the vote, the top two go to a runoff on April 6.",
+    "why_it_matters": null,
+    "vote_for": 1,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "John Kelly",
+        "party": null,
+        "incumbent": false,
+        "challenged": true,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Alexi Giannoulias",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Matt Brewer",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Willie L. Wilson",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Mike Quigley",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Brandon Johnson",
+        "party": null,
+        "incumbent": false,
+        "challenged": true,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Susana A. Mendoza",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Lisa Nee",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "William J. Quinlan",
+        "party": null,
+        "incumbent": false,
+        "challenged": true,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Maria Pappas",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Joe Holberg",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Zoe X. Ma",
+        "party": null,
+        "incumbent": false,
+        "challenged": true,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Danielle Carter-Walters",
+        "party": null,
+        "incumbent": false,
+        "challenged": true,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "George A. Cardenas",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "off_ballot": [
+      {
+        "name": "John Kitover",
+        "why": "removed"
+      },
+      {
+        "name": "Jessica \"Jesse\" Maronto",
+        "why": "removed"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-clerk",
+    "state": "IL",
+    "level": "city",
+    "office": "City Clerk",
+    "district": null,
+    "scope_plain": "Every Chicago voter.",
+    "office_explainer": "Keeps the city’s records, runs the City Council’s meetings, and sells city stickers, dog licenses and the CityKey ID.",
+    "why_it_matters": null,
+    "vote_for": 1,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Anna M. Valencia",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-treasurer",
+    "state": "IL",
+    "level": "city",
+    "office": "City Treasurer",
+    "district": null,
+    "scope_plain": "Every Chicago voter.",
+    "office_explainer": "The city’s banker: looks after its cash and investments, and sits on the boards of its workers’ pension funds.",
+    "why_it_matters": null,
+    "vote_for": 1,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Melissa Conyears-Ervin",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Bruce Leon",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-ward-1",
+    "state": "IL",
+    "level": "city",
+    "office": "Alderperson",
+    "district": "Ward 1 (West Town, Logan Square)",
+    "scope_plain": "Only voters in Ward 1.",
+    "office_explainer": "Your ward’s member of the City Council. Votes on city laws, the budget and zoning, and handles things like street repairs and garbage pickup in the ward.",
+    "why_it_matters": null,
+    "vote_for": 1,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Daniel La Spata",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Laura Yepez",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Bill Thanoukos",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-ward-2",
+    "state": "IL",
+    "level": "city",
+    "office": "Alderperson",
+    "district": "Ward 2 (Near North Side, Lincoln Park)",
+    "scope_plain": "Only voters in Ward 2.",
+    "office_explainer": "Your ward’s member of the City Council. Votes on city laws, the budget and zoning, and handles things like street repairs and garbage pickup in the ward.",
+    "why_it_matters": null,
+    "vote_for": 1,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Brian Hopkins",
+        "party": null,
+        "incumbent": false,
+        "challenged": true,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Richard Omoniyi-Shoyoola",
+        "party": null,
+        "incumbent": false,
+        "challenged": true,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-ward-3",
+    "state": "IL",
+    "level": "city",
+    "office": "Alderperson",
+    "district": "Ward 3 (Grand Boulevard, Near South Side, Douglas)",
+    "scope_plain": "Only voters in Ward 3.",
+    "office_explainer": "Your ward’s member of the City Council. Votes on city laws, the budget and zoning, and handles things like street repairs and garbage pickup in the ward.",
+    "why_it_matters": null,
+    "vote_for": 1,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Pat Dowell",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Raheem Uqdah",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "off_ballot": [
+      {
+        "name": "Qushona Harris",
+        "why": "removed"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-ward-4",
+    "state": "IL",
+    "level": "city",
+    "office": "Alderperson",
+    "district": "Ward 4 (Kenwood, Douglas, Near South Side)",
+    "scope_plain": "Only voters in Ward 4.",
+    "office_explainer": "Your ward’s member of the City Council. Votes on city laws, the budget and zoning, and handles things like street repairs and garbage pickup in the ward.",
+    "why_it_matters": null,
+    "vote_for": 1,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Lamont J. Robinson",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-ward-5",
+    "state": "IL",
+    "level": "city",
+    "office": "Alderperson",
+    "district": "Ward 5 (Hyde Park, South Shore, Woodlawn)",
+    "scope_plain": "Only voters in Ward 5.",
+    "office_explainer": "Your ward’s member of the City Council. Votes on city laws, the budget and zoning, and handles things like street repairs and garbage pickup in the ward.",
+    "why_it_matters": null,
+    "vote_for": 1,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Desmon C. Yancy",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Ryan Greenlaw",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-ward-6",
+    "state": "IL",
+    "level": "city",
+    "office": "Alderperson",
+    "district": "Ward 6 (Greater Grand Crossing, Chatham, Englewood)",
+    "scope_plain": "Only voters in Ward 6.",
+    "office_explainer": "Your ward’s member of the City Council. Votes on city laws, the budget and zoning, and handles things like street repairs and garbage pickup in the ward.",
+    "why_it_matters": null,
+    "vote_for": 1,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Allyson Renee Scrutchens",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "William E. Hall",
+        "party": null,
+        "incumbent": false,
+        "challenged": true,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "off_ballot": [
+      {
+        "name": "Curtiss S. Llong Bey",
+        "why": "removed"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-ward-7",
+    "state": "IL",
+    "level": "city",
+    "office": "Alderperson",
+    "district": "Ward 7 (South Deering, South Chicago, South Shore)",
+    "scope_plain": "Only voters in Ward 7.",
+    "office_explainer": "Your ward’s member of the City Council. Votes on city laws, the budget and zoning, and handles things like street repairs and garbage pickup in the ward.",
+    "why_it_matters": null,
+    "vote_for": 1,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Gregory I. Mitchell",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Nathaniel A. Pendleton",
+        "party": null,
+        "incumbent": false,
+        "challenged": true,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Samuel C. Sparks",
+        "party": null,
+        "incumbent": false,
+        "challenged": true,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Cher Phillips",
+        "party": null,
+        "incumbent": false,
+        "challenged": true,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "off_ballot": [
+      {
+        "name": "Sheila Gunn-Ward",
+        "why": "withdrawn"
+      },
+      {
+        "name": "Radyn Franc",
+        "why": "removed"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-ward-8",
+    "state": "IL",
+    "level": "city",
+    "office": "Alderperson",
+    "district": "Ward 8 (Avalon Park, Pullman, Calumet Heights)",
+    "scope_plain": "Only voters in Ward 8.",
+    "office_explainer": "Your ward’s member of the City Council. Votes on city laws, the budget and zoning, and handles things like street repairs and garbage pickup in the ward.",
+    "why_it_matters": null,
+    "vote_for": 1,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Michelle A. Harris",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Ruthie Moore",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Brittney Bee Gault",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "off_ballot": [
+      {
+        "name": "Yolonda Mack",
+        "why": "removed"
+      },
+      {
+        "name": "Jimmy Darnell Jones aka Jaye Jones",
+        "why": "withdrawn"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-ward-9",
+    "state": "IL",
+    "level": "city",
+    "office": "Alderperson",
+    "district": "Ward 9 (Roseland, West Pullman, Riverdale)",
+    "scope_plain": "Only voters in Ward 9.",
+    "office_explainer": "Your ward’s member of the City Council. Votes on city laws, the budget and zoning, and handles things like street repairs and garbage pickup in the ward.",
+    "why_it_matters": null,
+    "vote_for": 1,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Anthony A. Beale",
+        "party": null,
+        "incumbent": false,
+        "challenged": true,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Kenny Williams",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "off_ballot": [
+      {
+        "name": "Cecelia Z. Harrison",
+        "why": "withdrawn"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-ward-10",
+    "state": "IL",
+    "level": "city",
+    "office": "Alderperson",
+    "district": "Ward 10 (South Deering, Hegewisch)",
+    "scope_plain": "Only voters in Ward 10.",
+    "office_explainer": "Your ward’s member of the City Council. Votes on city laws, the budget and zoning, and handles things like street repairs and garbage pickup in the ward.",
+    "why_it_matters": null,
+    "vote_for": 1,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Peter Chico",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-ward-11",
+    "state": "IL",
+    "level": "city",
+    "office": "Alderperson",
+    "district": "Ward 11 (Bridgeport, Back of the Yards, Armour Square)",
+    "scope_plain": "Only voters in Ward 11.",
+    "office_explainer": "Your ward’s member of the City Council. Votes on city laws, the budget and zoning, and handles things like street repairs and garbage pickup in the ward.",
+    "why_it_matters": null,
+    "vote_for": 1,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Nicole Lee",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-ward-12",
+    "state": "IL",
+    "level": "city",
+    "office": "Alderperson",
+    "district": "Ward 12 (Brighton Park, McKinley Park, Back of the Yards)",
+    "scope_plain": "Only voters in Ward 12.",
+    "office_explainer": "Your ward’s member of the City Council. Votes on city laws, the budget and zoning, and handles things like street repairs and garbage pickup in the ward.",
+    "why_it_matters": null,
+    "vote_for": 1,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Julia M. Ramirez",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Claudia L. Zuno",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Carlos Sanchez",
+        "party": null,
+        "incumbent": false,
+        "challenged": true,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-ward-13",
+    "state": "IL",
+    "level": "city",
+    "office": "Alderperson",
+    "district": "Ward 13 (Clearing, Garfield Ridge, West Lawn)",
+    "scope_plain": "Only voters in Ward 13.",
+    "office_explainer": "Your ward’s member of the City Council. Votes on city laws, the budget and zoning, and handles things like street repairs and garbage pickup in the ward.",
+    "why_it_matters": null,
+    "vote_for": 1,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Al Cacciottolo",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "off_ballot": [
+      {
+        "name": "Skyler Cepek",
+        "why": "removed"
+      },
+      {
+        "name": "Keith M. Judge",
+        "why": "withdrawn"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-ward-14",
+    "state": "IL",
+    "level": "city",
+    "office": "Alderperson",
+    "district": "Ward 14 (Archer Heights, Gage Park)",
+    "scope_plain": "Only voters in Ward 14.",
+    "office_explainer": "Your ward’s member of the City Council. Votes on city laws, the budget and zoning, and handles things like street repairs and garbage pickup in the ward.",
+    "why_it_matters": null,
+    "vote_for": 1,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Jeylu B. Gutierrez",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Raul Reyes",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-ward-15",
+    "state": "IL",
+    "level": "city",
+    "office": "Alderperson",
+    "district": "Ward 15 (Back of the Yards, Gage Park, West Englewood)",
+    "scope_plain": "Only voters in Ward 15.",
+    "office_explainer": "Your ward’s member of the City Council. Votes on city laws, the budget and zoning, and handles things like street repairs and garbage pickup in the ward.",
+    "why_it_matters": null,
+    "vote_for": 1,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Raymond A. Lopez",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-ward-16",
+    "state": "IL",
+    "level": "city",
+    "office": "Alderperson",
+    "district": "Ward 16 (Englewood, West Englewood, Chicago Lawn)",
+    "scope_plain": "Only voters in Ward 16.",
+    "office_explainer": "Your ward’s member of the City Council. Votes on city laws, the budget and zoning, and handles things like street repairs and garbage pickup in the ward.",
+    "why_it_matters": null,
+    "vote_for": 1,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Shenina Fletcher",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Stephanie D. Coleman",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "off_ballot": [
+      {
+        "name": "Cheryl Blackmond",
+        "why": "removed"
+      },
+      {
+        "name": "Eddie Johnson III",
+        "why": "withdrawn"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-ward-17",
+    "state": "IL",
+    "level": "city",
+    "office": "Alderperson",
+    "district": "Ward 17 (Auburn Gresham, West Englewood, Chicago Lawn)",
+    "scope_plain": "Only voters in Ward 17.",
+    "office_explainer": "Your ward’s member of the City Council. Votes on city laws, the budget and zoning, and handles things like street repairs and garbage pickup in the ward.",
+    "why_it_matters": null,
+    "vote_for": 1,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "David H. Moore",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Timothy \"Tim\" Thomas, Jr.",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Raynetta Greenleaf",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "James 'Baldie' Steward",
+        "party": null,
+        "incumbent": false,
+        "challenged": true,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "off_ballot": [
+      {
+        "name": "Theodore Fulton Thompson",
+        "why": "removed"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-ward-18",
+    "state": "IL",
+    "level": "city",
+    "office": "Alderperson",
+    "district": "Ward 18 (Ashburn)",
+    "scope_plain": "Only voters in Ward 18.",
+    "office_explainer": "Your ward’s member of the City Council. Votes on city laws, the budget and zoning, and handles things like street repairs and garbage pickup in the ward.",
+    "why_it_matters": null,
+    "vote_for": 1,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Derrick G. Curtis",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Joshua Barksdale",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "M. Artemiza \"Tammy\" Chavez",
+        "party": null,
+        "incumbent": false,
+        "challenged": true,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Glenford Flowers Jr.",
+        "party": null,
+        "incumbent": false,
+        "challenged": true,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Nicole Allison",
+        "party": null,
+        "incumbent": false,
+        "challenged": true,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "off_ballot": [
+      {
+        "name": "Toni C. Galloway",
+        "why": "withdrawn"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-ward-19",
+    "state": "IL",
+    "level": "city",
+    "office": "Alderperson",
+    "district": "Ward 19 (Beverly, Mount Greenwood, Morgan Park)",
+    "scope_plain": "Only voters in Ward 19.",
+    "office_explainer": "Your ward’s member of the City Council. Votes on city laws, the budget and zoning, and handles things like street repairs and garbage pickup in the ward.",
+    "why_it_matters": null,
+    "vote_for": 1,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Erin Healy Ross",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Jillian Robinson",
+        "party": null,
+        "incumbent": false,
+        "challenged": true,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Bob Murphy",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-ward-20",
+    "state": "IL",
+    "level": "city",
+    "office": "Alderperson",
+    "district": "Ward 20 (Back of the Yards, Washington Park, Woodlawn)",
+    "scope_plain": "Only voters in Ward 20.",
+    "office_explainer": "Your ward’s member of the City Council. Votes on city laws, the budget and zoning, and handles things like street repairs and garbage pickup in the ward.",
+    "why_it_matters": null,
+    "vote_for": 1,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Jeanette B Taylor",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Andre Smith",
+        "party": null,
+        "incumbent": false,
+        "challenged": true,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Jennifer O. Maddox",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Jarquetta Egeston",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "off_ballot": [
+      {
+        "name": "Tshey Gebre",
+        "why": "withdrawn"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-ward-21",
+    "state": "IL",
+    "level": "city",
+    "office": "Alderperson",
+    "district": "Ward 21 (Washington Heights, West Pullman, Morgan Park)",
+    "scope_plain": "Only voters in Ward 21.",
+    "office_explainer": "Your ward’s member of the City Council. Votes on city laws, the budget and zoning, and handles things like street repairs and garbage pickup in the ward.",
+    "why_it_matters": null,
+    "vote_for": 1,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Ronnie L. Mosley",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-ward-22",
+    "state": "IL",
+    "level": "city",
+    "office": "Alderperson",
+    "district": "Ward 22 (Little Village, Garfield Ridge)",
+    "scope_plain": "Only voters in Ward 22.",
+    "office_explainer": "Your ward’s member of the City Council. Votes on city laws, the budget and zoning, and handles things like street repairs and garbage pickup in the ward.",
+    "why_it_matters": null,
+    "vote_for": 1,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Elianne \"Ely\" Bahena",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-ward-23",
+    "state": "IL",
+    "level": "city",
+    "office": "Alderperson",
+    "district": "Ward 23 (Garfield Ridge, West Lawn)",
+    "scope_plain": "Only voters in Ward 23.",
+    "office_explainer": "Your ward’s member of the City Council. Votes on city laws, the budget and zoning, and handles things like street repairs and garbage pickup in the ward.",
+    "why_it_matters": null,
+    "vote_for": 1,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Leonardo Rojas-Banda",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Silvana Tabares",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-ward-24",
+    "state": "IL",
+    "level": "city",
+    "office": "Alderperson",
+    "district": "Ward 24 (North Lawndale)",
+    "scope_plain": "Only voters in Ward 24.",
+    "office_explainer": "Your ward’s member of the City Council. Votes on city laws, the budget and zoning, and handles things like street repairs and garbage pickup in the ward.",
+    "why_it_matters": null,
+    "vote_for": 1,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Monique L. Scott",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Kiisha Smith",
+        "party": null,
+        "incumbent": false,
+        "challenged": true,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "off_ballot": [
+      {
+        "name": "Jamesenna Anderson",
+        "why": "withdrawn"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-ward-25",
+    "state": "IL",
+    "level": "city",
+    "office": "Alderperson",
+    "district": "Ward 25 (Pilsen, Little Village)",
+    "scope_plain": "Only voters in Ward 25.",
+    "office_explainer": "Your ward’s member of the City Council. Votes on city laws, the budget and zoning, and handles things like street repairs and garbage pickup in the ward.",
+    "why_it_matters": null,
+    "vote_for": 1,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Leonardo \"Leo\" Quintero",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Aida Flores",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Miguel Chacon",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Byron Sigcho-Lopez",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Nubia Batista Willman",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "off_ballot": [
+      {
+        "name": "Ian Watkins",
+        "why": "withdrawn"
+      },
+      {
+        "name": "Chula C. Ortiz",
+        "why": "withdrawn"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-ward-26",
+    "state": "IL",
+    "level": "city",
+    "office": "Alderperson",
+    "district": "Ward 26 (Humboldt Park, West Town, Logan Square)",
+    "scope_plain": "Only voters in Ward 26.",
+    "office_explainer": "Your ward’s member of the City Council. Votes on city laws, the budget and zoning, and handles things like street repairs and garbage pickup in the ward.",
+    "why_it_matters": null,
+    "vote_for": 1,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Jessica \"Jessie\" Fuentes",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Angee Gonzalez Rodriguez",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-ward-27",
+    "state": "IL",
+    "level": "city",
+    "office": "Alderperson",
+    "district": "Ward 27 (Near West Side, West Town, Humboldt Park)",
+    "scope_plain": "Only voters in Ward 27.",
+    "office_explainer": "Your ward’s member of the City Council. Votes on city laws, the budget and zoning, and handles things like street repairs and garbage pickup in the ward.",
+    "why_it_matters": null,
+    "vote_for": 1,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Walter \"Red\" Burnett",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Mary Eason",
+        "party": null,
+        "incumbent": false,
+        "challenged": true,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Nate Cornell",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Dan Olas",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "off_ballot": [
+      {
+        "name": "Tyhesha C. Haynes",
+        "why": "withdrawn"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-ward-28",
+    "state": "IL",
+    "level": "city",
+    "office": "Alderperson",
+    "district": "Ward 28 (Near West Side, East Garfield Park, West Garfield Park)",
+    "scope_plain": "Only voters in Ward 28.",
+    "office_explainer": "Your ward’s member of the City Council. Votes on city laws, the budget and zoning, and handles things like street repairs and garbage pickup in the ward.",
+    "why_it_matters": null,
+    "vote_for": 1,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Jason C. Ervin",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "off_ballot": [
+      {
+        "name": "Precious Joy Frasier",
+        "why": "removed"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-ward-29",
+    "state": "IL",
+    "level": "city",
+    "office": "Alderperson",
+    "district": "Ward 29 (Austin)",
+    "scope_plain": "Only voters in Ward 29.",
+    "office_explainer": "Your ward’s member of the City Council. Votes on city laws, the budget and zoning, and handles things like street repairs and garbage pickup in the ward.",
+    "why_it_matters": null,
+    "vote_for": 1,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Chris Taliaferro",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "James Morgan",
+        "party": null,
+        "incumbent": false,
+        "challenged": true,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "off_ballot": [
+      {
+        "name": "Yvette L. McKinnie",
+        "why": "removed"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-ward-30",
+    "state": "IL",
+    "level": "city",
+    "office": "Alderperson",
+    "district": "Ward 30 (Belmont Cragin, Portage Park, Irving Park)",
+    "scope_plain": "Only voters in Ward 30.",
+    "office_explainer": "Your ward’s member of the City Council. Votes on city laws, the budget and zoning, and handles things like street repairs and garbage pickup in the ward.",
+    "why_it_matters": null,
+    "vote_for": 1,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Ruth Cruz",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Juritzy \"Judy\" Velez",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-ward-31",
+    "state": "IL",
+    "level": "city",
+    "office": "Alderperson",
+    "district": "Ward 31 (Belmont Cragin, Hermosa)",
+    "scope_plain": "Only voters in Ward 31.",
+    "office_explainer": "Your ward’s member of the City Council. Votes on city laws, the budget and zoning, and handles things like street repairs and garbage pickup in the ward.",
+    "why_it_matters": null,
+    "vote_for": 1,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Felix Cardona Jr.",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Alonso Zaragoza",
+        "party": null,
+        "incumbent": false,
+        "challenged": true,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "off_ballot": [
+      {
+        "name": "Ramona T. Bonilla-Anaiel",
+        "why": "removed"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-ward-32",
+    "state": "IL",
+    "level": "city",
+    "office": "Alderperson",
+    "district": "Ward 32 (Logan Square, North Center, Lincoln Park)",
+    "scope_plain": "Only voters in Ward 32.",
+    "office_explainer": "Your ward’s member of the City Council. Votes on city laws, the budget and zoning, and handles things like street repairs and garbage pickup in the ward.",
+    "why_it_matters": null,
+    "vote_for": 1,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Scott Waguespack",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Patrick Gilsenan",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "off_ballot": [
+      {
+        "name": "Jonathan Stevanovich",
+        "why": "removed"
+      },
+      {
+        "name": "Don Riley",
+        "why": "removed"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-ward-33",
+    "state": "IL",
+    "level": "city",
+    "office": "Alderperson",
+    "district": "Ward 33 (Albany Park, Irving Park)",
+    "scope_plain": "Only voters in Ward 33.",
+    "office_explainer": "Your ward’s member of the City Council. Votes on city laws, the budget and zoning, and handles things like street repairs and garbage pickup in the ward.",
+    "why_it_matters": null,
+    "vote_for": 1,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Rossana Rodríguez Sánchez",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Maria Gordils",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Michael Mogan",
+        "party": null,
+        "incumbent": false,
+        "challenged": true,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-ward-34",
+    "state": "IL",
+    "level": "city",
+    "office": "Alderperson",
+    "district": "Ward 34 (Near West Side, the Loop)",
+    "scope_plain": "Only voters in Ward 34.",
+    "office_explainer": "Your ward’s member of the City Council. Votes on city laws, the budget and zoning, and handles things like street repairs and garbage pickup in the ward.",
+    "why_it_matters": null,
+    "vote_for": 1,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Bill Conway",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Nathan Bean",
+        "party": null,
+        "incumbent": false,
+        "challenged": true,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-ward-35",
+    "state": "IL",
+    "level": "city",
+    "office": "Alderperson",
+    "district": "Ward 35 (Avondale, Logan Square)",
+    "scope_plain": "Only voters in Ward 35.",
+    "office_explainer": "Your ward’s member of the City Council. Votes on city laws, the budget and zoning, and handles things like street repairs and garbage pickup in the ward.",
+    "why_it_matters": null,
+    "vote_for": 1,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Daniel Tobon",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Anthony Joel Quezada",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Omari Bektemba",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-ward-36",
+    "state": "IL",
+    "level": "city",
+    "office": "Alderperson",
+    "district": "Ward 36 (Belmont Cragin, West Town, Montclare)",
+    "scope_plain": "Only voters in Ward 36.",
+    "office_explainer": "Your ward’s member of the City Council. Votes on city laws, the budget and zoning, and handles things like street repairs and garbage pickup in the ward.",
+    "why_it_matters": null,
+    "vote_for": 1,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Gilbert \"Gil\" Villegas",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "off_ballot": [
+      {
+        "name": "Luis M. Gomez Jr",
+        "why": "removed"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-ward-37",
+    "state": "IL",
+    "level": "city",
+    "office": "Alderperson",
+    "district": "Ward 37 (Austin, Humboldt Park)",
+    "scope_plain": "Only voters in Ward 37.",
+    "office_explainer": "Your ward’s member of the City Council. Votes on city laws, the budget and zoning, and handles things like street repairs and garbage pickup in the ward.",
+    "why_it_matters": null,
+    "vote_for": 1,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Emma M. Mitts",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Carmelita P. Earls",
+        "party": null,
+        "incumbent": false,
+        "challenged": true,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Howard Ray",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "off_ballot": [
+      {
+        "name": "Michael Patrick Murphy",
+        "why": "withdrawn"
+      },
+      {
+        "name": "Kobey Lofton",
+        "why": "removed"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-ward-38",
+    "state": "IL",
+    "level": "city",
+    "office": "Alderperson",
+    "district": "Ward 38 (Dunning, O'Hare, Portage Park)",
+    "scope_plain": "Only voters in Ward 38.",
+    "office_explainer": "Your ward’s member of the City Council. Votes on city laws, the budget and zoning, and handles things like street repairs and garbage pickup in the ward.",
+    "why_it_matters": null,
+    "vote_for": 1,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Agnieszka Kozielska",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Nicholas Sposato",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-ward-39",
+    "state": "IL",
+    "level": "city",
+    "office": "Alderperson",
+    "district": "Ward 39 (North Park, Forest Glen)",
+    "scope_plain": "Only voters in Ward 39.",
+    "office_explainer": "Your ward’s member of the City Council. Votes on city laws, the budget and zoning, and handles things like street repairs and garbage pickup in the ward.",
+    "why_it_matters": null,
+    "vote_for": 1,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Samantha \"Sam\" Nugent",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-ward-40",
+    "state": "IL",
+    "level": "city",
+    "office": "Alderperson",
+    "district": "Ward 40 (Lincoln Square, West Ridge)",
+    "scope_plain": "Only voters in Ward 40.",
+    "office_explainer": "Your ward’s member of the City Council. Votes on city laws, the budget and zoning, and handles things like street repairs and garbage pickup in the ward.",
+    "why_it_matters": null,
+    "vote_for": 1,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Andre Vasquez",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-ward-41",
+    "state": "IL",
+    "level": "city",
+    "office": "Alderperson",
+    "district": "Ward 41 (O'Hare, Norwood Park)",
+    "scope_plain": "Only voters in Ward 41.",
+    "office_explainer": "Your ward’s member of the City Council. Votes on city laws, the budget and zoning, and handles things like street repairs and garbage pickup in the ward.",
+    "why_it_matters": null,
+    "vote_for": 1,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Anthony V. Napolitano",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-ward-42",
+    "state": "IL",
+    "level": "city",
+    "office": "Alderperson",
+    "district": "Ward 42 (Near North Side, the Loop)",
+    "scope_plain": "Only voters in Ward 42.",
+    "office_explainer": "Your ward’s member of the City Council. Votes on city laws, the budget and zoning, and handles things like street repairs and garbage pickup in the ward.",
+    "why_it_matters": null,
+    "vote_for": 1,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Brendan Reilly",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Deborah Lane",
+        "party": null,
+        "incumbent": false,
+        "challenged": true,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-ward-43",
+    "state": "IL",
+    "level": "city",
+    "office": "Alderperson",
+    "district": "Ward 43 (Lincoln Park)",
+    "scope_plain": "Only voters in Ward 43.",
+    "office_explainer": "Your ward’s member of the City Council. Votes on city laws, the budget and zoning, and handles things like street repairs and garbage pickup in the ward.",
+    "why_it_matters": null,
+    "vote_for": 1,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Timmy Knudsen",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "off_ballot": [
+      {
+        "name": "Michael Keating",
+        "why": "withdrawn"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-ward-44",
+    "state": "IL",
+    "level": "city",
+    "office": "Alderperson",
+    "district": "Ward 44 (Lake View)",
+    "scope_plain": "Only voters in Ward 44.",
+    "office_explainer": "Your ward’s member of the City Council. Votes on city laws, the budget and zoning, and handles things like street repairs and garbage pickup in the ward.",
+    "why_it_matters": null,
+    "vote_for": 1,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Bennett R. Lawson",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Dennis \"DJ\" Doran",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Kalen Luciano",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-ward-45",
+    "state": "IL",
+    "level": "city",
+    "office": "Alderperson",
+    "district": "Ward 45 (Jefferson Park, Portage Park, Forest Glen)",
+    "scope_plain": "Only voters in Ward 45.",
+    "office_explainer": "Your ward’s member of the City Council. Votes on city laws, the budget and zoning, and handles things like street repairs and garbage pickup in the ward.",
+    "why_it_matters": null,
+    "vote_for": 1,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "James \"Jim\" Gardiner",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "S Gronkiewicz-Doran",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Leah Cunningham Pouw",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-ward-46",
+    "state": "IL",
+    "level": "city",
+    "office": "Alderperson",
+    "district": "Ward 46 (Uptown, Lake View)",
+    "scope_plain": "Only voters in Ward 46.",
+    "office_explainer": "Your ward’s member of the City Council. Votes on city laws, the budget and zoning, and handles things like street repairs and garbage pickup in the ward.",
+    "why_it_matters": null,
+    "vote_for": 1,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Abdallah J. Alkodah",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Angela Clay",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Onita Patricias Ann Mack",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Nicole A. Edelman",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-ward-47",
+    "state": "IL",
+    "level": "city",
+    "office": "Alderperson",
+    "district": "Ward 47 (North Center, Lake View, Lincoln Square)",
+    "scope_plain": "Only voters in Ward 47.",
+    "office_explainer": "Your ward’s member of the City Council. Votes on city laws, the budget and zoning, and handles things like street repairs and garbage pickup in the ward.",
+    "why_it_matters": null,
+    "vote_for": 1,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Matt Martin",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-ward-48",
+    "state": "IL",
+    "level": "city",
+    "office": "Alderperson",
+    "district": "Ward 48 (Edgewater, Uptown)",
+    "scope_plain": "Only voters in Ward 48.",
+    "office_explainer": "Your ward’s member of the City Council. Votes on city laws, the budget and zoning, and handles things like street repairs and garbage pickup in the ward.",
+    "why_it_matters": null,
+    "vote_for": 1,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Leni Manaa-Hoppenworth",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Troy McMillan",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Justin Carmien",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-ward-49",
+    "state": "IL",
+    "level": "city",
+    "office": "Alderperson",
+    "district": "Ward 49 (Rogers Park)",
+    "scope_plain": "Only voters in Ward 49.",
+    "office_explainer": "Your ward’s member of the City Council. Votes on city laws, the budget and zoning, and handles things like street repairs and garbage pickup in the ward.",
+    "why_it_matters": null,
+    "vote_for": 1,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Maria Hadden",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "William \"Bill\" Morton",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Peter Normand",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Dongbo Mark Su",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-ward-50",
+    "state": "IL",
+    "level": "city",
+    "office": "Alderperson",
+    "district": "Ward 50 (West Ridge)",
+    "scope_plain": "Only voters in Ward 50.",
+    "office_explainer": "Your ward’s member of the City Council. Votes on city laws, the budget and zoning, and handles things like street repairs and garbage pickup in the ward.",
+    "why_it_matters": null,
+    "vote_for": 1,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Debra Silverstein",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-police-council-1",
+    "state": "IL",
+    "level": "city",
+    "office": "Police District Council",
+    "district": "District 1 (Near South Side, the Loop, Near West Side)",
+    "scope_plain": "Only voters in Police District 1.",
+    "office_explainer": "Three people from your police district who hold public meetings about policing there, and help pick who can serve on the citywide police oversight commission.",
+    "why_it_matters": null,
+    "vote_for": 3,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Adrienne Johnson",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Sarah Kammerer",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Paul Jacobs",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Lesley Skousen",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-police-council-2",
+    "state": "IL",
+    "level": "city",
+    "office": "Police District Council",
+    "district": "District 2 (Grand Boulevard, Hyde Park, Washington Park)",
+    "scope_plain": "Only voters in Police District 2.",
+    "office_explainer": "Three people from your police district who hold public meetings about policing there, and help pick who can serve on the citywide police oversight commission.",
+    "why_it_matters": null,
+    "vote_for": 3,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Ephraim Lee",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Dartavous Dorsey",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Alexander Perez",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Coston Plummer",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Sandie A. Norman",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-police-council-3",
+    "state": "IL",
+    "level": "city",
+    "office": "Police District Council",
+    "district": "District 3 (Woodlawn, Greater Grand Crossing, South Shore)",
+    "scope_plain": "Only voters in Police District 3.",
+    "office_explainer": "Three people from your police district who hold public meetings about policing there, and help pick who can serve on the citywide police oversight commission.",
+    "why_it_matters": null,
+    "vote_for": 3,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Kenya Franklin",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Anthony Michael Williams",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Craig T. Carrington",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "off_ballot": [
+      {
+        "name": "Kenisha Plummer",
+        "why": "removed"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-police-council-4",
+    "state": "IL",
+    "level": "city",
+    "office": "Police District Council",
+    "district": "District 4 (South Deering, Hegewisch)",
+    "scope_plain": "Only voters in Police District 4.",
+    "office_explainer": "Three people from your police district who hold public meetings about policing there, and help pick who can serve on the citywide police oversight commission.",
+    "why_it_matters": null,
+    "vote_for": 3,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Brenda D. Waters",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Gloria Jenkins",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Lovie Bernard",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-police-council-5",
+    "state": "IL",
+    "level": "city",
+    "office": "Police District Council",
+    "district": "District 5 (West Pullman, Riverdale, Roseland)",
+    "scope_plain": "Only voters in Police District 5.",
+    "office_explainer": "Three people from your police district who hold public meetings about policing there, and help pick who can serve on the citywide police oversight commission.",
+    "why_it_matters": null,
+    "vote_for": 3,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Pauline W. Sylvain",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Ponchita Moore",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-police-council-6",
+    "state": "IL",
+    "level": "city",
+    "office": "Police District Council",
+    "district": "District 6 (Auburn Gresham, Chatham)",
+    "scope_plain": "Only voters in Police District 6.",
+    "office_explainer": "Three people from your police district who hold public meetings about policing there, and help pick who can serve on the citywide police oversight commission.",
+    "why_it_matters": null,
+    "vote_for": 3,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Brian K. Metcalf",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Robert E. Pincham Jr.",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Ciera Whitaker",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "off_ballot": [
+      {
+        "name": "Aisha Humphries",
+        "why": "withdrawn"
+      },
+      {
+        "name": "David Boykin",
+        "why": "removed"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-police-council-7",
+    "state": "IL",
+    "level": "city",
+    "office": "Police District Council",
+    "district": "District 7 (West Englewood, Englewood)",
+    "scope_plain": "Only voters in Police District 7.",
+    "office_explainer": "Three people from your police district who hold public meetings about policing there, and help pick who can serve on the citywide police oversight commission.",
+    "why_it_matters": null,
+    "vote_for": 3,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Teresa R. Chandler",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Joseph G. Williams",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Dion McGill",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Robert Walker",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Patricia Williams",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-police-council-8",
+    "state": "IL",
+    "level": "city",
+    "office": "Police District Council",
+    "district": "District 8 (Ashburn, Garfield Ridge)",
+    "scope_plain": "Only voters in Police District 8.",
+    "office_explainer": "Three people from your police district who hold public meetings about policing there, and help pick who can serve on the citywide police oversight commission.",
+    "why_it_matters": null,
+    "vote_for": 3,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Mark Hamberlin",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Jason Huff",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Rosaura \"Ro\" Bocanegra",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-police-council-9",
+    "state": "IL",
+    "level": "city",
+    "office": "Police District Council",
+    "district": "District 9 (Back of the Yards, Brighton Park, Bridgeport)",
+    "scope_plain": "Only voters in Police District 9.",
+    "office_explainer": "Three people from your police district who hold public meetings about policing there, and help pick who can serve on the citywide police oversight commission.",
+    "why_it_matters": null,
+    "vote_for": 3,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Maximilian Esterhammer-Fic",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Evelyn Aguayo",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Jennifer Alvares",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-police-council-10",
+    "state": "IL",
+    "level": "city",
+    "office": "Police District Council",
+    "district": "District 10 (Little Village, North Lawndale)",
+    "scope_plain": "Only voters in Police District 10.",
+    "office_explainer": "Three people from your police district who hold public meetings about policing there, and help pick who can serve on the citywide police oversight commission.",
+    "why_it_matters": null,
+    "vote_for": 3,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Robbie Johnson",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Alexia Luna",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Ken Alvarado",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Crystal Redditt",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Manuel Andrés Beltrán",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Kiisha Smith",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-police-council-11",
+    "state": "IL",
+    "level": "city",
+    "office": "Police District Council",
+    "district": "District 11 (Humboldt Park, East Garfield Park, West Garfield Park)",
+    "scope_plain": "Only voters in Police District 11.",
+    "office_explainer": "Three people from your police district who hold public meetings about policing there, and help pick who can serve on the citywide police oversight commission.",
+    "why_it_matters": null,
+    "vote_for": 3,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Jocelyn A. Woodards",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Bryan J. Ramson, Jr.",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Alees Edwards",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "off_ballot": [
+      {
+        "name": "Edward Ward",
+        "why": "removed"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-police-council-12",
+    "state": "IL",
+    "level": "city",
+    "office": "Police District Council",
+    "district": "District 12 (Near West Side, West Town, Pilsen)",
+    "scope_plain": "Only voters in Police District 12.",
+    "office_explainer": "Three people from your police district who hold public meetings about policing there, and help pick who can serve on the citywide police oversight commission.",
+    "why_it_matters": null,
+    "vote_for": 3,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Guadalupe \"Lupe\" Puga",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Rolando Cabrera",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Andres Guzman",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-police-council-14",
+    "state": "IL",
+    "level": "city",
+    "office": "Police District Council",
+    "district": "District 14 (Logan Square, West Town)",
+    "scope_plain": "Only voters in Police District 14.",
+    "office_explainer": "Three people from your police district who hold public meetings about policing there, and help pick who can serve on the citywide police oversight commission.",
+    "why_it_matters": null,
+    "vote_for": 3,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Christopher M. Laurent",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Steve Jensen",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Hector Villafuerte",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Nia-Blessing S. Armstrong",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "David Canario",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Siobhan Peterson-Quinn",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-police-council-15",
+    "state": "IL",
+    "level": "city",
+    "office": "Police District Council",
+    "district": "District 15 (Austin)",
+    "scope_plain": "Only voters in Police District 15.",
+    "office_explainer": "Three people from your police district who hold public meetings about policing there, and help pick who can serve on the citywide police oversight commission.",
+    "why_it_matters": null,
+    "vote_for": 3,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Rebecca Cook",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Arewa Najm Ekua",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Deondre' Rutues (Dr. Dre')",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Oddis \"OJ\" Johnson",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-police-council-16",
+    "state": "IL",
+    "level": "city",
+    "office": "Police District Council",
+    "district": "District 16 (O'Hare)",
+    "scope_plain": "Only voters in Police District 16.",
+    "office_explainer": "Three people from your police district who hold public meetings about policing there, and help pick who can serve on the citywide police oversight commission.",
+    "why_it_matters": null,
+    "vote_for": 3,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Colleen Murphy",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Goran Davidovac",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Amelia Kabat",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "off_ballot": [
+      {
+        "name": "William \"Brian\" Wardman",
+        "why": "withdrawn"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-police-council-17",
+    "state": "IL",
+    "level": "city",
+    "office": "Police District Council",
+    "district": "District 17 (Irving Park, North Park, Albany Park)",
+    "scope_plain": "Only voters in Police District 17.",
+    "office_explainer": "Three people from your police district who hold public meetings about policing there, and help pick who can serve on the citywide police oversight commission.",
+    "why_it_matters": null,
+    "vote_for": 3,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Elizabeth \"Beth\" Rochford",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Lisa Levy",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Patrick \"Paddy\" Lindley",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "John Murphy",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Christina Pilto",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "off_ballot": [
+      {
+        "name": "Linda Rogel",
+        "why": "removed"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-police-council-18",
+    "state": "IL",
+    "level": "city",
+    "office": "Police District Council",
+    "district": "District 18 (Near North Side, Lincoln Park)",
+    "scope_plain": "Only voters in Police District 18.",
+    "office_explainer": "Three people from your police district who hold public meetings about policing there, and help pick who can serve on the citywide police oversight commission.",
+    "why_it_matters": null,
+    "vote_for": 3,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Karen Kane",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Brad Kessler",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Joe Vietri",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Saleshea M Peterson",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "off_ballot": [
+      {
+        "name": "Sandra Bercovitz",
+        "why": "withdrawn"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-police-council-19",
+    "state": "IL",
+    "level": "city",
+    "office": "Police District Council",
+    "district": "District 19 (Lake View, North Center, Uptown)",
+    "scope_plain": "Only voters in Police District 19.",
+    "office_explainer": "Three people from your police district who hold public meetings about policing there, and help pick who can serve on the citywide police oversight commission.",
+    "why_it_matters": null,
+    "vote_for": 3,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Sam Schoenburg",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Jennifer Schaffer",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Ridge Knapp",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-police-council-20",
+    "state": "IL",
+    "level": "city",
+    "office": "Police District Council",
+    "district": "District 20 (Lincoln Square, Edgewater, Uptown)",
+    "scope_plain": "Only voters in Police District 20.",
+    "office_explainer": "Three people from your police district who hold public meetings about policing there, and help pick who can serve on the citywide police oversight commission.",
+    "why_it_matters": null,
+    "vote_for": 3,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Nassir Faulkner",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Rebecca Kling",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Eric Smith",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Timothy Kennedy",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-police-council-22",
+    "state": "IL",
+    "level": "city",
+    "office": "Police District Council",
+    "district": "District 22 (Beverly, Morgan Park, Washington Heights)",
+    "scope_plain": "Only voters in Police District 22.",
+    "office_explainer": "Three people from your police district who hold public meetings about policing there, and help pick who can serve on the citywide police oversight commission.",
+    "why_it_matters": null,
+    "vote_for": 3,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Lee Bielecki",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Paul Mulchrone",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Douglas Crowley",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Donald J McAvoy III",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Americia Huckabee",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Andre Pate",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-police-council-24",
+    "state": "IL",
+    "level": "city",
+    "office": "Police District Council",
+    "district": "District 24 (West Ridge, Rogers Park)",
+    "scope_plain": "Only voters in Police District 24.",
+    "office_explainer": "Three people from your police district who hold public meetings about policing there, and help pick who can serve on the citywide police oversight commission.",
+    "why_it_matters": null,
+    "vote_for": 3,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Michael J. Harrington",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Keola Jean-Joseph",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Ishmael Rufus",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-police-council-25",
+    "state": "IL",
+    "level": "city",
+    "office": "Police District Council",
+    "district": "District 25 (Belmont Cragin, Austin)",
+    "scope_plain": "Only voters in Police District 25.",
+    "office_explainer": "Three people from your police district who hold public meetings about policing there, and help pick who can serve on the citywide police oversight commission.",
+    "why_it_matters": null,
+    "vote_for": 3,
+    "incumbent": null,
+    "open_seat": null,
+    "term_years": 4,
+    "candidates": [
+      {
+        "name": "Carlos J. Vasquez, Jr.",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Gumersindo \"David\" Rivera",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Angelica Green",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Geary Yonker",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Allyssa Bujdoso",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      },
+      {
+        "name": "Patrick J. Gibbons II",
+        "party": null,
+        "incumbent": false,
+        "website": null,
+        "website_confidence": "unverified",
+        "background": null,
+        "own_words": []
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      }
+    ],
+    "confidence": "verified"
+  }
+]

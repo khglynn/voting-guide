@@ -42,6 +42,11 @@ const index = read('index.json');
 const data = { index, states: {}, places: {} };
 for (const st of Object.keys(index.states)) data.states[st] = read(`state-${st}.json`);
 for (const id of Object.keys(index.places)) data.places[id] = read(`place-${id}.json`);
+// The later elections' ballots (build-data's `later`): a page each, beside November's.
+const later = index.later || { states: {}, places: {} };
+data.later = {};
+for (const k of Object.keys(later.states)) data.later[k] = read(`state-${k}.json`);
+for (const id of Object.keys(later.places)) data.places[id] = read(`place-${id}.json`);
 
 /* ---------- the assets a page links ---------- */
 let home = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
@@ -84,7 +89,7 @@ const withOrb = (html) => {
 const pages = [];
 const skipped = [];
 const order = Object.keys(index.states).sort((a, b) => index.states[a].name.localeCompare(index.states[b].name));
-const jobs = [...order.map((st) => ['state', st]), ...order.flatMap((st) => index.states[st].places.map((id) => ['place', id]))];
+const jobs = [...order.map((st) => ['state', st]), ...order.flatMap((st) => index.states[st].places.map((id) => ['place', id])), ...Object.keys(later.places).map((id) => ['place', id])];
 for (const [kind, id] of jobs) {
   try {
     const p = kind === 'state' ? site.statePage(data, id, site.PLACEHOLDER, today) : site.placePage(data, id, site.PLACEHOLDER, today);

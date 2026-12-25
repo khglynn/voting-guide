@@ -4,7 +4,7 @@
      id="i-<item id>" + data-item on every item, data-undecided on undecided rows,
      data-q="<group key>" on district questions, data-act on every control,
      .sec[data-sec] with .sec-count, .unopp .disc for unopposed races, .bar-txt in the bar. */
-import type { Contest, HeadsUp, Item, PlaceBundle } from '../types';
+import type { Contest, HeadsUp, Item, Measure, PlaceBundle } from '../types';
 import { S, type BallotState } from '../state';
 import {
   SECTIONS, type SectionKey, type Entry, type Group, entriesBySection, status, isDecision, sectionOf, decisionItems, isMultiJudge, isMaybe,
@@ -23,7 +23,7 @@ import { noEndorsements } from '../model/lens';
 import { addrHTML } from './mast';
 import { messages } from './pass';
 import { openHTML, censusSettles, addressSettles } from './open';
-import { mapCounty, seatless } from '../model/maps';
+import { districtKey, mapCounty, seatless } from '../model/maps';
 import { nextStep, afterPolls } from '../model/plan';
 import { nearNow, fmtMiles } from '../model/sites';
 import { outcomeNote, resultOf, resCol, noResCol, resultsOn, resultsMode, hasNumbers, footInfo, ballotSources, sourceDown, progressOf, fmtTime, checkedAt, figure, R, hideDecidedNow, labelWords, type ResCol } from '../model/results';
@@ -283,7 +283,7 @@ function unoppHTML(sec: SectionKey, list: Contest[]): string {
     ${isOpen(k) ? `<ul class="unopp-list">${list.map((c) => {
       const k1 = c.candidates[0];
       const r = rowTitle(c);
-      return `<li id="i-${esc(c.id)}" data-item="${esc(c.id)}"><span class="u-t">${esc(r.title)}${r.sub ? `, ${esc(r.sub)}` : ''}</span> <b>${esc(k1.name)}</b>${k1.party ? ` <span class="py">${esc(k1.party)}</span>` : ''}${b.mayApply.has(c.id) && !(S.b.mine || []).includes(c.id) ? ' <span class="tag">Maybe on your ballot</span>' : ''}</li>`;
+      return `<li id="i-${esc(c.id)}" data-item="${esc(c.id)}"><span class="u-t">${esc(r.title)}${r.sub ? `, ${esc(r.sub)}` : ''}</span> <b>${esc(k1.name)}</b>${k1.challenged ? ' (challenged, not settled yet)' : ''}${k1.party ? ` <span class="py">${esc(k1.party)}</span>` : ''}${b.mayApply.has(c.id) && !(S.b.mine || []).includes(c.id) ? ' <span class="tag">Maybe on your ballot</span>' : ''}</li>`;
     }).join('')}</ul>` : ''}</li>`;
 }
 
@@ -370,6 +370,7 @@ function blocks(sec: SectionKey, entries: Entry[]): Block[] | null {
   if (rows.length <= GROUP_AT) return null;
   const out: Block[] = [];
   for (const e of rows) {
+    if (e.t === 'asked') continue; // measures only
     const id = e.t === 'question' || e.t === 'groupline' ? e.group.members[0] : e.id;
     const it = b.byId.get(id) as Contest;
     const label = courtGroup(it);
@@ -384,11 +385,18 @@ export function groupCounts(sec: SectionKey): [string, string][] {
   const bl = blocks(sec, entriesBySection().get(sec) || []);
   return bl ? bl.map((g) => [g.key, sectionCount(g.entries)]) : [];
 }
+/* The questions only some of this ballot's voters are asked, until it knows which voter this is (ballot.ts askedHere). */
+function askedHTML(ids: string[]): string {
+  const g = S.ballot!.groups.find((x) => S.b.districts[x.key] === undefined && ids.some((id) => (S.ballot!.byId.get(id) as Measure).only_in!.some((o) => x.members.some((m) => districtKey((S.ballot!.byId.get(m) as Contest).district || '') === districtKey(o.district)))));
+  return `<li class="row asked"><div class="gl-in"><span class="gl-t"><b>${ids.length} more questions</b> are only on some ballots. Your address or your ${esc(g ? cleanOffice(g.office).toLowerCase() === 'alderperson' ? 'ward' : 'district' : 'district')} shows if you get one.</span>
+    <button class="linkbtn" data-act="${S.b.addrNote && g ? 'row' : 'addr-open'}"${S.b.addrNote && g ? ` data-id="${esc(`q:${g.key}`)}"` : ''} data-fk="asked">${S.b.addrNote && g ? 'Pick yours' : 'Use my address'}</button></div></li>`;
+}
 function entryHTML(e: Entry): string {
   const b = S.ballot!;
   if (e.t === 'question') return questionHTML(e.group);
   if (e.t === 'groupline') return glineHTML(e.group);
   if (e.t === 'notmine') return ''; // at the bottom (offHTML)
+  if (e.t === 'asked') return askedHTML(e.ids);
   return rowHTML(b.byId.get(e.id)!);
 }
 /* "Hide races I've decided" hides a row once it is decided, except the open one, the one in its beat
@@ -398,7 +406,7 @@ function entryHTML(e: Entry): string {
 export const hiddenByOnly = (e: Entry, sec: SectionKey): boolean => {
   // After the close every row carries its count, so the filter hides nothing (model/results.ts hideDecidedNow).
   if (!hideDecidedNow()) return false;
-  if (e.t === 'question' || S.ui.reveal.has(sec)) return false;
+  if (e.t === 'question' || e.t === 'asked' || S.ui.reveal.has(sec)) return false;
   if (e.t !== 'item') return true;
   if (e.id === S.ui.beat || e.id === S.ui.row) return false;
   return status(S.ballot!.byId.get(e.id)!) !== 'open';

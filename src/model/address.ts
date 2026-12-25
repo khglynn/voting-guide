@@ -25,7 +25,7 @@ import type { Ballot } from '../ballot';
 import type { BallotState } from '../state';
 import { contestDistrict } from '../ballot';
 import { cleanOffice } from './labels';
-import { ballotMaps, ruleMatches, ruleIs, fillTemplate, seatless, type MapAnswer } from './maps';
+import { ballotMaps, ruleMatches, ruleIs, fillTemplate, seatless, districtKey, type MapAnswer } from './maps';
 
 export interface Districts { cd: number | null; upper: number | null; lower: number | null; schools?: string[]; county?: string | null }
 /* A district map that answered at this address: its record and the feature's properties. */
@@ -103,6 +103,7 @@ export function setFromAddress(b: Ballot, s: BallotState, r0: Districts, local: 
   // goes back to unsettled first, so this address never keeps an answer it can't give itself. The
   // voter's own answers aren't in addrSet (actions.ts takes them out), so they stay.
   if (!s.mine) s.mine = [];
+  s.asked = null;
   for (const k of s.addrSet || []) {
     if (b.groups.some((g) => g.key === k)) delete s.districts[k];
     else { s.mine = s.mine.filter((x) => x !== k); s.notMine = s.notMine.filter((x) => x !== k); }
@@ -182,6 +183,13 @@ export function setFromAddress(b: Ballot, s: BallotState, r0: Districts, local: 
     if (on) name(d.kind, c.office);
   }
   const localNamed = settleFromMaps(b, s, r, local, sds, moved, own);
+  // The precinct, for questions only some are asked: kept with the ward race it goes with, so another ward picked by hand
+  // leaves it behind (ballot.ts askedHere).
+  for (const { meta, props } of local) {
+    const at = meta.asks && fillTemplate(meta.asks.district, props), precinct = meta.asks && fillTemplate(meta.asks.precinct, props);
+    const c = at && precinct ? b.items.find((it): it is Contest => it.kind === 'contest' && meta.settles.some((rule) => ruleMatches(rule, it)) && districtKey(it.district || '') === districtKey(at)) : undefined;
+    if (c) s.asked = `${c.id}|${precinct}`;
+  }
   return [...KINDS.flatMap((k) => named[k].map((o) => `${o}, District ${num(k)}`)), ...schoolsNamed, ...localNamed];
 }
 

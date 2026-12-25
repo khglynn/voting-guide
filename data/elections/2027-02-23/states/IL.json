@@ -1,0 +1,919 @@
+{
+  "state": "IL",
+  "election_date": "2027-02-23",
+  "last_verified": "2026-12-25",
+  "official_site": {
+    "name": "Chicago Board of Election Commissioners",
+    "url": "https://chicagoelections.gov/"
+  },
+  "sample_ballot_url": "https://chicagoelections.gov/voting/your-voter-information",
+  "voting_model": "in_person_first",
+  "model_plain": "You can vote three ways: early in person, by mail, or at the polls on Tuesday, February 23. Early voting runs from Thursday, January 21 downtown and from Monday, February 8 in all 50 wards, through Monday, February 22. Any Chicago voter can use any site. Anyone can ask for a mail ballot, with no excuse needed; apply by 5 PM on Thursday, February 18. This election is only for people who live in the city of Chicago.",
+  "registration": {
+    "check_url": "https://chicagoelections.gov/voting/your-voter-information",
+    "register_url": "https://vote.gov/register/illinois",
+    "register_url_source": "https://vote.gov/register",
+    "deadlines": [
+      {
+        "method": "mail",
+        "date": "2027-01-26",
+        "rule": "Paper registration closes Tuesday, January 26, 2027, the 28th day before the election. That covers forms you mail or bring to the Board and forms a deputy registrar takes. A mailed form needs a postmark by that day. Online registration stays open through February 7, and in-person registration through Election Day.",
+        "source": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-06/2027%20Election%20Calendar-ADOPTED.pdf"
+      },
+      {
+        "method": "online",
+        "date": "2027-02-07",
+        "rule": "Online registration closes Sunday, February 7, 2027 at 11:59 PM, the 16th day before the election. You need an Illinois driver's license or state ID to use it. After that, you register in person.",
+        "source": "https://www.stclaircountyil.gov/webdocuments/departments/countyclerk/2027Resources/2027%20Election%20Calendar%20FINAL%20(1).pdf"
+      },
+      {
+        "method": "in_person",
+        "date": "2027-02-23",
+        "rule": "You can register in person through Election Day, Tuesday, February 23, 2027, and vote in the same visit. Early voting sites do it through February 22: downtown from January 21, and all 50 wards from February 8. On Election Day, go to your own precinct's polling place or any of the 51 vote centers. Bring two forms of ID, one with your current address.",
+        "source": "https://chicagoelections.gov/voting/early-votingvote-centers"
+      }
+    ],
+    "same_day_registration": true,
+    "same_day_notes": "Yes. You can register, or change your address or name, and vote in the same visit, through 7 PM on Election Day. Bring two forms of ID, at least one with your current address. The Board's list includes a driver's license or state ID, a passport, a school or work ID, a lease or mortgage, a credit or debit card, a utility bill, a bank statement, a pay stub, and official mail from a government agency. After January 26, registering in person means voting in person too; you can't take a mail ballot home. Questions: 312-269-7900.",
+    "still_possible_now": "Yes. Register online through Sunday, February 7, on paper through Tuesday, January 26, or in person through Election Day, February 23, with two forms of ID.",
+    "confidence": "verified"
+  },
+  "mail_ballot": {
+    "who_gets_one": "Anyone who asks. You don't need an excuse. Apply on the Board's website, by mail, or in person at 69 W. Washington St., Suite 600. If you're already on the Board's permanent vote-by-mail roster, a ballot comes to you without asking. The Board can start mailing ballots on Thursday, January 14, 2027, and it emails you when yours goes out. One application covers one election, so this one won't get you a ballot for an April 6 runoff.",
+    "request_deadline": {
+      "date": "2027-02-18",
+      "rule": "The Board must have your online or mailed application by 5 PM on Thursday, February 18, 2027. You can still apply in person at the Board's office, 69 W. Washington St., through Monday, February 22. If you apply that late, plan to bring the ballot back by hand.",
+      "source": "https://chicagoelections.gov/voting/vote-mail"
+    },
+    "return_deadline": {
+      "date": "2027-02-23",
+      "rule": "postmarked_by",
+      "time": "7 PM if you use a drop box or bring it in. If you mail it, it needs a postmark by February 23 and must reach the Board by Tuesday, March 9.",
+      "source": "https://chicagoelections.gov/voting/vote-mail"
+    },
+    "return_options": [
+      "Drop box: there's one at each of the 50 ward sites from January 21 to February 22. The Board lists them as open 24 hours a day, 7 days a week. On Election Day, use the drop box at any vote center, 6 AM to 7 PM.",
+      "In person: bring it to the Board's office, 69 W. Washington St., Suite 600, by 7 PM on Election Day.",
+      "Mail: the return envelope is postage-paid. Your ballot counts if it's postmarked by February 23 and arrives by March 9.",
+      "Someone you trust can take it in for you. You both fill out the authorization on the envelope.",
+      "Not at a precinct polling place. The judges there can't take mail ballots, and one left there won't be processed."
+    ],
+    "postage": "Postage-paid. Every Chicago mail ballot comes with a return envelope that needs no stamp.",
+    "signature_witness_rules": "Sign and date the statement on the return envelope, and seal it. You don't need a witness or a notary. The Board compares your signature with the one it has on file. The date matters: if a mailed envelope arrives after Election Day with no postmark, the date you wrote can be what makes it count.",
+    "tracking_url": "https://chicagoelections.gov/voting/your-voter-information",
+    "cure_process": "If the Board rejects your ballot, say because your signature doesn't match, it has to tell you within 2 days and say why. You have until Tuesday, March 9, 2027 to show the Board why it should count, with a sworn statement, an ID or both, depending on the reason. Questions: 312-269-7967 or votebymail@chicagoelections.gov.",
+    "mail_cutoff_advice": "Close to Election Day, use a drop box instead of the mail. The Board warns that a ballot put in a mailbox near or on Election Day may be postmarked late, and a late postmark can't count. If you do mail it, take it to a post office counter and ask for a postmark. It's free.",
+    "drop_box_lookup_url": "https://chicagoelections.gov/voting/drop-boxes",
+    "confidence": "verified"
+  },
+  "early_in_person": {
+    "available": true,
+    "start": "2027-01-21",
+    "end": "2027-02-22",
+    "hours_note": "Any Chicago voter can use any site. Downtown opens Thursday, January 21: the Downtown Voting Supersite, 137 S. State St., and the Board's office, 69 W. Washington St., 6th floor. Downtown hours through February 14 are Monday to Friday 9 AM to 6 PM, Saturday 9 AM to 5 PM, and Sunday 10 AM to 4 PM. From February 15 to 22, weekdays run until 7 PM. All 50 ward sites open Monday, February 8 through Monday, February 22: Monday to Friday 9 AM to 6 PM, Saturday 9 AM to 5 PM, Sunday 10 AM to 4 PM. Three campus sites open Wednesday, February 17 to Friday, February 19: Chicago State, Northeastern Illinois, and the University of Chicago's Reynolds Club. The Board hasn't posted the campus hours yet. It said on December 17 that early voting dates could still change, so check its list before you go.",
+    "vote_centers": true,
+    "lookup_url": "https://chicagoelections.gov/voting/early-votingvote-centers",
+    "confidence": "verified",
+    "area": "Chicago"
+  },
+  "election_day": {
+    "polls_open": "6:00 AM",
+    "polls_close": "7:00 PM",
+    "in_line_rule": "In line by 7 PM? You still get to vote. Vote at your own precinct's polling place, or at any of the city's 51 vote centers.",
+    "vote_centers": true,
+    "lookup_url": "https://chicagoelections.gov/voting/your-voter-information",
+    "confidence": "verified"
+  },
+  "id_rules": {
+    "required": "first_time_only",
+    "accepted": [
+      "Most voters: no ID needed. That's when you're registered at your current address, you vote in the right precinct, and your signature matches the one on file. The Board says it still helps to bring one.",
+      "One ID with your current address: if election judges challenge your right to vote, or if you registered by mail without an Illinois ID number or a Social Security number.",
+      "Two forms of ID, one with your current address: if you're registering, or changing your name or address, in person.",
+      "The Board's list of IDs includes a passport or military ID, a driver's license or state ID, a school or work ID, a lease or mortgage, a credit or debit card, a utility bill, a bank statement, a pay stub, and official mail from a government agency."
+    ],
+    "no_id_option": "If you need ID and don't have it, you can vote a provisional ballot. It counts only if you bring ID to the Board, 69 W. Washington St., Suite 600, by Tuesday, March 2, 2027.",
+    "confidence": "verified"
+  },
+  "in_the_booth": {
+    "phones": "restricted",
+    "phones_detail": "You can use your phone to read your notes. NBC Chicago's guide to Illinois rules says you can bring \"written or printed materials,\" and that \"includes items on your phone.\" Don't photograph your marked ballot. State law makes it a felony to mark your ballot so that someone else can see how you voted (10 ILCS 5/29-9). The National Conference of State Legislatures says an Illinois circuit court ruled that law unconstitutional in 2017, but it's still on the books. The Board's own pages don't give a phone rule. Sources: https://www.nbcchicago.com/elections/can-you-use-your-phone-while-voting-this-election-day-whats-allowed-and-whats-not/4011152/ and https://www.ilga.gov/Documents/legislation/ilcs/documents/001000050K29-9.htm",
+    "phones_short": "You can read your plan on your phone; don't photograph your marked ballot.",
+    "notes_allowed": "allowed",
+    "notes_detail": "Yes. The Board's Voters Bill of Rights says you can \"use endorsements, sample ballots, or notes while voting.\" Bring a printed plan or a marked-up sample ballot. Keep it to yourself: handing out sample ballots or campaign material near the voting room counts as campaigning.",
+    "ballot_selfies": "prohibited",
+    "apparel_rule": "Leave campaign gear at home. The Board's handbook for election judges counts wearing candidate buttons, badges or stickers as campaigning, and state law bans campaigning within 100 feet of a polling place. (That handbook is the November 2026 edition, the newest one posted.)",
+    "confidence": "sourced"
+  },
+  "gotchas": [
+    {
+      "text": "A candidate for mayor, clerk, treasurer or alderperson needs more than half the votes to win. If no one gets that, the top two go to a runoff on Tuesday, April 6, 2027. Police district councils work differently: you can vote for up to three people, the three with the most votes win on February 23, and there's no runoff.",
+      "short": "Mayor, clerk, treasurer and alderperson races can go to an April 6 runoff."
+    },
+    {
+      "text": "A mail ballot application covers one election. If you ask for a ballot for February 23 and there's a runoff, you have to ask again for April 6. The Board's calendar opens those applications on January 6 and closes them April 1. The permanent vote-by-mail roster is the way to get a ballot every time without asking.",
+      "short": "Voting by mail in an April 6 runoff takes a new application."
+    },
+    {
+      "text": "The postmark trap. A mailed ballot counts if it's postmarked by February 23 and reaches the Board by March 9. But the Postal Service says it doesn't postmark every piece of mail, and the date it stamps can be later than the day you mailed it. Put your ballot in a drop box, or ask for a free postmark at a post office counter. Date the statement on the envelope too. If there's no postmark and no date, and the envelope's barcode can't show when it was mailed, a late-arriving ballot isn't counted.",
+      "short": "Use a drop box instead of the mail, and date your envelope."
+    },
+    {
+      "text": "On Election Day you can vote at your own precinct's polling place or at any of 51 vote centers: the 50 ward early voting sites and the Downtown Supersite, 137 S. State St. You can't just walk into another precinct's polling place. Yours may have moved since November, so look it up. The Board's office at 69 W. Washington St. has early voting, but no voting on Election Day.",
+      "short": "Vote at your own precinct's polling place or at any of 51 vote centers."
+    },
+    {
+      "text": "Online registration closes Sunday, February 7 at 11:59 PM. After that you can still register, but only in person, with two forms of ID, one with your current address. You register and vote in the same visit.",
+      "short": "After February 7, register in person with two IDs and vote in the same visit."
+    }
+  ],
+  "situations": [
+    {
+      "id": "moved_in_state",
+      "question": "I moved to a new address in Chicago.",
+      "short": "Update your address online by February 7, or in person with two IDs when you go vote.",
+      "actions": [
+        {
+          "label": "Update my registration",
+          "url": "https://chicagoelections.gov/voting/register-votechange-name-or-address"
+        }
+      ],
+      "answer": "Moved by January 24? Update your registration and vote from your new address. You can do it online through February 7, or in person with two IDs when you go vote, through Election Day. Moved within Chicago after January 24? Vote at the precinct polling place for your old address.",
+      "steps": [
+        "In person, one of your two IDs must show your new address.",
+        "Any early voting site can update it. On Election Day, so can the polling place for your new precinct or any of the 51 vote centers.",
+        "Online, you can use an Illinois license or state ID that still shows your old address."
+      ],
+      "deadline": "2027-02-07",
+      "source": "https://chicagoelections.gov/voting/frequently-asked-questions",
+      "confidence": "verified"
+    },
+    {
+      "id": "moved_out_of_state",
+      "question": "I just moved to Chicago from somewhere else.",
+      "short": "If you've lived here since January 24, register online by February 7 or in person with two IDs.",
+      "actions": [
+        {
+          "label": "Register to vote",
+          "url": "https://chicagoelections.gov/voting/register-votechange-name-or-address"
+        }
+      ],
+      "answer": "You can vote in this election if you'll have lived at your Chicago address for at least 30 days on Election Day. That means since January 24 or earlier. Register online through February 7 with an Illinois license or state ID, or in person with two IDs through Election Day, and vote in the same visit.",
+      "steps": [
+        "Bring two IDs, at least one with your Chicago address, such as a lease, a utility bill or a bank statement.",
+        "Moved out of Chicago? This election is only for people who live in the city. If you left after January 24, call the Board at 312-269-7900 and ask about voting from your old address."
+      ],
+      "deadline": "2027-02-07",
+      "source": "https://chicagoelections.gov/voting/register-votechange-name-or-address",
+      "confidence": "verified"
+    },
+    {
+      "id": "not_registered",
+      "question": "I'm not registered to vote.",
+      "short": "Register online by February 7, or in person with two IDs through Election Day.",
+      "actions": [
+        {
+          "label": "Check my registration",
+          "url": "https://chicagoelections.gov/voting/your-voter-information"
+        },
+        {
+          "label": "Register to vote",
+          "url": "https://chicagoelections.gov/voting/register-votechange-name-or-address"
+        }
+      ],
+      "answer": "Register online through Sunday, February 7 with an Illinois license or state ID, or on paper through Tuesday, January 26. You can also register in person with two IDs and vote in the same visit, at any early voting site or on Election Day.",
+      "steps": [
+        "Check first whether you're already registered.",
+        "In person, bring two IDs, one with your current address.",
+        "You must be a U.S. citizen, be 18 by February 23, and have lived in your precinct for at least 30 days before the election."
+      ],
+      "deadline": "2027-02-07",
+      "source": "https://chicagoelections.gov/voting/register-votechange-name-or-address",
+      "confidence": "verified"
+    },
+    {
+      "id": "lookup_cant_find",
+      "question": "The lookup can’t find me.",
+      "short": "Leave out your middle name, and enter your street address the way you registered it.",
+      "actions": [
+        {
+          "label": "Check my registration",
+          "url": "https://chicagoelections.gov/voting/your-voter-information"
+        }
+      ],
+      "answer": "The Board's lookup asks for your first and last name and your street address. It says to leave out your middle name, and not to put spaces before or after a number. You can also search by address only.",
+      "steps": [
+        "If you’ve moved, try the address where you registered before.",
+        "Still nothing? Call the Board at 312-269-7900 before you decide you’re not registered."
+      ],
+      "deadline": null,
+      "source": "https://chicagoelections.gov/voting/your-voter-information",
+      "confidence": "verified"
+    },
+    {
+      "id": "wrong_polling_place",
+      "question": "I went to the wrong polling place.",
+      "short": "Go to your own precinct's polling place, or to any of Chicago's 51 vote centers.",
+      "actions": [
+        {
+          "label": "Find my polling place",
+          "url": "https://chicagoelections.gov/voting/your-voter-information"
+        },
+        {
+          "label": "Find a vote center",
+          "url": "https://chicagoelections.gov/voting/early-votingvote-centers"
+        }
+      ],
+      "answer": "On Election Day you can vote at your own precinct's polling place or at any of the 51 vote centers, no matter where in the city you live. At another precinct's polling place, you'd be asked to vote a provisional ballot, and some or all of it might not count. Your vote for alderperson is the one most at risk, because it depends on where you live.",
+      "steps": [
+        "Ask the judges to look you up. They can tell you your precinct's address.",
+        "Or go to a vote center: any of the 50 ward early voting sites, or the Downtown Supersite, 137 S. State St."
+      ],
+      "deadline": "2027-02-23",
+      "source": "https://chicagoelections.gov/voting/election-day-voting",
+      "confidence": "verified"
+    },
+    {
+      "id": "no_mail_ballot_or_lost",
+      "question": "My mail ballot never came, or I lost it.",
+      "short": "Vote in person instead: sign a form if it never came, or call the Board if you lost it.",
+      "actions": [
+        {
+          "label": "Find early voting places",
+          "url": "https://chicagoelections.gov/voting/early-votingvote-centers"
+        }
+      ],
+      "answer": "If it never came, you can vote in person: you sign a statement that you didn't get it, then vote a new ballot. If it came and you lost it, contact the Board before you go vote. On Election Day, if you got your ballot but can't hand it in, you vote a provisional ballot.",
+      "steps": [
+        "Contact the Board at 312-269-7967 or votebymail@chicagoelections.gov. The Board emails you when your ballot is mailed; tell them if it hasn’t come 10 business days after that.",
+        "If you still have the ballot, or part of it, bring it with you and hand it in. Then you can vote a regular ballot.",
+        "A provisional ballot counts after the Board confirms you can vote and that your mail ballot wasn’t counted."
+      ],
+      "deadline": "2027-02-23",
+      "source": "https://chicagoelections.gov/voting/vote-mail",
+      "confidence": "verified"
+    },
+    {
+      "id": "mistake_on_ballot",
+      "question": "I made a mistake on my ballot.",
+      "short": "Bring your mail ballot to an early voting site or the polls, hand it in, and vote in person.",
+      "actions": [
+        {
+          "label": "Find early voting places",
+          "url": "https://chicagoelections.gov/voting/early-votingvote-centers"
+        }
+      ],
+      "answer": "If you haven't sent your mail ballot back, bring it to any early voting site. On Election Day, bring it to your own precinct's polling place or a vote center. Hand it in and vote a new ballot in person. Once you've returned a mail ballot to the Board, you can't change it.",
+      "steps": [
+        "Voting in person? Fix it before you cast your ballot. On a touchscreen, go back and touch your choice again. On paper, ask a judge for a new ballot.",
+        "Mail ballot questions: 312-269-7967."
+      ],
+      "deadline": "2027-02-23",
+      "source": "https://chicagoelections.gov/voting/vote-mail",
+      "confidence": "verified"
+    },
+    {
+      "id": "mailed_but_want_in_person",
+      "question": "I mailed my ballot but now want to vote in person.",
+      "short": "Once you've sent it back, that's your vote; if you haven't, hand it in and vote in person.",
+      "actions": [
+        {
+          "label": "Check my ballot status",
+          "url": "https://chicagoelections.gov/voting/your-voter-information"
+        },
+        {
+          "label": "Find early voting places",
+          "url": "https://chicagoelections.gov/voting/early-votingvote-centers"
+        }
+      ],
+      "answer": "Once you've returned your mail ballot, you can't take it back, and you can't vote in person too. If you still have it, bring it to any early voting site, or on Election Day to your own precinct's polling place or a vote center. Hand it in and vote a new ballot.",
+      "steps": [
+        "The Board's lookup shows the status of your mail ballot.",
+        "On Election Day, if the Board says it never got the ballot you sent, tell the judges. You can sign a statement and vote in person."
+      ],
+      "deadline": "2027-02-23",
+      "source": "https://chicagoelections.gov/voting/vote-mail",
+      "confidence": "verified"
+    },
+    {
+      "id": "no_id",
+      "question": "I don't have an ID.",
+      "short": "Most voters don't need one; judges compare your signature with the one on file.",
+      "actions": [
+        {
+          "label": "See when ID is needed",
+          "url": "https://chicagoelections.gov/voting/when-you-need-id-vote"
+        }
+      ],
+      "answer": "If you're registered at your current address and your signature matches, you don't need ID. You need two IDs to register, or to change your name or address, in person. You need one if you registered by mail without an ID number, or if the judges challenge your vote.",
+      "steps": [
+        "If you need ID and don't have it, vote a provisional ballot.",
+        "Then bring ID to the Board, 69 W. Washington St., Suite 600, by Tuesday, March 2, 2027 so it counts."
+      ],
+      "deadline": "2027-03-02",
+      "source": "https://chicagoelections.gov/voting/when-you-need-id-vote",
+      "confidence": "verified"
+    },
+    {
+      "id": "name_changed",
+      "question": "My name changed since I registered.",
+      "short": "Update your name online by February 7, or in person with two IDs when you go vote.",
+      "actions": [
+        {
+          "label": "Update my registration",
+          "url": "https://chicagoelections.gov/voting/register-votechange-name-or-address"
+        }
+      ],
+      "answer": "Update your registration online through February 7 with an Illinois license or state ID. Or do it in person when you go vote, at any early voting site or on Election Day, with two forms of ID.",
+      "steps": [
+        "One of the two IDs must show your current address."
+      ],
+      "deadline": "2027-02-07",
+      "source": "https://chicagoelections.gov/voting/when-you-need-id-vote",
+      "confidence": "verified"
+    },
+    {
+      "id": "college_student",
+      "question": "I'm a college student.",
+      "short": "Vote by mail from your Chicago home, or from school in Chicago if you've lived there since January 24.",
+      "actions": [
+        {
+          "label": "Apply to vote by mail",
+          "url": "https://chicagoelections.gov/voting/vote-mail"
+        },
+        {
+          "label": "Find early voting places",
+          "url": "https://chicagoelections.gov/voting/early-votingvote-centers"
+        }
+      ],
+      "answer": "Home in Chicago but away at school? Ask for a mail ballot by 5 PM on Thursday, February 18. Living at school in Chicago? You can register at your school address if you've lived there since January 24 or earlier, and vote here.",
+      "steps": [
+        "Three campus sites have early voting and same-day registration from Wednesday, February 17 to Friday, February 19: Chicago State, Northeastern Illinois, and the University of Chicago’s Reynolds Club. The Board hasn’t posted their hours yet.",
+        "To register in person, bring two IDs. A college ID can be one of them, and one must show your current address.",
+        "A mailed ballot must be postmarked by February 23 and arrive by March 9."
+      ],
+      "deadline": "2027-02-18",
+      "source": "https://chicagoelections.gov/voting/early-votingvote-centers",
+      "confidence": "verified"
+    },
+    {
+      "id": "away_on_election_day",
+      "question": "I'll be away on Election Day.",
+      "short": "Vote early between January 21 and February 22, or apply for a mail ballot by February 18.",
+      "actions": [
+        {
+          "label": "Find early voting places",
+          "url": "https://chicagoelections.gov/voting/early-votingvote-centers"
+        },
+        {
+          "label": "Apply to vote by mail",
+          "url": "https://chicagoelections.gov/voting/vote-mail"
+        }
+      ],
+      "answer": "Vote early: downtown from Thursday, January 21, or in any ward from Monday, February 8, through Monday, February 22. Any Chicago voter can use any site. Or apply for a mail ballot by 5 PM on Thursday, February 18.",
+      "steps": [
+        "The Board can start mailing ballots January 14. You can have yours sent to another address.",
+        "Mailing it back? It must be postmarked by February 23 and arrive by March 9. Ask for a postmark at the post office counter.",
+        "Sign and date the statement on the envelope. The date can count if the postmark is missing."
+      ],
+      "deadline": "2027-02-18",
+      "source": "https://chicagoelections.gov/voting/vote-mail",
+      "confidence": "verified"
+    },
+    {
+      "id": "in_line_at_close",
+      "question": "I'm in line when polls close.",
+      "short": "Stay in line: if you're in line by 7 PM, you get to vote.",
+      "answer": "Stay in line. If you're in line by 7 PM, you have a right to vote.",
+      "steps": [
+        "Don't leave, even if the line is long.",
+        "If someone tells you to go, call Election Central at 312-269-7870.",
+        "If a court keeps the polls open late, people who vote in the extra time vote provisional ballots."
+      ],
+      "deadline": "2027-02-23",
+      "source": "https://chicagoelections.gov/voting/election-day-voting",
+      "confidence": "verified"
+    },
+    {
+      "id": "signature_problem",
+      "question": "They said my signature doesn't match.",
+      "short": "Follow the notice you get; you have until Tuesday, March 9 to show why your ballot should count.",
+      "actions": [
+        {
+          "label": "Fix a rejected ballot",
+          "url": "https://chicagoelections.gov/voting/curing-rejected-vote-mail-ballot"
+        }
+      ],
+      "answer": "You can fix it. The Board must tell you within 2 days of rejecting your mail ballot, and say why. You have until Tuesday, March 9, 2027 to show why it should count.",
+      "steps": [
+        "Follow the notice. You may need to give the Board a sworn statement, an ID or both.",
+        "Three election judges make the final call.",
+        "Questions: 312-269-7967 or votebymail@chicagoelections.gov."
+      ],
+      "deadline": "2027-03-09",
+      "source": "https://chicagoelections.gov/voting/curing-rejected-vote-mail-ballot",
+      "confidence": "verified"
+    },
+    {
+      "id": "provisional_ballot",
+      "question": "What's a provisional ballot?",
+      "short": "It's a ballot set aside until the Board confirms you're allowed to vote.",
+      "answer": "It's a ballot that's kept apart from the others when the judges can't find your registration, or when there's a question about whether you can vote. After Election Day, the Board checks it and decides whether it counts.",
+      "steps": [
+        "You have until Tuesday, March 2, 2027 to give the Board papers that show you can vote in that precinct, like a photo ID, a utility bill or a bank statement.",
+        "In the wrong precinct, some or all of it may not count. Go to your own precinct or a vote center instead.",
+        "If it turns out you weren't registered, the form you signed is handled as a registration application."
+      ],
+      "deadline": "2027-03-02",
+      "source": "https://chicagoelections.gov/voting/provisional-ballot-status",
+      "confidence": "verified"
+    },
+    {
+      "id": "check_ballot_counted",
+      "question": "How do I check my ballot was counted?",
+      "short": "Check your mail ballot on the Board's lookup; for a provisional ballot, call the Board at 312-269-7900.",
+      "actions": [
+        {
+          "label": "Check my ballot status",
+          "url": "https://chicagoelections.gov/voting/your-voter-information"
+        }
+      ],
+      "answer": "If you vote by mail, the Board emails you when it mails your ballot, when it gets it back, and when it's counted or rejected. Its lookup shows the status too. The Board has until Tuesday, March 16, 2027 to make the results official.",
+      "steps": [
+        "Mail ballot questions: 312-269-7967 or votebymail@chicagoelections.gov.",
+        "Voted a provisional ballot? The judges give you written instructions on how to find out if it counted."
+      ],
+      "deadline": null,
+      "source": "https://chicagoelections.gov/voting/vote-mail",
+      "confidence": "verified"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Chicago Board of Election Commissioners: Early Voting/Vote Centers (dates, hours, 50 ward sites, campus sites, same-day registration)",
+      "url": "https://chicagoelections.gov/voting/early-votingvote-centers"
+    },
+    {
+      "name": "Chicago Board of Election Commissioners: Vote By Mail (how to apply, deadlines, how to return it)",
+      "url": "https://chicagoelections.gov/voting/vote-mail"
+    },
+    {
+      "name": "Chicago Board of Election Commissioners: Drop Boxes",
+      "url": "https://chicagoelections.gov/voting/drop-boxes"
+    },
+    {
+      "name": "Chicago Board of Election Commissioners: Election Day Voting (hours, vote centers, Voters Bill of Rights)",
+      "url": "https://chicagoelections.gov/voting/election-day-voting"
+    },
+    {
+      "name": "Chicago Board of Election Commissioners: Your Voter Information (registration, polling place, sample ballot, mail ballot status)",
+      "url": "https://chicagoelections.gov/voting/your-voter-information"
+    },
+    {
+      "name": "Chicago Board of Election Commissioners: Register to Vote/Change Name or Address (its deadline list still shows November 2026)",
+      "url": "https://chicagoelections.gov/voting/register-votechange-name-or-address"
+    },
+    {
+      "name": "Chicago Board of Election Commissioners: When You Need ID to Vote",
+      "url": "https://chicagoelections.gov/voting/when-you-need-id-vote"
+    },
+    {
+      "name": "Chicago Board of Election Commissioners: Curing a Rejected Vote By Mail Ballot",
+      "url": "https://chicagoelections.gov/voting/curing-rejected-vote-mail-ballot"
+    },
+    {
+      "name": "Chicago Board of Election Commissioners: Provisional Ballot Status",
+      "url": "https://chicagoelections.gov/voting/provisional-ballot-status"
+    },
+    {
+      "name": "Chicago Board of Election Commissioners: Frequently Asked Questions (February 23, 2027 election)",
+      "url": "https://chicagoelections.gov/voting/frequently-asked-questions"
+    },
+    {
+      "name": "Chicago Board of Election Commissioners: Election Results",
+      "url": "https://chicagoelections.gov/elections/results"
+    },
+    {
+      "name": "Chicago Board of Election Commissioners: 2027 Election Information Pamphlet and Calendar (adopted, published June 9, 2026)",
+      "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-06/2027%20Election%20Calendar-ADOPTED.pdf"
+    },
+    {
+      "name": "Chicago Board of Election Commissioners: vote by mail applications open (November 25, 2026)",
+      "url": "https://chicagoelections.gov/news/vote-mail-applications-now-open-2027-municipal-and-alderperson-election"
+    },
+    {
+      "name": "Chicago Board of Election Commissioners: ballot certified, early voting on schedule (December 17, 2026)",
+      "url": "https://chicagoelections.gov/news/chicago-board-elections-has-certified-ballot-february-23-2027-municipal-election"
+    },
+    {
+      "name": "Chicago Board of Election Commissioners: Election Judge/Coordinator Handbook, General Election 2026",
+      "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-09/EJ_Handbook_G2026_EntireBook.pdf"
+    },
+    {
+      "name": "Illinois State Board of Elections: 2027 Election Calendar (copy on the St. Clair County Clerk's site)",
+      "url": "https://www.stclaircountyil.gov/webdocuments/departments/countyclerk/2027Resources/2027%20Election%20Calendar%20FINAL%20(1).pdf"
+    },
+    {
+      "name": "10 ILCS 5/1A-16.5 (online registration closes at 11:59 PM on the 16th day before an election)",
+      "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/001000050K1A-16.5.htm"
+    },
+    {
+      "name": "10 ILCS 5/6-100 (registering and voting in person after regular registration closes)",
+      "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/001000050K6-100.htm"
+    },
+    {
+      "name": "10 ILCS 5/19-2 (when you can apply for a mail ballot)",
+      "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/001000050K19-2.htm"
+    },
+    {
+      "name": "10 ILCS 5/19-6 (returning a mail ballot, drop boxes, having someone deliver it)",
+      "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/001000050K19-6.htm"
+    },
+    {
+      "name": "10 ILCS 5/19-8 (postmarks, late-arriving ballots, signature checks and rejected ballots)",
+      "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/001000050K19-8.htm"
+    },
+    {
+      "name": "10 ILCS 5/17-9 (voting in person after you asked for a mail ballot)",
+      "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/001000050K17-9.htm"
+    },
+    {
+      "name": "10 ILCS 5/18A-5 (provisional ballots)",
+      "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/001000050K18A-5.htm"
+    },
+    {
+      "name": "10 ILCS 5/18A-15 (when a provisional ballot counts)",
+      "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/001000050K18A-15.htm"
+    },
+    {
+      "name": "10 ILCS 5/17-29 (no campaigning within 100 feet)",
+      "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/001000050K17-29.htm"
+    },
+    {
+      "name": "10 ILCS 5/29-9 (letting someone see your marked ballot)",
+      "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/001000050K29-9.htm"
+    },
+    {
+      "name": "65 ILCS 20/21-32 (no party names on the city ballot)",
+      "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/006500200K21-32.htm"
+    },
+    {
+      "name": "NBC Chicago (November 3, 2026): Can you use your phone while voting this Election Day?",
+      "url": "https://www.nbcchicago.com/elections/can-you-use-your-phone-while-voting-this-election-day-whats-allowed-and-whats-not/4011152/"
+    },
+    {
+      "name": "National Conference of State Legislatures: Secrecy of the Ballot and Ballot Selfies",
+      "url": "https://www.ncsl.org/elections-and-campaigns/secrecy-of-the-ballot-and-ballot-selfies"
+    },
+    {
+      "name": "U.S. Postal Service, Kit 600 (2026): Postmarks and Postal Possession",
+      "url": "https://about.usps.com/kits/kit600/kit600_v04-2026_042.htm"
+    }
+  ],
+  "heads_up": [
+    {
+      "text": "A candidate for mayor, clerk, treasurer or alderperson needs more than half the votes to win. If no one gets that, the top two go to a runoff on Tuesday, April 6.",
+      "applies_to": "section:city",
+      "source": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-06/2027%20Election%20Calendar-ADOPTED.pdf"
+    },
+    {
+      "text": "Police district council: vote for up to three people. The three with the most votes win, and there's no runoff.",
+      "applies_to": "section:city",
+      "source": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-06/2027%20Election%20Calendar-ADOPTED.pdf"
+    }
+  ],
+  "dated": [
+    {
+      "path": "registration.still_possible_now",
+      "from": "2027-01-27",
+      "text": "Yes. Paper registration closed January 26. Register online through Sunday, February 7, or in person through Election Day, February 23, with two forms of ID, one with your current address."
+    },
+    {
+      "path": "situations.not_registered.answer",
+      "from": "2027-01-27",
+      "text": "Register online through Sunday, February 7 with an Illinois license or state ID. Paper registration closed January 26. You can also register in person with two IDs and vote in the same visit, at any early voting site or on Election Day."
+    },
+    {
+      "path": "registration.still_possible_now",
+      "from": "2027-02-08",
+      "text": "Yes, in person. Online registration closed February 7. Register and vote in the same visit at any early voting site through Monday, February 22, or at your polling place or a vote center on Tuesday, February 23. Bring two forms of ID, one with your current address."
+    },
+    {
+      "path": "situations.moved_in_state.short",
+      "from": "2027-02-08",
+      "text": "Update your address in person with two IDs when you go vote, through Election Day."
+    },
+    {
+      "path": "situations.moved_in_state.answer",
+      "from": "2027-02-08",
+      "text": "Moved by January 24? Update your registration in person with two IDs when you go vote, through Election Day, and vote from your new address. Moved within Chicago after January 24? Vote at the precinct polling place for your old address. Online updates for this election closed February 7."
+    },
+    {
+      "path": "situations.moved_in_state.steps.2",
+      "from": "2027-02-08",
+      "text": "Online updates for this election closed February 7."
+    },
+    {
+      "path": "situations.moved_in_state.actions.0.label",
+      "from": "2027-02-08",
+      "text": "Find early voting places"
+    },
+    {
+      "path": "situations.moved_in_state.actions.0.url",
+      "from": "2027-02-08",
+      "text": "https://chicagoelections.gov/voting/early-votingvote-centers"
+    },
+    {
+      "path": "situations.moved_out_of_state.short",
+      "from": "2027-02-08",
+      "text": "If you've lived here since January 24, register in person with two IDs and vote in the same visit."
+    },
+    {
+      "path": "situations.moved_out_of_state.answer",
+      "from": "2027-02-08",
+      "text": "You can vote in this election if you'll have lived at your Chicago address for at least 30 days on Election Day. That means since January 24 or earlier. Online registration closed February 7, so register in person with two IDs, through Election Day, and vote in the same visit."
+    },
+    {
+      "path": "situations.moved_out_of_state.actions.0.label",
+      "from": "2027-02-08",
+      "text": "Find early voting places"
+    },
+    {
+      "path": "situations.moved_out_of_state.actions.0.url",
+      "from": "2027-02-08",
+      "text": "https://chicagoelections.gov/voting/early-votingvote-centers"
+    },
+    {
+      "path": "situations.not_registered.short",
+      "from": "2027-02-08",
+      "text": "Register in person with two IDs and vote in the same visit, through Election Day."
+    },
+    {
+      "path": "situations.not_registered.answer",
+      "from": "2027-02-08",
+      "text": "Online registration closed February 7. You can still register in person with two IDs and vote in the same visit, at any early voting site through Monday, February 22, or at your polling place or a vote center on Election Day."
+    },
+    {
+      "path": "situations.not_registered.actions.1.label",
+      "from": "2027-02-08",
+      "text": "Find early voting places"
+    },
+    {
+      "path": "situations.not_registered.actions.1.url",
+      "from": "2027-02-08",
+      "text": "https://chicagoelections.gov/voting/early-votingvote-centers"
+    },
+    {
+      "path": "situations.name_changed.short",
+      "from": "2027-02-08",
+      "text": "Update your name in person with two IDs when you go vote, through Election Day."
+    },
+    {
+      "path": "situations.name_changed.answer",
+      "from": "2027-02-08",
+      "text": "Online updates for this election closed February 7. You can still change your name in person when you go vote, at any early voting site or on Election Day, with two forms of ID."
+    },
+    {
+      "path": "situations.name_changed.actions.0.label",
+      "from": "2027-02-08",
+      "text": "Find early voting places"
+    },
+    {
+      "path": "situations.name_changed.actions.0.url",
+      "from": "2027-02-08",
+      "text": "https://chicagoelections.gov/voting/early-votingvote-centers"
+    },
+    {
+      "path": "gotchas.4.text",
+      "from": "2027-02-08",
+      "text": "Online registration closed Sunday, February 7. You can still register, but only in person, with two forms of ID, one with your current address. You register and vote in the same visit."
+    },
+    {
+      "path": "gotchas.4.short",
+      "from": "2027-02-08",
+      "text": "You can still register in person with two IDs, and vote in the same visit."
+    },
+    {
+      "path": "model_plain",
+      "from": "2027-02-19",
+      "text": "You can vote three ways: early in person, by mail, or at the polls on Tuesday, February 23. Early voting runs through Monday, February 22. Any Chicago voter can use any site. Online and mailed applications for a mail ballot closed February 18. You can still apply in person at the Board's office, 69 W. Washington St., through Monday, February 22. This election is only for people who live in the city of Chicago."
+    },
+    {
+      "path": "mail_ballot.who_gets_one",
+      "from": "2027-02-19",
+      "text": "Anyone who asked by the deadline. Online and mailed applications closed Thursday, February 18. You can still apply in person at the Board's office, 69 W. Washington St., Suite 600, through Monday, February 22. If you're on the Board's permanent vote-by-mail roster, a ballot comes to you without asking. One application covers one election, so this one won't get you a ballot for an April 6 runoff."
+    },
+    {
+      "path": "situations.college_student.short",
+      "from": "2027-02-19",
+      "text": "Vote early or on Election Day if you live in Chicago; online and mailed ballot requests closed February 18."
+    },
+    {
+      "path": "situations.college_student.answer",
+      "from": "2027-02-19",
+      "text": "Home in Chicago but away at school? Online and mailed applications for a mail ballot closed February 18. You can still apply in person at the Board's office through Monday, February 22. Living at school in Chicago? You can register in person at your school address if you've lived there since January 24 or earlier, and vote in the same visit."
+    },
+    {
+      "path": "situations.college_student.actions.0.label",
+      "from": "2027-02-19",
+      "text": "Track my mail ballot"
+    },
+    {
+      "path": "situations.college_student.actions.0.url",
+      "from": "2027-02-19",
+      "text": "https://chicagoelections.gov/voting/your-voter-information"
+    },
+    {
+      "path": "situations.away_on_election_day.short",
+      "from": "2027-02-19",
+      "text": "Through February 22, vote early or apply for a mail ballot in person at the Board's office."
+    },
+    {
+      "path": "situations.away_on_election_day.answer",
+      "from": "2027-02-19",
+      "text": "Vote early at any site through Monday, February 22. Online and mailed applications for a mail ballot closed February 18. You can still apply in person at the Board's office, 69 W. Washington St., through February 22."
+    },
+    {
+      "path": "situations.away_on_election_day.steps.0",
+      "from": "2027-02-19",
+      "text": "If you get a mail ballot this late, bring it back by hand or use a drop box."
+    },
+    {
+      "path": "situations.away_on_election_day.actions.1.label",
+      "from": "2027-02-19",
+      "text": "Track my mail ballot"
+    },
+    {
+      "path": "situations.away_on_election_day.actions.1.url",
+      "from": "2027-02-19",
+      "text": "https://chicagoelections.gov/voting/your-voter-information"
+    },
+    {
+      "path": "situations.college_student.steps.0",
+      "from": "2027-02-20",
+      "text": "The campus early voting sites closed February 19. You can register and vote at any ward site or downtown through Monday, February 22."
+    },
+    {
+      "path": "model_plain",
+      "from": "2027-02-23",
+      "text": "You can vote at the polls today, Tuesday, February 23, from 6 AM to 7 PM. Go to your own precinct's polling place or any of the city's 51 vote centers. Early voting and mail ballot applications have closed. If you already have a mail ballot, put it in a drop box at a vote center by 7 PM, or get it postmarked today. This election is only for people who live in the city of Chicago."
+    },
+    {
+      "path": "registration.still_possible_now",
+      "from": "2027-02-23",
+      "text": "Yes, in person, today until 7 PM. Register and vote in the same visit at your own precinct's polling place or any of the 51 vote centers. Bring two forms of ID, one with your current address."
+    },
+    {
+      "path": "mail_ballot.who_gets_one",
+      "from": "2027-02-23",
+      "text": "Applications have closed. If you already have a mail ballot, put it in a drop box at a vote center by 7 PM today, or get it postmarked today. One application covers one election, so this one won't get you a ballot for an April 6 runoff."
+    },
+    {
+      "path": "mail_ballot.return_options.0",
+      "from": "2027-02-23",
+      "text": "Drop box: use the one at any vote center today, 6 AM to 7 PM."
+    },
+    {
+      "path": "mail_ballot.mail_cutoff_advice",
+      "from": "2027-02-23",
+      "text": "Use a drop box at any vote center by 7 PM today instead of the mail. The Board warns that a ballot put in a mailbox on Election Day may be postmarked late, and a late postmark can't count. If you have to mail it, ask for a postmark at a post office counter today. It's free."
+    },
+    {
+      "path": "gotchas.4.text",
+      "from": "2027-02-23",
+      "text": "Not registered, or moved? You can do it today, in person, with two forms of ID, one with your current address. Go to your own precinct's polling place or any vote center. You register and vote in the same visit."
+    },
+    {
+      "path": "gotchas.4.short",
+      "from": "2027-02-23",
+      "text": "You can register today, in person, with two IDs, and vote in the same visit."
+    },
+    {
+      "path": "situations.moved_in_state.actions.0.label",
+      "from": "2027-02-23",
+      "text": "Find a vote center"
+    },
+    {
+      "path": "situations.moved_in_state.steps.1",
+      "from": "2027-02-23",
+      "text": "The polling place for your new precinct or any of the 51 vote centers can update it today."
+    },
+    {
+      "path": "situations.moved_out_of_state.actions.0.label",
+      "from": "2027-02-23",
+      "text": "Find a vote center"
+    },
+    {
+      "path": "situations.not_registered.short",
+      "from": "2027-02-23",
+      "text": "Register today with two IDs at your polling place or any vote center, and vote."
+    },
+    {
+      "path": "situations.not_registered.answer",
+      "from": "2027-02-23",
+      "text": "You can still register today, until 7 PM, and vote in the same visit. Go to your own precinct's polling place or any of the 51 vote centers with two forms of ID."
+    },
+    {
+      "path": "situations.not_registered.actions.1.label",
+      "from": "2027-02-23",
+      "text": "Find a vote center"
+    },
+    {
+      "path": "situations.name_changed.answer",
+      "from": "2027-02-23",
+      "text": "You can change your name today when you vote, at your own precinct's polling place or any vote center, with two forms of ID."
+    },
+    {
+      "path": "situations.name_changed.actions.0.label",
+      "from": "2027-02-23",
+      "text": "Find a vote center"
+    },
+    {
+      "path": "situations.no_mail_ballot_or_lost.short",
+      "from": "2027-02-23",
+      "text": "Vote in person today: sign a form if it never came, or vote a provisional ballot if you lost it."
+    },
+    {
+      "path": "situations.no_mail_ballot_or_lost.answer",
+      "from": "2027-02-23",
+      "text": "If it never came, go to your own precinct's polling place or any vote center today. You sign a statement that you didn't get it, then vote a new ballot. If it came but you can't hand it in, you vote a provisional ballot."
+    },
+    {
+      "path": "situations.no_mail_ballot_or_lost.steps.0",
+      "from": "2027-02-23",
+      "text": "Questions: 312-269-7967."
+    },
+    {
+      "path": "situations.no_mail_ballot_or_lost.actions.0.label",
+      "from": "2027-02-23",
+      "text": "Find a vote center"
+    },
+    {
+      "path": "situations.mistake_on_ballot.short",
+      "from": "2027-02-23",
+      "text": "Bring your mail ballot to your polling place or a vote center today, hand it in, and vote in person."
+    },
+    {
+      "path": "situations.mistake_on_ballot.answer",
+      "from": "2027-02-23",
+      "text": "If you haven't sent your mail ballot back, bring it to your own precinct's polling place or any vote center today. Hand it in and vote a new ballot in person. Once you've returned a mail ballot to the Board, you can't change it."
+    },
+    {
+      "path": "situations.mistake_on_ballot.actions.0.label",
+      "from": "2027-02-23",
+      "text": "Find a vote center"
+    },
+    {
+      "path": "situations.mailed_but_want_in_person.answer",
+      "from": "2027-02-23",
+      "text": "Once you've returned your mail ballot, you can't take it back, and you can't vote in person too. If you still have it, bring it to your own precinct's polling place or any vote center today. Hand it in and vote a new ballot."
+    },
+    {
+      "path": "situations.mailed_but_want_in_person.actions.1.label",
+      "from": "2027-02-23",
+      "text": "Find a vote center"
+    },
+    {
+      "path": "situations.college_student.short",
+      "from": "2027-02-23",
+      "text": "If you live in Chicago, vote today at your polling place or any vote center."
+    },
+    {
+      "path": "situations.college_student.answer",
+      "from": "2027-02-23",
+      "text": "Mail ballot applications have closed. If you have a mail ballot, get it postmarked today or put it in a drop box at a vote center by 7 PM. Living at school in Chicago since January 24 or earlier? You can register today with two IDs and vote in the same visit."
+    },
+    {
+      "path": "situations.college_student.steps.0",
+      "from": "2027-02-23",
+      "text": "Go to your own precinct's polling place or any of the 51 vote centers, 6 AM to 7 PM."
+    },
+    {
+      "path": "situations.college_student.actions.1.label",
+      "from": "2027-02-23",
+      "text": "Find a vote center"
+    },
+    {
+      "path": "situations.away_on_election_day.short",
+      "from": "2027-02-23",
+      "text": "Early voting and mail ballot applications have closed; a mail ballot you have needs a February 23 postmark."
+    },
+    {
+      "path": "situations.away_on_election_day.answer",
+      "from": "2027-02-23",
+      "text": "Early voting ended February 22, and so did in-person applications for a mail ballot. If you already have a mail ballot, it must be postmarked today, February 23, and arrive by March 9. A postmark at a post office counter is the safest way."
+    },
+    {
+      "path": "situations.away_on_election_day.steps.0",
+      "from": "2027-02-23",
+      "text": "Still in Chicago? Vote before you go: polls open at 6 AM."
+    },
+    {
+      "path": "situations.away_on_election_day.actions.0.label",
+      "from": "2027-02-23",
+      "text": "Find a vote center"
+    }
+  ],
+  "results_url": "https://chicagoelections.gov/elections/results",
+  "results_source": "Chicago Board of Election Commissioners"
+}

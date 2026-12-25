@@ -7,3 +7,7 @@
 results-worker/test/fixtures/
 # One map per results source: which feed contest is which race in the guide.
 results-worker/maps/
+# A later election's machine-made files: a second model's verdict on each fact (scripts/second-check.mjs), and the ward and
+# district boundaries (scripts/maps/pull.mjs). Its races, names and endorsements are not listed, so the review reads them.
+data/elections/2027-02-23/second-checks/
+data/elections/2027-02-23/maps/

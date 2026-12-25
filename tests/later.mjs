@@ -1,0 +1,191 @@
+#!/usr/bin/env node
+/* An election after November's: Chicago's on Feb 23, 2027 (data/elections/<day>/, src/model/elections.ts).
+
+     npm run build && npx vite preview --port 4173     then
+     npm run test:later                                (BASE=http://localhost:4173)
+
+   What a Chicago voter does with it on a phone: finds it on the first page, types a ZIP or an address, gets the ward,
+   police district and ward questions that are theirs, keeps their picks, and still has November's ballot a tap away.
+   Then the day itself, the day after, and a candidate who comes off the ballot. The Census is a stand-in here, at a
+   public building. The day is pinned, so this passes any day. */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const { chromium } = await import(process.env.PW_PATH || 'playwright');
+const BASE = (process.env.BASE || 'http://localhost:4173').replace(/\/$/, '');
+const BYPASS = process.env.VERCEL_AUTOMATION_BYPASS_SECRET || '';
+const FEB = 'chicago-il-2027-02-23';
+const DATA = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'public', 'data');
+if (!fs.existsSync(path.join(DATA, `place-${FEB}.json`))) { console.log('No later election on file: nothing to test.'); process.exit(0); }
+const bundle = JSON.parse(fs.readFileSync(path.join(DATA, `place-${FEB}.json`), 'utf8'));
+let failed = 0, passed = 0;
+const check = (name, ok, extra = '') => { if (ok) passed++; else failed++; console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${!ok && extra ? `  (${extra})` : ''}`); };
+
+const browser = await chromium.launch();
+const HALL = { x: -87.63195, y: 41.88384, city: 'Chicago', zip: '60602' }; // Chicago City Hall, Ward 42, Police District 1
+const PARK = { x: -87.8093, y: 41.9211, city: 'Elmwood Park', zip: '60707' }; // Elmwood Park's village hall, outside the city
+async function visit(url, { day = '2026-12-25', census = HALL, before = null } = {}) {
+  const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 380, height: 820 }, hasTouch: true, isMobile: true, timezoneId: 'America/Chicago' });
+  const site = new URL(BASE).origin;
+  if (BYPASS) await ctx.route((u) => u.origin === site, (r) => r.continue({ headers: { ...r.request().headers(), 'x-vercel-protection-bypass': BYPASS } }));
+  await ctx.route((u) => u.origin !== site || u.pathname.startsWith('/_vercel/'), (r) => r.abort());
+  await ctx.route('https://geocoding.geo.census.gov/**', (r) => {
+    const cb = new URL(r.request().url()).searchParams.get('callback');
+    const answer = { result: { addressMatches: [{ matchedAddress: `TEST, ${census.city.toUpperCase()}, IL, ${census.zip}`, coordinates: { x: census.x, y: census.y }, geographies: {
+      States: [{ STATE: '17' }], Counties: [{ BASENAME: 'Cook', NAME: 'Cook County', GEOID: '17031' }], 'Incorporated Places': [{ BASENAME: census.city }], '2020 Census Blocks': [{ INTPTLAT: String(census.y), INTPTLON: String(census.x) }] } }] } };
+    return r.fulfill({ status: 200, contentType: 'application/javascript', body: `${cb}(${JSON.stringify(answer)})` });
+  });
+  const page = await ctx.newPage();
+  page.bad = []; page.asked = [];
+  page.on('pageerror', (e) => page.bad.push(e.message));
+  page.on('request', (r) => page.asked.push(new URL(r.url()).pathname));
+  await page.clock.setFixedTime(new Date(`${day}T18:00:00Z`));
+  if (before) await before(page);
+  await page.goto(`${BASE}${url}`);
+  await page.waitForSelector('h1');
+  return { ctx, page };
+}
+const text = (page, sel) => page.evaluate((s) => (document.querySelector(s)?.textContent || '').replace(/\s+/g, ' ').trim(), sel);
+const texts = (page, sel) => page.$$eval(sel, (els) => els.map((e) => (e.textContent || '').replace(/\s+/g, ' ').trim()));
+const rows = (page) => page.$$eval('.ledger [data-item]', (els) => els.map((e) => e.dataset.item));
+const toBallot = async (page) => { await page.waitForSelector('.door-place, .ledger'); if (await page.$('[data-act="setup-done"]')) await page.tap('[data-act="setup-done"]'); await page.waitForSelector('.ledger'); };
+const address = async (page) => { await page.tap('[data-act="addr-open"]'); await page.fill('#addr-in', 'a test lookup'); await page.tap('form[data-form="addr"] button[type=submit]'); };
+const quiet = (page, name) => check(`${name}: nothing threw`, !page.bad.length, page.bad.join(' | '));
+const all = [];
+const block = (name, fn) => all.push([name, fn]);
+
+block('The first page', async () => {
+  let land; const wait = new Promise((r) => { land = r; });
+  const { ctx, page } = await visit('/', { before: (p) => p.route('**/data/index.json', async (r) => { await wait; await r.continue(); }) });
+  const top = () => page.$eval('[data-act="setup-done"]', (e) => Math.round(e.getBoundingClientRect().top));
+  const was = await top();
+  land();
+  await page.waitForSelector('.ahead:not(.ahead-wait)');
+  check('First page: Chicago’s vote is on it, by its day', /^Chicago votes Tue, Feb 23\. See who’s running\. See the ballot$/.test(await text(page, '.ahead')), await text(page, '.ahead'));
+  check('First page: nothing moved when it came', (await top()) === was, `${was} then ${await top()}`);
+  check('First page: November’s results still lead it', (await text(page, 'h1')) === 'See how your ballot landed.');
+  await page.tap('.ahead button');
+  await toBallot(page);
+  check('One tap opens February’s ballot', /^City election, Tue, Feb 23, 2027/.test(await text(page, '.elect')), await text(page, '.elect'));
+  quiet(page, 'First page'); await ctx.close();
+});
+
+block('An address', async () => {
+  const { ctx, page } = await visit('/');
+  await page.waitForSelector('.ahead:not(.ahead-wait)');
+  await address(page);
+  await toBallot(page);
+  await page.waitForFunction(() => document.querySelectorAll('.ledger [data-item]').length > 5);
+  const on = await rows(page);
+  const wards = on.filter((x) => /-ward-\d+$/.test(x)), police = on.filter((x) => /police-council/.test(x));
+  check('Address: the ward and the police district are this voter’s, one of each', wards.join() === 'il-chicago-2027-ward-42' && police.join() === 'il-chicago-2027-police-council-1', on.join());
+  check('Address: the mayor and the treasurer are on it, and nothing of November’s', on.includes('il-chicago-2027-mayor') && on.includes('il-chicago-2027-treasurer') && on.every((x) => /^il-chicago-2027-/.test(x)), on.join());
+  const mine = bundle.items.filter((i) => i.kind === 'measure' && !i.only_in).map((i) => i.id);
+  check('Address: every citywide question, and none left waiting for a ward', mine.every((x) => on.includes(x)) && !(await page.$('.asked')), on.filter((x) => /-q-/.test(x)).join());
+  check('Address: it says names can still change, and from which list', /Names can still change\. This is the election board’s list from /.test(await text(page, '.ledger, #r-ballot') + (await texts(page, '.heads, .hu, .headsup, main p')).join(' ')));
+  const pick = bundle.items.find((i) => i.id === 'il-chicago-2027-mayor').candidates[1].name;
+  await page.tap('.row-hd[data-id="il-chicago-2027-mayor"]');
+  await page.waitForSelector('#i-il-chicago-2027-mayor .ob');
+  check('A race still open to challenge names who, and links the board’s list', /Challenged:/.test(await text(page, '#i-il-chicago-2027-mayor .roster')) && /^https:\/\/cboeprod\./.test(await page.$eval('#i-il-chicago-2027-mayor .roster a', (a) => a.href)), await text(page, '#i-il-chicago-2027-mayor .roster'));
+  await page.locator(`#i-il-chicago-2027-mayor button[data-act="pick"][data-v="${pick}"]`).first().tap();
+  await page.waitForTimeout(200);
+  await page.reload(); await toBallot(page);
+  const store = JSON.parse(await page.evaluate(() => localStorage.getItem('vg2')));
+  const key = Object.keys(store.ballots).find((k) => k.includes(FEB));
+  check('A pick is kept under February’s ballot, never November’s', !!key && store.ballots[key].picks['il-chicago-2027-mayor'] === pick && !Object.keys(store.ballots).some((k) => /chicago-il(?!-2027)/.test(k)), Object.keys(store.ballots).join());
+  check('The address itself is nowhere in what’s saved', !/test lookup/i.test(JSON.stringify(store)));
+  await page.tap('[data-act="other-ballot"]');
+  await page.waitForFunction(() => !document.querySelector('.elect') && document.querySelector('.ledger'));
+  check('November’s ballot is one tap away, as it was', (await rows(page)).every((x) => !/^il-chicago-2027-/.test(x)) && (await rows(page)).length > 5);
+  quiet(page, 'An address'); await ctx.close();
+});
+
+block('No ward yet', async () => {
+  const { ctx, page } = await visit('/');
+  await page.waitForSelector('.ahead:not(.ahead-wait)');
+  await page.fill('#zip', '60614');
+  await page.waitForSelector('.door-place');
+  check('A ZIP turns the first page into the plan page, for February', (await text(page, '.dateline')) === 'City election, Tue, Feb 23, 2027' && (await text(page, 'h1')) === 'Quickly make your voting plan.', await text(page, '.dateline'));
+  await toBallot(page);
+  const n = bundle.items.filter((i) => i.only_in).length;
+  check('The questions only some wards get wait in one line', (await text(page, '.asked')).startsWith(`${n} more questions are only on some ballots.`), await text(page, '.asked'));
+  check('The question about wards says ward', (await texts(page, '.is-q')).some((t) => /Alderperson.*Pick your ward/.test(t)), (await texts(page, '.is-q')).join(' | '));
+  quiet(page, 'No ward yet'); await ctx.close();
+});
+
+block('A ward picked by hand', async () => {
+  const { ctx, page } = await visit(`/?place=${FEB}`);
+  await page.waitForSelector('.door-place');
+  // No newspaper has endorsed yet: the switch is on, the groups that have are there to pick, and a tap picks one.
+  const papers = bundle.endorsers.some((e) => e.default_on);
+  if (!papers) {
+    check('Endorsements: the groups are there to pick, none chosen for you', (await page.getAttribute('[data-act="ends"]', 'aria-checked')) === 'true' && (await texts(page, '#setup .su-chips .chip')).join().includes('Unions') && !(await page.$('#setup .su-chips [aria-pressed="true"]')), (await texts(page, '#setup .su-chips .chip')).join());
+    await page.tap('[data-act="ends"]');
+    check('Endorsements: off is off', (await page.getAttribute('[data-act="ends"]', 'aria-checked')) === 'false' && !(await page.$('#setup .su-chips')));
+    await page.tap('[data-act="ends"]');
+  }
+  await page.waitForSelector('#setup [data-k="unions"]');
+  await page.tap('#setup [data-k="unions"]');
+  check('Endorsements: one tap turns the unions on', (await page.getAttribute('#setup [data-k="unions"]', 'aria-pressed')) === 'true');
+  await toBallot(page);
+  const q = bundle.items.find((i) => i.only_in && i.only_in.some((x) => !x.precincts));
+  const n = /\d+/.exec(q.only_in.find((x) => !x.precincts).district)[0];
+  await page.locator('.is-q .row-hd').first().tap();
+  await page.tap(`[data-act="district"][data-v="il-chicago-2027-ward-${n}"]`);
+  await page.waitForTimeout(200);
+  check('A ward picked by hand brings its own questions at once', (await rows(page)).includes(q.id) && !(await page.$('.asked')), n);
+  await page.tap('.foot [data-act="cheat"]'); await page.waitForSelector('#cheat');
+  check('My plan names this vote’s year', /From Kevin’s 2027 voting guide\./.test(await text(page, '#cheat')));
+  await page.tap('.foot [data-v="pass"]'); await page.waitForSelector('#pass');
+  check('The message for groups gives the city’s day, not the state’s', /^Election Day in Chicago is Tue, Feb 23\. Early voting in Chicago runs/.test(await text(page, '#msg-pub')), (await text(page, '#msg-pub')).slice(0, 120));
+  quiet(page, 'A ward picked by hand'); await ctx.close();
+});
+
+block('Out of the city', async () => {
+  const { ctx, page } = await visit('/', { census: PARK });
+  await page.waitForSelector('.ahead:not(.ahead-wait)');
+  await address(page);
+  await toBallot(page);
+  check('An address in another town never gets Chicago’s election', !(await page.$('.elect')) && (await rows(page)).every((x) => !/^il-chicago-/.test(x)), (await rows(page)).slice(0, 5).join());
+  quiet(page, 'Out of the city'); await ctx.close();
+});
+
+block('The day, and the day after', async () => {
+  for (const [day, name, re] of [['2027-02-23', 'On the day', /^Today is Election Day\./], ['2027-02-24', 'The day after', /^Results are still coming in\./]]) {
+    const { ctx, page } = await visit(`/?place=${FEB}`, { day });
+    await toBallot(page);
+    check(`${name}: the plan says so`, re.test(await text(page, '.plan-h')), await text(page, '.plan-h'));
+    const body = await text(page, 'body');
+    check(`${name}: no row waits on a count that isn’t coming, and November’s file is never asked for`, !/Checking…|Checking results/.test(body) && !page.asked.some((x) => /^\/results\//.test(x)), page.asked.filter((x) => /results/.test(x)).join());
+    if (day > '2027-02-23') check('The day after: the first page has moved on', !/Names can still change/.test(body));
+    quiet(page, name); await ctx.close();
+  }
+  const { ctx, page } = await visit('/', { day: '2027-02-24' });
+  await page.waitForSelector('.res-list');
+  check('The day after: the first page stops saying Chicago votes', !(await page.$('.ahead')));
+  await ctx.close();
+});
+
+block('A name that comes off', async () => {
+  const gone = bundle.items.find((i) => i.id === 'il-chicago-2027-mayor').candidates[2].name;
+  const { ctx, page } = await visit(`/?place=${FEB}`);
+  await toBallot(page);
+  await page.tap('.row-hd[data-id="il-chicago-2027-mayor"]');
+  await page.locator(`#i-il-chicago-2027-mayor button[data-act="pick"][data-v="${gone}"]`).first().tap();
+  await page.waitForTimeout(200);
+  await page.route(`**/data/place-${FEB}.json`, (r) => {
+    const b = JSON.parse(JSON.stringify(bundle)); const m = b.items.find((i) => i.id === 'il-chicago-2027-mayor');
+    m.candidates = m.candidates.filter((c) => c.name !== gone); m.off_ballot = [...(m.off_ballot || []), { name: gone, why: 'removed' }];
+    return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(b) });
+  });
+  await page.reload(); await toBallot(page); await page.waitForTimeout(300);
+  const store = JSON.parse(await page.evaluate(() => localStorage.getItem('vg2')));
+  const kept = store.ballots[Object.keys(store.ballots).find((k) => k.includes(FEB))];
+  check('Off the ballot: the pick is cleared, and the page says whose it was', kept.picks['il-chicago-2027-mayor'] === undefined && (await text(page, 'body')).includes(gone), JSON.stringify(kept.picks));
+  quiet(page, 'A name that comes off'); await ctx.close();
+});
+
+await Promise.all(all.map(([name, fn]) => fn().catch((e) => check(`${name}: finished`, false, String(e.message || e).split('\n')[0]))));
+await browser.close();
+console.log(`\n${passed} of ${passed + failed} checks passed.`);
+process.exit(failed ? 1 : 0);

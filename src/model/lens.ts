@@ -185,6 +185,10 @@ export function backOn(b: Ballot): string[] | null {
    never the default (Kevin, Oct 20); turning on any chip or a party ends it. On the first page
    before a ZIP, the same reading of the choices kept so far. */
 export const noEndorsements = (): boolean => !S.b.party && chosenIds().length === 0;
+/* Turned off by you, that is: a ballot no newspaper has endorsed on yet (Chicago's of Feb 23, in December) has nothing on
+   to start, so its switch is on, its groups show, and it asks you to pick one. */
+export const endsOff = (): boolean => noEndorsements() && S.b.sources !== null;
+export const noPapers = (b: Ballot): boolean => !defaultIds(b).length;
 export const doorNone = (): boolean => !S.door.party && !Object.values(S.door.chips).some(Boolean);
 export function toggleChip(b: Ballot, key: ChipKey): boolean {
   const st = chipState(b, key);

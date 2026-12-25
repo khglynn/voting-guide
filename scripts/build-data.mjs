@@ -11,17 +11,25 @@
  * listed in public/data/build-report.json. The build never fails on bad research data;
  * it fails only if nothing usable is left.
  *
+ * A later election (Chicago's city election of Feb 23, 2027) keeps its own folder, data/elections/<its day>/, in this
+ * folder's shape, so nothing written there can change a November bundle. This script runs itself once for each
+ * (VG_ELECTION), which writes state-{ST}-{day}.json and place-{id}.json beside the others, and lists what it
+ * wrote under `later` in index.json. A copy of the app from before that election reads past `later`.
+ *
  * No dependencies. Node 18+.
  */
 import fs from 'node:fs';
 import { refuseNext, nextOf } from './next-votes.mjs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { coverageOf } from './coverage.mjs';
 import { refuseOutcome, outcomeOf } from './outcomes.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const DATA = path.join(ROOT, 'data');
+const LATER = process.env.VG_ELECTION || null; // this run's later election, by its day; null for the guide's own
+const DATA = LATER ? path.join(ROOT, 'data', 'elections', LATER) : path.join(ROOT, 'data');
+const TAG = LATER ? `-${LATER}` : '';
 const OUT = path.join(ROOT, 'public', 'data');
 const CONFIG = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts', 'config.json'), 'utf8'));
 
@@ -428,6 +436,26 @@ function candShort(k, where) {
   warn(`${where}: short "${k.short}" isn't words from the name; used "${auto}"`);
   return auto;
 }
+/* Who filed for a race and is off its ballot, by the election office's own list: `why` is "removed" (the office took
+   the name off) or "withdrawn" (they did). A name still running can't be here too. */
+const OFF_WHY = ['removed', 'withdrawn'];
+function offBallot(c, cands, file) {
+  if (c.off_ballot == null) return null;
+  if (!Array.isArray(c.off_ballot)) { warn(`${file}: ${c.id} off_ballot is not a list; dropped it`); return null; }
+  return c.off_ballot.filter((x) => {
+    const ok = x && isStr(x.name) && OFF_WHY.includes(x.why) && !cands.some((k) => k.name === x.name.trim());
+    if (!ok) warn(`${file}: ${c.id} off_ballot needs a name that isn't running and why (removed or withdrawn); dropped it`);
+    return ok;
+  }).map((x) => ({ name: x.name.trim(), why: x.why }));
+}
+/* The districts, and the precincts inside them, a question is asked in: [{ district: "Ward 5", precincts: ["05014"] }],
+   no precincts for the whole district. The district is a race's own on the same ballot (ballot.ts askedHere). */
+function onlyIn(m, file) {
+  if (m.only_in == null) return null;
+  const ok = Array.isArray(m.only_in) && m.only_in.length && m.only_in.every((x) => x && isStr(x.district) && (x.precincts == null || (Array.isArray(x.precincts) && x.precincts.length && x.precincts.every(isStr))));
+  if (!ok) { skipRec(file, m.id, 'only_in must list districts, each with an optional list of precincts'); return null; }
+  return m.only_in.map((x) => ({ district: x.district.trim(), ...(x.precincts ? { precincts: x.precincts.map((p) => p.trim()) } : {}) }));
+}
 function normContest(c, file) {
   if (!c || !isStr(c.id)) return skipRec(file, c && c.id, 'contest missing id');
   if (!isStr(c.state)) return skipRec(file, c.id, 'contest missing state');
@@ -445,6 +473,7 @@ function normContest(c, file) {
       incumbent: !!k.incumbent,
       website: safeUrl(k.website),
       website_confidence: conf(k.website_confidence),
+      ...(k.challenged === true ? { challenged: true } : {}),
       background: str(k.background),
       // Research notes like "No statement collected yet" are not the candidate's words: drop them so
       // the card shows its empty state instead of a fake bullet under "In their own words".
@@ -496,7 +525,7 @@ function normContest(c, file) {
     open_seat: typeof c.open_seat === 'boolean' ? c.open_seat : null,
     term_years: typeof c.term_years === 'number' ? c.term_years : null,
     is_retention: !!c.is_retention,
-    ...optional({ seat_label: str(c.seat_label) }),
+    ...optional({ seat_label: str(c.seat_label), off_ballot: offBallot(c, cands, file) }),
     candidates: cands,
     sources: (Array.isArray(c.sources) ? c.sources : []).filter((s) => s && safeUrl(s.url)).map((s) => ({ name: str(s.name) || 'Source', url: safeUrl(s.url) })),
     confidence: conf(c.confidence),
@@ -514,6 +543,7 @@ function normMeasure(m, file) {
     state: m.state.trim().toUpperCase(),
     level: M_LEVELS.includes(m.level) ? m.level : 'state',
     jurisdiction: str(m.jurisdiction) || m.state,
+    ...optional({ only_in: onlyIn(m, file) }),
     number: m.number.trim(),
     official_title: str(m.official_title),
     short_title: str(m.short_title),
@@ -711,6 +741,8 @@ for (const f of listJson('places')) {
   if (!p || !validPlace(p, f)) continue;
   const st = p.state.toUpperCase();
   if (!states.has(st)) { report.skippedFiles.push({ file: f, why: `no data/states/${st}.json, so this place can't show a plan` }); continue; }
+  // A later election's place is its November place's id and the day, so saved picks and links never mix the two.
+  if (LATER && !(p.id === `${p.of}${TAG}` && states.get(st).election_date === LATER)) { report.skippedFiles.push({ file: f, why: `needs "of" (the place it is the later ballot of), the id "<of>${TAG}" and a state file for ${LATER}` }); continue; }
   const ids = [...(p.contest_ids || []), ...(p.measure_ids || [])];
   const known = [];
   for (const id of ids) {
@@ -719,6 +751,7 @@ for (const f of listJson('places')) {
   }
   places.set(p.id, {
     id: p.id, label: p.label.trim(), state: st,
+    ...(LATER ? { election: LATER, of: p.of, ...optional({ election_name: str(p.election_name) }) } : {}),
     counties: Array.isArray(p.counties) ? p.counties.filter(isStr) : [],
     county_election_office: p.county_election_office && isStr(p.county_election_office.name) ? {
       name: p.county_election_office.name, url: safeUrl(p.county_election_office.url), phone: str(p.county_election_office.phone),
@@ -734,7 +767,7 @@ for (const f of listJson('places')) {
     ...optional({ early_in_person: placeEarly(p.early_in_person, f), lookups: placeLookups(p.lookups, f), by_county: placeByCounty(p.by_county, p, f), situations: placeSituations(p.situations, f),
       results_source: p.lookups && safeUrl(p.lookups.results) ? str(p.results_source) : null,
       mail_ballot: placeMail(p.mail_ballot, f), election_day: placeElectionDay(p.election_day, f),
-      county_fips: placeCountyFips(p.county_fips, f), zip_outside: placeZipOutside(p.zip_outside, p, f),
+      county_fips: placeCountyFips(p.county_fips, f), census_place: str(p.census_place), zip_outside: placeZipOutside(p.zip_outside, p, f),
       local_picks_checked: localPicksChecked(p.local_picks_checked, f),
       // the official pages behind the place's own facts (its notes, office lines and answers), for the record
       sources: (Array.isArray(p.sources) ? p.sources : []).filter((x) => x && isStr(x.name) && safeUrl(x.url)).map((x) => ({ name: x.name.trim(), url: safeUrl(x.url) })),
@@ -773,12 +806,13 @@ function checkMap(area, kind, meta, topo) {
     if (!isStr(r.district) || !/\{\w+\}/.test(r.district)) return `a rule's district names no property to fill in: ${JSON.stringify(r)}`;
   }
   if (meta.shows != null && !isStr(meta.shows)) return 'shows must be text';
+  if (meta.asks != null && !(isStr(meta.asks.district) && isStr(meta.asks.precinct))) return 'asks must name a district and a precinct';
   // The boundaries: one TopoJSON object named for the kind, one polygon per feature, each with a
   // label and every property a rule or the shows line fills in.
   if (!topo || topo.type !== 'Topology' || !Array.isArray(topo.arcs) || !topo.objects || !topo.objects[kind]) return `the .topojson has no "${kind}" object`;
   const geoms = topo.objects[kind].geometries || [];
   if (geoms.length !== meta.features) return `the record says ${meta.features} features, the map has ${geoms.length}`;
-  const want = new Set(['label', ...[...meta.settles.map((r) => r.district), meta.shows || ''].flatMap((t) => [...t.matchAll(/\{(\w+)\}/g)].map((m) => m[1]))]);
+  const want = new Set(['label', ...[...meta.settles.map((r) => r.district), meta.shows || '', ...Object.values(meta.asks || {})].flatMap((t) => [...t.matchAll(/\{(\w+)\}/g)].map((m) => m[1]))]);
   for (const g of geoms) {
     if (g.type !== 'Polygon' && g.type !== 'MultiPolygon') return `a feature is a ${g.type}, not a polygon`;
     const p = g.properties || {};
@@ -808,6 +842,7 @@ if (fs.existsSync(MAPS_DIR)) {
       const entry = {
         kind, file, bytes, name: meta.name.trim(), title: meta.title.trim(), county: str(meta.county),
         settles: meta.settles.map((r) => ({ office: r.office, ...(r.scope ? { scope: r.scope } : {}), district: r.district })),
+        ...(meta.asks ? { asks: { district: meta.asks.district, precinct: meta.asks.precinct } } : {}),
         shows: str(meta.shows), source_url: safeUrl(meta.source_url), source_org: meta.source_org.trim(),
         layer_dated: meta.layer_dated || null, fetched: meta.fetched,
       };
@@ -1040,7 +1075,7 @@ function bundleFor(ids, placeId = null) {
   }
   return { items, endorsements: ends, endorsers: [...used].map((id) => endorsers.get(id)) };
 }
-fs.rmSync(OUT, { recursive: true, force: true });
+if (!LATER) fs.rmSync(OUT, { recursive: true, force: true });
 /* ---------- results (Nov 3, Phase 0 of the results view: links only) ----------
    data/results-sources.json is the workbench registry of where each state and county posts official results,
    copied in with three fields of the site's (its `note` says which). A row must have an id, a state, a kind
@@ -1105,7 +1140,7 @@ const WHEN = /^(\d{4}-\d{2}-\d{2})\b|^Between (\d{4}-\d{2}-\d{2}) and (\d{4}-\d{
 const SOFT = /comput|calculat|tentative|planned|about|estimat|expect|unverified|conflict|likely|if needed/i;
 const nextRows = [];
 report.whatsNext = { kept: 0, left_out: 0 };
-if (!fs.existsSync(path.join(DATA, 'whats-next.json'))) skipRec('whats-next.json', '(file)', 'data/whats-next.json is missing');
+if (!fs.existsSync(path.join(DATA, 'whats-next.json'))) LATER || skipRec('whats-next.json', '(file)', 'data/whats-next.json is missing');
 else {
   const j = readJson('whats-next.json');
   if (!j || !Array.isArray(j.rows) || !j.rows.length) skipRec('whats-next.json', '(file)', 'needs a non-empty `rows` list');
@@ -1156,7 +1191,7 @@ const nextOfPlace = (p) => {
    skipped and blocks the deploy (check-data). */
 const ENDS = path.join(DATA, 'outcomes');
 const endFiles = fs.existsSync(ENDS) ? fs.readdirSync(ENDS).filter((f) => f.endsWith('.json')).sort() : [];
-if (!endFiles.length) skipRec('outcomes', '(folder)', 'data/outcomes has no files');
+if (!endFiles.length && !LATER) skipRec('outcomes', '(folder)', 'data/outcomes has no files');
 for (const f of endFiles) {
   const rel = `outcomes/${f}`;
   const j = readJson(rel);
@@ -1172,7 +1207,7 @@ for (const f of endFiles) {
 
 /* ---------- when each place votes next (Dec 23): data/next-elections.json, scripts/next-votes.mjs ---------- */
 const nextVotes = new Map();
-{
+if (!LATER) {
   const j = fs.existsSync(path.join(DATA, 'next-elections.json')) ? readJson('next-elections.json') : null;
   if (!j || !j.places) skipRec('next-elections.json', '(file)', 'is missing, or has no `places`');
   for (const [id, e] of Object.entries((j && j.places) || {})) {
@@ -1197,7 +1232,7 @@ for (const [st, s] of states) {
   // The state's own results row and statewide dates ride on its howto, where plan.localHowto adds the ballot's counties'.
   s.results = { sources: resultsOfState(st), next: nextOfState(st) };
   const bundle = { state: st, name: CONFIG.stateNames[st] || st, howto: s, order: ordered, ...b };
-  sizes[`state-${st}.json`] = write(`state-${st}.json`, bundle);
+  sizes[`state-${st}${TAG}.json`] = write(`state-${st}${TAG}.json`, bundle);
   stateBundles.set(st, bundle);
   // How many sources a statewide-only ballot has, how many made picks, and when it was last checked
   // (scripts/coverage.mjs): the first page says so in plain words.
@@ -1229,7 +1264,7 @@ for (const [id, p] of places) {
   // that reaches past it, before any bundle loads (geo.ts settleAddress, app.ts lookZip). local_picks_checked
   // beside the coverage it speaks for (model/coverage.ts).
   index.places[id] = { label: p.label, state: p.state, counties: p.counties, local_count: local.length, ...(pm.length ? { maps: pm.map((m) => m.file) } : {}),
-    ...optional({ county_fips: p.county_fips, zip_outside: p.zip_outside, local_picks_checked: p.local_picks_checked }), ...coverageOf(stateBundles.get(p.state), [bundle], id) };
+    ...optional({ election: p.election, of: p.of, election_name: p.election_name, census_place: p.census_place, county_fips: p.county_fips, zip_outside: p.zip_outside, local_picks_checked: p.local_picks_checked }), ...coverageOf(stateBundles.get(p.state), [bundle], id) };
   index.states[p.state].places.push(id);
   for (const z of p.zips) {
     (index.zips[z] = index.zips[z] || []);
@@ -1244,7 +1279,24 @@ for (const [key, rec] of endorsementByKey) {
   if (rec.s === 'endorsed' && e && e.type === 'party' && isStr(e.party)) partiesCovered.add(e.party.trim());
 }
 index.parties = [...partiesCovered].sort();
-sizes['index.json'] = write('index.json', index);
+/* The later elections, each by its own run of this script: its places and ZIPs join the index under `later`, never
+   among November's (model/elections.ts reads them). `states` there are keyed by the state and the day. */
+const LATERS = path.join(DATA, 'elections');
+const laterDays = !LATER && fs.existsSync(LATERS) ? fs.readdirSync(LATERS).filter((d) => isDate(d)).sort() : [];
+for (const day of laterDays) {
+  execFileSync(process.execPath, [fileURLToPath(import.meta.url)], { env: { ...process.env, VG_ELECTION: day }, stdio: 'inherit' });
+  const part = path.join(OUT, `index-${day}.json`);
+  const one = JSON.parse(fs.readFileSync(part, 'utf8'));
+  fs.rmSync(part);
+  index.later = index.later || { states: {}, places: {}, zips: {} };
+  for (const [st, s] of Object.entries(one.states)) index.later.states[`${st}-${day}`] = s;
+  Object.assign(index.later.places, one.places);
+  for (const [z, ids] of Object.entries(one.zips)) index.later.zips[z] = [...(index.later.zips[z] || []), ...ids];
+  const lost = Object.values(one.places).filter((p) => !places.has(p.of)).map((p) => p.of);
+  if (lost.length) skipRec(`elections/${day}`, lost.join(', '), 'is the later ballot of a place the guide doesn’t have');
+}
+report.later = laterDays;
+sizes[`index${TAG}.json`] = write(`index${TAG}.json`, index);
 // Optional: "Pass it on" ways to get involved and the texting study, from the data track.
 if (fs.existsSync(path.join(DATA, 'get-involved.json'))) {
   const gi = readJson('get-involved.json');
@@ -1273,13 +1325,13 @@ report.counts = {
   maps: mapCopies.length, sites: Object.fromEntries([...siteLists].map(([id, l]) => [id, { listed: l.sites.length, official: l.count_official }])),
 };
 report.sizes = sizes;
-fs.writeFileSync(path.join(OUT, 'build-report.json'), JSON.stringify(report, null, 2));
+fs.writeFileSync(path.join(OUT, `build-report${TAG}.json`), JSON.stringify(report, null, 2));
 
 /* ---------- console summary ---------- */
 const kb = (n) => `${(n / 1024).toFixed(0)}KB`;
 // The sites count is per list in the report; the summary says how many sites in how many lists.
 const countLine = ([k, v]) => (k === 'sites' ? `${Object.values(v).reduce((a, x) => a + x.listed, 0)} sites in ${Object.keys(v).length} lists` : `${v} ${k}`);
-console.log(`build-data: ${Object.entries(report.counts).map(countLine).join(', ')}`);
+console.log(`build-data${LATER ? ` (${LATER})` : ''}: ${Object.entries(report.counts).map(countLine).join(', ')}`);
 console.log(`  bundles: ${Object.entries(sizes).map(([k, v]) => `${k} ${kb(v)}`).join(', ')}`);
 console.log(`  linked measures: ${report.linkedMeasures.map((g) => g.join(' + ')).join('; ') || 'none'}`);
 if (Object.keys(report.maps).length) console.log(`  district maps: ${Object.entries(report.maps).map(([id, m]) => `${id} ${m.maps.length} (${kb(m.bytes)})`).join(', ')}`);

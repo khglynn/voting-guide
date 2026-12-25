@@ -67,13 +67,15 @@ const STATE_FIPS: Record<string, string> = {
 };
 
 /* A place's own: what the index (and a place bundle) says about where its voters live. */
-type PlaceLike = { label: string; state: string; county_fips?: string[]; zip_outside?: Record<string, string> };
+type PlaceLike = { label: string; state: string; county_fips?: string[]; census_place?: string; zip_outside?: Record<string, string> };
 
 /* An address the Census puts outside this place: the place names its Census county codes and the address's
    county isn't one of them (Oct 29: a Pine Lawn address in 63120 is St. Louis County's, 29189, never the
-   City's, 29510). With no code on either side, nothing is ruled out. */
+   City's, 29510). With no code on either side, nothing is ruled out. A city's own election is only its voters', so its
+   place also names the city as the Census does (`census_place`), and an address in another town, or none, is outside. */
 export const outsideOf = (p: PlaceLike | undefined, r: GeoResult): boolean =>
-  !!p && !!p.county_fips && p.county_fips.length > 0 && !!r.countyId && !p.county_fips.includes(r.countyId);
+  !!p && ((!!p.county_fips && p.county_fips.length > 0 && !!r.countyId && !p.county_fips.includes(r.countyId))
+    || (!!p.census_place && !!r.countyId && (r.place || '').toLowerCase() !== p.census_place.toLowerCase()));
 
 /* A place as a sentence names it: "Brooklyn", "Baltimore City", and "the City of St. Louis" where the label
    alone would read like the county beside it. */

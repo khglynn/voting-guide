@@ -2734,6 +2734,114 @@ function roundTrip(name, stCode, places, mutate) {
   check('results file: every race and candidate it names is the guide’s own, by the same spelling', !strangers.size, [...strangers].slice(0, 6).join(' | '));
 }
 
+/* ---------- an election after November's (Dec 25, 2026: Chicago's Feb 23 city election, data/elections/<day>/) ----------
+   Its ballot is a place of its own, beside November's. What names a ballot (a save link, a saved ballot) always opens that
+   one; what names where you live opens the election that is current. With no later election on file, nothing to test. */
+if (INDEX.later) {
+  const el = await load('/src/model/elections.ts');
+  const nov = 'chicago-il', feb = 'chicago-il-2027-02-23';
+  const raw = () => JSON.parse(JSON.stringify(INDEX));
+  const idx = el.withLater(raw());
+  const kept = { ballot: st.S.ballot, b: st.S.b };
+  check('Later: November’s index names no later place, so an older copy of the app reads what it always did', !INDEX.places[feb] && !!INDEX.later.places[feb] && !Object.values(INDEX.zips).flat().includes(feb));
+  check('Later: every id opens its own ballot, November’s and February’s', !!idx.places[nov] && !!idx.places[feb] && idx.places[feb].of === nov && idx.places[feb].election === '2027-02-23');
+  const zip = '60614';
+  const at = (here, was, t) => (el.lookupIndex(idx, here, was, t).zips[zip] || []).join();
+  check('Later: a Chicago ZIP opens February before and on the day, and stays there after it', ['2026-12-25', '2027-02-23', '2027-02-24', '2027-06-01'].every((t) => at(null, false, t) === feb), ['2026-12-25', '2027-02-23', '2027-02-24'].map((t) => at(null, false, t)).join(' '));
+  check('Later: through November’s Election Day, a ZIP opens November’s and nothing later is offered', at(null, false, '2026-10-28') === nov && at(null, false, '2026-11-03') === nov && at(null, false, '2026-11-04') === feb && !el.ahead(idx, '2026-11-03').length);
+  check('Later: on an open ballot, a ZIP or an address reads that ballot’s own election', at([nov], false, '2026-12-25') === nov && at([feb], false, '2026-12-25') === feb);
+  check('Later: the guide as it was before November’s election opens November’s', at(null, true, '2026-12-25') === nov);
+  check('Later: every other city opens the ballot it had', ['austin-tx', 'los-angeles-ca', 'washington-dc'].filter((id) => INDEX.places[id]).every((id) => el.currentId(idx, id, false, '2026-12-25') === id && !!el.lookupIndex(idx, null, false, '2026-12-25').places[id]));
+  check('Later: every ZIP November had still opens a ballot', Object.keys(INDEX.zips).every((z) => (el.lookupIndex(idx, null, false, '2026-12-25').zips[z] || []).length > 0));
+  check('Later: a city on the list opens its current ballot', el.currentId(idx, nov, false, '2026-12-25') === feb && el.currentId(idx, nov, true, '2026-12-25') === nov);
+  check('Later: the first page offers an election until its day is over', el.ahead(idx, '2027-02-23').some((x) => x.id === feb) && !el.ahead(idx, '2027-02-24').some((x) => x.id === feb));
+  check('Later: two elections never share a ballot', el.oneElection([feb, nov]).join() === feb && el.oneElection([nov, feb]).join() === nov);
+  check('Later: the state’s file is that day’s', el.stateFile('IL', [feb]) === 'state-IL-2027-02-23.json' && el.stateFile('IL', [nov]) === 'state-IL.json' && el.stateFile('IL', []) === 'state-IL.json');
+  // Two later elections for one city: the next one ahead, then the last one past.
+  const two = raw();
+  two.later.places['chicago-il-2027-04-06'] = { ...two.later.places[feb], election: '2027-04-06' };
+  two.later.zips[zip] = [feb, 'chicago-il-2027-04-06'];
+  const t2 = el.withLater(two);
+  check('Later: a runoff takes the city’s ZIPs the day after the first vote', ['2027-02-23', '2027-02-24', '2027-04-07'].map((t) => el.lookupIndex(t2, null, false, t).zips[zip].join()).join(' ') === `${feb} chicago-il-2027-04-06 chicago-il-2027-04-06`);
+
+  const openLater = () => {
+    const ballot = bl.buildBallot(read('state-IL-2027-02-23.json'), [read(`place-${feb}.json`)]);
+    st.S.ballot = ballot; st.S.b = st.emptyBallotState('');
+    return ballot;
+  };
+  const b = openLater();
+  const wards = b.items.filter((i) => i.kind === 'contest' && /^Ward \d+\b/.test(i.district || ''));
+  const police = b.items.filter((i) => i.kind === 'contest' && /police/i.test(i.office));
+  check('Feb 23: mayor, clerk, treasurer, 50 wards and 22 police district councils, and nothing of November’s', wards.length === 50 && police.length === 22 && b.items.filter((i) => i.kind === 'contest').length === 75 && !Object.values(read(`place-${nov}.json`).items).some((x) => b.byId.has(x.id)), `${wards.length} ${police.length} ${b.items.length}`);
+  const cited = (i) => (i.kind === 'measure' ? /^https:/.test(i.official_text_url || '') : (i.sources || []).length > 0);
+  check('Feb 23: every contest and question names its source', b.items.every(cited), b.items.filter((i) => !cited(i)).map((i) => i.id).slice(0, 4).join());
+  check('Feb 23: the deadlines are Illinois’s for this vote', b.howto.election_date === '2027-02-23');
+
+  // The questions only some wards or precincts are asked.
+  const qs = b.items.filter((i) => i.only_in);
+  const some = qs.find((q) => q.only_in.some((x) => x.precincts)), whole = qs.find((q) => q.only_in.some((x) => !x.precincts));
+  const num = (d) => (/\d+/.exec(d || '') || [])[0];
+  const wardOf = (d) => wards.find((w) => num(w.district) === num(d));
+  const gk = b.groupOf[wards[0].id];
+  const listed = () => [...bl.entriesBySection().values()].flat();
+  check('Asked: with no ward yet, the questions wait in one line', qs.length > 0 && qs.every((q) => bl.askedHere(q) === 'unknown') && listed().filter((e) => e.t === 'asked').length === 1 && listed().find((e) => e.t === 'asked').ids.length === qs.length);
+  if (some) {
+    const row = some.only_in.find((x) => x.precincts); const w = wardOf(row.district);
+    st.S.b.districts = { [gk]: w.id };
+    check('Asked: the ward alone leaves a precinct’s question a maybe', bl.askedHere(some) === 'maybe' && bl.isMaybe(some.id) && !listed().some((e) => e.t === 'asked'));
+    st.S.b.asked = `${w.id}|${row.precincts[0]}`;
+    check('Asked: an address in the precinct is asked it', bl.askedHere(some) === 'yes' && !bl.isMaybe(some.id) && listed().some((e) => e.id === some.id));
+    st.S.b.asked = `${w.id}|00000`;
+    check('Asked: an address in another precinct isn’t', bl.askedHere(some) === 'no' && !listed().some((e) => e.id === some.id));
+    st.S.b.mine = [some.id];
+    check('Asked: the voter’s own "It’s on my ballot" stands over the address', bl.askedHere(some) === 'yes');
+    st.S.b.mine = []; st.S.b.notMine = [some.id]; st.S.b.asked = `${w.id}|${row.precincts[0]}`;
+    check('Asked: and so does "Not on my ballot"', bl.askedHere(some) === 'no' && listed().some((e) => e.t === 'notmine' && e.id === some.id));
+    const other = wards.find((x) => !some.only_in.some((y) => num(y.district) === num(x.district)));
+    st.S.b.notMine = []; st.S.b.districts = { [gk]: other.id };
+    check('Asked: another ward picked by hand leaves the old precinct behind', bl.askedHere(some) === 'no');
+    st.S.b.districts = { [gk]: 'none' };
+    check('Asked: a voter in none of the wards is asked none', qs.every((q) => bl.askedHere(q) === 'no'));
+  }
+  if (whole) { openLater(); st.S.b.districts = { [gk]: wardOf(whole.only_in.find((x) => !x.precincts).district).id }; check('Asked: a question the whole ward is asked needs no precinct', bl.askedHere(whole) === 'yes'); }
+
+  // A name that comes off the ballot after someone picked it.
+  const c0 = JSON.parse(JSON.stringify(b.items.find((i) => i.kind === 'contest' && i.candidates.length > 2)));
+  const [x, y, z] = c0.candidates.map((c) => c.name);
+  c0.off_ballot = [{ name: x, why: 'removed' }];
+  const s1 = st.emptyBallotState(''); s1.picks[c0.id] = x; s1.auto[c0.id] = ['a'];
+  const s2 = st.emptyBallotState(''); s2.picks[c0.id] = y;
+  const s3 = st.emptyBallotState(''); s3.picks[`${c0.id}|${x}`] = true; s3.picks[`${c0.id}|${y}`] = true; s3.picks[c0.id] = 'DONE';
+  const s4 = st.emptyBallotState(''); s4.ranks[c0.id] = [z, x, y];
+  const off = { items: [c0] };
+  check('Off the ballot: the pick goes, and says whose it was', st.dropOff(off, s1).join() === x && !s1.picks[c0.id] && !s1.auto[c0.id]);
+  check('Off the ballot: another pick stays', !st.dropOff(off, s2).length && s2.picks[c0.id] === y);
+  check('Off the ballot: one of several picks goes, the rest stay, and the race is open again', st.dropOff(off, s3).join() === x && !s3.picks[`${c0.id}|${x}`] && s3.picks[`${c0.id}|${y}`] === true && !s3.picks[c0.id]);
+  check('Off the ballot: a ranking closes up around the name', st.dropOff(off, s4).join() === x && s4.ranks[c0.id].join() === [z, y].join());
+
+  // A city's own election is only its voters'.
+  const chi = idx.places[feb];
+  const addr = (place, countyId = '17031') => ({ countyId, place });
+  check('Address: in Chicago is inside; Elmwood Park, or no town, is outside', !geo.outsideOf(chi, addr('Chicago')) && geo.outsideOf(chi, addr('Elmwood Park')) && geo.outsideOf(chi, addr(null)), JSON.stringify(chi.census_place));
+  check('Address: November’s Chicago ballot still takes all of its county', !geo.outsideOf(idx.places[nov], addr('Elmwood Park')));
+
+  // A save link says which ballot it is.
+  openLater(); st.S.b.picks[wards[0].id] = wards[0].candidates[0].name;
+  const h = head(st.encodeShare(st.S.ballot, st.S.b));
+  const back = st.decodeShare(st.S.ballot, h);
+  check('Later: a save link opens the election it was saved from, picks and all', h.places.join() === feb && back.state.picks[wards[0].id] === wards[0].candidates[0].name && !back.dropped, JSON.stringify(h.places));
+  // The day after: the live counts are November's, so its rows lead to the office instead of waiting on a file that never comes.
+  const rm = await load('/src/model/results.ts');
+  const loc = Object.getOwnPropertyDescriptor(globalThis, 'location');
+  Object.defineProperty(globalThis, 'location', { configurable: true, writable: true, value: { ...globalThis.location, search: '?today=2027-02-24' } });
+  const view = st.S.view; rm.resetResults(); openLater(); st.S.view = 'ballot';
+  const cols = st.S.ballot.items.map((i) => rm.noResCol(i));
+  check('Later: the day after, a row leads to the city’s count and never waits', !rm.resultsWaiting() && cols.every((c) => c && c.kind === 'link' && /^https:/.test(c.url)), JSON.stringify(cols[0]));
+  Object.defineProperty(globalThis, 'location', loc);
+  st.S.view = view; rm.resetResults();
+  st.S.ballot = kept.ballot; st.S.b = kept.b;
+}
+
 /* ---------- extension points: run when the ledger's model modules exist ---------- */
 const extra = path.join(ROOT, 'tests', 'model-ledger.mjs');
 if (fs.existsSync(extra)) {

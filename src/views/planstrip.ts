@@ -13,6 +13,7 @@ import { queryOf, textOf, best, type Item } from '../model/search';
 import { nearNow, fmtMiles, directionsURL, type NearNow } from '../model/sites';
 import { allLinksNow } from './figure';
 import { ballotBeforeURL } from './mast';
+import { ahead, laterOf } from '../model/elections';
 import { R, resultsOn, resultsWaiting, unread, allFromDocs, checkedLine, ballotSources, sourceDown, fmtTime, figure } from '../model/results';
 
 /* What the strip last showed, so main.ts can repaint it when the step changes while the page
@@ -56,6 +57,10 @@ function nextVoteHTML(step: Step): string {
   const n = step.phase === 'results_done' ? nextLine() : null;
   if (!n) return '';
   const link = nextLink(n);
+  // The guide has that ballot: open it here.
+  const one = S.ballot!.places.length === 1 ? S.ballot!.places[0].id : '';
+  const mine = one && ahead(S.index).find(({ p }) => p.of === one && p.election === n.day.date);
+  if (mine) return `<div class="plan-next" data-next="${esc(n.day.date)}"><p><b>${esc(n.lead)} <span class="nw">${esc(n.when)}.</span></b> ${nextRest(n)}</p><p class="plan-acts"><button class="pbtn gold" data-act="other-ballot" data-ids="${esc(mine.id)}" data-fk="plan-next">Open your ${esc(fmtDate(n.day.date, { weekday: false }))} ballot</button></p></div>`;
   return `<p class="plan-next" data-next="${esc(n.day.date)}"><b>${esc(n.lead)} <span class="nw">${esc(n.when)}.</span></b> ${nextRest(n)} <a href="${esc(link.url)}" target="_blank" rel="noopener" data-fk="plan-next">${esc(link.label)}</a></p>`;
 }
 const nextLink = (n: NextLine): { label: string; url: string } => n.lookup || { label: 'Where this date is from', url: n.day.source };
@@ -378,7 +383,7 @@ function resultsActs(h: HowTo, step: Step): string {
   // Nothing left to track once the counting is over; What's next still says how to check it was counted.
   const track = two && step.phase !== 'results_done' ? `<div class="plan-acts">${a(two.url, two.label, 'pbtn line', ' data-fk="plan-track"')}</div>` : '';
   const calls = `<p class="plan-hint plan-calls"><a href="${esc(apStateURL(h.state, stName))}" target="_blank" rel="noopener" data-fk="plan-ap">AP’s race calls</a>. AP reports who it expects to win. Election offices publish the counts.</p>`;
-  return `${res}${track}${calls}`;
+  return `${res}${track}${laterOf(S.ballot?.places) ? '' : calls}`; // AP's page is November's
 }
 /* When we last read the election offices, with Refresh (Nov 3, results Phase 1), under the wait line: "We checked:
    9:42 PM CT. Refresh", per source on a ballot across counties. A source we couldn't reach says so and when its last

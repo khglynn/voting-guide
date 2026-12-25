@@ -16,6 +16,7 @@ import type { Index } from '../types';
 import { ballotCoverage, askedWord, type Ask } from '../model/coverage';
 import { esc, fmtDate, todayISO } from '../util';
 import { afterPolls } from '../model/plan';
+import { ahead } from '../model/elections';
 import { lastErrors, lastErrorId } from '../errors';
 import { inApp } from '../native';
 import { FORM, formURL, ext, isOpen, kevinLink, reportWhere, BUY_ME_A_COFFEE_URL, UNDERWAY_SRC, shelfAttrs, afterClose } from './common';
@@ -332,9 +333,10 @@ function formHTML(r: Shelf): string {
 function citiesHTML(idx: Index): string {
   const states = Object.entries(idx.states).sort((a, b) => a[1].name.localeCompare(b[1].name));
   const onBallot = S.view === 'ballot' && !!S.ballot;
+  const next = new Map(S.tryMode ? [] : ahead(idx).map(({ p }) => [p.of, fmtDate(p.election, { weekday: false })]));
   return `<p class="sh-lede">${onBallot ? 'Pick a place to open its ballot. The one you have open stays saved.' : 'Pick a place to open its ballot.'}</p>
     <ul class="browse-list">${states.map(([st, s]) => `<li><b>${esc(s.name)}</b>
-      ${s.places.map((id) => `<button class="linkbtn" data-act="choose-place" data-from="browse" data-ids="${esc(id)}">${esc(idx.places[id].label)}</button>`).join('')}
+      ${s.places.map((id) => `<button class="linkbtn" data-act="choose-place" data-from="browse" data-ids="${esc(id)}">${esc(idx.places[id].label)}${next.has(id) ? `, voting ${esc(next.get(id)!)}` : ''}</button>`).join('')}
       <button class="linkbtn" data-act="choose-state" data-from="browse" data-st="${esc(st)}">${s.places.length ? 'Elsewhere in the state: statewide races only' : 'Statewide races'}</button></li>`).join('')}</ul>`;
 }
 /* How this guide works. "Built for family and friends", not "Kevin built this...": the foot line names

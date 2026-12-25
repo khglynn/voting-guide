@@ -5,7 +5,7 @@ import type { Contest, Endorser } from '../types';
 import { S } from '../state';
 import { chosenIds, decisionItems } from '../ballot';
 import { esc, plural } from '../util';
-import { CHIPS, chipState, emptyNote, partiesOnBallot, picksOnBallot, picksShown, explainsOnly, noEndorsements, unreadHere } from '../model/lens';
+import { CHIPS, chipState, emptyNote, partiesOnBallot, picksOnBallot, picksShown, explainsOnly, noEndorsements, endsOff, noPapers, unreadHere } from '../model/lens';
 import { queryOf, textOf, all as allIn } from '../model/search';
 import { coverage } from '../model/tally';
 import { leanHTML, sourceLean, ext, isOpen, paywallSourceHTML, hasPaywallNote, blockedSourceHTML, unreadWhy, unreadLinkHTML, shelfAttrs } from './common';
@@ -25,7 +25,7 @@ export function chipsHTML(fk = 'chip'): string {
   const b = S.ballot!;
   return CHIPS.map((c) => {
     const st = chipState(b, c.key);
-    if (st === 'empty' && c.key !== 'papers') return '';
+    if (st === 'empty' && (c.key !== 'papers' || noPapers(b))) return '';
     const on = st === 'on' || st === 'some';
     return `<button class="chip${st === 'some' ? ' some' : ''}" data-act="chip" data-k="${c.key}" aria-pressed="${on}" data-fk="${fk}-${c.key}">${TICK}${esc(c.label)}</button>`;
   }).join('');
@@ -33,7 +33,7 @@ export function chipsHTML(fk = 'chip'): string {
 /* "Endorsements: Newspapers and guides" at the top of the ballot: whose endorsements show, in a few words ("Off" when none; Kevin's "Picks:" read like your own picks, UX walk, Oct 20). */
 export function lensSummary(): string {
   const b = S.ballot!;
-  if (noEndorsements()) return 'Off';
+  if (noEndorsements()) return endsOff() ? 'Off' : 'None picked yet';
   const on = CHIPS.filter((c) => ['on', 'some'].includes(chipState(b, c.key))).map((c) => `${chipState(b, c.key) === 'some' ? 'some ' : ''}${c.label.toLowerCase()}`);
   if (S.b.party) on.push(`the ${S.b.party} Party`);
   const n = chosenIds().length;
@@ -99,7 +99,7 @@ function listParts(): { html: string; found: number } {
   }).join('');
   const none = searching && !found ? `<p class="s-none">No sources match “${esc(S.ui.srcQ.trim())}”.</p>` : '';
   // How the list works, over the whole list only: while a search is on, the matches come right under the box.
-  const legend = searching ? '' : `<p class="s-legend">On by default: newspapers and nonpartisan guides. Tap a switch to turn one on or off.</p>
+  const legend = searching ? '' : `<p class="s-legend">${noPapers(b) ? '' : 'On by default: newspapers and nonpartisan guides. '}Tap a switch to turn one on or off.</p>
       <p class="small">Grouped by lean, which comes from outside ratings, the source’s party or the source’s own stated mission, never from whom it endorses.</p>`;
   return { html: `${legend}${groups}${unreadHTML(unread, searching ? unreadAll.length : null)}${none}`, found };
 }
@@ -108,7 +108,7 @@ export const sourceListHTML = (): string => listParts().html;
    the guide cover my races?", and live as the switches and groups here change it. */
 function mineHTML(): string {
   const b = S.ballot!;
-  if (noEndorsements()) return '<p class="s-mine">All sources are off. Pick a group or turn one on.</p>';
+  if (noEndorsements()) return `<p class="s-mine">${endsOff() ? 'All sources are off. ' : ''}Pick a group or turn one on.</p>`;
   const cov = coverage();
   return `<p class="s-mine">Your sources have picks in ${cov.picked} of ${!b.places.length ? `the ${plural(cov.total, 'statewide race')} here` : `your ${plural(cov.total, 'race')}`}.</p>`;
 }
@@ -124,7 +124,7 @@ export function matchWords(): string {
    and the sheet keeps its height as matches come and go (styles.css .srcs). */
 export function sourcesSheetHTML(): string {
   const b = S.ballot!;
-  const empties = CHIPS.filter((c) => c.key !== 'papers' && chipState(b, c.key) === 'empty').map((c) => emptyNote(b, c.key));
+  const empties = [...(noPapers(b) ? ['No newspaper we checked has endorsed on this ballot yet.'] : []), ...CHIPS.filter((c) => c.key !== 'papers' && chipState(b, c.key) === 'empty').map((c) => emptyNote(b, c.key))];
   const q = S.ui.srcQ;
   return `<div class="scrim screen-only" data-act="sheet-close"></div>
   <div class="sheet-panel screen-only srcs" role="dialog" aria-modal="true" aria-labelledby="sh-h">
@@ -135,7 +135,7 @@ export function sourcesSheetHTML(): string {
         <div class="su-chips s-chips" role="group" aria-label="Source groups">${chipsHTML('s-chip')}</div>
         ${mineHTML()}
         ${empties.length ? `<p class="small muted">${esc(empties.join(' '))}</p>` : ''}
-        <p class="row-btns"><button class="mini" data-act="src-default" data-fk="src-default">Reset to newspapers and guides</button><button class="mini quiet" data-act="src-none" data-fk="src-none">Turn all off</button></p>
+        <p class="row-btns">${noPapers(b) ? '' : '<button class="mini" data-act="src-default" data-fk="src-default">Reset to newspapers and guides</button>'}<button class="mini quiet" data-act="src-none" data-fk="src-none">Turn all off</button></p>
       </div>
       <form class="s-find" data-form="src-q" role="search">
         <label class="vh" for="src-q">Find a source by name</label>

@@ -171,7 +171,7 @@ const SEAT = /,?\s+(?:position|place)\s+\d+$/i;
 export const seatless = (s: string): string => s.replace(SEAT, '');
 export const hasSeat = (s: string): boolean => SEAT.test(s);
 /* The district a race and a map name compared on: parentheses, case and the seat set aside. */
-const districtKey = (s: string): string => seatless(normDistrict(s));
+export const districtKey = (s: string): string => seatless(normDistrict(s));
 const re = (src: string): RegExp | null => { try { return new RegExp(src, 'i'); } catch { return null; } };
 /* Whether a rule is about this race: its office (and its scope, when the rule names one). */
 export function ruleMatches(rule: SettleRule, c: Item): c is Contest {

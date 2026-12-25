@@ -209,8 +209,7 @@
     },
     {
       "text": "Every question on this ballot is advisory. It asks what you think and changes no law.",
-      "applies_to": "section:measures",
-      "source": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/2027%20Advisory%20Referenda%20Guidelines-WEB.pdf"
+      "applies_to": "section:measures"
     },
     {
       "text": "A few homes in 60638 are in Bedford Park or Forest View, and don’t vote in this election.",
@@ -229,14 +228,14 @@
     },
     {
       "office_match": "Police District Council",
-      "label": "Your Voter Information",
-      "url": "https://chicagoelections.gov/voting/your-voter-information"
+      "label": "Find my police district",
+      "url": "https://ccpsa.chicago.gov/2027dcelection/"
     }
   ],
   "early_in_person": {
     "start": "2027-01-21",
     "end": "2027-02-22",
-    "hours_note": "Any Chicago voter can use any site. Downtown opens Thursday, January 21: the Downtown Voting Supersite, 137 S. State St., and the Board's office, 69 W. Washington St., 6th floor. Downtown hours through February 14 are Monday to Friday 9 AM to 6 PM, Saturday 9 AM to 5 PM, and Sunday 10 AM to 4 PM. From February 15 to 22, weekdays run until 7 PM. All 50 ward sites open Monday, February 8 through Monday, February 22: Monday to Friday 9 AM to 6 PM, Saturday 9 AM to 5 PM, Sunday 10 AM to 4 PM. Three campus sites open Wednesday, February 17 to Friday, February 19: Chicago State, Northeastern Illinois, and the University of Chicago's Reynolds Club. The Board hasn't posted the campus hours yet. It said on December 17 that early voting dates could still change, so check its list before you go.",
+    "hours_note": "Any Chicago voter can use any site. Downtown opens Thursday, January 21: the Downtown Voting Supersite, 137 S. State St., and the Board's office, 69 W. Washington St., 6th floor. Downtown hours through February 14 are Monday to Friday 9 AM to 6 PM, Saturday 9 AM to 5 PM, and Sunday 10 AM to 4 PM. From February 15 to 22, weekdays run until 7 PM. All 50 ward sites open Monday, February 8 through Monday, February 22: Monday to Friday 9 AM to 6 PM, Saturday 9 AM to 5 PM, Sunday 10 AM to 4 PM. Three campus sites open Wednesday, February 17 to Friday, February 19: Chicago State, Northeastern Illinois, and the University of Chicago's Reynolds Club. The Board hasn't posted the campus hours yet. Check its list before you go.",
     "hours_short": "It starts downtown, and all 50 ward sites open Feb 8.",
     "lookup_url": "https://chicagoelections.gov/voting/early-votingvote-centers",
     "source": "https://chicagoelections.gov/voting/early-votingvote-centers",

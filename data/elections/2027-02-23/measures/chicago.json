@@ -12,7 +12,7 @@
     "no_means": "A no tells the city you don't want it to build this monument.",
     "current_law": null,
     "fiscal_impact": null,
-    "pass_threshold": "Simple majority, but advisory only: the result is not binding and doesn’t change any law.",
+    "pass_threshold": "Advisory only: the result is not binding and doesn’t change any law.",
     "referred_by": "council",
     "confusing_wording_note": null,
     "supporters_case": null,
@@ -53,7 +53,7 @@
     "no_means": "A no tells the city you don't want the council to set up its own lawyer.",
     "current_law": "State law makes the head of the city's Law Department the legal adviser to the City Council, the mayor's departments and other city officers. People disagree on whether the council can hire its own lawyer without a change in state law.",
     "fiscal_impact": null,
-    "pass_threshold": "Simple majority, but advisory only: the result is not binding and doesn’t change any law.",
+    "pass_threshold": "Advisory only: the result is not binding and doesn’t change any law.",
     "referred_by": "council",
     "confusing_wording_note": null,
     "supporters_case": {
@@ -112,7 +112,7 @@
     "no_means": "A no tells the city not to hold back money from these agencies over their workers' debts.",
     "current_law": "The city already checks these agencies' workers for unpaid debt three times a year. Those who don't pay or start a payment plan may have money taken from their paychecks. In 2026, the city's inspector general said the city should make formal agreements with the agencies about collecting it.",
     "fiscal_impact": null,
-    "pass_threshold": "Simple majority, but advisory only: the result is not binding and doesn’t change any law.",
+    "pass_threshold": "Advisory only: the result is not binding and doesn’t change any law.",
     "referred_by": "council",
     "confusing_wording_note": "It doesn't say how much money would be held back, or what that would mean for schools, trains, parks or housing.",
     "supporters_case": null,
@@ -187,7 +187,7 @@
     "no_means": "A no tells officials you don't support a housing law with these steps.",
     "current_law": "State law doesn't let Illinois cities limit rent on private homes, so a rent cap would need a change in state law. No Illinois law bans splitting a building's utility bills among its tenants.",
     "fiscal_impact": null,
-    "pass_threshold": "Simple majority, but advisory only: the result is not binding and doesn’t change any law.",
+    "pass_threshold": "Advisory only: the result is not binding and doesn’t change any law.",
     "referred_by": "citizen_initiative",
     "confusing_wording_note": "It's four ideas with one yes or no, so you can't back some and not others. The wording also argues its side: it says the law \"helps\" people and describes the utility billing method only by its critics' complaints.",
     "supporters_case": {
@@ -250,7 +250,7 @@
     "no_means": "A no tells the city you don't want this on Western Avenue.",
     "current_law": "In 2025, the CTA and the city started studying ways to speed up buses on five busy streets. Western is one of them.",
     "fiscal_impact": null,
-    "pass_threshold": "Simple majority, but advisory only: the result is not binding and doesn’t change any law.",
+    "pass_threshold": "Advisory only: the result is not binding and doesn’t change any law.",
     "referred_by": "council",
     "confusing_wording_note": "The wording argues for a yes: it says the change would \"greatly improve\" travel times for buses and cars. It doesn't mention cost, or that bus lanes use road space.",
     "supporters_case": null,
@@ -296,20 +296,14 @@
     "no_means": "A no tells the city you don't want ranked-choice voting for city offices.",
     "current_law": "Now, if nobody gets more than half the February vote for mayor, clerk, treasurer or alderperson, the top two meet in an April runoff. In 2024, a Cook County judge threw out ranked-choice voting in Evanston and said it conflicts with state election law.",
     "fiscal_impact": null,
-    "pass_threshold": "Simple majority, but advisory only: the result is not binding and doesn’t change any law.",
+    "pass_threshold": "Advisory only: the result is not binding and doesn’t change any law.",
     "referred_by": "council",
     "confusing_wording_note": "The wording argues for a yes: it says ranking lets people \"vote their true preferences\" and that runoffs cost the city $20 million, without saying where that number comes from. It also lists police district councils, which don't have runoffs now.",
     "supporters_case": null,
     "opponents_case": null,
     "official_text_url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf",
     "official_guide_url": null,
-    "explainers": [
-      {
-        "source": "Patch",
-        "title": "Judge Strikes Down Evanston Ranked Choice Voting Referendum, Blocks Its Use In April 2025",
-        "url": "https://patch.com/illinois/evanston/judge-strikes-down-evanston-ranked-choice-voting-referendum"
-      }
-    ],
+    "explainers": [],
     "sources": [
       {
         "name": "Chicago Board of Elections, 2027 Guidelines for Advisory Referenda",
@@ -352,20 +346,14 @@
     "no_means": "A no tells the city you don't want ranked-choice voting for city offices.",
     "current_law": "Now, if nobody gets more than half the February vote for mayor, clerk, treasurer or alderperson, the top two meet in an April runoff. In 2024, a Cook County judge threw out ranked-choice voting in Evanston and said it conflicts with state election law.",
     "fiscal_impact": null,
-    "pass_threshold": "Simple majority, but advisory only: the result is not binding and doesn’t change any law.",
+    "pass_threshold": "Advisory only: the result is not binding and doesn’t change any law.",
     "referred_by": "council",
     "confusing_wording_note": "The wording argues for a yes: it says ranking lets people \"vote their true preferences\" and that runoffs cost the city $20 million, without saying where that number comes from. It also lists police district councils, which don't have runoffs now.",
     "supporters_case": null,
     "opponents_case": null,
     "official_text_url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf",
     "official_guide_url": null,
-    "explainers": [
-      {
-        "source": "Patch",
-        "title": "Judge Strikes Down Evanston Ranked Choice Voting Referendum, Blocks Its Use In April 2025",
-        "url": "https://patch.com/illinois/evanston/judge-strikes-down-evanston-ranked-choice-voting-referendum"
-      }
-    ],
+    "explainers": [],
     "sources": [
       {
         "name": "Chicago Board of Elections, 2027 Guidelines for Advisory Referenda",
@@ -407,7 +395,7 @@
     "no_means": "A no tells the state you don't support a process like the one described.",
     "current_law": "The state and the city have been studying how to rebuild this part of the Drive. In spring 2026, regional planners said no design had been chosen and the two agencies would go back and look at the options again.",
     "fiscal_impact": null,
-    "pass_threshold": "Simple majority, but advisory only: the result is not binding and doesn’t change any law.",
+    "pass_threshold": "Advisory only: the result is not binding and doesn’t change any law.",
     "referred_by": "council",
     "confusing_wording_note": "It asks about how the decision gets made. It doesn't ask what the road should look like, or pick any design.",
     "supporters_case": null,
@@ -449,7 +437,7 @@
     "no_means": "A no tells the state you don't support a process like the one described.",
     "current_law": "The state and the city have been studying how to rebuild this part of the Drive. In spring 2026, regional planners said no design had been chosen and the two agencies would go back and look at the options again.",
     "fiscal_impact": null,
-    "pass_threshold": "Simple majority, but advisory only: the result is not binding and doesn’t change any law.",
+    "pass_threshold": "Advisory only: the result is not binding and doesn’t change any law.",
     "referred_by": "council",
     "confusing_wording_note": "It asks about how the decision gets made. It doesn't ask what the road should look like, or pick any design.",
     "supporters_case": null,
@@ -491,7 +479,7 @@
     "no_means": "A no tells the state you don't support a process like the one described.",
     "current_law": "The state and the city have been studying how to rebuild this part of the Drive. In spring 2026, regional planners said no design had been chosen and the two agencies would go back and look at the options again.",
     "fiscal_impact": null,
-    "pass_threshold": "Simple majority, but advisory only: the result is not binding and doesn’t change any law.",
+    "pass_threshold": "Advisory only: the result is not binding and doesn’t change any law.",
     "referred_by": "council",
     "confusing_wording_note": "It asks about how the decision gets made. It doesn't ask what the road should look like, or pick any design.",
     "supporters_case": null,
@@ -540,7 +528,7 @@
     "no_means": "A no tells the city not to approve the neighborhood group's plan.",
     "current_law": "The factory closed in 2024. A developer, McCaffery Interests, wants to build about 500 homes there. Community meetings on that plan were paused in January 2026.",
     "fiscal_impact": null,
-    "pass_threshold": "Simple majority, but advisory only: the result is not binding and doesn’t change any law.",
+    "pass_threshold": "Advisory only: the result is not binding and doesn’t change any law.",
     "referred_by": "citizen_initiative",
     "confusing_wording_note": "The question is about one group's plan only, and it calls that plan \"community-driven\" and its library \"state-of-the-art.\" It doesn't mention the other plan for the site, which has about 500 homes, or say who would pay.",
     "supporters_case": {
@@ -556,8 +544,8 @@
     "explainers": [
       {
         "source": "FOX 32 Chicago",
-        "title": "Galewood residents push back on 500-unit housing plan for former Mars site",
-        "url": "https://www.fox32chicago.com/news/galewood-residents-push-back-500-unit-housing-plan-former-mars-site"
+        "url": "https://www.fox32chicago.com/news/galewood-residents-push-back-500-unit-housing-plan-former-mars-site",
+        "title": "Galewood residents push back on 500-unit housing plan for former Mars site"
       }
     ],
     "sources": [
@@ -610,7 +598,7 @@
     "no_means": "A no tells the city you don't want it to reopen one there.",
     "current_law": "The city closed six of its 12 mental health clinics in 2012. In recent years it reopened ones in Pilsen and Roseland. In October 2026, the mayor proposed money to reopen one more in 2027. He didn't say where.",
     "fiscal_impact": null,
-    "pass_threshold": "Simple majority, but advisory only: the result is not binding and doesn’t change any law.",
+    "pass_threshold": "Advisory only: the result is not binding and doesn’t change any law.",
     "referred_by": "citizen_initiative",
     "confusing_wording_note": null,
     "supporters_case": {
@@ -681,7 +669,7 @@
     "no_means": "A no tells the city you don't want it to support a lakefront national park.",
     "current_law": "Making the lakefront a national park would take a vote of Congress.",
     "fiscal_impact": null,
-    "pass_threshold": "Simple majority, but advisory only: the result is not binding and doesn’t change any law.",
+    "pass_threshold": "Advisory only: the result is not binding and doesn’t change any law.",
     "referred_by": "citizen_initiative",
     "confusing_wording_note": "The city can't create a national park by itself. The question only asks if the city should support the idea.",
     "supporters_case": {
@@ -732,20 +720,14 @@
     "no_means": "A no tells officials you don't support public money for a stadium like this.",
     "current_law": "In December 2026, state lawmakers passed a bill that lets Chicago and some suburbs set up public agencies to build stadiums. It doesn't set aside public money to build one, but leaves the door open to it. The Bears have promised to pay for the stadium with private money, and the state is expected to spend hundreds of millions on public works around it.",
     "fiscal_impact": null,
-    "pass_threshold": "Simple majority, but advisory only: the result is not binding and doesn’t change any law.",
+    "pass_threshold": "Advisory only: the result is not binding and doesn’t change any law.",
     "referred_by": "citizen_initiative",
     "confusing_wording_note": "It asks about two things at once, public money and polluted land, and \"give public money\" and \"contaminated\" are words that lean toward a no. It doesn't say which site it means.",
     "supporters_case": null,
     "opponents_case": null,
     "official_text_url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf",
     "official_guide_url": null,
-    "explainers": [
-      {
-        "source": "Capitol News Illinois, on St. Louis Public Radio",
-        "title": "Illinois has passed a stadium authority bill. Now, it's up to the Bears",
-        "url": "https://www.stlpr.org/government-politics-issues/2026-12-04/illinois-has-passed-stadium-authority-bill-bears"
-      }
-    ],
+    "explainers": [],
     "sources": [
       {
         "name": "Chicago Board of Elections, 2027 Guidelines for Advisory Referenda",
@@ -792,7 +774,7 @@
     "no_means": "A no tells the city not to approve the zoning change or the tax break.",
     "current_law": "The Chicago Plan Commission approved this project on December 17, 2026. It still needs votes by the City Council and its zoning committee. The land belongs to Emanuel Congregation, a synagogue. Its website says the developer hasn't asked for any special tax break, but might qualify for the usual affordable housing programs.",
     "fiscal_impact": null,
-    "pass_threshold": "Simple majority, but advisory only: the result is not binding and doesn’t change any law.",
+    "pass_threshold": "Advisory only: the result is not binding and doesn’t change any law.",
     "referred_by": "citizen_initiative",
     "confusing_wording_note": "The wording argues for a no: most of it lists reasons against the project. It joins two things, the zoning change and the tax break, in one yes or no. It doesn't mention the new synagogue or the affordable homes in the plan.",
     "supporters_case": {
@@ -851,7 +833,7 @@
     "no_means": "A no tells the city not to approve the zoning change or the tax break.",
     "current_law": "The Chicago Plan Commission approved this project on December 17, 2026. It still needs votes by the City Council and its zoning committee. The land belongs to Emanuel Congregation, a synagogue. Its website says the developer hasn't asked for any special tax break, but might qualify for the usual affordable housing programs.",
     "fiscal_impact": null,
-    "pass_threshold": "Simple majority, but advisory only: the result is not binding and doesn’t change any law.",
+    "pass_threshold": "Advisory only: the result is not binding and doesn’t change any law.",
     "referred_by": "citizen_initiative",
     "confusing_wording_note": "The wording argues for a no: most of it lists reasons against the project. It joins two things, the zoning change and the tax break, in one yes or no. It doesn't mention the new synagogue or the affordable homes in the plan.",
     "supporters_case": {
@@ -910,7 +892,7 @@
     "no_means": "A no tells the city to leave them in place.",
     "current_law": "In 2025, the city made parts of Granville one-way for cars, including the blocks next to Clark Street and Broadway. The city says the street has more than its share of crashes, and much more traffic than other residential streets.",
     "fiscal_impact": null,
-    "pass_threshold": "Simple majority, but advisory only: the result is not binding and doesn’t change any law.",
+    "pass_threshold": "Advisory only: the result is not binding and doesn’t change any law.",
     "referred_by": "citizen_initiative",
     "confusing_wording_note": "A yes means take them out, and a no means keep them. The wording argues for a yes: it says the barriers pushed traffic, trucks and emergency vehicles onto side streets, and doesn't give the city's reason for them.",
     "supporters_case": {
@@ -971,7 +953,7 @@
     "no_means": "A no tells the city to leave them in place.",
     "current_law": "In 2025, the city made parts of Granville one-way for cars, including the blocks next to Clark Street and Broadway. The city says the street has more than its share of crashes, and much more traffic than other residential streets.",
     "fiscal_impact": null,
-    "pass_threshold": "Simple majority, but advisory only: the result is not binding and doesn’t change any law.",
+    "pass_threshold": "Advisory only: the result is not binding and doesn’t change any law.",
     "referred_by": "citizen_initiative",
     "confusing_wording_note": "A yes means take them out, and a no means keep them. The wording argues for a yes: it says the barriers pushed traffic, trucks and emergency vehicles onto side streets, and doesn't give the city's reason for them.",
     "supporters_case": {
@@ -1030,7 +1012,7 @@
     "no_means": "A no tells the city not to approve the zoning change or the tax break.",
     "current_law": "The Chicago Plan Commission approved this project on December 17, 2026. It still needs votes by the City Council and its zoning committee. The land belongs to Emanuel Congregation, a synagogue. Its website says the developer hasn't asked for any special tax break, but might qualify for the usual affordable housing programs.",
     "fiscal_impact": null,
-    "pass_threshold": "Simple majority, but advisory only: the result is not binding and doesn’t change any law.",
+    "pass_threshold": "Advisory only: the result is not binding and doesn’t change any law.",
     "referred_by": "citizen_initiative",
     "confusing_wording_note": "The wording argues for a no: most of it lists reasons against the project. It joins two things, the zoning change and the tax break, in one yes or no. It doesn't mention the new synagogue or the affordable homes in the plan.",
     "supporters_case": {
@@ -1096,7 +1078,7 @@
     "no_means": "A no tells the alderperson you don't want a vote for this tax.",
     "current_law": "Chicago doesn't have a tax like this. It ended an older one in 2014. The mayor's 2027 budget plan had one for companies with more than 125 workers, but he dropped it on December 11, 2026.",
     "fiscal_impact": null,
-    "pass_threshold": "Simple majority, but advisory only: the result is not binding and doesn’t change any law.",
+    "pass_threshold": "Advisory only: the result is not binding and doesn’t change any law.",
     "referred_by": "citizen_initiative",
     "confusing_wording_note": "It doesn't say how big the tax would be or how it would be figured.",
     "supporters_case": {
@@ -1109,13 +1091,7 @@
     },
     "official_text_url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf",
     "official_guide_url": null,
-    "explainers": [
-      {
-        "source": "FOX 32 Chicago",
-        "title": "Mayor Brandon Johnson drops head tax, proposes cuts in Chicago budget battle",
-        "url": "https://www.fox32chicago.com/news/mayor-brandon-johnson-drops-head-tax-proposes-cuts-chicago-budget-battle"
-      }
-    ],
+    "explainers": [],
     "sources": [
       {
         "name": "Chicago Board of Elections, 2027 Guidelines for Advisory Referenda",

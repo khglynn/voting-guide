@@ -201,7 +201,8 @@
         "background_sources": [
           "https://susanamendoza.com/bio/",
           "https://chicagoexplainer.com/mayors/2027-election",
-          "https://www.cbsnews.com/chicago/news/chicago-mayor-election-candidates-2027-petitions-filed/"
+          "https://www.cbsnews.com/chicago/news/chicago-mayor-election-candidates-2027-petitions-filed/",
+          "https://southwestregionalpublishing.com/2026/06/03/mendoza-announces-2027-mayoral-bid-citing-financial-crisis-and-public-safety-failures/"
         ],
         "own_words": [
           {
@@ -2317,7 +2318,8 @@
         "background": "An organizer with Southside Flourish, a neighborhood group. She has lived in the Ashburn area for more than 30 years.",
         "background_sources": [
           "https://www.cbsnews.com/chicago/news/ford-city-mall-redevelopment-industrial-complex-chicago-plan-commission/",
-          "https://www.wbez.org/public-safety/2026/12/20/ashburn-residents-call-for-traffic-safety-changes-after-woman-killed-in-hit-and-run"
+          "https://www.wbez.org/public-safety/2026/12/20/ashburn-residents-call-for-traffic-safety-changes-after-woman-killed-in-hit-and-run",
+          "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
         ],
         "own_words": [
           {
@@ -2768,7 +2770,8 @@
         "background": "Chief of staff to Ald. Michael Rodriguez, who holds the seat now. She was elected to the 10th Chicago Police District Council in 2023.",
         "background_sources": [
           "https://chicago.suntimes.com/elections/2026/11/13/chicago-aldermanic-election-2027-11-wards-uncontested-races",
-          "https://www.ccclatinocaucus.org/2024-academy-fellows/elianne-bahena"
+          "https://www.ccclatinocaucus.org/2024-academy-fellows/elianne-bahena",
+          "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
         ],
         "own_words": [],
         "own_words_status": "none_found",
@@ -2945,9 +2948,10 @@
         "challenged": true,
         "website": null,
         "website_confidence": "unverified",
-        "background": "Chair of the 10th Chicago Police District Council, an elected group that works on police oversight.",
+        "background": "Chair of the 10th Police District Council, elected by voters there to work on public safety.",
         "background_sources": [
-          "https://ccpsa.chicago.gov/district-council/10th-district-council/"
+          "https://ccpsa.chicago.gov/district-council/10th-district-council/",
+          "https://ccpsa.chicago.gov/2027dcelection/"
         ],
         "own_words": [],
         "own_words_status": "none_found",
@@ -2991,6 +2995,10 @@
       {
         "name": "ccpsa.chicago.gov",
         "url": "https://ccpsa.chicago.gov/district-council/10th-district-council/"
+      },
+      {
+        "name": "ccpsa.chicago.gov",
+        "url": "https://ccpsa.chicago.gov/2027dcelection/"
       }
     ],
     "confidence": "verified"
@@ -3018,7 +3026,8 @@
         "background": "Chair of the 12th Chicago Police District Council, an elected group that works on police oversight. He is a community organizer who co-founded Peace in Pilsen, a mutual aid group.",
         "background_sources": [
           "https://www.leofor25.com/",
-          "https://ccpsa.chicago.gov/district-council/12th-district-council/"
+          "https://ccpsa.chicago.gov/district-council/12th-district-council/",
+          "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
         ],
         "own_words": [
           {
@@ -3196,7 +3205,8 @@
         "website_confidence": "verified",
         "background": "Has held the seat since 2023. Before that, she was a high school dean and a policy director at the Puerto Rican Cultural Center.",
         "background_sources": [
-          "https://www.jessiefor26thward.com/meet-jessie"
+          "https://www.jessiefor26thward.com/meet-jessie",
+          "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
         ],
         "own_words": [
           {
@@ -3287,7 +3297,8 @@
         "background": "Was appointed to the seat in 2025. Before that, he worked in real estate and finance at Goldman Sachs and started a consulting firm.",
         "background_sources": [
           "https://chicago.suntimes.com/city-hall/2025/09/05/mayor-brandon-johnson-walter-r-burnett-27th-ward-city-council",
-          "https://www.redfor27.com/about"
+          "https://www.redfor27.com/about",
+          "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
         ],
         "own_words": [
           {
@@ -3625,7 +3636,8 @@
         "website_confidence": "verified",
         "background": "A small business owner who held executive jobs at private companies. She has served on her child's Local School Council.",
         "background_sources": [
-          "https://www.judyvelezfor30th.com/about"
+          "https://www.judyvelezfor30th.com/about",
+          "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
         ],
         "own_words": [
           {
@@ -4202,7 +4214,8 @@
         "background_sources": [
           "https://gilbertforchicago.com/about/",
           "https://36thward.org/meet-gil-villegas",
-          "https://ballotpedia.org/Gilbert_Villegas"
+          "https://ballotpedia.org/Gilbert_Villegas",
+          "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
         ],
         "own_words": [],
         "own_words_status": "none_found",
@@ -4504,7 +4517,8 @@
         "background": "39th Ward alderperson since 2019. Before that she was chief of staff at Cook County's Department of Homeland Security and Emergency Management.",
         "background_sources": [
           "https://www.aldermannugent.com/alderman-nugent",
-          "https://www.samanthanugent39.com/our-safety"
+          "https://www.samanthanugent39.com/our-safety",
+          "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
         ],
         "own_words": [
           {
@@ -4900,7 +4914,8 @@
         "website_confidence": "verified",
         "background": "Real estate broker and head of a property development company who served in the Air Force. He founded Chicago Deserves Better, a nonprofit focused on holding city government accountable.",
         "background_sources": [
-          "https://www.djfor44.com/about"
+          "https://www.djfor44.com/about",
+          "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
         ],
         "own_words": [
           {
@@ -4994,7 +5009,8 @@
         "background": "45th Ward alderperson since 2019. He is on leave from the Chicago Fire Department and is a former special education teacher.",
         "background_sources": [
           "https://nadignewspapers.com/nw-side-aldermanic-races-already-heating-up/",
-          "https://nadignewspapers.com/first-challenger-to-ald-gardiner-in-2027-race-announces-candidacy/"
+          "https://nadignewspapers.com/first-challenger-to-ald-gardiner-in-2027-race-announces-candidacy/",
+          "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
         ],
         "own_words": [],
         "own_words_status": "none_found",
@@ -5456,7 +5472,8 @@
         "website_confidence": "verified",
         "background": "Founder and president of the Rogers Park Chamber of Commerce. Served two terms on the Gale Community Academy Local School Council.",
         "background_sources": [
-          "https://www.billmorton49.com/about"
+          "https://www.billmorton49.com/about",
+          "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
         ],
         "own_words": [
           {
@@ -5635,7 +5652,8 @@
         "website_confidence": "unverified",
         "background": "On the 1st District Council now. A pharmacist and field leader in the retail pharmacy business who lives in the South Loop.",
         "background_sources": [
-          "https://ccpsa.chicago.gov/member/adrienne-johnson/"
+          "https://ccpsa.chicago.gov/member/adrienne-johnson/",
+          "https://ccpsa.chicago.gov/district-council/1st-district-council/"
         ],
         "own_words": [],
         "own_words_status": "none_found",
@@ -5750,7 +5768,8 @@
         "website_confidence": "unverified",
         "background": "Chairs the 2nd District Council. Served 26 years in the U.S. Navy and has a master's degree in social work.",
         "background_sources": [
-          "https://ccpsa.chicago.gov/member/ephraim-lee/"
+          "https://ccpsa.chicago.gov/member/ephraim-lee/",
+          "https://ccpsa.chicago.gov/district-council/2nd-district-council/"
         ],
         "own_words": [],
         "own_words_status": "none_found",
@@ -5789,7 +5808,8 @@
         "website_confidence": "unverified",
         "background": "On the 2nd District Council now. Has worked in communications for the City of Aurora and in community affairs for the West Aurora schools.",
         "background_sources": [
-          "https://ccpsa.chicago.gov/member/alexander-perez/"
+          "https://ccpsa.chicago.gov/member/alexander-perez/",
+          "https://ccpsa.chicago.gov/district-council/2nd-district-council/"
         ],
         "own_words": [],
         "own_words_status": "none_found",
@@ -5989,7 +6009,8 @@
         "background": "On the 4th District Council now. As of 2023, a longtime health care worker and president of Friends of Merrill Park.",
         "background_sources": [
           "https://ccpsa.chicago.gov/member/brenda-waters/",
-          "https://thetriibe.com/2023/01/2023-chicago-police-district-councils-voter-guide/"
+          "https://thetriibe.com/2023/01/2023-chicago-police-district-councils-voter-guide/",
+          "https://ccpsa.chicago.gov/district-council/4th-district-council/"
         ],
         "own_words": [
           {
@@ -6028,7 +6049,8 @@
         "website_confidence": "unverified",
         "background": "Chairs the 4th District Council. Retired from the Chicago Mercantile Exchange after 20 years; a precinct captain and community liaison in the 7th Ward.",
         "background_sources": [
-          "https://ccpsa.chicago.gov/member/lovie-bernard/"
+          "https://ccpsa.chicago.gov/member/lovie-bernard/",
+          "https://ccpsa.chicago.gov/district-council/4th-district-council/"
         ],
         "own_words": [],
         "own_words_status": "none_found",
@@ -6111,7 +6133,8 @@
         "background": "On the 5th District Council now. As of 2023, handled workers' grievances for the union SEIU Healthcare Illinois.",
         "background_sources": [
           "https://ccpsa.chicago.gov/member/ponchita-moore-2/",
-          "https://thetriibe.com/2023/01/2023-chicago-police-district-councils-voter-guide/"
+          "https://thetriibe.com/2023/01/2023-chicago-police-district-councils-voter-guide/",
+          "https://ccpsa.chicago.gov/district-council/5th-district-council/"
         ],
         "own_words": [
           {
@@ -6134,6 +6157,10 @@
       {
         "name": "City of Chicago, 5th District Council",
         "url": "https://ccpsa.chicago.gov/district-council/5th-district-council/"
+      },
+      {
+        "name": "The city law on district councils",
+        "url": "https://ccpsa.chicago.gov/wp-content/uploads/2025/09/CCPSA-Ordinance.pdf"
       },
       {
         "name": "ccpsa.chicago.gov",
@@ -6204,7 +6231,8 @@
         "website_confidence": "unverified",
         "background": "On the 6th District Council now. Worked 16 years at the South Shore Chamber of Commerce and runs a firm that advises nonprofits.",
         "background_sources": [
-          "https://ccpsa.chicago.gov/member/ciera-whitaker/"
+          "https://ccpsa.chicago.gov/member/ciera-whitaker/",
+          "https://ccpsa.chicago.gov/district-council/6th-district-council/"
         ],
         "own_words": [],
         "own_words_status": "none_found",
@@ -6296,7 +6324,8 @@
         "website_confidence": "unverified",
         "background": "On the 7th District Council now. Started the nonprofit Mr. Dad's Father's Club in 2017 and has run for state representative.",
         "background_sources": [
-          "https://ccpsa.chicago.gov/member/joseph-williams/"
+          "https://ccpsa.chicago.gov/member/joseph-williams/",
+          "https://ccpsa.chicago.gov/district-council/7th-district-council/"
         ],
         "own_words": [],
         "own_words_status": "none_found",
@@ -6317,7 +6346,8 @@
         "website_confidence": "unverified",
         "background": "On the 7th District Council now. A licensed teacher and Army veteran who has worked for the Illinois Council Against Handgun Violence.",
         "background_sources": [
-          "https://ccpsa.chicago.gov/member/dion-mcgill/"
+          "https://ccpsa.chicago.gov/member/dion-mcgill/",
+          "https://ccpsa.chicago.gov/district-council/7th-district-council/"
         ],
         "own_words": [],
         "own_words_status": "none_found",
@@ -6436,7 +6466,8 @@
         "website_confidence": "unverified",
         "background": "Chairs the 8th District Council. Has worked for the City of Chicago for almost 20 years and runs a local neighborhood group.",
         "background_sources": [
-          "https://ccpsa.chicago.gov/member/jason-huff/"
+          "https://ccpsa.chicago.gov/member/jason-huff/",
+          "https://ccpsa.chicago.gov/district-council/8th-district-council/"
         ],
         "own_words": [],
         "own_words_status": "none_found",
@@ -6690,7 +6721,8 @@
         "background": "Chairs the 10th District Council. As of 2023, a youth and community advocate from Lawndale.",
         "background_sources": [
           "https://ccpsa.chicago.gov/member/kiisha-smith/",
-          "https://thetriibe.com/2023/01/2023-chicago-police-district-councils-voter-guide/"
+          "https://thetriibe.com/2023/01/2023-chicago-police-district-councils-voter-guide/",
+          "https://ccpsa.chicago.gov/district-council/10th-district-council/"
         ],
         "own_words": [
           {
@@ -6747,7 +6779,8 @@
         "website_confidence": "unverified",
         "background": "On the 11th District Council now. A senior field representative for the AFL-CIO who has worked on five presidential campaigns.",
         "background_sources": [
-          "https://ccpsa.chicago.gov/member/jocelyn-woodards/"
+          "https://ccpsa.chicago.gov/member/jocelyn-woodards/",
+          "https://ccpsa.chicago.gov/district-council/11th-district-council/"
         ],
         "own_words": [],
         "own_words_status": "none_found",
@@ -6768,7 +6801,8 @@
         "website_confidence": "unverified",
         "background": "Chairs the 11th District Council. A physicist at Fermilab with a Ph.D. from the University of Michigan.",
         "background_sources": [
-          "https://ccpsa.chicago.gov/member/bryan-ramson-jr/"
+          "https://ccpsa.chicago.gov/member/bryan-ramson-jr/",
+          "https://ccpsa.chicago.gov/district-council/11th-district-council/"
         ],
         "own_words": [
           {
@@ -6786,7 +6820,8 @@
         "website_confidence": "unverified",
         "background": "On the 11th District Council now. Founded Drawn-Out Ministries, a transitional home for women coming out of prison.",
         "background_sources": [
-          "https://ccpsa.chicago.gov/member/alees-edwards/"
+          "https://ccpsa.chicago.gov/member/alees-edwards/",
+          "https://ccpsa.chicago.gov/district-council/11th-district-council/"
         ],
         "own_words": [],
         "own_words_status": "none_found",
@@ -6941,7 +6976,8 @@
         "website_confidence": "verified",
         "background": "On the 14th District Council now. A Navy veteran who served in Afghanistan and has worked at a law firm.",
         "background_sources": [
-          "https://ccpsa.chicago.gov/member/christopher-laurent/"
+          "https://ccpsa.chicago.gov/member/christopher-laurent/",
+          "https://ccpsa.chicago.gov/district-council/14th-district-council/"
         ],
         "own_words": [
           {
@@ -7110,7 +7146,8 @@
         "website_confidence": "unverified",
         "background": "Chairs the 15th District Council. A community organizer who was the first co-chair of the police department's Use of Force Working Group.",
         "background_sources": [
-          "https://ccpsa.chicago.gov/member/1624/"
+          "https://ccpsa.chicago.gov/member/1624/",
+          "https://ccpsa.chicago.gov/district-council/15th-district-council/"
         ],
         "own_words": [],
         "own_words_status": "none_found",
@@ -7131,7 +7168,9 @@
         "website_confidence": "unverified",
         "background": "On the 15th District Council now. Works on community engagement for NYU's Policing Project and has a Ph.D. in business psychology.",
         "background_sources": [
-          "https://ccpsa.chicago.gov/member/deondre-rutues/"
+          "https://ccpsa.chicago.gov/member/deondre-rutues/",
+          "https://ccpsa.chicago.gov/district-council/15th-district-council/",
+          "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
         ],
         "own_words": [],
         "own_words_status": "none_found",
@@ -7308,7 +7347,9 @@
         "website_confidence": "verified",
         "background": "On the 17th District Council now. A retired nurse who organized with ONE Northside and helped draft the law that created these councils.",
         "background_sources": [
-          "https://www.theteamfor17.com/beth-rochford"
+          "https://www.theteamfor17.com/beth-rochford",
+          "https://ccpsa.chicago.gov/district-council/17th-district-council/",
+          "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
         ],
         "own_words": [
           {
@@ -7346,7 +7387,8 @@
         "background": "An IT support worker from Old Irving Park and former chair of United Northwest Side, a political group. Has volunteered at a restorative justice court.",
         "background_sources": [
           "https://www.theteamfor17.com/",
-          "https://www.theteamfor17.com/paddy-lindley"
+          "https://www.theteamfor17.com/paddy-lindley",
+          "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
         ],
         "own_words": [
           {
@@ -7569,7 +7611,8 @@
         "background": "On the 19th District Council now. A lawyer who has co-chaired a Cabrini Green Legal Aid board and worked on Barack Obama's 2008 campaign.",
         "background_sources": [
           "https://ccpsa.chicago.gov/member/sam-schoenburg/",
-          "https://onepeoplescampaign.org/2026/10/our-first-round-of-2027-chicago-municipal-election-endorsements/"
+          "https://onepeoplescampaign.org/2026/10/our-first-round-of-2027-chicago-municipal-election-endorsements/",
+          "https://ccpsa.chicago.gov/district-council/19th-district-council/"
         ],
         "own_words": [
           {
@@ -7587,7 +7630,8 @@
         "website_confidence": "verified",
         "background": "On the 19th District Council now. A former special education teacher who leads her synagogue's public safety justice team.",
         "background_sources": [
-          "https://ccpsa.chicago.gov/member/jenny-schaffe/"
+          "https://ccpsa.chicago.gov/member/jenny-schaffe/",
+          "https://ccpsa.chicago.gov/district-council/19th-district-council/"
         ],
         "own_words": [
           {
@@ -7781,7 +7825,8 @@
         "website_confidence": "unverified",
         "background": "On the 22nd District Council now. A retired Chicago police sergeant with 27 years on the job.",
         "background_sources": [
-          "https://ccpsa.chicago.gov/member/lee-bielecki/"
+          "https://ccpsa.chicago.gov/member/lee-bielecki/",
+          "https://ccpsa.chicago.gov/district-council/22nd-district-council/"
         ],
         "own_words": [
           {
@@ -7953,7 +7998,8 @@
         "background": "Has been on the 24th District Council since 2025. Works at an addiction research institute.",
         "background_sources": [
           "https://onepeoplescampaign.org/2026/10/our-first-round-of-2027-chicago-municipal-election-endorsements/",
-          "https://ccpsa.chicago.gov/member/keola-jean-joseph/"
+          "https://ccpsa.chicago.gov/member/keola-jean-joseph/",
+          "https://ccpsa.chicago.gov/district-council/24th-district-council/"
         ],
         "own_words": [],
         "own_words_status": "none_found",
@@ -8070,7 +8116,8 @@
         "website_confidence": "unverified",
         "background": "On the 25th District Council now. Founded the youth group Proactive Youth and has worked with people with developmental disabilities for over 20 years.",
         "background_sources": [
-          "https://ccpsa.chicago.gov/member/angelica-p-green/"
+          "https://ccpsa.chicago.gov/member/angelica-p-green/",
+          "https://ccpsa.chicago.gov/district-council/25th-district-council/"
         ],
         "own_words": [],
         "own_words_status": "none_found",

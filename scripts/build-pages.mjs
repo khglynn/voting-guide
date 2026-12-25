@@ -122,6 +122,9 @@ const tags = [
 const noscripts = home.match(/<noscript>[\s\S]*?<\/noscript>/g) || [];
 if (noscripts.length !== 1 || !home.includes('</head>')) die('dist/index.html should have one <noscript> and a </head>.');
 if (/name="robots"[^>]*noindex/.test(home)) die('dist/index.html still says noindex.');
+// The elections still to come, so the first page keeps their line's room before its list of places arrives (mast.ts).
+const comingUp = Object.values((index.later || { places: {} }).places).map((p) => `${p.election} ${p.label.replace(/\s*\(.*\)$/, '')}`).sort();
+if (comingUp.length) home = home.replace('</head>', `  <meta name="guide-next" content="${comingUp.join('; ').replace(/[<>"&]/g, '')}">\n</head>`);
 home = home.replace('</head>', `  ${tags}\n</head>`).replace(noscripts[0], extras.noscript);
 fs.writeFileSync(path.join(DIST, 'index.html'), withOrb(home));
 const homeFp = fp(`${extras.noscript}${extras.jsonLd}${(home.match(/<title>[^<]*<\/title>/) || [''])[0]}${(home.match(/<meta name="description"[^>]*>/) || [''])[0]}`);

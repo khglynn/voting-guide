@@ -95,7 +95,7 @@
         "incumbent": false,
         "website": "https://williewilson2027.com/",
         "website_confidence": "verified",
-        "background": "Businessman who has owned McDonald's restaurants and hosted a gospel television show. This is his fourth run for mayor.",
+        "background": "Businessman who owned McDonald's restaurants and has hosted a gospel television show. He ran for mayor in 2015, 2019 and 2023, for president in 2016 and for U.S. Senate in 2020.",
         "own_words": [
           {
             "text": "I view housing as a right.",
@@ -120,7 +120,7 @@
         "incumbent": false,
         "website": "https://www.quigleyforchicago.com/",
         "website_confidence": "verified",
-        "background": "U.S. representative for Illinois' 5th District since 2009. Before that he was a Cook County commissioner and an aide to a Chicago alderman.",
+        "background": "U.S. representative for Illinois' 5th District since 2009. He sits on the House Appropriations Committee. Before that he was a Cook County commissioner and an aide to a Chicago alderman.",
         "own_words": [
           {
             "text": "Chicago cannot cut or tax its way out of a structural deficit.",
@@ -154,9 +154,9 @@
             "source": "https://www.pbs.org/video/mayor-brandon-johnson-launches-reelection-campaign-wraf51/"
           },
           {
-            "text": "Says he wants the state to tax millionaires to pay for schools and property tax relief.",
+            "text": "Says the city should add a tax on large employers to help close its budget gap.",
             "is_quote": false,
-            "source": "https://www.pbs.org/video/mayor-brandon-johnson-launches-reelection-campaign-wraf51/"
+            "source": "https://chicagoexplainer.com/voter-match/mayor-results"
           },
           {
             "text": "Says safety also comes from investing in affordable housing, mental health clinics and public schools.",
@@ -171,7 +171,7 @@
         "incumbent": false,
         "website": "https://susanamendoza.com/",
         "website_confidence": "verified",
-        "background": "Illinois comptroller since 2016, the official who pays the state's bills. Before that she was Chicago's city clerk and served six terms in the Illinois House.",
+        "background": "Illinois comptroller, the official who pays the state's bills, first elected in 2016. Before that she was Chicago's city clerk, the first woman elected to that job, and served six terms in the Illinois House.",
         "own_words": [
           {
             "text": "Chicago will never miss or delay a debt service payment on my watch.",
@@ -194,7 +194,7 @@
         "name": "Lisa Nee",
         "party": null,
         "incumbent": false,
-        "website": "https://www.lisaneeforchicago.com/",
+        "website": "https://lisaneeforchicago.com/",
         "website_confidence": "verified",
         "background": "Doctor who worked as a nurse and then as a heart specialist, and became a whistleblower at the Hines VA hospital. She later earned an MBA from Northwestern and has advised health care organizations.",
         "own_words": [
@@ -222,7 +222,7 @@
         "challenged": true,
         "website": "https://www.quinlanforchicago.com/",
         "website_confidence": "verified",
-        "background": "Lawyer who founded the Quinlan Law Firm and was general counsel for the state of Illinois. He chairs the board of Lawrence Hall, an agency that serves children and teens who have been through trauma.",
+        "background": "Lawyer who founded the Quinlan Law Firm and was general counsel to Gov. Rod Blagojevich from 2005 to 2008. He chairs the board of Lawrence Hall, an agency that serves children and teens who have been through trauma.",
         "own_words": [
           {
             "text": "Chicago needs a credible 10-year financial plan that addresses spending, pensions, debt, revenues and economic growth together.",
@@ -272,7 +272,7 @@
         "incumbent": false,
         "website": "https://joeforchicago.com/",
         "website_confidence": "verified",
-        "background": "Founder and former CEO of Spring, a financial wellness company. Before that he taught math on the West Side through AmeriCorps and worked on computer science education tools at Google.",
+        "background": "Founder of Spring, a financial wellness company that has since been bought by another firm. He also taught math on the West Side through AmeriCorps and worked on computer science education tools at Google.",
         "own_words": [
           {
             "text": "My plan is to freeze property taxes.",
@@ -298,7 +298,7 @@
         "challenged": true,
         "website": "https://zoemaformayor.com/",
         "website_confidence": "verified",
-        "background": "Real estate developer who manages affordable rental housing and has two graduate degrees from the University of Illinois Chicago. She came to the city from China in 1994 and chairs the Cook County Green Party.",
+        "background": "Real estate developer who manages affordable rental housing and has a master's degree in sociology and an MBA. She came to the city from China in 1994 and chairs the Cook County Green Party.",
         "own_words": [
           {
             "text": "Chicago cannot end segregation by policing poverty.",
@@ -332,9 +332,9 @@
             "source": "https://www.bisnow.com/news/chicago/commercial-real-estate/what-chicago-2027-mayoral-candidates-think-about-commercial-real-estate"
           },
           {
-            "text": "Says she would redevelop vacant city-owned land and cut permit and zoning rules to get more housing built.",
+            "text": "Says she would bring back ShotSpotter, a gunshot detection system, and push to end the Welcoming City ordinance, which limits police help with federal immigration enforcement.",
             "is_quote": false,
-            "source": "https://www.bisnow.com/news/chicago/commercial-real-estate/what-chicago-2027-mayoral-candidates-think-about-commercial-real-estate"
+            "source": "https://www.dannicformayor.com/"
           },
           {
             "text": "At a November forum, called for school choice, with more money going to private schools.",
@@ -349,17 +349,17 @@
         "incumbent": false,
         "website": "https://cardenas4chicago.com/",
         "website_confidence": "verified",
-        "background": "Commissioner on the Cook County Board of Review, which decides property tax appeals. He was 12th Ward alderman for 20 years, and before that served in the U.S. Navy and worked in auditing and consulting.",
+        "background": "Commissioner on the Cook County Board of Review, which handles property tax appeals, since 2022. He was 12th Ward alderman for nearly 20 years, and before that served in the U.S. Navy and worked in auditing.",
         "own_words": [
           {
-            "text": "I'll pay every dollar the law requires, plus $350 million a year into a Paydown Fund.",
+            "text": "Chicago cannot tax its way into prosperity.",
             "is_quote": true,
-            "source": "https://cardenas4chicago.com/platform.html"
+            "source": "https://www.bisnow.com/news/chicago/commercial-real-estate/what-chicago-2027-mayoral-candidates-think-about-commercial-real-estate"
           },
           {
-            "text": "Says he would open a Housing Delivery Office, publish how long permits take, and hold departments to it.",
+            "text": "Says he would put an extra $350 million a year into city pensions, and find $255.7 million a year in savings instead of the mayor's proposed new taxes.",
             "is_quote": false,
-            "source": "https://www.bisnow.com/news/chicago/commercial-real-estate/what-chicago-2027-mayoral-candidates-think-about-commercial-real-estate"
+            "source": "https://cardenas4chicago.com/platform.html"
           },
           {
             "text": "Says he would add 500 police officers, paid for by cutting overtime, plus 75 transit officers on the CTA.",
@@ -409,8 +409,8 @@
         "url": "https://www.bisnow.com/news/chicago/commercial-real-estate/what-chicago-2027-mayoral-candidates-think-about-commercial-real-estate"
       },
       {
-        "name": "chicagoexplainer.com",
-        "url": "https://chicagoexplainer.com/mayors/2027-election"
+        "name": "cbsnews.com",
+        "url": "https://www.cbsnews.com/chicago/news/chicago-mayor-election-candidates-2027-petitions-filed/"
       }
     ],
     "confidence": "verified"
@@ -484,7 +484,6 @@
     "candidates": [
       {
         "name": "Melissa Conyears-Ervin",
-        "short": "Conyears-Ervin",
         "party": null,
         "incumbent": true,
         "website": null,
@@ -505,7 +504,7 @@
         "name": "Bruce Leon",
         "party": null,
         "incumbent": false,
-        "website": "https://www.bruceforchicago.com/",
+        "website": "https://bruceforchicago.com/",
         "website_confidence": "verified",
         "background": "Founded Tandem HR, a human resources company, in 1997 and sold it in 2024. He has been the 50th Ward's elected Democratic committeeperson since 2024.",
         "own_words": [
@@ -591,7 +590,7 @@
             "source": "https://www.yepezforchicago.com/issues"
           },
           {
-            "text": "Says she would fix the city's \"slow and costly permitting process\" for small businesses.",
+            "text": "Says she would fix the city's slow and costly permitting process so small businesses can open and grow.",
             "is_quote": false,
             "source": "https://www.yepezforchicago.com/issues"
           }
@@ -759,15 +758,14 @@
         "incumbent": true,
         "website": null,
         "website_confidence": "unverified",
-        "background": "Former city planner and deputy commissioner of neighborhood planning under three mayors. Also led two community development groups, on the Near West Side and in Bronzeville.",
-        "own_words": [],
-        "own_words_status": "none_found",
-        "own_words_checked": {
-          "on": "2026-12-25",
-          "where": [
-            "still being checked"
-          ]
-        }
+        "background": "Alderperson since 2007. Chairs the City Council finance committee, which is seeking an outside review of the city's finances. Before that, was a city planner and led community development groups.",
+        "own_words": [
+          {
+            "text": "Signed a November 2025 letter asking the mayor for budget plans without a head tax, a tax on employers.",
+            "is_quote": false,
+            "source": "https://thetriibe.com/2025/11/emanuel-killed-it-johnson-wants-it-back-chicagos-corporate-head-tax-debate-is-about-more-than-money/"
+          }
+        ]
       },
       {
         "name": "Raheem Uqdah",
@@ -778,7 +776,7 @@
         "background": null,
         "own_words": [
           {
-            "text": "Says he supports the mayor's proposed tax on large employers and a higher real estate transfer tax on high-value sales to pay for affordable housing.",
+            "text": "Says he supports the mayor's proposed tax on large employers, and a higher tax on sales of high-value property to pay for affordable housing.",
             "is_quote": false,
             "source": "https://raheemfor3.com/issues"
           },
@@ -807,6 +805,10 @@
       },
       {
         "name": "chicago.gov",
+        "url": "https://www.chicago.gov/city/en/sites/committee-on-finance/home.html"
+      },
+      {
+        "name": "chicago.gov",
         "url": "https://chicago.gov/city/en/about/wards/03/alderman_dowell_sbiography.html"
       }
     ],
@@ -832,13 +834,17 @@
         "incumbent": true,
         "website": null,
         "website_confidence": "unverified",
-        "background": null,
+        "background": "Alderperson since 2023. Before that, was a state representative for the 5th District, starting in 2019.",
         "own_words": [],
         "own_words_status": "none_found",
         "own_words_checked": {
           "on": "2026-12-25",
           "where": [
-            "still being checked"
+            "campaign site (none found)",
+            "the city's ward page",
+            "BallotReady (no page at the address tried)",
+            "Hyde Park Herald",
+            "web searches of Chicago news"
           ]
         }
       }
@@ -859,6 +865,14 @@
       {
         "name": "Hyde Park Herald, Dec 23, 2026",
         "url": "https://www.hpherald.com/news/yancy-taylor-seek-new-terms-as-challengers-line-up-in-5th-and-20th-ward-races/article_ffab96ba-6311-4ef9-ac31-7060e4f9b13c.html"
+      },
+      {
+        "name": "columbiachronicle.com",
+        "url": "https://columbiachronicle.com/metro/lamont-robinson-elected-as-4th-ward-alderperson/"
+      },
+      {
+        "name": "fox32chicago.com",
+        "url": "https://www.fox32chicago.com/news/state-lawmaker-announces-run-for-ald-kings-seat-as-she-aims-for-lightfoots-job"
       }
     ],
     "confidence": "verified"
@@ -901,7 +915,7 @@
         "background": "Worked in the city's planning department until September 2026 on neighborhood business districts. Before that, worked for Waymo and Lyft in New York.",
         "own_words": [
           {
-            "text": "Says he would let residents vote on how half of the ward's street, lighting and park money is spent.",
+            "text": "Says he would let residents vote on how half of the ward's yearly infrastructure money is spent.",
             "is_quote": false,
             "source": "https://greenlawfor5.com/"
           },
@@ -974,7 +988,7 @@
         "challenged": true,
         "website": null,
         "website_confidence": "unverified",
-        "background": null,
+        "background": "Alderperson since 2023. Was pastor at St. James Community Church when he was elected.",
         "own_words": [
           {
             "text": "Proposed a city-run Office of Pharmacy Access, with 77 places across Chicago to fill prescriptions.",
@@ -1002,6 +1016,10 @@
       {
         "name": "voteforallyson.com",
         "url": "https://voteforallyson.com/meet-allyson"
+      },
+      {
+        "name": "chicago.suntimes.com",
+        "url": "https://chicago.suntimes.com/elections/2023/4/4/23670355/6th-10th-21st-ward-runoff-sawyer-sadlowski-garza-brookins-mosley-hall-wooten-guajardo-chico"
       }
     ],
     "confidence": "verified"
@@ -1026,15 +1044,14 @@
         "incumbent": true,
         "website": null,
         "website_confidence": "unverified",
-        "background": null,
-        "own_words": [],
-        "own_words_status": "none_found",
-        "own_words_checked": {
-          "on": "2026-12-25",
-          "where": [
-            "still being checked"
-          ]
-        }
+        "background": "Alderperson since 2015. Chaired the City Council transportation committee as of November 2025.",
+        "own_words": [
+          {
+            "text": "Signed a November 2025 letter asking the mayor for budget plans without a head tax, a tax on employers.",
+            "is_quote": false,
+            "source": "https://thetriibe.com/2025/11/emanuel-killed-it-johnson-wants-it-back-chicagos-corporate-head-tax-debate-is-about-more-than-money/"
+          }
+        ]
       },
       {
         "name": "Nathaniel A. Pendleton",
@@ -1067,7 +1084,7 @@
         "background": "Founded The Brew, a South Shore coffee shop. Grew up in South Shore and has worked in youth programs for more than 15 years, his site says.",
         "own_words": [
           {
-            "text": "Says people who live in the ward \"should have the chance to buy homes on their block, build wealth, and invest.\"",
+            "text": "Says people who live in the ward should have the chance to buy homes on their block and invest in their own neighborhood.",
             "is_quote": false,
             "source": "https://sparksforchicago.org/"
           }
@@ -1110,6 +1127,14 @@
         "url": "https://www.chicago.gov/city/en/about/wards/07.html"
       },
       {
+        "name": "dnainfo.com",
+        "url": "https://www.dnainfo.com/chicago/20150407/south-shore/gregory-mitchell-wins-7th-ward-election"
+      },
+      {
+        "name": "thetriibe.com",
+        "url": "https://thetriibe.com/2025/11/emanuel-killed-it-johnson-wants-it-back-chicagos-corporate-head-tax-debate-is-about-more-than-money/"
+      },
+      {
         "name": "votenatependleton.com",
         "url": "https://www.votenatependleton.com/about-nate-pendleton"
       },
@@ -1144,15 +1169,14 @@
         "incumbent": true,
         "website": null,
         "website_confidence": "unverified",
-        "background": null,
-        "own_words": [],
-        "own_words_status": "none_found",
-        "own_words_checked": {
-          "on": "2026-12-25",
-          "where": [
-            "still being checked"
-          ]
-        }
+        "background": "Alderperson since 2006. Chaired the City Council rules committee as of November 2025. Before taking office, was chief of staff to Ald. Lorraine Dixon and secretary to the Cook County Board.",
+        "own_words": [
+          {
+            "text": "Signed a November 2025 letter asking the mayor for budget plans without a head tax, a tax on employers.",
+            "is_quote": false,
+            "source": "https://thetriibe.com/2025/11/emanuel-killed-it-johnson-wants-it-back-chicagos-corporate-head-tax-debate-is-about-more-than-money/"
+          }
+        ]
       },
       {
         "name": "Ruthie Moore",
@@ -1211,6 +1235,18 @@
         "url": "https://www.chicago.gov/city/en/about/wards/08.html"
       },
       {
+        "name": "nbcchicago.com",
+        "url": "https://www.nbcchicago.com/news/politics/chicago-city-council-michelle-a-harris/2096612/"
+      },
+      {
+        "name": "thetriibe.com",
+        "url": "https://thetriibe.com/2025/11/emanuel-killed-it-johnson-wants-it-back-chicagos-corporate-head-tax-debate-is-about-more-than-money/"
+      },
+      {
+        "name": "giftofhope.org",
+        "url": "https://giftofhope.org/team/alderman-michelle-harris/"
+      },
+      {
         "name": "ruthiemoore.org",
         "url": "https://www.ruthiemoore.org/about-ruthie"
       },
@@ -1243,14 +1279,18 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "Alderperson since 1999. Before that, was president of his block club in Roseland.",
-        "own_words": [],
-        "own_words_status": "none_found",
-        "own_words_checked": {
-          "on": "2026-12-25",
-          "where": [
-            "still being checked"
-          ]
-        }
+        "own_words": [
+          {
+            "text": "Wants the city to bring back gunshot detection technology, and criticized the mayor's plan for a pilot program.",
+            "is_quote": false,
+            "source": "https://chicago.suntimes.com/politics/2026/11/09/shotspotter-gunshot-detection-chicago-mayor-johnson"
+          },
+          {
+            "text": "Signed a November 2025 letter asking the mayor for budget plans without a head tax, a tax on employers.",
+            "is_quote": false,
+            "source": "https://thetriibe.com/2025/11/emanuel-killed-it-johnson-wants-it-back-chicagos-corporate-head-tax-debate-is-about-more-than-money/"
+          }
+        ]
       },
       {
         "name": "Kenny Williams",
@@ -1320,14 +1360,18 @@
         "website": null,
         "website_confidence": "unverified",
         "background": "Alderperson since 2023. Before that, was a Chicago police officer, and earlier a child welfare case worker.",
-        "own_words": [],
-        "own_words_status": "none_found",
-        "own_words_checked": {
-          "on": "2026-12-25",
-          "where": [
-            "still being checked"
-          ]
-        }
+        "own_words": [
+          {
+            "text": "Wants the city to bring back gunshot detection technology.",
+            "is_quote": false,
+            "source": "https://www.fox32chicago.com/news/nearly-year-later-chicago-still-hasnt-chosen-shotspotter-successor"
+          },
+          {
+            "text": "Signed a November 2025 letter asking the mayor for budget plans without a head tax, a tax on employers.",
+            "is_quote": false,
+            "source": "https://thetriibe.com/2025/11/emanuel-killed-it-johnson-wants-it-back-chicagos-corporate-head-tax-debate-is-about-more-than-money/"
+          }
+        ]
       }
     ],
     "sources": [
@@ -1376,6 +1420,11 @@
             "text": "Says she wants to keep the White Sox in the Bridgeport area.",
             "is_quote": false,
             "source": "https://chicago.suntimes.com/elections/2026/11/13/chicago-aldermanic-election-2027-11-wards-uncontested-races"
+          },
+          {
+            "text": "Signed a November 2025 letter asking the mayor for budget plans without a head tax, a tax on employers.",
+            "is_quote": false,
+            "source": "https://thetriibe.com/2025/11/emanuel-killed-it-johnson-wants-it-back-chicagos-corporate-head-tax-debate-is-about-more-than-money/"
           }
         ]
       }
@@ -1418,33 +1467,41 @@
         "name": "Julia M. Ramirez",
         "party": null,
         "incumbent": true,
-        "website": null,
-        "website_confidence": "unverified",
-        "background": null,
-        "own_words": [],
-        "own_words_status": "none_found",
-        "own_words_checked": {
-          "on": "2026-12-25",
-          "where": [
-            "still being checked"
-          ]
-        }
+        "website": "https://www.ramirezfor12.com/",
+        "website_confidence": "verified",
+        "background": "Alderperson since 2023. Before that, was a social worker and restorative justice practitioner in Chicago Public Schools.",
+        "own_words": [
+          {
+            "text": "Says she is working to pass the Hazel Johnson ordinance, which would hold corporate polluters accountable to the community.",
+            "is_quote": false,
+            "source": "https://www.ramirezfor12.com/about"
+          },
+          {
+            "text": "Says she would keep supporting businesses along Archer Avenue and 35th Street.",
+            "is_quote": false,
+            "source": "https://www.ramirezfor12.com/issues"
+          }
+        ]
       },
       {
         "name": "Claudia L. Zuno",
         "party": null,
         "incumbent": false,
-        "website": null,
-        "website_confidence": "unverified",
-        "background": null,
-        "own_words": [],
-        "own_words_status": "none_found",
-        "own_words_checked": {
-          "on": "2026-12-25",
-          "where": [
-            "still being checked"
-          ]
-        }
+        "website": "https://www.claudiafor12thward.com/",
+        "website_confidence": "verified",
+        "background": "Second-generation owner of Zuno Photographic, a family photography business. Has served with the Mexican Civic Society of Illinois.",
+        "own_words": [
+          {
+            "text": "Says she would remove the bike lanes and concrete barriers on Kedzie and Archer avenues.",
+            "is_quote": false,
+            "source": "https://www.claudiafor12thward.com/about"
+          },
+          {
+            "text": "Says she would bring back gunshot detection technology and fully support police.",
+            "is_quote": false,
+            "source": "https://www.claudiafor12thward.com/about"
+          }
+        ]
       },
       {
         "name": "Carlos Sanchez",
@@ -1459,7 +1516,10 @@
         "own_words_checked": {
           "on": "2026-12-25",
           "where": [
-            "still being checked"
+            "campaign site (none found)",
+            "the city's ward page",
+            "BallotReady",
+            "web searches of Chicago news"
           ]
         }
       }
@@ -1472,6 +1532,18 @@
       {
         "name": "City of Chicago, Ward 12",
         "url": "https://www.chicago.gov/city/en/about/wards/12.html"
+      },
+      {
+        "name": "ramirezfor12.com",
+        "url": "https://www.ramirezfor12.com/about"
+      },
+      {
+        "name": "ramirezfor12.com",
+        "url": "https://www.ramirezfor12.com/"
+      },
+      {
+        "name": "claudiafor12thward.com",
+        "url": "https://www.claudiafor12thward.com/about"
       }
     ],
     "confidence": "verified"
@@ -1484,7 +1556,7 @@
     "district": "Ward 13 (Clearing, Garfield Ridge, West Lawn)",
     "scope_plain": "Only voters in Ward 13.",
     "office_explainer": "Your ward’s member of the City Council. Votes on city laws, the budget and zoning, and handles things like street repairs and garbage pickup in the ward.",
-    "why_it_matters": "Marty Quinn is not running again, so the seat is open. Al Cacciottolo is the only candidate left after one rival withdrew and another was removed.",
+    "why_it_matters": "Marty Quinn is not running again, so the seat is open. Al Cacciottolo is the only name left on the ballot after one rival withdrew and another was removed.",
     "vote_for": 1,
     "incumbent": "Marty Quinn",
     "open_seat": true,
@@ -1557,7 +1629,7 @@
     "district": "Ward 14 (Archer Heights, Gage Park)",
     "scope_plain": "Only voters in Ward 14.",
     "office_explainer": "Your ward’s member of the City Council. Votes on city laws, the budget and zoning, and handles things like street repairs and garbage pickup in the ward.",
-    "why_it_matters": null,
+    "why_it_matters": "The same two candidates ran against each other in 2023, when Jeylu B. Gutierrez won.",
     "vote_for": 1,
     "incumbent": "Jeylu B. Gutierrez",
     "open_seat": false,
@@ -1569,13 +1641,16 @@
         "incumbent": true,
         "website": null,
         "website_confidence": "unverified",
-        "background": null,
+        "background": "Alderperson since 2023. Before that, was district director for Cook County Commissioner Alma Anaya and worked for Chicago Public Schools.",
         "own_words": [],
         "own_words_status": "none_found",
         "own_words_checked": {
           "on": "2026-12-25",
           "where": [
-            "still being checked"
+            "jeylugutierrez.com (could not be read: a bot check page)",
+            "chicago14.com, the ward site (did not load)",
+            "Ballotpedia",
+            "web searches of Chicago news"
           ]
         }
       },
@@ -1585,13 +1660,16 @@
         "incumbent": false,
         "website": null,
         "website_confidence": "unverified",
-        "background": null,
+        "background": "Was a staff assistant in the city clerk's office when he ran for this seat in 2023. Also ran for alderperson in the 15th Ward in 2015.",
         "own_words": [],
         "own_words_status": "none_found",
         "own_words_checked": {
           "on": "2026-12-25",
           "where": [
-            "still being checked"
+            "campaign site (none found)",
+            "the city's ward page",
+            "BallotReady",
+            "web searches of Chicago news"
           ]
         }
       }
@@ -1604,6 +1682,18 @@
       {
         "name": "City of Chicago, Ward 14",
         "url": "https://www.chicago.gov/city/en/about/wards/14.html"
+      },
+      {
+        "name": "Ballotpedia",
+        "url": "https://ballotpedia.org/Jeyl%C3%BA_Guti%C3%A9rrez"
+      },
+      {
+        "name": "cbsnews.com",
+        "url": "https://www.cbsnews.com/chicago/news/14th-ward-candidates-jeylu-gutierrez-raul-reyes"
+      },
+      {
+        "name": "abc7chicago.com",
+        "url": "https://abc7chicago.com/post/14th-ward-chicago-jeylu-gutierrez-raul-reyes-ed-burke/12868202/"
       }
     ],
     "confidence": "verified"
@@ -1628,7 +1718,7 @@
         "incumbent": true,
         "website": null,
         "website_confidence": "unverified",
-        "background": null,
+        "background": "Alderperson since 2015. Before that, worked for Southwest Airlines.",
         "own_words": [
           {
             "text": "Says his top priority would be money for lighting, street and alley repairs in areas without special funding.",
@@ -1655,6 +1745,10 @@
       {
         "name": "Chicago Sun-Times, Nov 13, 2026",
         "url": "https://chicago.suntimes.com/elections/2026/11/13/chicago-aldermanic-election-2027-11-wards-uncontested-races"
+      },
+      {
+        "name": "dnainfo.com",
+        "url": "https://www.dnainfo.com/chicago/20150407/englewood/raymond-lopez-wins-15th-ward-election/"
       }
     ],
     "confidence": "verified"
@@ -1677,17 +1771,21 @@
         "name": "Shenina Fletcher",
         "party": null,
         "incumbent": false,
-        "website": null,
-        "website_confidence": "unverified",
-        "background": null,
-        "own_words": [],
-        "own_words_status": "none_found",
-        "own_words_checked": {
-          "on": "2026-12-25",
-          "where": [
-            "still being checked"
-          ]
-        }
+        "website": "https://fletchercares.com/",
+        "website_confidence": "verified",
+        "background": "Small business owner in the 16th Ward.",
+        "own_words": [
+          {
+            "text": "Says she would support local business owners with resources and policies that help them grow.",
+            "is_quote": false,
+            "source": "https://fletchercares.com/"
+          },
+          {
+            "text": "Says she would start community-based safety programs and push for responsive city services.",
+            "is_quote": false,
+            "source": "https://fletchercares.com/"
+          }
+        ]
       },
       {
         "name": "Stephanie D. Coleman",
@@ -1695,15 +1793,14 @@
         "incumbent": true,
         "website": null,
         "website_confidence": "unverified",
-        "background": "Alderperson since 2019. Chairs the Chicago Aldermanic Black Caucus. Her mother, Shirley Coleman, held the seat before her.",
-        "own_words": [],
-        "own_words_status": "none_found",
-        "own_words_checked": {
-          "on": "2026-12-25",
-          "where": [
-            "still being checked"
-          ]
-        }
+        "background": "Alderperson since 2019. Chairs the Chicago Aldermanic Black Caucus. Her mother, Shirley Coleman, is a former alderperson.",
+        "own_words": [
+          {
+            "text": "Signed a November 2025 letter asking the mayor for budget plans without a head tax, a tax on employers.",
+            "is_quote": false,
+            "source": "https://thetriibe.com/2025/11/emanuel-killed-it-johnson-wants-it-back-chicagos-corporate-head-tax-debate-is-about-more-than-money/"
+          }
+        ]
       }
     ],
     "off_ballot": [
@@ -1724,6 +1821,10 @@
       {
         "name": "City of Chicago, Ward 16",
         "url": "https://www.chicago.gov/city/en/about/wards/16.html"
+      },
+      {
+        "name": "fletchercares.com",
+        "url": "https://fletchercares.com/"
       },
       {
         "name": "16thward.org",
@@ -1750,20 +1851,20 @@
         "name": "David H. Moore",
         "party": null,
         "incumbent": true,
-        "website": null,
-        "website_confidence": "unverified",
+        "website": "https://citizensformoore.com/",
+        "website_confidence": "verified",
         "background": "Alderperson since 2015. Before that, worked in accounting, for the city's aviation department and housing authority, and at the Cook County Board of Review.",
-        "own_words": [],
-        "own_words_status": "none_found",
-        "own_words_checked": {
-          "on": "2026-12-25",
-          "where": [
-            "still being checked"
-          ]
-        }
+        "own_words": [
+          {
+            "text": "Supports gunshot detection technology, but voted against giving the city 30 days to finish a contract, saying he wanted to avoid a legal battle.",
+            "is_quote": false,
+            "source": "https://chicago.suntimes.com/city-hall/2026/11/18/shotspotter-gunshot-detection-technology-council-mandate-mayor-brandon-johnson-police-crime"
+          }
+        ]
       },
       {
         "name": "Timothy \"Tim\" Thomas, Jr.",
+        "short": "Thomas",
         "party": null,
         "incumbent": false,
         "website": null,
@@ -1774,7 +1875,10 @@
         "own_words_checked": {
           "on": "2026-12-25",
           "where": [
-            "still being checked"
+            "campaign site (none found)",
+            "the city's ward page",
+            "BallotReady",
+            "web searches of Chicago news"
           ]
         }
       },
@@ -1811,7 +1915,10 @@
         "own_words_checked": {
           "on": "2026-12-25",
           "where": [
-            "still being checked"
+            "campaign site (none found)",
+            "the city's ward page",
+            "BallotReady",
+            "web searches of Chicago news"
           ]
         }
       }
@@ -1834,6 +1941,10 @@
       {
         "name": "17thwardalderman.com",
         "url": "https://www.17thwardalderman.com/?p=82"
+      },
+      {
+        "name": "citizensformoore.com",
+        "url": "https://citizensformoore.com/"
       },
       {
         "name": "votegreenleaf.com",

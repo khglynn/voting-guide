@@ -230,7 +230,7 @@ div.trybar { padding: 9px 12px; font-size: 15px; line-height: 1.4; }
 .zipform label.zip-h { display: flex; margin: 0 0 12px; font-size: 22px; font-weight: 800; }
 .zip-h { --mx: 9px; --my: 27px; }
 .front .addr-cta { margin-top: 10px; font-size: 15.5px; }
-.look-wait { visibility: hidden; }
+.look-wait, .ahead-wait { visibility: hidden; }
 .look { margin-top: 12px; font-size: 15.5px; line-height: 1.45; color: var(--ink-2); }
 .look .linkbtn { display: inline; min-height: 0; margin: -8px 0; padding: 8px 0; color: var(--ink); }
 .door-place { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 44px; margin-top: 6px; font-size: 16px; color: var(--ink-2); }

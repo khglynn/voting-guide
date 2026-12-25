@@ -221,14 +221,17 @@ function resultsDoorHTML(lead: ResultsLead): string {
     ${PILE}
   </header>`;
 }
-/* The next election the guide has a ballot for, on the first page after November's: the day, and the way in. */
+/* The next election the guide has a ballot for, on the first page after November's: the day, and the way in. Until the
+   list of places arrives, its room is kept (the build's guide-next line), so the sheet under it never moves. */
 function aheadHTML(): string {
   if (S.tryMode) return '';
-  return ahead(S.index).map(({ id, p }) => {
-    const city = p.label.replace(/\s*\(.*\)$/, '');
-    return `<div class="ahead"><p><b>${esc(city)} votes <span class="nw">${esc(fmtDate(p.election))}.</span></b> See who’s running.</p>
-      <button class="mini dark" type="button" data-act="choose-place" data-from="browse" data-ids="${esc(p.of || id)}" data-fk="ahead-${esc(id)}">See the ballot</button></div>`;
-  }).join('');
+  const line = (city: string, day: string, btn: string, wait = ''): string => `<div class="ahead${wait}"><p><b>${esc(city)} votes <span class="nw">${esc(fmtDate(day))}.</span></b> See who’s running.</p>
+      <button class="mini dark" type="button" ${btn}>See the ballot</button></div>`;
+  if (!S.index) {
+    const next = document.querySelector('meta[name="guide-next"]')?.getAttribute('content') || '';
+    return next.split('; ').map((x) => [x.slice(11), x.slice(0, 10)]).filter(([city, day]) => city && day >= todayISO()).map(([city, day]) => line(city, day, 'tabindex="-1"', ' ahead-wait')).join('');
+  }
+  return ahead(S.index).map(({ id, p }) => line(p.label.replace(/\s*\(.*\)$/, ''), p.election!, `data-act="choose-place" data-from="browse" data-ids="${esc(p.of || id)}" data-fk="ahead-${esc(id)}"`)).join('');
 }
 /* The election is over, said plainly, for someone who first meets the guide after it. On
    election night itself the polls have only just closed. */

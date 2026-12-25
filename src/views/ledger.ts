@@ -154,6 +154,8 @@ export function rowHTML(it: Item): string {
   </li>`;
 }
 export const qId = (g: Group): string => `q-${hash(g.key)}`;
+/* What a voter calls the area this question is about: Chicago's alderpersons have wards, everything else here a district. */
+export const areaWord = (g: Group): string => (g.members.every((id) => /^Ward \d/.test((S.ballot!.byId.get(id) as Contest).district || '')) ? 'ward' : 'district');
 /* A district question's line under its title: "Depends on your address" while "Use my address" can
    still answer it; otherwise the sample ballot is what settles it (Kevin, Oct 20: after a lookup,
    "depends on your address" on every row it couldn't settle read as "your address wasn't enough"). */
@@ -163,7 +165,7 @@ function questionHTML(g: Group): string {
   return `<li class="row is-q${open ? ' is-open' : ''}" id="${qId(g)}" data-q="${esc(g.key)}" data-undecided>
     <button class="row-hd" data-act="row" data-id="${esc(`q:${g.key}`)}" aria-expanded="${open}" data-fk="row-${qId(g)}">
       <span class="mk" aria-hidden="true"><i></i></span><span class="ttl"><span class="t"><b>${esc(cleanOffice(g.office))}</b><small>${qSub(g)}</small></span></span>
-      ${qVerdict('Pick your district')}${CHEV}</button>
+      ${qVerdict(`Pick your ${areaWord(g)}`)}${CHEV}</button>
     ${open ? questionBodyHTML(g) : ''}
   </li>`;
 }
@@ -217,8 +219,8 @@ function questionBodyHTML(g: Group): string {
   const finders = findersFor(g);
   const sb = sampleBallot();
   return `<div class="ob dq">
-    <h3 class="dq-h">Pick your ${esc(cleanOffice(g.office))} district</h3>
-    <p class="ob-lede">${esc(where())} has ${choices.length} of these districts. Your official sample ballot lists yours.</p>
+    <h3 class="dq-h">Pick your ${areaWord(g) === 'ward' ? 'ward' : `${esc(cleanOffice(g.office))} district`}</h3>
+    <p class="ob-lede">${esc(where())} has ${choices.length} ${areaWord(g) === 'ward' ? 'wards' : 'of these districts'}. Your official sample ballot lists yours.</p>
     <div class="opts">${addressSettles(members[0]) && !S.b.addrNote ? `<button class="opt opt-addr" data-act="addr-open" data-fk="dq-addr"><b>Use my address</b><small>${censusSettles(members[0]) ? 'The Census lookup finds it for you' : 'Your address finds it on the official map'}</small></button>` : ''}${choices.map((c) => { const [l, sub] = optionLabel(c); return `<button class="opt" data-act="district" data-g="${esc(g.key)}" data-v="${esc(c.id)}" data-fk="d-${esc(c.id)}"><b>${esc(choices.length < members.length ? seatless(l) : l)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</button>`; }).join('')}
       <button class="opt opt-unsure" data-act="district" data-g="${esc(g.key)}" data-v="*" data-fk="d-${hash(g.key)}-x">${resultsMode() ? `<b>Show all ${members.length}</b><small>See each one’s count, marked “Maybe on your ballot”</small>` : `<b>Not sure? Skip for now</b><small>Show all ${members.length}, each marked “Maybe on your ballot”</small>`}</button>
       <button class="opt opt-unsure" data-act="district" data-g="${esc(g.key)}" data-v="none" data-fk="d-${hash(g.key)}-n"><b>${esc(noneLabel(g))}</b></button></div>

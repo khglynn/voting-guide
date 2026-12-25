@@ -392,7 +392,7 @@ all.contests.forEach((c) => (c.candidates || []).forEach((k) => harvest(k.name))
 const STRESS = /^(NOT|ONLY|MUST|NEVER|ALWAYS|TODAY|AGAINST|FAVOR|OPPOSITION|SUPPORT|OPPOSE|EVERY|ALL|ANY|ONE|TWO|THE|AND|FOR|NEW|CITY|VOTE|RECEIVED|POSTMARKED|NOON|DEADLINE|BEFORE|AFTER|YOUR|THIS|WITH|FROM|MEETS|DOES|STANDARDS|PERFORMANCE|ELECTION|EARLY|VOTING|BALLOT|IMPORTANT|WARNING|CANNOT)$/;
 function stripQuoted(s) { return s.replace(/"[^"]*"|“[^”]*”|'[^']{4,}'|‘[^’]{4,}’/g, ' '); }
 // Names written in caps by their owners. Add to scripts/acronyms.txt rather than here.
-const NAME_PHRASES = /\bUSA TODAY\b/g;
+const NAME_PHRASES = /\bUSA TODAY\b|\bONE (?=Northside\b|People['’]s Campaign\b)/g; // ONE Northside and ONE People's Campaign are Chicago groups
 function scanCopy(text, where) {
   if (!isStr(text)) return;
   const t = stripQuoted(text).replace(NAME_PHRASES, ' ');

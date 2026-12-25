@@ -3,20 +3,20 @@
  "checked_on": "2026-12-25",
  "checker": "gabby-gemini",
  "model": "gemini-3.8-flash",
- "facts_hash": "sha256:49a66150632531ef841a06ceb7f883db67fb638c7624bf6699a71ca027443382",
+ "facts_hash": "sha256:e99bf65161842b37cb24f9cc8ae6f80d6a3f42558b4d8c444bb8118b319cfba5",
  "verdict": "pass",
  "counts": {
-  "facts": 1435,
-  "supported": 1435,
+  "facts": 1452,
+  "supported": 1452,
   "not_supported": 0,
   "cant_tell": 0,
-  "carried": 762
+  "carried": 1435
  },
  "not_confirmed": [],
  "usage": {
-  "calls": 399,
-  "tokens_in": 3013284,
-  "tokens_out": 280319
+  "calls": 33,
+  "tokens_in": 142043,
+  "tokens_out": 8874
  },
  "pages": [
   {
@@ -1726,7 +1726,7 @@
   {
    "url": "https://voteforallyson.com/",
    "from": "live",
-   "fetched": "2026-12-25T21:22:14.812Z",
+   "fetched": "2026-12-25T21:35:46.995Z",
    "source_sha256": "9554a8e864d9dbe405dd2d1f5f072c6fbd19489db4c380fe151bfe5568b6b3b0",
    "chars": 42
   },
@@ -3381,7 +3381,7 @@
   {
    "url": "https://www.scottforchicago.com/",
    "from": "live",
-   "fetched": "2026-12-25T21:22:14.478Z",
+   "fetched": "2026-12-25T21:35:46.723Z",
    "source_sha256": "8d29f660b15eb6f84e850b8b990687d6e1720fb018e14c03bad02cfb7e5e62d2",
    "chars": 1956
   },
@@ -16372,6 +16372,16 @@
    "checked_on": "2026-12-25"
   },
   {
+   "id": "measure:il-chicago-2027-q-alderperson-support-tax-big-corporations/only_in",
+   "what": "Parts of Chicago (only in 50th Ward, precincts 6, 7, 8, 13, 15, 19, 20 and 21) Alderperson Support for a Tax on Big Corporations (IL): where it is asked",
+   "verdict": "supported",
+   "page": "https://chicagoelections.gov/getting-ballot/candidates",
+   "quote": "To the Voters of the 6th Precinct of the 50th Ward:\n                              Alderperson Support for a Tax on Big Corporations\n       “Shall our alderperson vote to pass a tax on big corporations that have 500 or more employees (would not apply to\n       grocery stores or nonprofits) … in order to fund youth jobs, public mental healthcare, and violence prevention services?”",
+   "note": "",
+   "h": "38dd321f38e502b6",
+   "checked_on": "2026-12-25"
+  },
+  {
    "id": "measure:il-chicago-2027-q-alderperson-support-tax-big-corporations/opponents_case",
    "what": "Parts of Chicago (only in 50th Ward, precincts 6, 7, 8, 13, 15, 19, 20 and 21) Alderperson Support for a Tax on Big Corporations (IL): opponents_case",
    "verdict": "supported",
@@ -16459,6 +16469,16 @@
    "quote": "“Should the City of Chicago utilize Western Avenue, from Howard to 79th, for Bus Rapid Transit – including dedicated lanes, robust stop amenities, and traffic signal modifications – to greatly improve commute time for buses and cars and access for bus riders?”\n\n                                                                 Yes\n                                                                 No",
    "note": "Supported by the ballot proposition text and voting options.",
    "h": "c420584c736fb659",
+   "checked_on": "2026-12-25"
+  },
+  {
+   "id": "measure:il-chicago-2027-q-bus-rapid-transit-changes-western-ave/only_in",
+   "what": "Parts of Chicago (only in the 26th Ward and the 40th Ward) Bus Rapid Transit Changes to Western Ave. from Howard to 79th (IL): where it is asked",
+   "verdict": "supported",
+   "page": "https://chicagoelections.gov/getting-ballot/candidates",
+   "quote": "To the Voters of the 26th Ward:\n                    Bus Rapid Transit Changes to Western Ave. from Howard to 79th\n       “Should the City of Chicago utilize Western Avenue, from Howard to 79th, for Bus Rapid Transit – including dedicated\n       lanes, robust stop amenities, and traffic signal modifications … To the Voters of the 40th Ward:\n                     Ranked-Choice Voting in Local Elections to Eliminate Runoffs\n       “Do the voters of the 40th Ward support the adoption of ranked-choice voting … Bus Rapid Transit Changes to Western Ave. from Howard to 79th\n       “Should the City of C",
+   "note": "",
+   "h": "316db457f1e78a00",
    "checked_on": "2026-12-25"
   },
   {
@@ -16622,6 +16642,16 @@
    "checked_on": "2026-12-25"
   },
   {
+   "id": "measure:il-chicago-2027-q-galewood-montclare-community-project-mars-wrigley/only_in",
+   "what": "Parts of Chicago (only in 29th Ward, precincts 4, 5, 6, 7 and 8) Galewood Montclare Community Project for Mars-Wrigley Site (IL): where it is asked",
+   "verdict": "supported",
+   "page": "https://chicagoelections.gov/getting-ballot/candidates",
+   "quote": "To the Voters of Precincts 4, 5, 6, 7, and 8 of the 29th Ward:\n                     Galewood Montclare Community Project for Mars-Wrigley Site\n       “Shall the City of Chicago approve the Galewood Montclare Community Organization’s community-driven project for\n       the Mars-Wrigley site … which includes a state-of-the-art library, a job training center,\n       an indoor sports facility, a parking garage, a Mars museum, and retail grocery/restaurant/café, and does not contain a\n       high-density residential development?”",
+   "note": "",
+   "h": "04b921c99002121d",
+   "checked_on": "2026-12-25"
+  },
+  {
    "id": "measure:il-chicago-2027-q-galewood-montclare-community-project-mars-wrigley/opponents_case",
    "what": "Parts of Chicago (only in 29th Ward, precincts 4, 5, 6, 7 and 8) Galewood Montclare Community Project for Mars-Wrigley Site (IL): opponents_case",
    "verdict": "supported",
@@ -16709,6 +16739,16 @@
    "quote": "“Shall elected officials at the State, County & City levels support a housing ordinance that helps renters, condo & homeowners deal with rising housing cost and prevent displacement by taking steps that include but are not limited to",
    "note": "",
    "h": "0ab208145525dde5",
+   "checked_on": "2026-12-25"
+  },
+  {
+   "id": "measure:il-chicago-2027-q-housing-ordinance-ease-rising-housing-costs/only_in",
+   "what": "Parts of Chicago (only in the 5th Ward; 7th Ward, precincts 5, 6 and 7; 20th Ward, precincts 15 and 16) Housing Ordinance to Ease Rising Housing Costs and Displacement (IL): where it is asked",
+   "verdict": "supported",
+   "page": "https://chicagoelections.gov/getting-ballot/candidates",
+   "quote": "To the Voters of the 5th Ward:\n                  Housing Ordinance to Ease Rising Housing Costs and Displacement\n       “Shall elected officials at the State, County & City levels support a housing ordinance that helps renters, condo & … homeowners deal with rising housing cost and prevent displacement by taking steps that include but are not limited to\n       (1) funding home repair, increasing homeownership & property tax relief (2) rent control policies that cap increases in\n       rent (3) Banning RUBS (Ratio Utility Billing System) … without transparency, by bundling utility bills for the",
+   "note": "",
+   "h": "b42238dfa71463c4",
    "checked_on": "2026-12-25"
   },
   {
@@ -16812,6 +16852,16 @@
    "checked_on": "2026-12-25"
   },
   {
+   "id": "measure:il-chicago-2027-q-idot-planning-future-north-dusable-lake-2/only_in",
+   "what": "Parts of Chicago (only in the 44th Ward) IDOT Planning for the Future of North DuSable Lake Shore Drive (IL): where it is asked",
+   "verdict": "supported",
+   "page": "https://chicagoelections.gov/getting-ballot/candidates",
+   "quote": "To the Voters of the 44th Ward:\n                   IDOT Planning for the Future of North DuSable Lake Shore Drive\n       “Should the Illinois Department of Transportation conduct an open and transparent public process to determine the\n       future of North DuSable Lake Shore Drive … with transit, safety, pollution reduction, lakefront access, and preservation\n       of the lakefront as public open space as priorities in that process?”",
+   "note": "",
+   "h": "504b626c1149b8bf",
+   "checked_on": "2026-12-25"
+  },
+  {
    "id": "measure:il-chicago-2027-q-idot-planning-future-north-dusable-lake-2/pass_threshold",
    "what": "Parts of Chicago (only in the 44th Ward) IDOT Planning for the Future of North DuSable Lake Shore Drive (IL): pass_threshold",
    "verdict": "supported",
@@ -16882,6 +16932,16 @@
    "checked_on": "2026-12-25"
   },
   {
+   "id": "measure:il-chicago-2027-q-idot-planning-future-north-dusable-lake-3/only_in",
+   "what": "Parts of Chicago (only in the 48th Ward) IDOT Planning for the Future of North DuSable Lake Shore Drive (IL): where it is asked",
+   "verdict": "supported",
+   "page": "https://chicagoelections.gov/getting-ballot/candidates",
+   "quote": "To the Voters of the 48th Ward:\n                   IDOT Planning for the Future of North DuSable Lake Shore Drive\n       “Should the Illinois Department of Transportation conduct an open and transparent public process to determine the\n       future of North DuSable Lake Shore Drive … with transit, safety, pollution reduction, lakefront access, and preservation\n       of lakefront public open space taken into consideration as part of this process?”",
+   "note": "",
+   "h": "3317b9d7da955251",
+   "checked_on": "2026-12-25"
+  },
+  {
    "id": "measure:il-chicago-2027-q-idot-planning-future-north-dusable-lake-3/pass_threshold",
    "what": "Parts of Chicago (only in the 48th Ward) IDOT Planning for the Future of North DuSable Lake Shore Drive (IL): pass_threshold",
    "verdict": "supported",
@@ -16939,6 +16999,16 @@
    "quote": "“Should the Illinois Department of Transportation conduct an open and transparent public process to determine the future of North DuSable Lake Shore Drive, with transit, safety, pollution reduction, lakefront access, and preservation of the lakefront as public open space taken into consideration as part of this process?”",
    "note": "",
    "h": "a2f2145f608c9b69",
+   "checked_on": "2026-12-25"
+  },
+  {
+   "id": "measure:il-chicago-2027-q-idot-planning-future-north-dusable-lake/only_in",
+   "what": "Parts of Chicago (only in the 43rd Ward and the 46th Ward) IDOT Planning for the Future of North DuSable Lake Shore Drive (IL): where it is asked",
+   "verdict": "supported",
+   "page": "https://chicagoelections.gov/getting-ballot/candidates",
+   "quote": "To the Voters of the 43rd Ward:\n                   IDOT Planning for the Future of North DuSable Lake Shore Drive\n       “Should the Illinois Department of Transportation conduct an open and transparent public process to determine the\n       future of North DuSable Lake Shore Drive … with transit, safety, pollution reduction, lakefront access, and preservation\n       of the lakefront as public open space taken into consideration as part of this process?” … To the Voters of the 46th Ward:\n                   IDOT Planning for the Future of North DuSable Lake Shore Drive\n       “Should the Illino",
+   "note": "",
+   "h": "de71197fbc5b1d67",
    "checked_on": "2026-12-25"
   },
   {
@@ -17142,6 +17212,16 @@
    "checked_on": "2026-12-25"
   },
   {
+   "id": "measure:il-chicago-2027-q-proposed-national-park-status-chicago-s/only_in",
+   "what": "Parts of Chicago (only in 5th Ward, precinct 23; 8th Ward, precinct 21; 49th Ward, precinct 5) Proposed National Park Status for Chicago's Lakefront (IL): where it is asked",
+   "verdict": "supported",
+   "page": "https://chicagoelections.gov/getting-ballot/candidates",
+   "quote": "To the Voters of the 23rd Precinct of the 5th Ward:\n                             Proposed National Park Status for Chicago's Lakefront\n       \"Shall the City of Chicago support the nomination of a Chicago Lakefront National Park, consisting of all of Chicago's\n       park and public lands … To the Voters of the 21st Precinct of the 8th Ward:\n                             Proposed National Park Status for Chicago's Lakefront … To the Voters of the 5th Precinct of the 49th Ward:\n                             Proposed National Park Status for Chicago's Lakefront",
+   "note": "",
+   "h": "536a7ab952d01735",
+   "checked_on": "2026-12-25"
+  },
+  {
    "id": "measure:il-chicago-2027-q-proposed-national-park-status-chicago-s/opponents_case",
    "what": "Parts of Chicago (only in 5th Ward, precinct 23; 8th Ward, precinct 21; 49th Ward, precinct 5) Proposed National Park Status for Chicago's Lakefront (IL): opponents_case",
    "verdict": "supported",
@@ -17232,6 +17312,16 @@
    "checked_on": "2026-12-25"
   },
   {
+   "id": "measure:il-chicago-2027-q-public-funding-bears-stadium-contaminated-land/only_in",
+   "what": "Parts of Chicago (only in 7th Ward, precinct 7) Public Funding for Bears Stadium on Contaminated Land (IL): where it is asked",
+   "verdict": "supported",
+   "page": "https://chicagoelections.gov/getting-ballot/candidates",
+   "quote": "To the Voters of the 7th Precinct of the 7th Ward:\n                          Public Funding for Bears Stadium on Contaminated Land\n       “Shall the State, County & City give public money to a new Chicago Bears stadium on contaminated land?”",
+   "note": "",
+   "h": "04acac8788ee8771",
+   "checked_on": "2026-12-25"
+  },
+  {
    "id": "measure:il-chicago-2027-q-public-funding-bears-stadium-contaminated-land/pass_threshold",
    "what": "Parts of Chicago (only in 7th Ward, precinct 7) Public Funding for Bears Stadium on Contaminated Land (IL): pass_threshold",
    "verdict": "supported",
@@ -17289,6 +17379,16 @@
    "quote": "“Shall the City of Chicago reopen a Chicago Department of Public Health-operated public mental health center in the\n       Woodlawn neighborhood?”\n\n                                                                Yes\n                                                                 No",
    "note": "",
    "h": "1a34c286ecd10427",
+   "checked_on": "2026-12-25"
+  },
+  {
+   "id": "measure:il-chicago-2027-q-public-mental-health-center-woodlawn-neighborhood/only_in",
+   "what": "Parts of Chicago (only in 5th Ward, precincts 14, 21 and 25; 20th Ward, precincts 16 and 17) Public Mental Health Center in the Woodlawn Neighborhood (IL): where it is asked",
+   "verdict": "supported",
+   "page": "https://chicagoelections.gov/getting-ballot/candidates",
+   "quote": "To the Voters of the 14th Precinct of the 5th Ward:\n                       Public Mental Health Center in the Woodlawn Neighborhood\n       “Shall the City of Chicago reopen a Chicago Department of Public Health-operated public mental health center in the\n       Woodlawn neighborhood?” … To the Voters of the 21st Precinct of the 5th Ward: … To the Voters of the 25th Precinct of the 5th Ward:",
+   "note": "",
+   "h": "e889daa956456ecc",
    "checked_on": "2026-12-25"
   },
   {
@@ -17392,6 +17492,16 @@
    "checked_on": "2026-12-25"
   },
   {
+   "id": "measure:il-chicago-2027-q-ranked-choice-voting-local-elections-eliminate-2/only_in",
+   "what": "Parts of Chicago (only in the 40th Ward) Ranked-Choice Voting in Local Elections to Eliminate Runoffs (IL): where it is asked",
+   "verdict": "supported",
+   "page": "https://chicagoelections.gov/getting-ballot/candidates",
+   "quote": "To the Voters of the 40th Ward:\n                     Ranked-Choice Voting in Local Elections to Eliminate Runoffs\n       “Do the voters of the 40th Ward support the adoption of ranked-choice voting – a system that allows voters to rank\n       multiple candidates so they can vote their true preferences … and that eliminates the need for runoff elections which cost\n       the City 20 Million Dollars – for those office-holders elected in the consolidated primary election, namely the Mayor,\n       Treasurer, Clerk, Alderperson and District Councilors of the City of Chicago?”",
+   "note": "",
+   "h": "305c0c9620ab0697",
+   "checked_on": "2026-12-25"
+  },
+  {
    "id": "measure:il-chicago-2027-q-ranked-choice-voting-local-elections-eliminate-2/pass_threshold",
    "what": "Parts of Chicago (only in the 40th Ward) Ranked-Choice Voting in Local Elections to Eliminate Runoffs (IL): pass_threshold",
    "verdict": "supported",
@@ -17449,6 +17559,16 @@
    "quote": "“Do the voters of the 30th Ward support the adoption of ranked-choice voting – a system that allows voters to rank\n       multiple candidates so they can vote their true preferences and that eliminates the need for runoff elections which cost\n       the City 20 million dollars – for those office-holders elected in the consolidated primary election, namely the Mayor,\n       Treasurer, Clerk, Alderperson, and District Councilors of the City of Chicago?”\n\n                                                                 Yes\n                                                                 No",
    "note": "",
    "h": "0a02feeba4744fe9",
+   "checked_on": "2026-12-25"
+  },
+  {
+   "id": "measure:il-chicago-2027-q-ranked-choice-voting-local-elections-eliminate/only_in",
+   "what": "Parts of Chicago (only in the 30th Ward) Ranked-Choice Voting in Local Elections to Eliminate Runoffs (IL): where it is asked",
+   "verdict": "supported",
+   "page": "https://chicagoelections.gov/getting-ballot/candidates",
+   "quote": "To the Voters of the 30th Ward:\n                     Ranked-Choice Voting in Local Elections to Eliminate Runoffs\n       “Do the voters of the 30th Ward support the adoption of ranked-choice voting – a system that allows voters to rank\n       multiple candidates so they can vote their true preferences … and that eliminates the need for runoff elections which cost\n       the City 20 million dollars – for those office-holders elected in the consolidated primary election, namely the Mayor,\n       Treasurer, Clerk, Alderperson, and District Councilors of the City of Chicago?”",
+   "note": "",
+   "h": "5547bd8f49f7a81c",
    "checked_on": "2026-12-25"
   },
   {
@@ -17532,6 +17652,16 @@
    "checked_on": "2026-12-25"
   },
   {
+   "id": "measure:il-chicago-2027-q-traffic-barriers-signage-removals-at-granville-2/only_in",
+   "what": "Parts of Chicago (only in 48th Ward, precincts 30, 34 and 35) Traffic Barriers and Signage Removals at Granville Avenue (IL): where it is asked",
+   "verdict": "supported",
+   "page": "https://chicagoelections.gov/getting-ballot/candidates",
+   "quote": "To the Voters of the 30th Precinct of the 48th Ward:\n                        Traffic Barriers and Signage Removals at Granville Avenue\n       “Shall the City remove all barriers and signage installed in 2025 which prevent motor vehicle access to Granville\n       Avenue from both Broadway and Clark Street … and have resulted in a diversion of traffic, including trucks and first\n       responder emergency vehicles, to nearby 48th Ward side streets?”",
+   "note": "",
+   "h": "6f04e575ec388226",
+   "checked_on": "2026-12-25"
+  },
+  {
    "id": "measure:il-chicago-2027-q-traffic-barriers-signage-removals-at-granville-2/opponents_case",
    "what": "Parts of Chicago (only in 48th Ward, precincts 30, 34 and 35) Traffic Barriers and Signage Removals at Granville Avenue (IL): opponents_case",
    "verdict": "supported",
@@ -17609,6 +17739,16 @@
    "quote": "“Shall the City remove all barriers and signage installed in 2025 which prevent motor vehicle access to Granville Avenue from both Broadway and Clark Street",
    "note": "",
    "h": "40ad354f692f4eab",
+   "checked_on": "2026-12-25"
+  },
+  {
+   "id": "measure:il-chicago-2027-q-traffic-barriers-signage-removals-at-granville/only_in",
+   "what": "Parts of Chicago (only in 48th Ward, precinct 25) Traffic Barriers and Signage Removals at Granville Avenue (IL): where it is asked",
+   "verdict": "supported",
+   "page": "https://chicagoelections.gov/getting-ballot/candidates",
+   "quote": "To the Voters of the 25th Precinct of the 48th Ward:\n                        Traffic Barriers and Signage Removals at Granville Avenue\n       “Shall the City remove all barriers and signage installed in 2025 which prevent motor vehicle access to Granville\n       Avenue from both Broadway and Clark Street … and have resulted in a diversion of traffic, including trucks and first\n       responder emergency vehicles, to 48th Ward side streets?”",
+   "note": "",
+   "h": "c15f2bc7f7bcefa1",
    "checked_on": "2026-12-25"
   },
   {
@@ -17712,6 +17852,16 @@
    "checked_on": "2026-12-25"
   },
   {
+   "id": "measure:il-chicago-2027-q-zoning-change-tax-break-lakefront-development-2/only_in",
+   "what": "Parts of Chicago (only in 48th Ward, precinct 18) Zoning Change and Tax Break for Lakefront Development (IL): where it is asked",
+   "verdict": "supported",
+   "page": "https://chicagoelections.gov/getting-ballot/candidates",
+   "quote": "To the Voters of the 18th Precinct of the 48th Ward:\n                         Zoning Change and Tax Break for Lakefront Development\n       “Shall the City grant a zoning change and 30-year tax break for a 25-story tall, multi-building development with over\n       600 units to be built directly … on the lakefront at the intersection of Sheridan Road and Thorndale Avenue given that\n       such development would exceed previously enacted Sheridan Road height and density zoning limitations and that it\n       would be the first private development constructed directly on Chicago’s Lake Michigan sho",
+   "note": "",
+   "h": "21098ab60fba75e2",
+   "checked_on": "2026-12-25"
+  },
+  {
    "id": "measure:il-chicago-2027-q-zoning-change-tax-break-lakefront-development-2/opponents_case",
    "what": "Parts of Chicago (only in 48th Ward, precinct 18) Zoning Change and Tax Break for Lakefront Development (IL): opponents_case",
    "verdict": "supported",
@@ -17802,6 +17952,16 @@
    "checked_on": "2026-12-25"
   },
   {
+   "id": "measure:il-chicago-2027-q-zoning-change-tax-break-lakefront-development-3/only_in",
+   "what": "Parts of Chicago (only in 48th Ward, precinct 33) Zoning Change and Tax Break for Lakefront Development (IL): where it is asked",
+   "verdict": "supported",
+   "page": "https://chicagoelections.gov/getting-ballot/candidates",
+   "quote": "To the Voters of the 33rd Precinct of the 48th Ward:\n                         Zoning Change and Tax Break for Lakefront Development\n       “Shall the City grant a zoning change from “residential” to a “community shopping district” and give a 30-year tax\n       break to a multi-building high-rise … development proposed to have approximately 600 units and retail stores and to be\n       built directly on the lakefront at the intersection of Sheridan Road and Thorndale given that such development would\n       exceed previously enacted Sheridan Road height and density zoning limitations … designed ",
+   "note": "",
+   "h": "c002779163350321",
+   "checked_on": "2026-12-25"
+  },
+  {
    "id": "measure:il-chicago-2027-q-zoning-change-tax-break-lakefront-development-3/opponents_case",
    "what": "Parts of Chicago (only in 48th Ward, precinct 33) Zoning Change and Tax Break for Lakefront Development (IL): opponents_case",
    "verdict": "supported",
@@ -17879,6 +18039,16 @@
    "quote": "“Shall the City grant a zoning change from “residential” to “community shopping district” and give a 30-year tax break to a multi-building high-rise development",
    "note": "",
    "h": "265b2c52f88f6156",
+   "checked_on": "2026-12-25"
+  },
+  {
+   "id": "measure:il-chicago-2027-q-zoning-change-tax-break-lakefront-development/only_in",
+   "what": "Parts of Chicago (only in 48th Ward, precincts 8 and 22) Zoning Change and Tax Break for Lakefront Development (IL): where it is asked",
+   "verdict": "supported",
+   "page": "https://chicagoelections.gov/getting-ballot/candidates",
+   "quote": "To the Voters of the 8th Precinct of the 48th Ward:\n                         Zoning Change and Tax Break for Lakefront Development\n       “Shall the City grant a zoning change from “residential” to “community shopping district” and give a 30-year tax break\n       to a multi-building high-rise … development proposed to have approximately 600 units and retail businesses and to be\n       built directly on the lakefront at the intersection of Sheridan Road and Thorndale, given that such development would\n       exceed previously enacted Sheridan Road height and density zoning limitations … designe",
+   "note": "",
+   "h": "8daa035fb6255d00",
    "checked_on": "2026-12-25"
   },
   {

@@ -2748,6 +2748,7 @@ function roundTrip(name, stCode, places, mutate) {
   const zip = '60614';
   const at = (here, was, t) => (el.lookupIndex(idx, here, was, t).zips[zip] || []).join();
   check('Later: a Chicago ZIP opens February before and on the day, and stays there after it', ['2026-12-25', '2027-02-23', '2027-02-24', '2027-06-01'].every((t) => at(null, false, t) === feb), ['2026-12-25', '2027-02-23', '2027-02-24'].map((t) => at(null, false, t)).join(' '));
+  check('Later: through November’s Election Day, a ZIP opens November’s and nothing later is offered', at(null, false, '2026-10-28') === nov && at(null, false, '2026-11-03') === nov && at(null, false, '2026-11-04') === feb && !el.ahead(idx, '2026-11-03').length);
   check('Later: on an open ballot, a ZIP or an address reads that ballot’s own election', at([nov], false, '2026-12-25') === nov && at([feb], false, '2026-12-25') === feb);
   check('Later: the guide as it was before November’s election opens November’s', at(null, true, '2026-12-25') === nov);
   check('Later: every other city opens the ballot it had', ['austin-tx', 'los-angeles-ca', 'washington-dc'].filter((id) => INDEX.places[id]).every((id) => el.currentId(idx, id, false, '2026-12-25') === id && !!el.lookupIndex(idx, null, false, '2026-12-25').places[id]));

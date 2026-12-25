@@ -18,10 +18,11 @@ export function withLater(idx: Index): Index {
   if (idx.later) idx.places = { ...idx.places, ...idx.later.places };
   return idx;
 }
-/* A place's later ballot to show today: the next one still ahead (or today), else the last one past. */
+/* A place's later ballot to show today: the next one still ahead (or today), else the last one past. None through
+   November's own Election Day, when November's is the next one. */
 function current(idx: Index, t: string): Map<string, string> {
   const by = new Map<string, string[]>();
-  for (const [id, p] of Object.entries(idx.places)) if (p.election && p.of) by.set(p.of, [...(by.get(p.of) || []), id]);
+  for (const [id, p] of Object.entries(idx.places)) if (p.election && p.of && t > (idx.states[p.state]?.election_date || '')) by.set(p.of, [...(by.get(p.of) || []), id]);
   return new Map([...by].map(([of, ids]) => {
     const days = ids.sort((a, b) => (dayOf(a)! < dayOf(b)! ? -1 : 1));
     return [of, days.find((id) => dayOf(id)! >= t) || days[days.length - 1]];

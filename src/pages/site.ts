@@ -404,7 +404,7 @@ export function placePage(d: SiteData, id: string, a: Assets, today: string): Pa
   // Dated text out first (undated), then the plan as of the build date, for the whole place (no voter's county).
   const later = p0.election ? d.index.later!.places[id] : null;
   const E = p0.election ? year(p0.election) : ELECTION;
-  const sb0 = p0.election ? d.later![[p0.state, p0.election].join('-')] : d.states[p0.state];
+  const sb0 = p0.election ? d.later![`${p0.state}-${p0.election}`] : d.states[p0.state];
   const sh = undated(sb0.howto);
   const p = undated(p0);
   const sb = { ...sb0, howto: sh };

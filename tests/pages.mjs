@@ -21,6 +21,7 @@ import vm from 'node:vm';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
+import ts from 'typescript';
 import { createServer } from 'vite';
 import { changedUrls } from '../scripts/indexnow.mjs';
 
@@ -108,9 +109,16 @@ check('no place page carries an endorser, a pick, a lean, a ZIP list or a resear
 check('page titles and descriptions: no em dashes, no all caps', !bad.copy.length, bad.copy.join('; '));
 {
   const src = fs.readFileSync(path.join(ROOT, 'src', 'pages', 'site.ts'), 'utf8');
-  const strings = [...src.matchAll(/`[^`]*`|'[^'\n]*'/g)].map((m) => m[0]).filter((s) => /[a-z] [a-z]/i.test(s));
-  const dashes = strings.filter((s) => /—|–/.test(s));
-  const caps = strings.filter((s) => /\b(?!HTML|JSON|ZIP|NYC|ISD|DPS|CSS)[A-Z]{4,}\b/.test(s.replace(/\$\{[^}]*\}/g, '')));
+  // The words themselves, read by TypeScript: a template inside a template would fool a pattern into reading code as copy.
+  const strings = [];
+  const walk = (n) => {
+    if (ts.isStringLiteral(n) || ts.isNoSubstitutionTemplateLiteral(n) || ts.isTemplateHead(n) || ts.isTemplateMiddle(n) || ts.isTemplateTail(n)) strings.push(n.text);
+    ts.forEachChild(n, walk);
+  };
+  walk(ts.createSourceFile('site.ts', src, ts.ScriptTarget.Latest));
+  const copy = strings.filter((s) => /[a-z] [a-z]/i.test(s));
+  const dashes = copy.filter((s) => /—|–/.test(s));
+  const caps = copy.filter((s) => /\b(?!HTML|JSON|ZIP|NYC|ISD|DPS|CSS)[A-Z]{4,}\b/.test(s));
   check('the page copy in site.ts: no em or en dashes, no all caps, no uppercase transform', !dashes.length && !caps.length && !/text-transform:\s*uppercase/.test(src), [...dashes, ...caps].slice(0, 3).join(' | '));
 }
 // The walls, worded: a statement of fact on every page, never a recommendation.

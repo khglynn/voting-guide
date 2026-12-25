@@ -125,11 +125,13 @@ export function ballotCoverage(b: Ballot, idx: Index, zip: string, today = today
     // place at its current election: 60707 is only Chicago's in November's data, and Elmwood Park's too in February's.
     const now = lookupIndex(idx, null, asItWas(), today);
     const gone = new Set(away.map((id) => cityOf(idx, id)));
-    const inZip = zip ? (now.zips[zip] || []).filter((id) => now.places[id] && !gone.has(cityOf(idx, id))) : [];
+    const all = zip ? (now.zips[zip] || []).filter((id) => now.places[id]) : [];
+    const inZip = all.filter((id) => !gone.has(cityOf(idx, id)));
     const outside = (id: string): string | undefined => (idx.places[id].zip_outside || {})[zip];
-    const split = inZip.find(outside);
+    // Split stays split when the voter isn't in the place that says so: the town outside may still be theirs.
+    const split = all.find(outside);
     const landed = inZip.length > 0 && !split;
-    const shared = split ? { places: inZip.map((id) => placeName(idx.places[id])), outside: outside(split)! } : null;
+    const shared = split && inZip.length ? { places: inZip.map((id) => placeName(idx.places[id])), outside: outside(split)! } : null;
     const on = ask ? askedOn(ask.key, today) : null;
     return { ...base, kind: 'statewide', checked: st ? st.checked : null, name: b.stateName, single: false, ask,
       state: landed ? 'landed' : on ? 'asked' : 'none', askedOn: landed ? null : on, shared, code: landed || !ask ? null : askedCode(ask.key, today) };

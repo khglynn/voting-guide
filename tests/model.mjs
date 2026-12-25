@@ -2752,6 +2752,11 @@ function roundTrip(name, stCode, places, mutate) {
   check('City’s edge: not sure which town, the card says the ZIP is split and never "in the guide now"', card().state === 'none' && card().shared?.places.join() === 'Chicago' && card().shared.outside === 'Elmwood Park, or another suburb', JSON.stringify(card()));
   check('City’s edge: a voter who isn’t in the city is offered theirs instead, whichever election they said it on', [[feb], [nov], [nov, feb]].every((away) => card(away).state === 'none' && !card(away).shared && card(away).ask?.key === `z:${zip}`), JSON.stringify(card([nov])));
   check('City’s edge: a ZIP only the later election lists still has its city', (() => { const x = JSON.parse(JSON.stringify(idx)); delete x.zips['60614']; return mc.ballotCoverage(il, x, '60614', day).state === 'landed'; })());
+  check('City’s edge: with two cities on the ZIP, not being in the one that marks it split never makes the other "in the guide now"', (() => {
+    const x = JSON.parse(JSON.stringify(idx)); x.zips[zip] = ['chicago-il', 'aurora-co'];
+    const c = mc.ballotCoverage(il, x, zip, day, [feb]);
+    return c.state === 'none' && c.shared?.places.join() === 'Aurora' && mc.ballotCoverage(il, x, zip, day, [feb, 'aurora-co']).shared === null;
+  })());
   const at = (place) => ({ matched: '', state: 'IL', county: 'Cook', countyId: '17031', countyName: 'Cook County', place, cd: null, upper: null, lower: null, zip });
   const from = (here, t = day, was = false) => el.lookupIndex(idx, here, was, t);
   const goes = (here, place, t, was) => JSON.stringify(geo.ballotFor(from(here, t, was), here, at(place)));

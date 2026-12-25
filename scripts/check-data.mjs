@@ -287,10 +287,13 @@ for (const p of all.places) {
 // sure to use their address and promises their city's ballot. From the state's races, an address opens a place
 // only when that place names its county codes, or the city as the Census does for its own election (geo.ts
 // ballotFor), so every place on such a ZIP needs one of them (the review of #80: Los Angeles shares 90810 with
-// Long Beach and had none).
+// Long Beach and had none). A later election's split ZIP is shared with November's places too (80247 is Denver's
+// and Aurora's), except the cities that vote again.
 const splitZips = new Set(all.places.flatMap((p) => (p.zip_outside && typeof p.zip_outside === 'object' ? Object.keys(p.zip_outside) : [])));
-for (const p of all.places) for (const z of (p.zips || []).map(String)) {
-  if (splitZips.has(z) && !(Array.isArray(p.county_fips) && p.county_fips.length) && !(LATER && isStr(p.census_place))) err('place-county-fips', `${p._f}: shares ${z}, which a place marks as reaching a town outside, so it needs county_fips${LATER ? ' or census_place' : ''} for the split card's address step to open it`);
+const again = new Set(all.places.map((p) => p.of));
+const beside = LATER ? files(path.join(ROOT, 'data', 'places')).map((f) => ({ ...load(f), _f: `places/${path.basename(f)}` })).filter((p) => !again.has(p.id)) : [];
+for (const p of [...all.places, ...beside]) for (const z of (p.zips || []).map(String)) {
+  if (splitZips.has(z) && !(Array.isArray(p.county_fips) && p.county_fips.length) && !isStr(p.census_place)) err('place-county-fips', `${p._f}: shares ${z}, which a place marks as reaching a town outside, so it needs county_fips${p.of ? ' or census_place' : ''} for the split card's address step to open it`);
 }
 
 /* ---------- 7b. what the build wrote, bundle by bundle ----------

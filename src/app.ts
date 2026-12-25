@@ -272,11 +272,13 @@ if (!framed) {
     const was = JSON.parse(window.sessionStorage.getItem(SPOT_KEY) || 'null') as (Spot & { key: string }) | null;
     window.sessionStorage.removeItem(SPOT_KEY);
     if (was && typeof was.y === 'number' && (how === 'reload' || how === 'back_forward')) { kept = was; history.scrollRestoration = 'manual'; }
+    else if (history.scrollRestoration === 'manual') history.scrollRestoration = 'auto'; // left so by a load that didn't finish
   } catch { /* the browser's own try, as before */ }
   window.addEventListener('pagehide', () => {
     try {
-      if (S.view === 'ballot' && S.ui.view === 'ballot' && S.ballot && !S.tryMode) window.sessionStorage.setItem(SPOT_KEY, JSON.stringify({ key: S.ballot.key, ...spotNow() }));
-      else window.sessionStorage.removeItem(SPOT_KEY);
+      // Reloaded again while the ballot was still loading: the same spot, for the next one.
+      const at = S.view === 'loading' ? kept : S.view === 'ballot' && S.ui.view === 'ballot' && S.ballot && !S.tryMode ? { key: S.ballot.key, ...spotNow() } : null;
+      if (at) window.sessionStorage.setItem(SPOT_KEY, JSON.stringify(at)); else window.sessionStorage.removeItem(SPOT_KEY);
     } catch { /* ignore */ }
   });
 }

@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import { chromium, webkit } from 'playwright';
 
 const BASE = (process.env.BASE || 'http://localhost:4173').replace(/\/$/, ''), BYPASS = process.env.VERCEL_AUTOMATION_BYPASS_SECRET || '';
+const KEY = 'vg2'; // state.ts
 let bad = 0, all = 0;
 const check = (name, ok, extra = '') => { all++; if (!ok) bad++; console.log(`${ok ? 'PASS' : 'FAIL'}  reload: ${name}${!ok && extra ? `  (${extra})` : ''}`); };
 const atTop = () => { const r = [...document.querySelectorAll('.ledger .row[id]')].find((e) => e.getBoundingClientRect().bottom > 16); return { id: r?.id, top: Math.round(r?.getBoundingClientRect().top ?? 0), y: Math.round(scrollY) }; };
@@ -38,6 +39,12 @@ for (const [size, viewport] of [['phone', { width: 390, height: 844 }], ['laptop
   check(`${name}: the browser's own scroll is back on`, (await page.evaluate(() => history.scrollRestoration)) === 'auto');
   now = await again();
   check(`${name}: and again`, near(was, now), JSON.stringify([was, now]));
+  if (wait) {
+    await page.reload({ waitUntil: 'commit' });
+    await page.waitForTimeout(700); // the ballot is still on its way
+    now = await again();
+    check(`${name}: reloaded twice, the second before the ballot came, still the same row`, near(was, now), JSON.stringify([was, now]));
+  }
   // A row open and read partway down is closed after a reload, so its own line is what comes back.
   const id = await page.evaluate(() => { const r = [...document.querySelectorAll('#sec-measures .row[data-item]')][5]; r.scrollIntoView(); return r.id; });
   await page.waitForTimeout(750);
@@ -58,20 +65,21 @@ for (const [size, viewport] of [['phone', { width: 390, height: 844 }], ['laptop
   await page.waitForSelector('#plan');
   await page.waitForTimeout(700);
   check(`${name}: opened anew, your ballot starts at the top`, (await page.evaluate(() => scrollY)) === 0);
-  // Left for the first page: a reload stays there, and the saved ballot opens at its top.
-  await page.evaluate(() => scrollTo(0, 5980));
-  await page.waitForTimeout(200);
-  await page.evaluate(() => document.querySelector('.mast [data-act="change-place"]').click());
-  await page.waitForSelector('#zip');
-  await page.waitForTimeout(700);
-  await page.reload();
-  await page.waitForSelector('[data-act="saved-open"]', { timeout: 15000 });
-  const mode = await page.evaluate(() => history.scrollRestoration);
-  await page.waitForTimeout(700);
-  await page.locator('[data-act="saved-open"]').first().click();
-  await page.waitForSelector('#plan', { timeout: 15000 });
-  await page.waitForTimeout(700);
-  check(`${name}: from the first page, the saved ballot opens at the top`, mode === 'auto' && (await page.evaluate(() => scrollY)) === 0, mode);
+  // A spot nothing used is let go: Change tapped in another tab, so this one's reload stays on the first page.
+  if (day < '2026-11-03') {
+    await page.evaluate(() => scrollTo(0, 5980));
+    await page.waitForTimeout(200);
+    await page.evaluate((k) => { const s = JSON.parse(localStorage.getItem(k)); s.last.left = true; localStorage.setItem(k, JSON.stringify(s)); }, KEY);
+    await page.reload();
+    await page.waitForSelector('[data-act="saved-open"]', { timeout: 15000 });
+    await page.waitForTimeout(700);
+    const mode = await page.evaluate(() => history.scrollRestoration);
+    await page.locator('[data-act="saved-open"]').first().click();
+    await page.waitForSelector('#plan', { timeout: 15000 });
+    await page.waitForTimeout(700);
+    const y = await page.evaluate(() => scrollY);
+    check(`${name}: a reload that stays on the first page lets the spot go`, mode === 'auto' && y === 0, JSON.stringify([mode, y]));
+  }
   await ctx.close();
 }
 await browser.close();

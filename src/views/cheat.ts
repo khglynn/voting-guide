@@ -123,7 +123,7 @@ function whatsNextHTML(forPrint: boolean): string {
       <div class="remind">${countLines(h).map((x) => `<p>${esc(x)}</p>`).join('')}</div></div>
     ${forPrint ? figureHTML(true) : ''}
     <div class="nexts nx-page">${nextBodyHTML(h, forPrint, false)}</div>
-    <p class="fine cs-foot">From Kevin’s 2026 voting guide. Official info: <span class="p-url" data-url="${esc(h.official_site.url)}">${esc(h.official_site.name)}</span>.</p>
+    <p class="fine cs-foot">From Kevin’s ${h.election_date.slice(0, 4)} voting guide. Official info: <span class="p-url" data-url="${esc(h.official_site.url)}">${esc(h.official_site.name)}</span>.</p>
   </div>`;
 }
 
@@ -206,7 +206,7 @@ export function cheatHTML(forPrint = false): string {
       <div class="remind">${essentials().map((x) => `<p>${esc(x)}</p>`).join('')}</div>
       ${save ? `<p class="notice save-go"><b>Save it before you go.</b> ${esc(save)}</p>` : ''}</div>
     ${tableHTML(forPrint)}
-    <p class="fine cs-foot">From Kevin’s 2026 voting guide.${b.howto.last_verified ? ` Checked ${esc(fmtDate(b.howto.last_verified, { weekday: false }))}.` : ''} Official info: <span class="p-url" data-url="${esc(b.howto.official_site.url)}">${esc(b.howto.official_site.name)}</span>.</p>
+    <p class="fine cs-foot">From Kevin’s ${b.howto.election_date.slice(0, 4)} voting guide.${b.howto.last_verified ? ` Checked ${esc(fmtDate(b.howto.last_verified, { weekday: false }))}.` : ''} Official info: <span class="p-url" data-url="${esc(b.howto.official_site.url)}">${esc(b.howto.official_site.name)}</span>.</p>
   </div>`;
 }
 

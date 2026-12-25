@@ -26,6 +26,7 @@ import { openHTML, censusSettles, addressSettles } from './open';
 import { districtKey, mapCounty, seatless } from '../model/maps';
 import { nextStep, afterPolls } from '../model/plan';
 import { nearNow, fmtMiles } from '../model/sites';
+import { laterOf } from '../model/elections';
 import { outcomeNote, resultOf, resCol, noResCol, resultsOn, resultsMode, hasNumbers, footInfo, ballotSources, sourceDown, progressOf, fmtTime, checkedAt, figure, R, hideDecidedNow, labelWords, type ResCol } from '../model/results';
 import { figureHTML } from './figure';
 
@@ -67,11 +68,11 @@ function sectionSub(sec: SectionKey): string {
    A note can wait on what we know about you (Kevin, Nov 3: a 645-character "which county" note under the
    precinct his address had just found). `until_close`: how to mark or bring the ballot, gone once the polls close
    ("Your ballot has two cards. Check all four sides." sat over the results until Dec 24). `zips`: only for a voter whose ZIP is in the list, or whose ZIP we
-   don't know. `until_address`: a note about which page or county you're on, gone once an address lookup has
+   don't know (on a later election's ballot, only the listed ones). `until_address`: a note about which page or county you're on, gone once an address lookup has
    placed this ballot (S.b.addrNote, which only a lookup sets). At the top of the ballot such a note is a
    quiet line in the address box, beside the button that settles it (addrBoxHTML), not a callout. */
 export const headsShows = (h: HeadsUp, b: BallotState = S.b): boolean =>
-  !(h.until_address && b.addrNote) && !(h.until_close && afterPolls(S.ballot?.howto)) && !(h.zips && h.zips.length && b.zip && !h.zips.includes(b.zip));
+  !(h.until_address && b.addrNote) && !(h.until_close && afterPolls(S.ballot?.howto)) && !(h.zips && h.zips.length && (b.zip ? !h.zips.includes(b.zip) : !!laterOf(S.ballot?.places)));
 function headsAt(applies: string): HeadsUp[] {
   const b = S.ballot!;
   const all = [...(b.howto.heads_up || []), ...b.places.flatMap((p) => p.heads_up || [])];
@@ -903,7 +904,7 @@ function resMenuHTML(where: 'toc' | 'rail'): string {
     ${secs}</ul>
     <div class="nv-from">${srcList}${links}</div>
     <ul class="nv-list nv-end nv-next-step">${row('data-act="cheat"', 'cheat', 'What’s next', '', ' nv-plan')}
-    ${row('data-act="picks"', 'picks', 'Endorsements', noEndorsements() ? 'Off' : lensSummary())}</ul>
+    ${row('data-act="picks"', 'picks', 'Endorsements', lensSummary())}</ul>
     <ul class="nv-list nv-end"><li><button class="nv nv-report" ${reportAttrs({ fk: `${where}-report` })}><span class="nv-t">Report a problem</span><span class="nv-n"></span>${ARROW}</button></li>
     ${row('data-act="shelf" data-kind="how" aria-haspopup="dialog"', 'how', 'How this guide works', '', ' nv-how')}</ul>`;
 }

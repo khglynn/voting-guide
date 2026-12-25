@@ -112,6 +112,34 @@ block('No ward yet', async () => {
   quiet(page, 'No ward yet'); await ctx.close();
 });
 
+block('A ward picked by hand', async () => {
+  const { ctx, page } = await visit(`/?place=${FEB}`);
+  await page.waitForSelector('.door-place');
+  // No newspaper has endorsed yet: the switch is on, the groups that have are there to pick, and a tap picks one.
+  const papers = bundle.endorsers.some((e) => e.default_on);
+  if (!papers) {
+    check('Endorsements: the groups are there to pick, none chosen for you', (await page.getAttribute('[data-act="ends"]', 'aria-checked')) === 'true' && (await texts(page, '#setup .su-chips .chip')).join().includes('Unions') && !(await page.$('#setup .su-chips [aria-pressed="true"]')), (await texts(page, '#setup .su-chips .chip')).join());
+    await page.tap('[data-act="ends"]');
+    check('Endorsements: off is off', (await page.getAttribute('[data-act="ends"]', 'aria-checked')) === 'false' && !(await page.$('#setup .su-chips')));
+    await page.tap('[data-act="ends"]');
+  }
+  await page.waitForSelector('#setup [data-k="unions"]');
+  await page.tap('#setup [data-k="unions"]');
+  check('Endorsements: one tap turns the unions on', (await page.getAttribute('#setup [data-k="unions"]', 'aria-pressed')) === 'true');
+  await toBallot(page);
+  const q = bundle.items.find((i) => i.only_in && i.only_in.some((x) => !x.precincts));
+  const n = /\d+/.exec(q.only_in.find((x) => !x.precincts).district)[0];
+  await page.locator('.is-q .row-hd').first().tap();
+  await page.tap(`[data-act="district"][data-v="il-chicago-2027-ward-${n}"]`);
+  await page.waitForTimeout(200);
+  check('A ward picked by hand brings its own questions at once', (await rows(page)).includes(q.id) && !(await page.$('.asked')), n);
+  await page.tap('.foot [data-act="cheat"]'); await page.waitForSelector('#cheat');
+  check('My plan names this vote’s year', /From Kevin’s 2027 voting guide\./.test(await text(page, '#cheat')));
+  await page.tap('.foot [data-v="pass"]'); await page.waitForSelector('#pass');
+  check('The message for groups gives the city’s day, not the state’s', /^Election Day in Chicago is Tue, Feb 23\. Early voting in Chicago runs/.test(await text(page, '#msg-pub')), (await text(page, '#msg-pub')).slice(0, 120));
+  quiet(page, 'A ward picked by hand'); await ctx.close();
+});
+
 block('Out of the city', async () => {
   const { ctx, page } = await visit('/', { census: PARK });
   await page.waitForSelector('.ahead:not(.ahead-wait)');

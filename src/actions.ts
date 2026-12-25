@@ -10,7 +10,7 @@ import { growOpen, inkRow, followFold, glideTo, land, stopGlide, shrinkAway, col
 import { openBallot, openChosen, go, visitDay, openReader, runAddress, reopenAddr, repaintNear, useMatch, toDoor, showBallot, rechoose, openSaved, fillWhy, leaveBallot, viewed, switchOnNow, watchAdds, checkCity, openCityPreview, openCityLive } from './app';
 import { judgeBatch } from './model/judges';
 import { planAgree, planParty, planJudges, planSetup, applyFills, undoFills, emptyPlan, touchUndo, type Plan } from './model/bulk';
-import { toggleChip, setParty, setSources, noEndorsements, doorNone, chipState, unreadHere, backOn, CHIPS, type ChipKey } from './model/lens';
+import { toggleChip, setParty, setSources, noEndorsements, endsOff, doorNone, chipState, unreadHere, backOn, CHIPS, type ChipKey } from './model/lens';
 import { courtGroup } from './model/labels';
 import { currentId } from './model/elections';
 import { claimAnswer, claimOn, claimOff } from './model/address';
@@ -450,6 +450,8 @@ A.rdone = (d) => {
 A.note = (d) => { S.ui.noteOpen.add(d.id!); renderRow(d.id!); $(`[data-note="${CSS.escape(d.id!)}"]`)?.focus(); };
 
 /* ---------- districts and "May apply" ---------- */
+/* An answer about your ward can settle which questions you're asked (ballot.ts askedHere), so their section redraws too. */
+const renderAsked = (drawn: string): void => { if (drawn !== 'measures' && B().items.some((i) => i.kind === 'measure' && i.only_in)) renderSection('measures'); };
 A.district = (d) => {
   const g = B().groups.find((x) => x.key === d.g)!;
   claimAnswer(S.b, g.key, d.v!); // your answer now, not the address's (model/address.ts)
@@ -458,7 +460,7 @@ A.district = (d) => {
   const one = d.v !== '*' && d.v !== 'none';
   S.ui.row = one ? d.v! : null;
   const sec = sectionOf(B().byId.get(g.members[0])!);
-  anchored(() => renderSection(sec));
+  anchored(() => { renderSection(sec); renderAsked(sec); });
   renderSummaries();
   persist();
   if (one) scrollRowIntoView(d.v!);
@@ -479,7 +481,8 @@ A['district-change'] = (d) => {
     }
   }
   S.ui.row = `q:${g.key}`;
-  renderSection(sectionOf(B().byId.get(g.members[0])!));
+  const sec = sectionOf(B().byId.get(g.members[0])!);
+  renderSection(sec); renderAsked(sec);
   renderSummaries();
   persist();
   scrollRowIntoView(`q:${g.key}`);
@@ -603,7 +606,7 @@ A.ends = () => {
   S.ui.lensEmptied = false;
   if (S.view !== 'ballot') {
     // With a ballot found, the switch shows that ballot's choice (it may have its own): turn that over.
-    const off = doorBallot() ? !noEndorsements() : !doorNone();
+    const off = doorBallot() ? !endsOff() : !doorNone();
     S.door.chips = { papers: !off, progressive: false, conservative: false, unions: false };
     S.door.party = null;
     if (off) S.door.fill = false;
@@ -614,7 +617,7 @@ A.ends = () => {
     announce(off ? 'Turned off.' : 'Turned on.');
     return;
   }
-  const off = !noEndorsements();
+  const off = !endsOff();
   S.b.sources = off ? [] : backOn(B());
   S.b.party = null;
   if (off) S.ui.setupFill = false;

@@ -6,7 +6,7 @@ import type { Ballot } from '../ballot';
 import { S } from '../state';
 import { esc } from '../util';
 import { chipsHTML, TICK } from './lens';
-import { partiesOnBallot, CHIPS, noEndorsements, doorNone } from '../model/lens';
+import { partiesOnBallot, CHIPS, noEndorsements, endsOff, doorNone } from '../model/lens';
 import { planSetup, fillStands } from '../model/bulk';
 import { isOpen, FILL, HIDE, SHOW_ENDS } from './common';
 import { covOf } from './coverage';
@@ -76,7 +76,7 @@ export function pickControlsHTML(inSheet = false): string {
   // different thing (swapping one for another): the chips stay, with the switch on and nothing to
   // fill or count until you choose again.
   const none = b ? noEndorsements() : doorNone();
-  const off = none && !S.ui.lensEmptied;
+  const off = (b ? endsOff() : none) && !S.ui.lensEmptied;
   const ends = `<div class="su-sws su-ends">${sw('ends', !off, SHOW_ENDS)}</div>`;
   // In the Edit sheet once the fill has run: it offers only what's new ("2 more races"), and with
   // nothing new it steps aside (the ballot head's Undo takes the fill back).

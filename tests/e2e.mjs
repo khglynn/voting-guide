@@ -404,7 +404,7 @@ async function mapsSettled(page, timeout = 10000) {
   await tap(page, '#r-trust [data-fk="help-support"]');
   await page.waitForSelector('.sheet-panel.shelf[data-kind="support"]');
   const coffee = await page.$eval('.sheet-panel.shelf a.bigbtn', (a) => [a.textContent.trim(), a.getAttribute('href'), a.getAttribute('target'), a.getAttribute('rel')].join('|'));
-  check('Support: "Buy Kevin a coffee", a plain link to Buy Me a Coffee in a new tab, rel=noopener', coffee === 'Buy Kevin a coffee|https://buymeacoffee.com/kevinhg|_blank|noopener' && (await text(page, '.sheet-panel.shelf #sh-h')) === 'Support the guide', coffee);
+  check('Support: "Buy Kevin a coffee", a plain link to Buy Me a Coffee in a new tab, rel=noopener', coffee === 'Buy Kevin a coffee|https://buymeacoffee.com/kevinhg|_blank|noopener' && (await text(page, '.sheet-panel.shelf #sh-h')) === 'Support the guide' && !(await page.$('tip-jar')), coffee);
   check('Support: nothing third-party loads for it', !(await page.evaluate(() => performance.getEntriesByType('resource').some((r) => /buymeacoffee/.test(r.name)))) && !(await page.$('.sheet-panel.shelf script, .sheet-panel.shelf iframe')));
   check('Support: then "Or send the guide to a friend."', (await text(page, '.sheet-panel.shelf .sp-share')) === 'Or send the guide to a friend.' && (await page.$$('.sheet-panel.shelf .sp a, .sheet-panel.shelf .sp button')).length === 2);
   await tap(page, '.sheet-panel.shelf [data-act="shelf-share"]');

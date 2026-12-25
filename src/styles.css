@@ -853,6 +853,31 @@ details.rp-along ul { margin-top: 0; padding-bottom: 6px; }
 .sp .bigbtn { margin-top: 16px; text-decoration: none; }
 .sp .sp-share { margin-top: 14px; font-size: 15px; text-align: center; }
 .sp .sp-share .linkbtn { display: inline; min-height: 0; margin: 0; padding: 0; }
+/* The monthly tip, in the iPhone app only (views/shelf.ts thanksHTML). The app brings the button and the sheet it opens
+   (khglynn/ios-apps, kit/Shell/tips.js) with only enough style to stand up, and it loses to any rule here: this is the
+   guide's paper, green and pen on them. */
+:root { --tip-ground: var(--bone); --tip-ink: var(--ink); --tip-accent: var(--paper-green); --tip-on-accent: var(--on-dusk); --tip-face: var(--f-body); --tip-round: 2px; }
+tip-jar .tip-open, .tip-amount, .tip-manage, .tip-again, .tip-price, .tip-close { font-family: var(--f-display); font-weight: 600; font-variation-settings: "wdth" 84; letter-spacing: .015em; }
+tip-jar .tip-open { margin-top: 16px; width: 100%; min-height: 52px; background: var(--paper-green); color: var(--on-dusk); box-shadow: var(--lie); border-radius: 2px; font-size: 16px; text-align: center; }
+tip-jar[data-on] .tip-line { margin-top: 12px; font-weight: 600; }
+tip-jar[data-on] .tip-open { background: none; color: inherit; box-shadow: none; border: 1.25px solid var(--ink); text-decoration: none; }
+.sp tip-jar + .sp-share .linkbtn { display: inline-flex; min-height: 44px; }
+.tip-sheet { max-width: 640px; max-height: 88vh; padding: 0 16px calc(10px + env(safe-area-inset-bottom, 0px)); background-color: var(--bone); background-image: var(--tile); background-size: 256px; background-blend-mode: var(--tile-blend); border-top: 2px solid var(--ink); border-radius: 0; font-size: 15.5px; overscroll-behavior: contain; }
+dialog.tip-sheet::backdrop { background: var(--scrim); }
+.tip-title { margin: 0 -16px; padding: 18px 16px 14px; border-bottom: 1px solid var(--rule-2); font-family: var(--f-display); font-size: 22px; font-weight: 800; line-height: 1.05; font-variation-settings: "wdth" 78; color: var(--print); }
+.tip-sheet p { margin-top: 12px; }
+.tip-sheet .tip-said:empty { margin: 0; }
+.tip-amounts { margin-top: 16px; display: grid; gap: 10px; }
+.tip-amount, .tip-manage, .tip-again { width: 100%; min-height: 52px; padding: 8px 14px; border: 1.25px solid var(--ink); border-radius: 2px; background: none; color: inherit; font-size: 16px; text-decoration: none; }
+.tip-amount { align-items: center; }
+.tip-price { font-size: 16px; }
+.tip-manage, .tip-again { margin-top: 14px; text-align: center; }
+.tip-line, .tip-said { font-weight: 600; }
+.tip-sheet .tip-terms { font-size: 13.5px; line-height: 1.45; color: var(--muted); }
+.tip-sheet .tip-links { margin-top: 6px; font-size: 13.5px; color: var(--muted); }
+.tip-sheet .tip-ends { margin-top: 2px; align-items: center; }
+.tip-restore { font-size: 14.5px; }
+.tip-close { padding: 0 14px; border: 1.25px solid var(--ink); border-radius: 2px; font-size: 14.5px; text-decoration: none; }
 /* Where a sentence opens the sheet ("Send it to us.", "Ask Kevin.", Full details' "Report a problem
    with this page."), the button reads as the link it replaced: inline, wrapping, no padding. */
 .pw-note .linkbtn, .notice .linkbtn, .rd .report .linkbtn { display: inline; min-height: 0; margin: 0; padding: 0; }

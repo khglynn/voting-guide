@@ -90,6 +90,8 @@ document.addEventListener('input', (e) => {
   if (t.matches('[data-wi-q]')) wiSearch(t as HTMLInputElement);
 });
 document.addEventListener('keydown', (e) => {
+  // The app's tip sheet is open over ours (views/shelf.ts thanksHTML): the browser keeps Tab in it and Escape closes it alone.
+  if (document.querySelector('dialog[open]')) return;
   if (e.key === 'Tab' && (S.ui.reader || S.ui.sheet)) {
     // Keep Tab inside the open dialog: from the last control back to the first, and back. (Full details
     // behind the shelf is inert, so the shelf is the one.)

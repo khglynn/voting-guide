@@ -243,10 +243,10 @@
       }
     ],
     "number": "Bus Rapid Transit Changes to Western Ave. from Howard to 79th",
-    "short_title": "Fast buses on Western",
+    "short_title": "Bus rapid transit on Western",
     "official_title": "Should the City of Chicago utilize Western Avenue, from Howard to 79th, for Bus Rapid Transit – including dedicated lanes, robust stop amenities, and traffic signal modifications – to greatly improve commute time for buses and cars and access for bus riders?",
     "plain_summary": "Asks if the city should run bus rapid transit on Western Avenue from Howard Street to 79th Street. That means lanes only for buses, better stops and traffic lights that help buses through.",
-    "yes_means": "A yes tells the city you want bus lanes and faster bus service on Western Avenue.",
+    "yes_means": "A yes tells the city you want bus-only lanes, better stops and traffic light changes on Western Avenue.",
     "no_means": "A no tells the city you don't want this on Western Avenue.",
     "current_law": "In 2025, the CTA and the city started studying ways to speed up buses on five busy streets. Western is one of them.",
     "fiscal_impact": null,
@@ -526,18 +526,18 @@
     "plain_summary": "Asks if the city should approve one neighborhood group's plan for the closed Mars Wrigley candy factory on Oak Park Avenue. The plan has a library, job training, indoor sports, parking, a Mars museum, and a grocery store and places to eat. It leaves out large-scale housing.",
     "yes_means": "A yes tells the city to approve the neighborhood group's plan.",
     "no_means": "A no tells the city not to approve the neighborhood group's plan.",
-    "current_law": "The factory closed in 2024. A developer, McCaffery Interests, wants to build about 500 homes there. Community meetings on that plan were paused in January 2026.",
+    "current_law": "The factory closed in 2024. A developer, McCaffery Interests, wants to build about 500 homes there. Community meetings on that plan were paused in January 2026, and as of September the next one hadn't been set.",
     "fiscal_impact": null,
     "pass_threshold": "Advisory only: the result is not binding and doesn’t change any law.",
     "referred_by": "citizen_initiative",
     "confusing_wording_note": "The question is about one group's plan only, and it calls that plan \"community-driven\" and its library \"state-of-the-art.\" It doesn't mention the other plan for the site, which has about 500 homes, or say who would pay.",
     "supporters_case": {
-      "text": "Neighbors who back the group's plan say 500 homes would bring too much traffic and trouble with parking.",
-      "source": "https://www.fox32chicago.com/news/galewood-residents-push-back-500-unit-housing-plan-former-mars-site"
+      "text": "Four neighborhood groups, including the one whose plan this is, say the developer's plan is \"too strongly focused on housing.\"",
+      "source": "https://www.austinweeklynews.com/2026/09/04/community-disagrees-over-mars-factory-development/"
     },
     "opponents_case": {
-      "text": "The developer's plan with homes largely follows a 2023 plan that residents worked on in community meetings, Austin Weekly News reported.",
-      "source": "https://www.austinweeklynews.com/2026/02/02/mars-site-redevelopment-paused/"
+      "text": "The developer of the other plan says new homes have to cover the cost of sewers, streets and other basics at the site. He says he's open to changing how much housing it has.",
+      "source": "https://www.austinweeklynews.com/2026/09/04/community-disagrees-over-mars-factory-development/"
     },
     "official_text_url": "https://chicagoelections.gov/getting-ballot/candidates",
     "official_guide_url": null,
@@ -564,6 +564,10 @@
       {
         "name": "Austin Weekly News",
         "url": "https://www.austinweeklynews.com/2026/02/02/mars-site-redevelopment-paused/"
+      },
+      {
+        "name": "Austin Weekly News, September 2026",
+        "url": "https://www.austinweeklynews.com/2026/09/04/community-disagrees-over-mars-factory-development/"
       }
     ],
     "confidence": "sourced"
@@ -718,7 +722,7 @@
     "plain_summary": "Asks if the state, county and city should put public money into a new Chicago Bears stadium on polluted land. It doesn't name the land.",
     "yes_means": "A yes tells officials you support public money for a stadium like this.",
     "no_means": "A no tells officials you don't support public money for a stadium like this.",
-    "current_law": "In December 2026, state lawmakers passed a bill that lets Chicago and some suburbs set up public agencies to build stadiums. It doesn't set aside public money to build one, but leaves the door open to it. The Bears have promised to pay for the stadium with private money, and the state is expected to spend hundreds of millions on public works around it.",
+    "current_law": "A state law signed on December 15, 2026 lets Chicago and some suburbs set up public agencies to own and build stadiums. The team wouldn't pay property taxes, though a yearly payment would go to local schools and governments, and future sales taxes from the area could help pay off the stadium's debt. The law sets aside no state money to build one, but local governments could add their own. The Bears have pledged $3 billion in private money, a state senator says, and haven't picked a site.",
     "fiscal_impact": null,
     "pass_threshold": "Advisory only: the result is not binding and doesn’t change any law.",
     "referred_by": "citizen_initiative",
@@ -748,6 +752,10 @@
       {
         "name": "Chicago Sun-Times, La Voz (in Spanish)",
         "url": "https://chicago.suntimes.com/la-voz/2025/11/12/constructores-del-parque-cuantico-esperan-gastar-millones-en-la-remediacion-del-terreno-industrial"
+      },
+      {
+        "name": "Capitol News Illinois, on the signing",
+        "url": "https://capitolnewsillinois.com/news/pritzker-signs-stadium-authority-bill-clearing-path-for-bears-to-build-in-illinois/"
       }
     ],
     "confidence": "sourced"
@@ -769,7 +777,7 @@
     "number": "Zoning Change and Tax Break for Lakefront Development",
     "short_title": "Sheridan and Thorndale towers",
     "official_title": "Shall the City grant a zoning change from “residential” to “community shopping district” and give a 30-year tax break to a multi-building high-rise development proposed to have approximately 600 units and retail businesses and to be built directly on the lakefront at the intersection of Sheridan Road and Thorndale, given that such development would exceed previously enacted Sheridan Road height and density zoning limitations designed to reduce traffic on busy Sheridan Road and that it would be the first private development constructed directly on Chicago’s Lake Michigan shore since the Chicago Lake Michigan and Lakefront Protection Ordinance was enacted in 1973?",
-    "plain_summary": "Asks if the city should change the zoning and give a 30-year tax break for a group of tall buildings on the lakefront at Sheridan Road and Thorndale. The question says it would have about 600 homes, plus shops and other businesses.",
+    "plain_summary": "Asks if the city should change the zoning and give a 30-year tax break for a group of tall buildings on the lakefront at Sheridan Road and Thorndale. The question says it would have about 600 homes, plus shops and other businesses. It also says the project would go past the height and density limits set for Sheridan Road, and would be the first private development built right on the lakeshore since a 1973 law to protect it.",
     "yes_means": "A yes tells the city to approve the zoning change and the tax break.",
     "no_means": "A no tells the city not to approve the zoning change or the tax break.",
     "current_law": "The Chicago Plan Commission approved this project on December 17, 2026. It still needs votes by the City Council and its zoning committee. The land belongs to Emanuel Congregation, a synagogue. Its website says the developer hasn't asked for any special tax break, but might qualify for the usual affordable housing programs.",
@@ -828,7 +836,7 @@
     "number": "Zoning Change and Tax Break for Lakefront Development",
     "short_title": "Sheridan and Thorndale towers",
     "official_title": "Shall the City grant a zoning change and 30-year tax break for a 25-story tall, multi-building development with over 600 units to be built directly on the lakefront at the intersection of Sheridan Road and Thorndale Avenue given that such development would exceed previously enacted Sheridan Road height and density zoning limitations and that it would be the first private development constructed directly on Chicago’s Lake Michigan shore since the Chicago Lake Michigan and Lakefront Protection Ordinance was enacted in 1973?",
-    "plain_summary": "Asks if the city should change the zoning and give a 30-year tax break for a group of tall buildings on the lakefront at Sheridan Road and Thorndale. The question says it would be 25 stories tall with over 600 homes.",
+    "plain_summary": "Asks if the city should change the zoning and give a 30-year tax break for a group of tall buildings on the lakefront at Sheridan Road and Thorndale. The question says it would be 25 stories tall with over 600 homes. It also says the project would go past the height and density limits set for Sheridan Road, and would be the first private development built right on the lakeshore since a 1973 law to protect it.",
     "yes_means": "A yes tells the city to approve the zoning change and the tax break.",
     "no_means": "A no tells the city not to approve the zoning change or the tax break.",
     "current_law": "The Chicago Plan Commission approved this project on December 17, 2026. It still needs votes by the City Council and its zoning committee. The land belongs to Emanuel Congregation, a synagogue. Its website says the developer hasn't asked for any special tax break, but might qualify for the usual affordable housing programs.",
@@ -1007,7 +1015,7 @@
     "number": "Zoning Change and Tax Break for Lakefront Development",
     "short_title": "Sheridan and Thorndale towers",
     "official_title": "Shall the City grant a zoning change from “residential” to a “community shopping district” and give a 30-year tax break to a multi-building high-rise development proposed to have approximately 600 units and retail stores and to be built directly on the lakefront at the intersection of Sheridan Road and Thorndale given that such development would exceed previously enacted Sheridan Road height and density zoning limitations designed to reduce traffic on busy Sheridan Road, and that it would be the first private development constructed directly on Chicago’s Lake Michigan shore since the Chicago Lake Michigan and Lakefront Protection Ordinance was enacted in 1973?",
-    "plain_summary": "Asks if the city should change the zoning and give a 30-year tax break for a group of tall buildings on the lakefront at Sheridan Road and Thorndale. The question says it would have about 600 homes, plus stores.",
+    "plain_summary": "Asks if the city should change the zoning and give a 30-year tax break for a group of tall buildings on the lakefront at Sheridan Road and Thorndale. The question says it would have about 600 homes, plus stores. It also says the project would go past the height and density limits set for Sheridan Road, and would be the first private development built right on the lakeshore since a 1973 law to protect it.",
     "yes_means": "A yes tells the city to approve the zoning change and the tax break.",
     "no_means": "A no tells the city not to approve the zoning change or the tax break.",
     "current_law": "The Chicago Plan Commission approved this project on December 17, 2026. It still needs votes by the City Council and its zoning committee. The land belongs to Emanuel Congregation, a synagogue. Its website says the developer hasn't asked for any special tax break, but might qualify for the usual affordable housing programs.",

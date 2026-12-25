@@ -3,9 +3,8 @@
     "id": "chicago-federation-of-labor",
     "name": "Chicago Federation of Labor",
     "type": "labor",
-    "lean": "lean_left",
-    "lean_basis": "Central labor council for Chicago and Cook County that says it 'fights to support workers in Chicago, Cook County, and beyond' (https://chicagolabor.org/about/). No outside rating found; lean reflects its stated mission.",
-    "lean_basis_kind": "mission",
+    "lean": null,
+    "lean_basis": "Not rated: the central labor council for Chicago and Cook County, which says it “fights to support workers in Chicago, Cook County, and beyond” (https://chicagolabor.org/about/). Its own words name no political side, and no outside rating was found.",
     "geography": [
       "chicago-il-2027-02-23"
     ],
@@ -287,9 +286,8 @@
     "name": "Illinois Federation of Teachers",
     "short": "Illinois Federation of Teachers",
     "type": "labor",
-    "lean": "lean_left",
-    "lean_basis": "Statewide teachers' union (AFT affiliate, includes the Chicago Teachers Union) whose stated vision is 'Members fighting powerfully for a strong union and the future we all deserve' (https://www.ift-aft.org/about). No outside rating found; lean reflects its stated mission.",
-    "lean_basis_kind": "mission",
+    "lean": null,
+    "lean_basis": "Not rated: a statewide teachers’ union whose stated vision is “Members fighting powerfully for a strong union and the future we all deserve” (https://www.ift-aft.org/about). Its own words name no political side, and no outside rating was found.",
     "geography": [
       "IL",
       "chicago-il-2027-02-23"

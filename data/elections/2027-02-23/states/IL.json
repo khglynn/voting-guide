@@ -39,10 +39,10 @@
     "confidence": "verified"
   },
   "mail_ballot": {
-    "who_gets_one": "Anyone who asks. You don't need an excuse. Apply on the Board's website, by mail, or in person at 69 W. Washington St., Suite 600. If you're already on the Board's permanent vote-by-mail roster, a ballot comes to you without asking. The Board can start mailing ballots on Thursday, January 14, 2027, and it emails you when yours goes out. One application covers one election, so this one won't get you a ballot for an April 6 runoff.",
+    "who_gets_one": "Anyone who asks. You don't need an excuse. If you registered by mail and haven't voted since, first send the Board an Illinois license or state ID number, the last 4 digits of your Social Security number, or a copy of an ID or a bill. Apply on the Board's website, by mail, or in person at 69 W. Washington St., Suite 600. If you're already on the Board's permanent vote-by-mail roster, a ballot comes to you without asking. The Board can start mailing ballots on Thursday, January 14, 2027, and it emails you when yours goes out. One application covers one election, so this one won't get you a ballot for an April 6 runoff.",
     "request_deadline": {
       "date": "2027-02-18",
-      "rule": "The Board must have your online or mailed application by 5 PM on Thursday, February 18, 2027. You can still apply in person at the Board's office, 69 W. Washington St., through Monday, February 22. If you apply that late, plan to bring the ballot back by hand.",
+      "rule": "The Board must have your online or mailed application by 5 PM on Thursday, February 18, 2027. You can still apply in person at the Board's office, 69 W. Washington St., through Monday, February 22. Call first: 312-269-7967. If you apply that late, plan to bring the ballot back by hand.",
       "source": "https://chicagoelections.gov/voting/vote-mail"
     },
     "return_deadline": {
@@ -445,6 +445,44 @@
       ],
       "deadline": null,
       "source": "https://chicagoelections.gov/voting/vote-mail",
+      "confidence": "verified"
+    },
+    {
+      "id": "cant_enter_building",
+      "question": "I can't get into the polling place.",
+      "short": "Ask the Board for curbside voting by 5 PM on February 22, or have someone tell the judges.",
+      "actions": [
+        {
+          "label": "Voting with a disability",
+          "url": "https://chicagoelections.gov/voting/accessibilityvoters-disabilities"
+        }
+      ],
+      "answer": "If the building keeps you out, two judges can bring a ballot out to you. The Board must have your request by 5 PM on Monday, February 22. If you can't ask in time, go on Election Day anyway and have someone tell the judges. There's also a mail ballot you can mark on your own computer, then print and send back.",
+      "steps": [
+        "In your request, give your name, address, precinct, ward and polling place, and the time you expect to arrive.",
+        "For the mail ballot you mark on a computer, choose the Accessible Option in Step 3 of the online application.",
+        "Questions on Election Day: 312-269-7906 or adaaccess@chicagoelections.gov."
+      ],
+      "deadline": "2027-02-22",
+      "source": "https://chicagoelections.gov/voting/accessibilityvoters-disabilities",
+      "confidence": "verified"
+    },
+    {
+      "id": "time_off_work",
+      "question": "I have to work on Election Day.",
+      "short": "You can take two hours off to vote if you tell your employer before Election Day.",
+      "actions": [
+        {
+          "label": "Read the Board's answer",
+          "url": "https://chicagoelections.gov/voting/frequently-asked-questions"
+        }
+      ],
+      "answer": "You can take two hours off to vote if you tell your employer before Election Day. Your employer can choose which two hours, and can't cut your pay for them. If you start before 8 AM and finish after 5 PM, those two hours have to come out of your workday.",
+      "steps": [
+        "The law doesn't say how to tell your employer, only that it has to be before Election Day."
+      ],
+      "deadline": "2027-02-22",
+      "source": "https://chicagoelections.gov/voting/frequently-asked-questions",
       "confidence": "verified"
     }
   ],
@@ -912,6 +950,11 @@
       "path": "situations.away_on_election_day.actions.0.label",
       "from": "2027-02-23",
       "text": "Find a vote center"
+    },
+    {
+      "path": "situations.cant_enter_building.short",
+      "from": "2027-02-23",
+      "text": "Go to your polling place and have someone tell the judges you need to vote from outside."
     }
   ],
   "results_url": "https://chicagoelections.gov/elections/results",

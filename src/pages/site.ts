@@ -552,7 +552,7 @@ ${list([
     '<b>My city isn’t here.</b> Enter your ZIP code, then ask for your city on the ballot that opens.',
     '<b>My picks are gone.</b> They live on the phone or computer you made them on. To move them, tap Save a link to my picks and open that link on the other one.',
     '<b>Starting over.</b> On an iPhone, deleting the app deletes your picks. In a browser, clear this site’s data.',
-    '<b>Stopping a monthly tip.</b> On your iPhone, open Settings, tap your name, then Subscriptions. Or in the app, tap Say thanks at the bottom of the page, then Your monthly tip.',
+    '<b>Stopping a monthly tip.</b> On your iPhone, open Settings, tap your name, then Subscriptions, then the tip, then Cancel Subscription. Or in the app, tap Say thanks at the bottom of the page, then Your monthly tip, then Change or stop it. Do it at least a day before it renews.',
     '<b>Can you tell me how to vote?</b> No. The guide shows what’s on your ballot and who endorsed whom, and you decide.',
   ])}
 <p>For registration, your polling place or a ballot problem, ask your election office. <a href="https://vote.gov/" target="_blank" rel="noopener">vote.gov</a> links to every state’s.</p>

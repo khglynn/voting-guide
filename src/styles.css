@@ -863,7 +863,7 @@ tip-jar[data-on] .tip-line { margin-top: 12px; font-weight: 600; }
 tip-jar[data-on] .tip-open { background: none; color: inherit; box-shadow: none; border: 1.25px solid var(--ink); text-decoration: none; }
 .sp tip-jar + .sp-share .linkbtn { display: inline-flex; min-height: 44px; }
 .tip-sheet { max-width: 640px; max-height: 88vh; padding: 0 16px calc(10px + env(safe-area-inset-bottom, 0px)); background-color: var(--bone); background-image: var(--tile); background-size: 256px; background-blend-mode: var(--tile-blend); border-top: 2px solid var(--ink); border-radius: 0; font-size: 15.5px; overscroll-behavior: contain; }
-.tip-sheet::backdrop { background: var(--scrim); }
+dialog.tip-sheet::backdrop { background: var(--scrim); }
 .tip-title { margin: 0 -16px; padding: 18px 16px 14px; border-bottom: 1px solid var(--rule-2); font-family: var(--f-display); font-size: 22px; font-weight: 800; line-height: 1.05; font-variation-settings: "wdth" 78; color: var(--print); }
 .tip-sheet p { margin-top: 12px; }
 .tip-sheet .tip-said:empty { margin: 0; }

@@ -470,6 +470,7 @@ export function dropOff(ballot: Ballot, b: BallotState): string[] {
     for (const { name } of it.off_ballot || []) {
       if (b.picks[it.id] === name) { delete b.picks[it.id]; delete b.auto[it.id]; gone.push(name); }
       if (b.picks[`${it.id}|${name}`]) { delete b.picks[`${it.id}|${name}`]; if (b.picks[it.id] === 'DONE') delete b.picks[it.id]; gone.push(name); }
+      if ((b.ranks[it.id] || []).includes(name)) { b.ranks[it.id] = b.ranks[it.id].filter((n) => n !== name); delete b.auto[it.id]; gone.push(name); }
     }
   }
   return gone;

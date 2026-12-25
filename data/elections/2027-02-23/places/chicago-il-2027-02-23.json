@@ -204,7 +204,7 @@
     {
       "text": "Names can still change. This is the election board’s list from Dec 22, and 27 candidates’ challenges weren’t settled yet.",
       "applies_to": "ballot",
-      "source": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf",
+      "source": "https://chicagoelections.gov/getting-ballot/candidates",
       "until_close": true
     },
     {
@@ -263,7 +263,7 @@
   "sources": [
     {
       "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
-      "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf"
+      "url": "https://chicagoelections.gov/getting-ballot/candidates"
     }
   ]
 }

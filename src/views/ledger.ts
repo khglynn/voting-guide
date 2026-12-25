@@ -18,7 +18,8 @@ import { FOUND_ONLY, CHECKING, addressKinds } from '../model/address';
 import { judgeBatch, judicialReview, judgesLead, judgesRule } from '../model/judges';
 import { ext, sampleBallot, isOpen, escP, leadRest, reportAttrs, HIDE, safeURL } from './common';
 import { lensSummary } from './lens';
-import { covOf, cardShows, cardAsks, headCovHTML } from './coverage';
+import { covOf } from '../model/coverage';
+import { cardShows, cardAsks, headCovHTML } from './coverage';
 import { noEndorsements } from '../model/lens';
 import { addrHTML } from './mast';
 import { messages } from './pass';
@@ -391,8 +392,8 @@ export function groupCounts(sec: SectionKey): [string, string][] {
 /* The questions only some of this ballot's voters are asked, until it knows which voter this is (ballot.ts askedHere). */
 function askedHTML(ids: string[]): string {
   const g = S.ballot!.groups.find((x) => S.b.districts[x.key] === undefined && ids.some((id) => (S.ballot!.byId.get(id) as Measure).only_in!.some((o) => x.members.some((m) => districtKey((S.ballot!.byId.get(m) as Contest).district || '') === districtKey(o.district)))));
-  return `<li class="row asked"><div class="gl-in"><span class="gl-t"><b>${ids.length} more questions</b> are only on some ballots. Your address or your ${esc(g ? cleanOffice(g.office).toLowerCase() === 'alderperson' ? 'ward' : 'district' : 'district')} shows if you get one.</span>
-    <button class="linkbtn" data-act="${S.b.addrNote && g ? 'row' : 'addr-open'}"${S.b.addrNote && g ? ` data-id="${esc(`q:${g.key}`)}"` : ''} data-fk="asked">${S.b.addrNote && g ? 'Pick yours' : 'Use my address'}</button></div></li>`;
+  return `<li class="row asked"><div class="gl-in"><span class="gl-t"><b>${plural(ids.length, 'more question')}</b> ${ids.length === 1 ? 'is' : 'are'} only on some ballots. Your address or your ${esc(g ? cleanOffice(g.office).toLowerCase() === 'alderperson' ? 'ward' : 'district' : 'district')} shows if you get one.</span>
+    <button class="linkbtn" data-act="${S.b.addrNote && g ? 'goto' : 'addr-open'}"${S.b.addrNote && g ? ` data-q="${esc(g.key)}"` : ''} data-fk="asked">${S.b.addrNote && g ? 'Pick yours' : 'Use my address'}</button></div></li>`;
 }
 function entryHTML(e: Entry): string {
   const b = S.ballot!;

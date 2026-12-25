@@ -17,7 +17,7 @@ import { planAgree, applyFills, planParty, planSetup, forgetUndo, fillStands, ca
 import { addrSummary, localAnswers, mapNotes, lookupPasses, type MapResult } from './model/address';
 import { ballotMaps, fromTopo, answerAt, edgeOf, type FeatureCollection, type Topology } from './model/maps';
 import { partiesOnBallot, toggleChip, setSources, setParty, chipMembers, chipState, doorNone, noEndorsements, endsOff, CHIPS } from './model/lens';
-import { ballotCoverage, cityPreviewId, cityPreviewBase } from './model/coverage';
+import { covOf, cityPreviewId, cityPreviewBase } from './model/coverage';
 import { readAdds, updateAdd, forgetAdd, readStatus, pickNew, mergeFound, withoutIds, withFound, idsIn, settled, typedSource, POLL_MS, WATCH_MS, type Add, type AddStatus, type Found } from './model/adds';
 import { statusOf, addsHTML, addName, ADD_COPY } from './views/adds';
 import { stateFile, oneElection, withLater, lookupIndex } from './model/elections';
@@ -922,8 +922,8 @@ let cityRead = { code: '', at: 0 };
 const cityAsked = (): { code: string; zip: string; st: string } | null => {
   const b = S.ballot;
   if (S.tryMode || S.view !== 'ballot' || !b || b.places.length || !S.index || !/^\d{5}$/.test(S.b.zip)) return null;
-  const c = ballotCoverage(b, S.index, S.b.zip, undefined, Array.isArray(S.b.away) ? S.b.away : []);
-  return c.state === 'asked' && c.code ? { code: c.code, zip: c.zip, st: b.st } : null;
+  const c = covOf();
+  return c && c.state === 'asked' && c.code ? { code: c.code, zip: c.zip, st: b.st } : null;
 };
 export function checkCity(): void {
   const a = cityAsked();
@@ -987,9 +987,9 @@ export async function openCityLive(): Promise<void> {
   // A place opened from its preview earlier this visit now loads from the guide itself.
   for (const id of Object.keys(fresh.places)) { if (farPlaces.delete(id)) for (const f of fresh.places[id].maps || []) farFiles.delete(f); }
   cache.delete(`state-${a.st}.json`);
-  const ids = (S.index!.zips[a.zip] || []).filter((id) => S.index!.places[id]?.state === a.st);
-  if (ids.length === 1) await openBallot(a.st, ids, a.zip, { carry: S.b, how: 'zip' });
-  else toDoor(); // a ZIP with several places: the first page asks which, as it would for anyone
+  const { ids, sure } = zipPlaces(lookup(), a.zip);
+  if (sure && S.index.places[ids[0]].state === a.st) await openBallot(a.st, ids, a.zip, { carry: S.b, how: 'zip' });
+  else toDoor(); // several places, or one that shares the ZIP with a town outside: the first page asks which
 }
 
 /* "Welcome back. You've decided 12 of 43.": a returning visitor's started ballot, reopened from this
@@ -1024,7 +1024,7 @@ export async function openChosen(ids: string[], zip: string, how?: How, st0?: st
   const st = st0 || S.index!.places[ids[0]].state;
   const asked = S.zipChoice && S.zipChoice.zip === zip ? S.zipChoice : null;
   const after = async (): Promise<void> => {
-    if (!ids.length) S.b.away = notIn(away);
+    if (!ids.length) S.b.away = away;
     if (g && g.state === st) await applyGeo(g);
   };
   if (!await openBallot(st, ids, zip, { door: true, how: how || (g ? 'address' : 'zip'), after })) return false;
@@ -1113,8 +1113,10 @@ export async function runAddress(addr: string): Promise<void> {
   }
   await useMatch(list[0]);
 }
-/* The places a voter isn't in, a later ballot's November one with it: the same city either way. */
-const notIn = (ids: string[]): string[] => [...new Set(ids.flatMap((id) => [id, S.index!.places[id]?.of || id]))];
+/* The places a ZIP opens that an address isn't in: the state's ballot remembers them (S.b.away), so it never offers
+   one as the voter's city. */
+const ruledOut = (idx: Index, zip: string, st: string, r: GeoResult): string[] =>
+  (idx.zips[zip] || []).filter((id) => idx.places[id]?.state === st && outsideOf(idx.places[id], r));
 /* Why an address opened another ballot than the one its ZIP (or the voter) had open (Oct 29). `left`: the
    places it isn't in, by its county; with none, the place it is in (`to`). */
 function movedWhy(idx: Index, st: string, r: GeoResult, left: string[], to: string | null): string {
@@ -1125,7 +1127,8 @@ function movedWhy(idx: Index, st: string, r: GeoResult, left: string[], to: stri
     const name = placeName(idx.places[to]);
     const county = /\(([^)]*)\)\s*$/.exec(idx.places[to].label)?.[1] || `${idx.places[to].counties[0]} County`;
     const twin = Object.values(idx.places).filter((p) => p.state === st && placeName(p) === name).length > 1;
-    return `Your address is in ${county && twin ? `${name} (${county})` : name}, so here is its ballot.${kept}`;
+    const day = idx.places[to].election; // November's is the ballot it came from, so a later one says its day
+    return `Your address is in ${county && twin ? `${name} (${county})` : name}, so here is its ${day ? `${fmtDate(day, { weekday: false })} ` : ''}ballot.${kept}`;
   }
   // A city's own election is only its voters': a suburb's address never gets it (census_place).
   const city = left.length === 1 ? idx.places[left[0]] : null;
@@ -1170,9 +1173,9 @@ export async function useMatch(r: GeoResult): Promise<void> {
     }
     // The state's races where the ZIP opens a place the address's county rules out: the ballot remembers
     // the voter isn't in it, and says why.
-    const left = !hit.ids.length && hit.zip ? (idx.zips[hit.zip] || []).filter((id) => idx.places[id]?.state === hit.st && outsideOf(idx.places[id], r)) : [];
+    const left = !hit.ids.length && hit.zip ? ruledOut(idx, hit.zip, hit.st, r) : [];
     const after = async (): Promise<void> => {
-      if (left.length) { S.b.away = notIn(left); S.ui.addrMoved = movedWhy(idx, hit.st, r, left, null); }
+      if (left.length) { S.b.away = left; S.ui.addrMoved = movedWhy(idx, hit.st, r, left, null); }
       await applyGeo(geo);
     };
     if (await openBallot(hit.st, hit.ids, hit.zip, { door: true, how: 'address', after })) doorFocus();
@@ -1211,13 +1214,16 @@ export async function useMatch(r: GeoResult): Promise<void> {
     const named = to[0] || null;
     const moved = !named || !here.includes(named);
     const after = async (): Promise<void> => {
-      if (!to.length) S.b.away = notIn(here);
+      if (!to.length) S.b.away = here;
       if (moved) S.ui.addrMoved = movedWhy(idx, b.st, r, out ? here : [], named);
       await applyGeo(geo);
     };
     await openBallot(b.st, to, S.b.zip, { noSetup: true, carry: S.b, after });
     return;
   }
+  // Still the state's races, for an address in the town its ZIP shares with a city: the card stops asking which.
+  const not = here.length ? [] : ruledOut(idx, S.b.zip, b.st, r);
+  if (not.length) S.b.away = not;
   await applyGeo(r);
 }
 /* The districts a Census match settles on this ballot (model/address.ts), and the line that names

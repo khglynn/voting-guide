@@ -5340,7 +5340,8 @@ if (/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(BASE)) {
     const ran = spawnSync(process.execPath, [path.join(ROOT, 'tests', file)], { encoding: 'utf8', env: { ...process.env, SHOTS_DIR: path.join(SHOTS, 'offline') } });
     const lines = `${ran.stdout}\n${ran.stderr}`.split('\n');
     for (const l of lines.filter((x) => /^SKIP/.test(x))) console.log(l);
-    check(`${name}: ${lines.map((l) => l.match(/\d+ of \d+ (?:checks )?passed/)?.[0]).find(Boolean) || 'its suite did not finish'}`, ran.status === 0, lines.filter((l) => /^FAIL|Error/.test(l)).slice(0, 5).join(' | '));
+    const none = ran.status === 0 && lines.some((x) => /^SKIP/.test(x)) ? 'nothing to test' : 'its suite did not finish';
+    check(`${name}: ${lines.map((l) => l.match(/\d+ of \d+ (?:checks )?passed/)?.[0]).find(Boolean) || none}`, ran.status === 0, lines.filter((l) => /^FAIL|Error/.test(l)).slice(0, 5).join(' | '));
   }
 }
 const failed = results.filter((r) => !r.ok);

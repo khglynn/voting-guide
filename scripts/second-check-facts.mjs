@@ -211,6 +211,8 @@ function itemFacts(x) {
   } else {
     const cites = urls(x.official_text_url, x.official_guide_url, srcs);
     add(base, 'fact', `${race}: the measure and its ballot title`, pick(x, ['jurisdiction', 'number', 'official_title']), cites);
+    // Who is asked it, in the words a list uses ("Ward 29, precincts 4, 5"; the code 29004 is its precinct 4). A wrong one shows it to the wrong voters.
+    if (Array.isArray(x.only_in)) add(`${base}/only_in`, 'fact', `${race}: where it is asked`, { ...pick(x, ['number', 'official_title']), asked_only_of_voters_in: x.only_in.map((o) => `${o.district}${o.precincts ? `, precincts ${o.precincts.map((p) => Number(p.slice(-3))).join(', ')}` : ', every precinct'}`) }, cites);
     for (const k of ['plain_summary', 'yes_means', 'no_means', 'current_law', 'fiscal_impact', 'pass_threshold', 'confusing_wording_note']) if (isStr(x[k])) add(`${base}/${k}`, 'fact', `${race}: ${k}`, { [k]: x[k] }, cites);
     for (const side of ['supporters_case', 'opponents_case']) { const c = x[side]; if (c && isStr(c.text)) add(`${base}/${side}`, 'fact', `${race}: ${side}`, { measure: race, [side]: c.text }, urls(c.source)); }
   }

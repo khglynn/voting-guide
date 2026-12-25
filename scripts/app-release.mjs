@@ -15,7 +15,7 @@ const SHELL = 1;
 /* Files, or folders and name beginnings, that go in the app; and the ones among them it never opens (the visit count for
    the pages search engines read, and the build's own reports). */
 const INSIDE = ['/index.html', '/favicon.svg', '/favicon-32.png', '/apple-touch-icon.png', '/assets/', '/data/', '/paper/'];
-const OUTSIDE = ['/assets/visit-', '/data/build-report.json', '/data/pages.json'];
+const OUTSIDE = ['/assets/visit-', '/data/build-report.json', '/data/build-report-', '/data/pages.json'];
 
 const site = resolve(process.argv[2] || join(dirname(fileURLToPath(import.meta.url)), '..', 'dist'));
 const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)]));

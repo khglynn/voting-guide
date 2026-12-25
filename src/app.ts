@@ -3,7 +3,7 @@
    "try as" scenarios. */
 import type { Index, PlaceBundle, StateBundle } from './types';
 import { resetCompare } from './model/results';
-import { S, emptyBallotState, noSections, persist, leaveLast, leftBallot, savedBallot, parseShareHead, decodeShare, normalizeRanks, dropOff, scenario, asItWas, type BallotState, type View } from './state';
+import { S, emptyBallotState, noSections, persist, leaveLast, leftBallot, savedBallot, parseShareHead, decodeShare, normalizeRanks, settleSaved, scenario, asItWas, type BallotState, type View } from './state';
 import { buildBallot, localize, entriesBySection, status, isRCV, isMultiSeat, isMultiJudge, rankMax, decisionItems, chosenIds, sectionOf, sameSeat, type Ballot } from './ballot';
 import { zipState, censusLookup, settleAddress, ballotFor, whichPlace, outsideOf, zipPlaces, placeName, withPlace, tidyAddress, type GeoResult } from './geo';
 import { toast, hideToast, topEdge, andList, fmtDate } from './util';
@@ -376,8 +376,7 @@ async function loadBallot(st: string, ids: string[], zip: string, opts: OpenOpts
     S.ballot = ballot;
     forgetUndo();
     const existing = S.tryMode ? null : savedBallot(ballot.key);
-    const reopened = existing ? normalizeRanks(ballot, existing) : 0;
-    const gone = existing ? dropOff(ballot, existing) : [];
+    const { gone, reopened } = existing ? settleSaved(ballot, existing) : { gone: [], reopened: 0 };
     S.b = existing || emptyBallotState(zip);
     const carried = !existing && opts.carry ? carryOver(opts.carry, S.b, ballot) : 0;
     // Who the voter isn't (S.b.away) is about one ZIP's places: another ZIP starts over.

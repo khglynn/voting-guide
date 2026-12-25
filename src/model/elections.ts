@@ -4,14 +4,19 @@
    - what names a ballot by its id (a save link, a saved ballot, a page's button) opens that one: every id is in S.index;
    - what names where you live (a ZIP, an address, a city on the list) opens the ballot that is current: lookupIndex. */
 import type { Index, IndexPlace, PlaceBundle } from '../types';
-import { todayISO } from '../util';
+import { todayISO, ELECTION_DAY } from '../util';
 
 /* The day in a later ballot's id, null for November's. */
 export const dayOf = (id: string | undefined): string | null => (/-(\d{4}-\d{2}-\d{2})$/.exec(id || '') || [])[1] || null;
 /* The state's bundle for these places: "state-IL.json", or "state-IL-2027-02-23.json" with that day's dates and rules. */
 export const stateFile = (st: string, ids: string[]): string => { const d = dayOf(ids[0]); return `state-${st}${d ? `-${d}` : ''}.json`; };
-/* A ballot is one election's: ids of another day than the first's (a link someone put together by hand) drop out. */
-export const oneElection = (ids: string[]): string[] => ids.filter((id) => dayOf(id) === dayOf(ids[0]));
+/* A ballot is one election's. "I'm not sure" on a ZIP two cities share can name two (Aurora's of November, Denver's of
+   April), and so can a link put together by hand: the soonest still ahead stays or, once all are over, the first one named. */
+export function oneElection(ids: string[], t = todayISO()): string[] {
+  const day = (id: string | undefined): string => dayOf(id) || ELECTION_DAY;
+  const use = ids.map(day).filter((d) => d >= t).sort()[0] || day(ids[0]);
+  return ids.filter((id) => day(id) === use);
+}
 
 /* The index as the app holds it: the later ballots' places beside the rest, so an id always finds its place. */
 export function withLater(idx: Index): Index {

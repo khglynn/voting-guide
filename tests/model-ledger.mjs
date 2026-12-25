@@ -2352,9 +2352,7 @@ export async function run({ st, bl, geo, common, mods, views, open, head, read, 
     check('coverage: a statewide ballot found by its ZIP offers to add the city, the way Request a city asks',
       c2.kind === 'statewide' && c2.state === 'none' && c2.ask.key === 'z:65806' && c2.ask.what === 'Please add my city' && c2.ask.wrong === 'Please add the city for ZIP 65806 in Missouri (one-tap from the page)' && c2.checked === INDEX.states.MO.checked, JSON.stringify(c2));
     check('coverage: one picked from the list (no ZIP) can’t ask in one tap', mc.ballotCoverage(mo, idx, '').ask === null);
-    idx.zips['65806'] = ['ballwin-mo'];
-    check('coverage: once its ZIP has a place, it says the city is in', mc.ballotCoverage(mo, idx, '65806').state === 'landed');
-    delete idx.zips['65806'];
+    check('coverage: once its ZIP has a place, it says the city is in', mc.ballotCoverage(mo, { ...idx, zips: { ...idx.zips, 65806: ['ballwin-mo'] } }, '65806').state === 'landed');
     // Review of #46, Oct 29: 63120 is the City of St. Louis and Pine Lawn. Its statewide ballot never says the
     // city is in (Pine Lawn's isn't); not sure which, it says the ZIP is split; from Pine Lawn (away), it asks as usual.
     const unsure = mc.ballotCoverage(mo, idx, '63120', '2026-10-29');

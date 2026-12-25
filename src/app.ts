@@ -965,7 +965,8 @@ export async function openCityPreview(): Promise<boolean> {
   if (!idx || !ids.length || cityAsked()?.code !== a.code) { toast('Your city’s ballot didn’t open. Try again in a few minutes.'); return false; }
   for (const id of ids) {
     if (S.index!.places[id]) continue;
-    S.index!.places[id] = { ...idx.places[id], preview: true };
+    // A new index, never a change to this one: lookupIndex keeps what it made of an index and hands it back.
+    S.index = { ...S.index!, places: { ...S.index!.places, [id]: { ...idx.places[id], preview: true } } };
     farPlaces.set(id, base);
     for (const f of idx.places[id].maps || []) if (typeof f === 'string' && /^maps\/[a-z0-9/._-]+$/.test(f)) farFiles.set(f, base);
   }

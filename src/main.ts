@@ -9,7 +9,7 @@ import { RAIL_AT, barAfter, endcapHTML } from './views/ledger';
 import { covCardHTML } from './views/coverage';
 import { afterPolls } from './model/plan';
 import { printTitle } from './views/mast';
-import { ensureIndex, openBallot, openChosen, zipTyped, offerResume, dismissResume, lookZip, viewed, repaintNear, openFilled } from './app';
+import { ensureIndex, openBallot, openChosen, zipTyped, offerResume, dismissResume, lookZip, viewed, repaintNear, openFilled, dropSpot } from './app';
 import { A, runAddress, sendReport, reportInput, srcSearch, clearSearch, wiSearch, clearWi } from './actions';
 import { startStats } from './stats';
 import { startResults, tickResults } from './results';
@@ -262,7 +262,7 @@ async function boot(): Promise<void> {
 document.addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch') document.documentElement.classList.add('touch'); }, { capture: true, passive: true });
 document.addEventListener('keydown', () => { document.documentElement.classList.remove('touch'); }, { capture: true });
 /* In the iPhone app, a page that got this far with nothing failing is a good copy of the site (native.ts). */
-const start = (): Promise<void> => boot().then(() => { if (!S.loadErr) painted(); });
+const start = (): Promise<void> => boot().finally(dropSpot).then(() => { if (!S.loadErr) painted(); });
 if (framed) startFramed(start()); else void start();
 /* Results (Nov 3, Phase 1): the once-a-minute read of the results file while the tab is visible (src/results.ts). */
 startResults();

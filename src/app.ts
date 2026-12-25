@@ -286,10 +286,12 @@ function takeSpot(key: string): Spot | null {
   const at = kept;
   if (!at) return null;
   kept = null;
-  const on = (): void => { try { history.scrollRestoration = 'auto'; } catch { /* ignore */ } };
-  if (document.readyState === 'complete') on(); else window.addEventListener('load', () => window.setTimeout(on), { once: true });
+  const on = (): void => { window.setTimeout(() => { try { history.scrollRestoration = 'auto'; } catch { /* ignore */ } }); };
+  if (document.readyState === 'complete') on(); else window.addEventListener('load', on, { once: true });
   return at.key === key ? at : null;
 }
+/* The page has started, whatever it opened: a spot nothing used is let go, so it can't move a ballot opened later. */
+export function dropSpot(): void { takeSpot(''); }
 onBack((st, at) => {
   const day = query().get('try') === 'before' ? 'before' : 'after';
   if (asItWas() && S.tryMode !== day) turnDay(day);
@@ -1031,7 +1033,8 @@ export function offerResume(): void {
   const done = items.filter((i) => i.done).length;
   if (!done || done === items.length) return;
   S.ui.resume = true;
-  render(['restore']);
+  // Partway down after a reload, the note goes in above you and what you're reading stays put.
+  if (window.scrollY > 0) anchored(() => render(['restore'])); else render(['restore']);
 }
 export function dismissResume(): void {
   if (!S.ui.resume) return;

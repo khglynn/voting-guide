@@ -16,6 +16,7 @@
     "check": "node scripts/check-addresses.mjs && node scripts/build-data.mjs && node scripts/check-data.mjs",
     "test:after": "node tests/after.mjs",
     "test:offline": "node tests/offline.mjs",
+    "test:reload": "node tests/reload.mjs",
     "sweep": "node tests/sweep.mjs",
     "shots": "node tests/shots.mjs",
     "playwright:install": "playwright install chromium",

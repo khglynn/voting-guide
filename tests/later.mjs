@@ -16,6 +16,7 @@ const BASE = (process.env.BASE || 'http://localhost:4173').replace(/\/$/, '');
 const BYPASS = process.env.VERCEL_AUTOMATION_BYPASS_SECRET || '';
 const FEB = 'chicago-il-2027-02-23';
 const DATA = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'public', 'data');
+if (!fs.existsSync(path.join(DATA, `place-${FEB}.json`))) { console.log('No later election on file: nothing to test.'); process.exit(0); }
 const bundle = JSON.parse(fs.readFileSync(path.join(DATA, `place-${FEB}.json`), 'utf8'));
 let failed = 0, passed = 0;
 const check = (name, ok, extra = '') => { if (ok) passed++; else failed++; console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${!ok && extra ? `  (${extra})` : ''}`); };

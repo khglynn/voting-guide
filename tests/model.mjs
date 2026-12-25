@@ -2736,8 +2736,8 @@ function roundTrip(name, stCode, places, mutate) {
 
 /* ---------- an election after November's (Dec 25, 2026: Chicago's Feb 23 city election, data/elections/<day>/) ----------
    Its ballot is a place of its own, beside November's. What names a ballot (a save link, a saved ballot) always opens that
-   one; what names where you live opens the election that is current. */
-{
+   one; what names where you live opens the election that is current. With no later election on file, nothing to test. */
+if (INDEX.later) {
   const el = await load('/src/model/elections.ts');
   const nov = 'chicago-il', feb = 'chicago-il-2027-02-23';
   const raw = () => JSON.parse(JSON.stringify(INDEX));

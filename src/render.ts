@@ -14,6 +14,8 @@ import { passHTML } from './views/pass';
 import { trustHTML } from './views/trust';
 import { readerHTML } from './views/reader';
 import { shelfHTML } from './views/shelf';
+import { stripHTML, fitStrip } from './views/strip';
+import { framed } from './address';
 import { topEdge } from './util';
 import { foldAway, glideTo, sheetIn, sheetOut, land, nudgeGlide } from './motion';
 
@@ -147,6 +149,9 @@ export function render(regions: Region[] = ALL): void {
       if (r === 'sheet') { paintSheet(el); continue; }
       el.innerHTML = html[r]();
     }
+    // The strip over the page in Kevin's own site follows the masthead (views/strip.ts).
+    const was = framed && regions.includes('mast') ? $('#r-was') : null;
+    if (was) { was.innerHTML = stripHTML(); fitStrip(); }
     document.body.classList.toggle('has-bar', shown());
     document.body.classList.toggle('sheet-open', !!(S.ui.sheet || S.ui.reader));
     setModal(!!(S.ui.sheet || S.ui.reader));
@@ -158,7 +163,7 @@ export function render(regions: Region[] = ALL): void {
 /* While a sheet or Full details is open, everything behind it is inert: no Tab, no taps, no
    screen reader. main.ts also wraps Tab inside the open dialog, for browsers without inert. */
 function setModal(on: boolean): void {
-  for (const sel of ['#app', '#r-bar', '.skip', '.toast']) {
+  for (const sel of ['#app', '#r-bar', '#r-was', '.skip', '.toast']) {
     const el = document.querySelector<HTMLElement>(sel);
     if (el) el.inert = on;
   }

@@ -178,6 +178,22 @@ div.trybar { padding: 9px 12px; font-size: 15px; line-height: 1.4; }
 .try-acts .linkbtn { font-weight: 600; }
 .mast div.trybar { margin-bottom: 12px; }
 
+/* Inside Kevin's own site (views/strip.ts, framed.ts): one strip along the top, in the banner's own colors, says what this is and
+   goes on to step 1 or the results. --edge keeps every jump, the rail and the page's top clear of it. */
+.framed { --edge: 66px; }
+.framed .reader { --edge: 0px; }
+#r-was { position: fixed; top: 0; left: 0; right: 0; height: var(--edge); z-index: 51; box-sizing: border-box; background: var(--dusk-tint); color: var(--dusk-ink); border-bottom: 1px solid var(--rule-2); }
+#r-was:empty { display: none; }
+.was-in { max-width: 640px; margin: 0 auto; padding: 7px 16px 0; font-size: 14.5px; line-height: 19px; }
+.was-acts { display: flex; column-gap: 22px; }
+.was-acts .linkbtn { min-height: 44px; margin: -3px 0 -4px; padding: 0; font-weight: 600; }
+.framed .rail { top: calc(20px + var(--edge)); max-height: calc(100vh - var(--foot-h) - 40px - var(--edge)); }
+@media (min-width: 700px) {
+  .framed { --edge: 44px; }
+  .was-in { display: flex; align-items: center; justify-content: space-between; gap: 22px; padding: 0; font-size: 15px; }
+  .was-acts .linkbtn { margin: 0; }
+}
+
 /* ---------- masthead and the front door ---------- */
 .mast { padding-top: 6px; padding-bottom: 12px; }
 .mast:not(.front) { padding-top: 22px; }

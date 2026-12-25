@@ -1,4 +1,5 @@
 /* Small helpers with no app state. */
+import { framed, query } from './address';
 
 export const esc = (s: unknown): string =>
   String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] as string));
@@ -27,7 +28,7 @@ export const BEFORE_DAY = '2026-10-30';
    (the guide as it was, app.ts visitDay) sets it to BEFORE_DAY when ?today= doesn't say. */
 export function todayISO(): string {
   try {
-    const qs = new URLSearchParams(location.search);
+    const qs = query();
     const q = qs.get('today');
     if (q && /^\d{4}-\d{2}-\d{2}$/.test(q)) return q;
     if (qs.get('try') === 'before') return BEFORE_DAY;
@@ -38,7 +39,7 @@ export function todayISO(): string {
 /* `?now=HH:MM` (local time where the polls are) for testing; null when absent. */
 export function nowOverride(): number | null {
   try {
-    const q = new URLSearchParams(location.search).get('now');
+    const q = query().get('now');
     const m = q && q.match(/^(\d{1,2}):(\d{2})$/);
     if (m) return +m[1] * 60 + +m[2];
   } catch { /* ignore */ }
@@ -79,13 +80,16 @@ export function b64urlDecode(s: string): string {
 }
 
 /* localStorage, always wrapped: private windows and blocked storage must not break the page. */
+/* Shown inside another page the storage is that page's, not the guide's, so nothing is read from it or left in it. */
 export function load<T>(key: string, fallback: T): T {
+  if (framed) return fallback;
   try {
     const raw = window.localStorage.getItem(key);
     return raw ? (JSON.parse(raw) as T) : fallback;
   } catch { return fallback; }
 }
 export function save(key: string, value: unknown): boolean {
+  if (framed) return false;
   try { window.localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; }
 }
 
@@ -114,6 +118,7 @@ export function hideToast(): void {
 /* How far the phone's clock and island reach down over the page (styles.css --edge): 0 in a browser. The page's own
    scroll-padding carries it, resolved to pixels; read again when the phone's shape changes. */
 let edge: number | null = null;
+export const newEdge = (): void => { edge = null; };
 if (typeof window !== 'undefined' && 'addEventListener' in window) window.addEventListener('resize', () => { edge = null; });
 export function topEdge(): number {
   if (edge === null) edge = Math.max(0, (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 12) - 12);

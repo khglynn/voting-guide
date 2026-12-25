@@ -13,6 +13,7 @@ import { pageWalk, decisionItems, type Ballot } from '../ballot';
 import { addsHTML } from './adds';
 import { offlineHTML } from '../offline';
 import { inApp } from '../native';
+import { framed, folder } from '../address';
 import { anyPick } from '../model/results';
 import { resultsLead, DONE_HEAD, RACE_CALLS, type ResultsLead } from '../model/plan';
 import { ahead, laterOf, lookupIndex } from '../model/elections';
@@ -51,6 +52,7 @@ const offlinePart = (): string => `<div data-part="offline">${offlineHTML()}</di
 /* A visit that saves nothing says so at the top: the guide as it was, with the way on to the results and the way
    out, or a scenario ("Demo"). */
 function tryBanner(): string {
+  if (framed) return ''; // it says so in the strip along the top instead (framed.ts)
   const out = (text: string): string => `<a href="${esc(location.pathname)}" data-fk="try-out">${text}</a>`;
   if (asItWas()) {
     const go = (act: string, text: string): string => (S.view === 'ballot' ? `<button class="linkbtn" data-act="${act}" data-fk="${act}">${text}</button>` : '');
@@ -296,7 +298,7 @@ function savedLineHTML(): string {
 /* The states the guide covers, cut from paper and piled up at the foot of the first page (scripts/paper
    renders it). Outside the repainted parts, so it never reloads while you type. Decoration: empty alt,
    lazy, and the band's size is set in CSS, so nothing shifts when it loads. Dark mode gets its own render. */
-const PILE = '<picture class="pile"><source srcset="/paper/dark/pile.webp" media="(prefers-color-scheme: dark)"><img src="/paper/pile.webp" alt="" width="640" height="150" loading="lazy" decoding="async"></picture>';
+const PILE = `<picture class="pile">${framed ? '' : '<source srcset="/paper/dark/pile.webp" media="(prefers-color-scheme: dark)">'}<img src="${folder || '/'}paper/pile.webp" alt="" width="640" height="150" loading="lazy" decoding="async"></picture>`;
 
 /* Under the ZIP box: what the ZIP found (the place, the place question, a state we don't cover),
    or what's wrong with it, and the address lookup. */

@@ -141,6 +141,9 @@ export interface Pending { kind: 'restore' | 'shared'; key: string; incoming: Ba
    become its sources and party (app.ts applyDoor), and the switches apply on "Show my ballot". */
 export interface Door { chips: Record<ChipKey, boolean>; party: string | null; fill: boolean; only: boolean; fillSet?: boolean }
 
+/* Framed only: a ballot opened by the address it was given, ?ballot= (app.ts openFilled): the place, its ZIP and the row to open, either may be ''. */
+export interface Filled { place: string; zip: string; open: string }
+
 export const S = {
   index: null as Index | null,
   /* The first page shows for start, loading and setup. setup: a ballot is loaded for the first page's
@@ -169,6 +172,8 @@ export const S = {
   /* ?on=<source id>, from a "Your source is in" reply (Oct 28): switched on once a ballot that has it shows
      (app.ts switchOnNow), then cleared. Read at boot and taken out of the address bar; never saved. */
   switchOn: null as string | null,
+  /* The ballot this visit opened on, when a link named one (app.ts openFilled). */
+  filled: null as Filled | null,
   pending: null as Pending | null,
   loadErr: null as string | null,
   /* What "Try again" under a load error does: the same ZIP, ballot or first visit again. */

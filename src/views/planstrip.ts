@@ -4,7 +4,7 @@
    paper, sit the key dates and the rules for ID and the booth, the gotchas, and what to do if
    something goes wrong: everything the v2 plan card held, one tap away. Every date is read from the state file. */
 import type { HowTo, HelpAction, OfficeLine, PlaceEarly } from '../types';
-import { S } from '../state';
+import { S, asItWas } from '../state';
 import { nextLine, type NextLine } from '../model/next-vote';
 import { esc, fmtDate, todayISO, host, hash } from '../util';
 import { nextStep, registrationAlert, registerAction, isMailState, applyDated, countyKey, apStateURL, officialLines, COUNTING_HEAD, COUNTING_SUB, DONE_HEAD, DONE_SUB, DONE_OFFICIAL, DONE_PART, type Step } from '../model/plan';
@@ -57,9 +57,10 @@ function nextVoteHTML(step: Step): string {
   const n = step.phase === 'results_done' ? nextLine() : null;
   if (!n) return '';
   const link = nextLink(n);
-  // The guide has that ballot: open it here.
+  // The guide has that ballot: open it here. Not from the guide as it was, where November's is the only one
+  // (model/elections.ts): "Back to Oct 30" from February's would call it a ballot of Oct 30.
   const one = S.ballot!.places.length === 1 ? S.ballot!.places[0].id : '';
-  const mine = one && ahead(S.index).find(({ p }) => p.of === one && p.election === n.day.date);
+  const mine = !asItWas() && one && ahead(S.index).find(({ p }) => p.of === one && p.election === n.day.date);
   if (mine) return `<div class="plan-next" data-next="${esc(n.day.date)}"><p><b>${esc(n.lead)} <span class="nw">${esc(n.when)}.</span></b> ${nextRest(n)}</p><p class="plan-acts"><button class="pbtn gold" data-act="other-ballot" data-ids="${esc(mine.id)}" data-fk="plan-next">Open your ${esc(fmtDate(n.day.date, { weekday: false }))} ballot</button></p></div>`;
   return `<p class="plan-next" data-next="${esc(n.day.date)}"><b>${esc(n.lead)} <span class="nw">${esc(n.when)}.</span></b> ${nextRest(n)} <a href="${esc(link.url)}" target="_blank" rel="noopener" data-fk="plan-next">${esc(link.label)}</a></p>`;
 }

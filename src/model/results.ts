@@ -24,7 +24,7 @@ import { isRCV, isMultiSeat, isMultiJudge, isPartisan, isMaybe, status, pageWalk
 import { lineup, agreed } from './tally';
 import { chipMembers, CHIPS, type ChipKey } from './lens';
 import { pickShort } from './labels';
-import { todayISO } from '../util';
+import { todayISO, ELECTION_DAY } from '../util';
 import { afterPolls, countOver, countyKey } from './plan';
 
 /* ---------- the file in memory ---------- */
@@ -69,7 +69,7 @@ export function readable(f: unknown, st: string): f is ResultsFile {
    "No 6, Yes 1 / picks split" because the state's count wasn't in the file yet). The tally lives in the open row. */
 export const resultsMode = (): boolean => !!S.ballot && afterPolls(S.ballot.howto);
 /* The file for this ballot's state has been read. */
-const fileOn = (): boolean => !!S.ballot && !!R.file && R.st === S.ballot.st && afterPolls(S.ballot.howto);
+const fileOn = (): boolean => !!S.ballot && !!R.file && R.st === S.ballot.st && S.ballot.howto.election_date === R.file.election && afterPolls(S.ballot.howto);
 /* Results show on a ballot once its polls have closed and the file for its state has been read, or the guide holds an
    official ending for a race on it. */
 export const resultsOn = (): boolean => fileOn() || (resultsMode() && S.ballot!.items.some((it) => !!outcomeOf(it)));
@@ -199,8 +199,11 @@ function officesOf(): Map<string, Set<string>> {
   }
   return out;
 }
+/* The election the results Worker counts: November's. A later ballot has no file to wait for, so its rows go straight to
+   the office's own link (and to the certified ending, once the guide holds it). */
+export const COUNTED = ELECTION_DAY;
 /* Still waiting on the first read of this state's file (nothing to say yet, not even "not posted"). */
-export const resultsWaiting = (): boolean => resultsMode() && !allEnded() && !!(S.ballot!.howto.results?.sources || []).length
+export const resultsWaiting = (): boolean => resultsMode() && S.ballot!.howto.election_date === COUNTED && !allEnded() && !!(S.ballot!.howto.results?.sources || []).length
   && (R.st !== S.ballot!.st || (!R.file && !R.none && !R.failed));
 
 /* ---------- small rules ---------- */

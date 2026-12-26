@@ -6,10 +6,11 @@ import type { Ballot } from '../ballot';
 import { S } from '../state';
 import { esc } from '../util';
 import { chipsHTML, TICK } from './lens';
-import { partiesOnBallot, CHIPS, noEndorsements, doorNone } from '../model/lens';
+import { partiesOnBallot, CHIPS, noEndorsements, endsOff, doorNone } from '../model/lens';
 import { planSetup, fillStands } from '../model/bulk';
 import { isOpen, FILL, HIDE, SHOW_ENDS } from './common';
-import { covOf } from './coverage';
+import { covOf } from '../model/coverage';
+import { laterOf } from '../model/elections';
 
 /* "Austin, Texas", "Aurora or Denver, Colorado", "Ward 1, Washington, DC", or the state alone for
    statewide races. */
@@ -75,7 +76,7 @@ export function pickControlsHTML(inSheet = false): string {
   // different thing (swapping one for another): the chips stay, with the switch on and nothing to
   // fill or count until you choose again.
   const none = b ? noEndorsements() : doorNone();
-  const off = none && !S.ui.lensEmptied;
+  const off = (b ? endsOff() : none) && !S.ui.lensEmptied;
   const ends = `<div class="su-sws su-ends">${sw('ends', !off, SHOW_ENDS)}</div>`;
   // In the Edit sheet once the fill has run: it offers only what's new ("2 more races"), and with
   // nothing new it steps aside (the ballot head's Undo takes the fill back).
@@ -95,9 +96,11 @@ export function pickControlsHTML(inSheet = false): string {
     </div>`;
 }
 
+/* Step 2's name: no "or party" on a later election's ballot no party made picks on (Chicago's city election has none). */
+const pickBy = (): string => (S.ballot && laterOf(S.ballot.places) && !partiesOnBallot(S.ballot).length ? 'Pick by endorsements' : 'Pick by endorsements or party');
 /* Step 2 on the first page. */
 export function doorPicksHTML(): string {
-  return `<h2 class="step su-h" id="su-h" tabindex="-1" data-fk="su-h"><span class="step-n" aria-hidden="true">2</span>Pick by endorsements or party</h2>
+  return `<h2 class="step su-h" id="su-h" tabindex="-1" data-fk="su-h"><span class="step-n" aria-hidden="true">2</span>${pickBy()}</h2>
     ${pickControlsHTML()}`;
 }
 
@@ -106,6 +109,6 @@ export function doorPicksHTML(): string {
 export function picksSheetHTML(): string {
   return `<div class="scrim screen-only" data-act="sheet-close"></div>
   <div class="sheet-panel screen-only picks" role="dialog" aria-modal="true" aria-labelledby="sh-h">
-    <div class="sheet-hd"><h2 id="sh-h">Pick by endorsements or party</h2><button class="closebtn" data-act="sheet-close" data-fk="sheet-x">Done</button></div>
+    <div class="sheet-hd"><h2 id="sh-h">${pickBy()}</h2><button class="closebtn" data-act="sheet-close" data-fk="sheet-x">Done</button></div>
     <div class="sheet-bd setup" data-keep="picks">${pickControlsHTML(true)}</div></div>`;
 }

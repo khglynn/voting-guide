@@ -33,6 +33,7 @@ export interface BallotState {
   mine: string[];                    // races on your ballot that might not have been: put there by an address lookup (then also in addrSet) or by your own "It's on my ballot"; never in the save link
   secs: SectionsShown;               // the sections and court groups you folded, opened or showed decided rows in, on this device; never in the save link
   away: string[];                    // places this ballot's ZIP opens that the voter isn't in, by their own answer ("Pine Lawn, in St. Louis County") or their address's county (Oct 29), so a statewide ballot never offers one as their city; never the address, never in the save link
+  asked: string | null;              // the precinct an address lookup found, where a question is asked in only some ("<the ward race's id>|<precinct>", ballot.ts askedHere); never the address, never in the save link
   addrSet: string[];                 // what the last address lookup settled and the voter hasn't changed since: district questions (group keys), so the race says so, and the "may apply" races it moved (item ids), so a corrected address can undo them; never the address, never in the save link
 }
 /* What you did to the ballot's sections, kept with it so a reload looks the way you left it (Kevin,
@@ -42,7 +43,7 @@ export const noSections = (): SectionsShown => ({ folded: [], unfolded: [], reve
 export const emptyBallotState = (zip = ''): BallotState => ({
   zip, picks: {}, ranks: {}, auto: {}, noAuto: [], notes: {}, districts: {}, notMine: [], sources: null,
   planSeen: false, offerDismissed: null, addrNote: null, party: null, ticks: [], setupDone: false, hideDecided: false, mine: [],
-  secs: noSections(), addrSet: [], away: [],
+  secs: noSections(), asked: null, addrSet: [], away: [],
 });
 
 /* View state for the ledger. Nothing here is saved, except the section sets, which persist() copies to
@@ -464,4 +465,24 @@ export function normalizeRanks(ballot: Ballot, b: BallotState): number {
     else { delete b.ranks[it.id]; if (b.picks[it.id] === 'DONE') delete b.picks[it.id]; }
   }
   return cleared;
+}
+/* A name that has come off the ballot since it was picked (Contest.off_ballot; an objection upheld, a candidate out):
+   the pick goes, so a plan never sends anyone to look for it. Returns the names, for the line that says so. */
+/* A saved ballot, read against today's data. In this order: normalizeRanks drops any name it doesn't know, so a ranked
+   name that came off the ballot has to be found, and told, first. */
+export function settleSaved(ballot: Ballot, b: BallotState): { gone: string[]; reopened: number } {
+  const gone = dropOff(ballot, b);
+  return { gone, reopened: normalizeRanks(ballot, b) };
+}
+export function dropOff(ballot: Ballot, b: BallotState): string[] {
+  const gone: string[] = [];
+  for (const it of ballot.items) {
+    if (it.kind !== 'contest') continue;
+    for (const { name } of it.off_ballot || []) {
+      if (b.picks[it.id] === name) { delete b.picks[it.id]; delete b.auto[it.id]; gone.push(name); }
+      if (b.picks[`${it.id}|${name}`]) { delete b.picks[`${it.id}|${name}`]; if (b.picks[it.id] === 'DONE') delete b.picks[it.id]; gone.push(name); }
+      if ((b.ranks[it.id] || []).includes(name)) { b.ranks[it.id] = b.ranks[it.id].filter((n) => n !== name); delete b.auto[it.id]; gone.push(name); }
+    }
+  }
+  return gone;
 }

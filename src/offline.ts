@@ -17,6 +17,7 @@ import { inApp, live } from './native';
 import { framed } from './address';
 import { S, readSaved } from './state';
 import { esc } from './util';
+import { stateFile } from './model/elections';
 import { render, anchored } from './render';
 
 const COPY = 'vg-copy-', NEXT = 'vg-next', RESULTS = 'vg-results'; // sw.js has the first two
@@ -141,7 +142,8 @@ async function save(list: List): Promise<void> {
   const now = S.ballot && S.view === 'ballot' ? [S.ballot.key] : [];
   const data = [...ballots.slice(-BALLOTS), ...now].flatMap((key) => {
     const [st, places] = key.split('|');
-    return [`state-${st}`, ...(places === '-' ? [] : places.split('+').map((p) => `place-${p}`))];
+    const ids = places === '-' ? [] : places.split('+');
+    return [stateFile(st, ids).replace(/\.json$/, ''), ...ids.map((p) => `place-${p}`)];
   });
   const want = new Set([...Object.keys(list.files).filter((f) => !f.startsWith('/data/')), ...['index', 'get-involved', ...data].map((d) => `/data/${d}.json`)].filter((f) => list.files[f]));
   await Promise.all([...want].map(async (f) => { if (!await c.match(f)) await c.put(f, await theFile(f, list, old)); }));

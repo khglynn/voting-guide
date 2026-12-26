@@ -119,7 +119,7 @@ function raceRead(c: Contest): string {
 function measureRead(m: Measure): string {
   return `<span class="num">${esc(m.jurisdiction)}</span><h2>${esc(m.number)}</h2>
     ${m.plain_summary ? `<p class="lede">${escP(m.plain_summary)}</p>` : ''}
-    ${m.pass_threshold ? `<p class="facts"><b>To pass:</b> ${escP(m.pass_threshold)}</p>` : ''}
+    ${m.pass_threshold ? `<p class="facts">${/^advisory only/i.test(m.pass_threshold) ? '' : '<b>To pass:</b> '}${escP(m.pass_threshold)}</p>` : ''}
     ${sec('What your vote does', `<div class="case"><h4>A yes vote means</h4><p>${escP(m.yes_means || 'Not written up yet.')}</p></div><div class="case"><h4>A no vote means</h4><p>${escP(m.no_means || 'Not written up yet.')}</p></div>${m.current_law ? `<div class="case"><h4>The law today</h4><p>${escP(m.current_law)}</p></div>` : ''}`)}
     ${m.confusing_wording_note ? sec('The catch in the wording', para(m.confusing_wording_note)) : ''}
     ${m.supporters_case || m.opponents_case ? sec('The case for and against', `${m.supporters_case ? `<div class="case"><h4>Supporters say</h4><p>${escP(m.supporters_case.text)} ${srcLink(m.supporters_case.source)}</p></div>` : ''}${m.opponents_case ? `<div class="case"><h4>Opponents say</h4><p>${escP(m.opponents_case.text)} ${srcLink(m.opponents_case.source)}</p></div>` : ''}`) : ''}

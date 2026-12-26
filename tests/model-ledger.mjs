@@ -415,6 +415,8 @@ export async function run({ st, bl, geo, common, mods, views, open, head, read, 
     const dc = open('DC', ['dc-ward-1']);
     const dcp = lens.partiesOnBallot(dc).map((p) => p.party);
     check('lens: DC lists the Statehood Green party by its ballot name', dcp.some((p) => /Statehood Green/.test(p)), dcp.join(', '));
+    const wa = open('WA', []);
+    check('lens: Washington’s statewide ballot, with no candidate under a party, still offers the parties that took sides', lens.ballotPartyLabels(wa).length === 0 && lens.partiesOnBallot(wa).some((p) => p.party === 'Republican'), lens.partiesOnBallot(wa).map((p) => p.party).join(', '));
     // Choosing a party turns its sources on and back off.
     const co = open('CO', ['lakewood-co']);
     lens.setParty(co, 'Democratic');
@@ -2352,9 +2354,7 @@ export async function run({ st, bl, geo, common, mods, views, open, head, read, 
     check('coverage: a statewide ballot found by its ZIP offers to add the city, the way Request a city asks',
       c2.kind === 'statewide' && c2.state === 'none' && c2.ask.key === 'z:65806' && c2.ask.what === 'Please add my city' && c2.ask.wrong === 'Please add the city for ZIP 65806 in Missouri (one-tap from the page)' && c2.checked === INDEX.states.MO.checked, JSON.stringify(c2));
     check('coverage: one picked from the list (no ZIP) can’t ask in one tap', mc.ballotCoverage(mo, idx, '').ask === null);
-    idx.zips['65806'] = ['ballwin-mo'];
-    check('coverage: once its ZIP has a place, it says the city is in', mc.ballotCoverage(mo, idx, '65806').state === 'landed');
-    delete idx.zips['65806'];
+    check('coverage: once its ZIP has a place, it says the city is in', mc.ballotCoverage(mo, { ...idx, zips: { ...idx.zips, 65806: ['ballwin-mo'] } }, '65806').state === 'landed');
     // Review of #46, Oct 29: 63120 is the City of St. Louis and Pine Lawn. Its statewide ballot never says the
     // city is in (Pine Lawn's isn't); not sure which, it says the ZIP is split; from Pine Lawn (away), it asks as usual.
     const unsure = mc.ballotCoverage(mo, idx, '63120', '2026-10-29');
@@ -2492,7 +2492,7 @@ export async function run({ st, bl, geo, common, mods, views, open, head, read, 
       idx.places['pensacola-fl'].local_picks_checked = { on: '2026-10-24', where: ['Paper A', 'Weekly B', 'Group C'] };
       const tl = views.coverage.covCardHTML('ballot');
       check('coverage: looked hard, the card says when and where, where the picks come from, and the gap', txt(tl) === 'We looked hard for Pensacola’s local picks. On Oct 24 we checked Paper A, Weekly B and Group C. None of them had picks we could find. The picks here come from newspapers and groups across Florida. 3 of your 10 local races have no picks from anyone. Know a local paper or group with picks? Add a source', txt(tl));
-      check('coverage: looked hard, nothing to ask: no one-tap, no dark button, and Add a source opens its shelf', !/cov-ask|Ask Kevin/.test(tl) && darkOf(tl).length === 0 && /<button class="linkbtn" data-act="shelf" data-kind="source" aria-haspopup="dialog" data-fk="cov-add">Add a source<\/button>/.test(tl) && /class="notice strong cov-card wrap" role="region"/.test(tl) && !views.coverage.cardAsks(views.coverage.covOf()));
+      check('coverage: looked hard, nothing to ask: no one-tap, no dark button, and Add a source opens its shelf', !/cov-ask|Ask Kevin/.test(tl) && darkOf(tl).length === 0 && /<button class="linkbtn" data-act="shelf" data-kind="source" aria-haspopup="dialog" data-fk="cov-add">Add a source<\/button>/.test(tl) && /class="notice strong cov-card wrap" role="region"/.test(tl) && !views.coverage.cardAsks(mc.covOf()));
       check('coverage: looked hard, the address box’s Use my address is the dark button again', darkOf(views.ledger.ballotHeadHTML()).join() === 'Use my address', darkOf(views.ledger.ballotHeadHTML()).join());
       check('coverage: looked hard, the quiet lines add the day', txt(views.coverage.headCovHTML()) === `${pnQuiet} We looked hard on Oct 24. Last checked Oct 19.` && txt(views.coverage.sheetCovHTML()) === txt(views.coverage.headCovHTML()), txt(views.coverage.headCovHTML()));
       idx.places['pensacola-fl'].checked = '2026-10-24';
@@ -2556,7 +2556,7 @@ export async function run({ st, bl, geo, common, mods, views, open, head, read, 
       // each came out, with no time promised and nothing about voting; a thin place's hunt for local picks stops.
       delete store['vg-asked'];
       setToday('2026-11-04');
-      check('after the close: a thin place gets no card and asks nothing', views.coverage.covCardHTML('ballot') === '' && !views.coverage.cardAsks(views.coverage.covOf()));
+      check('after the close: a thin place gets no card and asks nothing', views.coverage.covCardHTML('ballot') === '' && !views.coverage.cardAsks(mc.covOf()));
       open('MO', []);
       S.b.zip = '65806';
       const ac = txt(views.coverage.covCardHTML('ballot'));

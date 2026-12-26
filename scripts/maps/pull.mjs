@@ -8,7 +8,7 @@
  *   node scripts/maps/pull.mjs <area> --cached      # reuse the raw downloads in .tmp/maps/<area>/
  *
  * The manifest is the only hand-written part. Per layer: the ArcGIS REST layer to read (or, with
- * "source_format": "shapefile_zip", a zipped shapefile and the .shp inside it, optionally kept to
+ * "source_format": "geojson", one GeoJSON export, or "source_format": "shapefile_zip", a zipped shapefile and the .shp inside it, optionally kept to
  * within "near.buffer_m" metres of an ArcGIS layer's features; with "dissolve": [fields], a coded
  * precinct layer merged into one piece per combination of those codes, so a county's 791 precincts
  * ship as a few dozen pieces that each carry every district the precinct's ballot is built from), which
@@ -49,7 +49,9 @@ const MANIFEST = path.join(HERE, 'manifests', `${area}.json`);
 if (!fs.existsSync(MANIFEST)) { console.error(`No manifest at ${path.relative(ROOT, MANIFEST)}`); process.exit(2); }
 const manifest = JSON.parse(fs.readFileSync(MANIFEST, 'utf8'));
 const TMP = path.join(ROOT, '.tmp', 'maps', area);
-const OUT = path.join(ROOT, 'data', 'maps', area);
+// A map for a later election's places sits in that election's own folder (`election` in the manifest).
+const HOME = JSON.parse(fs.readFileSync(MANIFEST, 'utf8')).election;
+const OUT = path.join(ROOT, 'data', ...(HOME ? ['elections', HOME] : []), 'maps', area);
 fs.mkdirSync(TMP, { recursive: true });
 const TODAY = new Date().toISOString().slice(0, 10);
 const SIMPLIFY = Number(manifest.simplify_m) || 10;
@@ -133,7 +135,16 @@ async function fetchShapefile(layer) {
   execFileSync(MS, ['-i', shp, '-proj', 'wgs84', ...clip, '-o', out, 'format=geojson'], { stdio: ['ignore', 'ignore', 'pipe'] });
   return { info: { name: layer.title, copyrightText: '', edited: null }, fc: JSON.parse(fs.readFileSync(out, 'utf8')) };
 }
-const FILE = (layer) => layer.source_format === 'shapefile_zip';
+/* A GeoJSON export, already in lon/lat (Chicago's data portal, Dec 2026): the whole layer in one file. `source_count` pins
+   how many features the city says it has, so a truncated export fails here. */
+async function fetchGeojson(layer) {
+  const file = path.join(TMP, `${slug(layer.source_url)}.raw.json`);
+  if (!(CACHED && fs.existsSync(file))) fs.writeFileSync(file, JSON.stringify(await getJSON(layer.source_url)));
+  const fc = JSON.parse(fs.readFileSync(file, 'utf8'));
+  if ((fc.features || []).length !== layer.source_count) throw new Error(`${layer.source_url}: ${(fc.features || []).length} features, expected ${layer.source_count}`);
+  return { info: { name: layer.title, copyrightText: '', edited: null }, fc };
+}
+const FILE = (layer) => layer.source_format === 'shapefile_zip' || layer.source_format === 'geojson';
 /* What a layer's own server says at a point: the attributes of every feature there. */
 async function serverAt(src, [lon, lat]) {
   const q = new URLSearchParams({ geometry: `${lon},${lat}`, geometryType: 'esriGeometryPoint', inSR: '4326', spatialRel: 'esriSpatialRelIntersects', outFields: '*', returnGeometry: 'false', f: 'json' });
@@ -207,7 +218,10 @@ for (const layer of manifest.layers) {
   const problems = [];
   const note = (s) => console.log(`  ${s}`);
   console.log(`\n== ${area}/${layer.kind}: ${layer.title}`);
-  const fetched = FILE(layer) ? await fetchShapefile(layer) : await fetchLayer(layer.source_url);
+  const fetched = layer.source_format === 'geojson' ? await fetchGeojson(layer) : FILE(layer) ? await fetchShapefile(layer) : await fetchLayer(layer.source_url);
+  // `apart`: features that keep their own piece in a dissolve (the few precincts a ballot question is asked in), written
+  // as a property that says which one, or "none" for the rest.
+  for (const [k, a] of Object.entries(layer.apart || {})) for (const f of fetched.fc.features) f.properties[k] = a.values.includes(String(f.properties[a.field])) ? String(f.properties[a.field]) : 'none';
   const rawBytes = Buffer.byteLength(JSON.stringify(fetched.fc));
   note(`fetched ${fetched.fc.features.length} features (${kb(rawBytes)} as full-precision GeoJSON) from ${layer.source_url}`);
   // The lines' date: the newest edit in a date field, else the server's last data edit, else the
@@ -294,7 +308,7 @@ for (const layer of manifest.layers) {
   // 2. Other official layers agree, at the deepest sample inside each feature.
   const crossChecks = [];
   for (const a of layer.agree || []) {
-    const other = await fetchLayer(a.source_url);
+    const other = a.source_format === 'geojson' ? await fetchGeojson({ ...a, title: a.what }) : await fetchLayer(a.source_url);
     const ofc = { type: 'FeatureCollection', features: other.fc.features.map((f) => ({ type: 'Feature', geometry: f.geometry, properties: (() => { const p = { label: pick(f.properties || {}, a.label) }; for (const [k, spec] of Object.entries(a.props || {})) p[k] = pick(f.properties || {}, spec); return p; })() })) };
     let n = 0, ok = 0;
     const bad = [];
@@ -379,10 +393,11 @@ for (const layer of manifest.layers) {
       public_buildings: tested.filter((t) => t.answer !== 'out' || t.server != null).map((t) => ({ name: t.name, answer: typeof t.answer === 'string' ? t.answer : t.answer.label, by: t.by })),
     },
     settles: layer.settles,
+    ...(layer.asks ? { asks: layer.asks } : {}),
     ...(layer.shows ? { shows: layer.shows } : {}),
   };
   fs.writeFileSync(path.join(OUT, `${layer.kind}.json`), `${JSON.stringify(meta, null, 2)}\n`);
-  note(`wrote data/maps/${area}/${layer.kind}.topojson and .json`);
+  note(`wrote ${path.relative(ROOT, OUT)}/${layer.kind}.topojson and .json`);
   summary.push({ kind: layer.kind, ok: true, bytes: topoText.length, gz, raw: rawBytes, features: shipped.features.length, dated });
 }
 await vite.close();

@@ -6,6 +6,7 @@
    ways to get involved, and last the texting study with its caveats (the reasons come after the
    things to do). Every link in the official-links message is a statewide one from the state file,
    or this place's own where-to-vote page. */
+import { laterOf } from '../model/elections';
 import { S } from '../state';
 import { esc, fmtDate, todayISO, host } from '../util';
 import { clock, isMailState, localHowto, nextStep, afterPolls } from '../model/plan';
@@ -80,6 +81,9 @@ export function shareData(fam: string): { title: string; text: string; url?: str
   return at.test(fam) ? { title, text: fam.replace(at, '.'), url: GUIDE_URL } : { title, text: fam };
 }
 
+/* The city whose own election this ballot is (Chicago's of Feb 23): its day and its count, not the state's. */
+const cityVoting = (): string => laterOf(S.ballot!.places)?.label.replace(/\s*\(.*\)$/, '') || '';
+
 /* Once the polls close (Nov 3, results Phase 0; the mock-up's Share the guide): the friends message links the guide
    itself, never a save link, which would send your picks; the groups message keeps its official-links-only rule, with
    the state's results page, the county's when this ballot's button opens one, and the ballot tracker. */
@@ -92,9 +96,11 @@ function resultsMessages(): { fam: string; pub: string } {
   const fam = `Find election results: ${GUIDE_URL}\nOpen your ballot for links to your election office and your saved picks.`;
   // The strip's own word on whether the count is over, so a message sent weeks later doesn't say it's still going.
   const over = doneStep(h, nextStep(h)).phase === 'results_done';
-  const lines = [`Election results for ${b.stateName} are ${over ? 'in' : 'coming in'}.`, ''];
-  if (sh.results_url) lines.push(`Official results for ${b.stateName}: ${sh.results_url}`);
-  if (h.results_url && h.results_url !== sh.results_url) lines.push(`${h.results_source || 'Your county'} results: ${h.results_url}`);
+  const city = cityVoting();
+  const lines = [`Election results for ${city || b.stateName} are ${over ? 'in' : 'coming in'}.`, ''];
+  if (sh.results_url) lines.push(`Official results for ${city || b.stateName}: ${sh.results_url}`);
+  // One office counts a city's own election, so its link is the one above.
+  if (h.results_url && h.results_url !== sh.results_url && !(city && sh.results_url)) lines.push(`${h.results_source || 'Your county'} results: ${h.results_url}`);
   if (h.mail_ballot.tracking_url) lines.push(`Voted by mail? Check that your ballot was counted: ${h.mail_ballot.tracking_url}`);
   return { fam, pub: lines.join('\n') };
 }
@@ -118,7 +124,8 @@ export function messages(): { fam: string | null; pub: string | null } {
   // the state file (not one county's window), then the links, then where to vote here when the
   // place has its own tool.
   const sh = b.stateHowto;
-  const dates = [`Election Day in ${b.stateName} is ${fmtDate(sh.election_date)}.`];
+  const city = cityVoting();
+  const dates = [`Election Day in ${city || b.stateName} is ${fmtDate(sh.election_date)}.`];
   if (isMailState(sh)) {
     const r = sh.mail_ballot.return_deadline;
     const time = clock(r.time);
@@ -135,7 +142,7 @@ export function messages(): { fam: string | null; pub: string | null } {
     const vary = sh.early_in_person.counties_vary;
     if (sh.early_in_person.available && ep.start && ep.end && ep.end >= todayISO()) {
       const span = `${fmtDate(ep.start)} through ${fmtDate(ep.end)}`;
-      const county = own && place!.counties && place!.counties.length === 1 ? countyName(place!) : place ? place.label.replace(/\s*\(.*\)$/, '') : '';
+      const county = city ? city : own && place!.counties && place!.counties.length === 1 ? countyName(place!) : place ? place.label.replace(/\s*\(.*\)$/, '') : '';
       dates.push(own ? `Early voting in ${county} runs ${span}.`
         : vary === 'minimum' ? `Every ${b.stateName} county offers early voting ${span}. Some counties start earlier or finish later; check yours.`
         : vary === 'varies' ? `Early voting dates vary by county and run through ${fmtDate(ep.end)}; check yours.`

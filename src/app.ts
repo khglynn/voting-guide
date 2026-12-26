@@ -3,10 +3,10 @@
    "try as" scenarios. */
 import type { Index, PlaceBundle, StateBundle } from './types';
 import { resetCompare } from './model/results';
-import { S, emptyBallotState, noSections, persist, leaveLast, leftBallot, savedBallot, parseShareHead, decodeShare, normalizeRanks, scenario, asItWas, type BallotState, type Filled, type View } from './state';
+import { S, emptyBallotState, noSections, persist, leaveLast, leftBallot, savedBallot, parseShareHead, decodeShare, normalizeRanks, settleSaved, scenario, asItWas, type BallotState, type Filled, type View } from './state';
 import { buildBallot, localize, entriesBySection, status, isRCV, isMultiSeat, isMultiJudge, rankMax, decisionItems, chosenIds, sectionOf, sameSeat, type Ballot } from './ballot';
 import { zipState, censusLookup, settleAddress, ballotFor, whichPlace, outsideOf, zipPlaces, placeName, withPlace, tidyAddress, type GeoResult } from './geo';
-import { toast, hideToast, topEdge } from './util';
+import { toast, hideToast, topEdge, andList, fmtDate } from './util';
 import { keepPrivate } from './errors';
 import { tickResults } from './results';
 import { track, type Events } from './stats';
@@ -16,10 +16,11 @@ import { setInvolved, type GetInvolved } from './views/pass';
 import { planAgree, applyFills, planParty, planSetup, forgetUndo, fillStands, canUndo } from './model/bulk';
 import { addrSummary, localAnswers, mapNotes, lookupPasses, type MapResult } from './model/address';
 import { ballotMaps, fromTopo, answerAt, edgeOf, type FeatureCollection, type Topology } from './model/maps';
-import { partiesOnBallot, toggleChip, setSources, setParty, chipMembers, chipState, doorNone, noEndorsements, CHIPS } from './model/lens';
-import { ballotCoverage, cityPreviewId, cityPreviewBase } from './model/coverage';
+import { partiesOnBallot, toggleChip, setSources, setParty, chipMembers, chipState, doorNone, noEndorsements, endsOff, CHIPS } from './model/lens';
+import { covOf, cityPreviewId, cityPreviewBase } from './model/coverage';
 import { readAdds, updateAdd, forgetAdd, readStatus, pickNew, mergeFound, withoutIds, withFound, idsIn, settled, typedSource, POLL_MS, WATCH_MS, type Add, type AddStatus, type Found } from './model/adds';
 import { statusOf, addsHTML, addName, ADD_COPY } from './views/adds';
+import { stateFile, oneElection, withLater, lookupIndex } from './model/elections';
 import { onWantSites, putSites, retrySites } from './model/sites';
 import { doorFills } from './views/mast';
 import { framed, folder, dropStep, toFirst, query, pushStep, replaceStep, back, isBehind, onBack, firstStep, step, type Step, type Spot } from './address';
@@ -39,9 +40,11 @@ export function getJSON<T>(path: string): Promise<T> {
   return cache.get(path) as Promise<T>;
 }
 export async function ensureIndex(): Promise<Index> {
-  if (!S.index) S.index = await orCopy(getJSON<Index>('index.json'), ['index.json']);
+  if (!S.index) S.index = withLater(await orCopy(getJSON<Index>('index.json'), ['index.json']));
   return S.index;
 }
+/* The index as a ZIP or an address reads it: today's ballot for each place, or, on a ballot, that ballot's election. */
+const lookup = (b: Ballot | null = null): Index => lookupIndex(S.index!, b ? b.places.map((p) => p.id) : null, asItWas());
 /* A district map's boundaries (model/maps.ts), once per visit. Fetched only after an address
    lookup on a ballot whose places list it, or while that lookup is out with the Census. A map that
    doesn't answer in a few seconds counts as not loaded: its request is aborted and forgotten, so a
@@ -242,7 +245,7 @@ function turnDay(day: 'before' | 'after'): void {
   render();
   tickResults();
 }
-/* Framed only (address.ts): the row at the top of the screen, for a step to come back to. */
+/* The row at the top of the screen, for a step to come back to when framed (address.ts), and for a reload (below). */
 function spotNow(): Spot {
   for (const r of document.querySelectorAll<HTMLElement>('.ledger .row[id]')) {
     const b = r.getBoundingClientRect();
@@ -253,8 +256,49 @@ function spotNow(): Spot {
 function toSpot(at: Spot | null): void {
   window.scrollTo(0, at?.y || 0);
   const el = at?.id && at.y ? document.getElementById(at.id) : null;
-  if (el) window.scrollBy(0, el.getBoundingClientRect().top - at!.top!);
+  if (!el) return;
+  const now = el.getBoundingClientRect(), under = topEdge() + 4;
+  // Open and read partway down then, closed now: its own line, not the rows after it.
+  window.scrollBy(0, now.top - (at!.top! + now.height > under ? at!.top! : under));
 }
+
+/* A reload comes back to the row you were on. Opening a ballot starts it at the top, and the browser puts its own scroll
+   back at about the same moment, so whichever came last won (Dec 25, 2026: your place was lost about half the time). The
+   spot is written down for this tab as the page goes, and used by the first ballot that opens after a reload, or after
+   Back from another site; until then the browser is told to leave the scroll alone. A row's name and two heights,
+   never a pick. */
+const SPOT_KEY = 'vg-spot';
+let kept: (Spot & { key: string }) | null = null;
+if (!framed) {
+  try {
+    const how = (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined)?.type;
+    const was = JSON.parse(window.sessionStorage.getItem(SPOT_KEY) || 'null') as (Spot & { key: string }) | null;
+    if (was && typeof was.y === 'number' && (how === 'reload' || how === 'back_forward')) { kept = was; history.scrollRestoration = 'manual'; }
+    else { window.sessionStorage.removeItem(SPOT_KEY); if (history.scrollRestoration === 'manual') history.scrollRestoration = 'auto'; } // left so by a load that didn't finish
+  } catch { /* the browser's own try, as before */ }
+  window.addEventListener('pagehide', () => {
+    if (kept) return; // going again before the ballot came: the spot written down last time still holds
+    try {
+      if (S.view === 'ballot' && S.ui.view === 'ballot' && S.ballot && !S.tryMode) window.sessionStorage.setItem(SPOT_KEY, JSON.stringify({ key: S.ballot.key, ...spotNow() }));
+      else window.sessionStorage.removeItem(SPOT_KEY);
+    } catch { /* ignore */ }
+  });
+}
+/* The spot, once, if it's this ballot's. The browser's own scroll is back on when the page has finished loading: sooner,
+   and it could still move the page. */
+function takeSpot(key: string): Spot | null {
+  const at = kept;
+  if (!at) return null;
+  kept = null;
+  try { window.sessionStorage.removeItem(SPOT_KEY); } catch { /* ignore */ }
+  const on = (): void => { window.setTimeout(() => { try { history.scrollRestoration = 'auto'; } catch { /* ignore */ } }); };
+  if (document.readyState === 'complete') on(); else window.addEventListener('load', on, { once: true });
+  return at.key === key ? at : null;
+}
+/* The page has started, whatever it opened: a spot nothing used is let go, so it can't move a ballot opened later. Not
+   when the ballot didn't load: "Try again" still wants it. So does a second quick reload, since Safari calls off the
+   page's requests before it tells the page it's going, and that looks the same. */
+export function dropSpot(): void { if (!S.loadErr) takeSpot(''); }
 onBack((st, at) => {
   const day = query().get('try') === 'before' ? 'before' : 'after';
   if (asItWas() && S.tryMode !== day) turnDay(day);
@@ -325,7 +369,8 @@ function doorFromBallot(b: Ballot): void {
   S.door.only = S.b.hideDecided;
   // A ballot this device has shown starts with the fill off, so it can't refill races you cleared.
   if (!S.door.fillSet) S.door.fill = false;
-  if (noEndorsements()) { S.door.chips = { papers: false, progressive: false, conservative: false, unions: false }; S.door.party = null; return; }
+  if (noEndorsements() && !endsOff()) return; // nothing to choose from yet isn't a choice for the next ZIP
+  if (endsOff()) { S.door.chips = { papers: false, progressive: false, conservative: false, unions: false }; S.door.party = null; return; }
   for (const c of CHIPS) {
     const st = chipState(b, c.key);
     if (st !== 'empty' || c.key === 'papers') S.door.chips[c.key] = st === 'on' || st === 'some';
@@ -377,9 +422,10 @@ export function openBallot(st: string, placeIds: string[], zip: string, opts: Op
   previewing = p;
   return p;
 }
-async function loadBallot(st: string, placeIds: string[], zip: string, opts: OpenOpts): Promise<boolean> {
+async function loadBallot(st: string, ids: string[], zip: string, opts: OpenOpts): Promise<boolean> {
   const seq = ++loadSeq;
-  const files = [`state-${st}.json`, ...placeIds.map((id) => `place-${id}.json`)];
+  const placeIds = oneElection(ids);
+  const files = [stateFile(st, placeIds), ...placeIds.map((id) => `place-${id}.json`)];
   if (S.ballot && S.view === 'ballot') persist(true); // a pick made just now lands on its own ballot
   S.view = 'loading';
   S.loadErr = null;
@@ -399,7 +445,7 @@ async function loadBallot(st: string, placeIds: string[], zip: string, opts: Ope
     const held = base ? null : heldRead(st, placeIds);
     const far = base ? await bundlesAt(base, st, placeIds, 10_000) : null;
     if (base && !far) throw new Error('the preview didn’t answer');
-    const [sb, ...pbs] = far || await orCopy(Promise.all([getJSON<StateBundle>(`state-${st}.json`), ...placeIds.map((id) => getJSON<PlaceBundle>(`place-${id}.json`))]), files);
+    const [sb, ...pbs] = far || await orCopy(Promise.all([getJSON<StateBundle>(stateFile(st, placeIds)), ...placeIds.map((id) => getJSON<PlaceBundle>(`place-${id}.json`))]), files);
     if (seq !== loadSeq) return false;
     S.preview = base ? { base, ids: placeIds, zip } : null;
     const found = held ? heldFound(await held, sb, pbs) : null;
@@ -408,7 +454,7 @@ async function loadBallot(st: string, placeIds: string[], zip: string, opts: Ope
     S.ballot = ballot;
     forgetUndo();
     const existing = S.tryMode ? null : savedBallot(ballot.key);
-    const reopened = existing ? normalizeRanks(ballot, existing) : 0;
+    const { gone, reopened } = existing ? settleSaved(ballot, existing) : { gone: [], reopened: 0 };
     S.b = existing || emptyBallotState(zip);
     const carried = !existing && opts.carry ? carryOver(opts.carry, S.b, ballot) : 0;
     // Who the voter isn't (S.b.away) is about one ZIP's places: another ZIP starts over.
@@ -419,7 +465,8 @@ async function loadBallot(st: string, placeIds: string[], zip: string, opts: Ope
       S.doorSaved = { ...S.doorSaved, n: decisionItems().filter((x) => x.done).length };
     }
     S.pending = null;
-    if (reopened && !opts.share) toast(`${reopened === 1 ? 'A race you marked is' : `${reopened} races you marked are`} ranked choice now. Rank your picks there again.`);
+    if (gone.length && !opts.share) toast(`${andList(gone)} ${gone.length === 1 ? 'is' : 'are'} off the ballot now, so we cleared ${gone.length === 1 ? 'that pick' : 'those picks'}.`);
+    else if (reopened && !opts.share) toast(`${reopened === 1 ? 'A race you marked is' : `${reopened} races you marked are`} ranked choice now. Rank your picks there again.`);
     if (opts.share && !S.tryMode) {
       const { state, dropped } = decodeShare(ballot, opts.share);
       state.setupDone = true; // a ballot that came from a link never asks step 2, even after a reload
@@ -465,7 +512,8 @@ async function loadBallot(st: string, placeIds: string[], zip: string, opts: Ope
     else if (opts.share || opts.how) shown(ballot, opts.share ? 'shared' : opts.how!);
     if (opts.share) track('share', { act: 'opened' });
     if (!door) switchOnNow();
-    if (!door) window.scrollTo(0, 0);
+    const spot = takeSpot(ballot.key);
+    if (!door) toSpot(opts.how === 'returning' && !opts.share ? spot : null);
     if (S.pending) $('[data-fk="restore-yes"]')?.focus();
     watchAdds('load');
     lastCarried = carried;
@@ -514,7 +562,7 @@ export async function lookZip(v: string): Promise<void> {
   S.view = 'start'; S.ballot = null;
   S.zip = v; S.zipErr = ''; S.zipChoice = null; S.picked = null; S.coverage = null; S.loadErr = null; S.retry = null;
   let idx: Index;
-  try { idx = await ensureIndex(); } catch {
+  try { await ensureIndex(); idx = lookup(); } catch {
     S.loadErr = 'We couldn’t reach the guide’s data. Check your connection.';
     S.retry = () => { void lookZip(v); };
     render(['mast']); return;
@@ -656,7 +704,7 @@ async function farJSON(url: string, ms: number): Promise<unknown> {
    the place bundle, so half a read could show it with half its picks. */
 async function bundlesAt(base: string, st: string, placeIds: string[], ms: number): Promise<[StateBundle, ...PlaceBundle[]] | null> {
   try {
-    const all = await Promise.all([farJSON(`${base}data/state-${st}.json`, ms), ...placeIds.map((id) => farJSON(`${base}data/place-${id}.json`, ms))]);
+    const all = await Promise.all([farJSON(`${base}data/${stateFile(st, placeIds)}`, ms), ...placeIds.map((id) => farJSON(`${base}data/place-${id}.json`, ms))]);
     const [sb, ...pbs] = all as [StateBundle, ...PlaceBundle[]];
     if (!sb || sb.state !== st || pbs.some((p, i) => !p || p.id !== placeIds[i])) return null;
     return [sb, ...pbs];
@@ -803,9 +851,9 @@ async function readLive(a: Add, st: AddStatus, b: Ballot): Promise<void> {
   // The rest of this visit reads the new build: its index, and these bundles, in place of the ones cached.
   cache.clear();
   cache.set('index.json', Promise.resolve(idx));
-  cache.set(`state-${b.st}.json`, Promise.resolve(got[0]));
+  cache.set(stateFile(b.st, b.places.map((p) => p.id)), Promise.resolve(got[0]));
   b.places.forEach((p, i) => cache.set(`place-${p.id}.json`, Promise.resolve(got[i + 1])));
-  S.index = idx;
+  S.index = withLater(idx);
   folds.push({ key: b.key, seq, code: a.code, fresh: got, status: st });
 }
 /* What the 20-second check looks at: a request in its first 30 minutes that hasn't finished (blocked, not a
@@ -916,8 +964,8 @@ let cityRead = { code: '', at: 0 };
 const cityAsked = (): { code: string; zip: string; st: string } | null => {
   const b = S.ballot;
   if (S.tryMode || S.view !== 'ballot' || !b || b.places.length || !S.index || !/^\d{5}$/.test(S.b.zip)) return null;
-  const c = ballotCoverage(b, S.index, S.b.zip, undefined, Array.isArray(S.b.away) ? S.b.away : []);
-  return c.state === 'asked' && c.code ? { code: c.code, zip: c.zip, st: b.st } : null;
+  const c = covOf();
+  return c && c.state === 'asked' && c.code ? { code: c.code, zip: c.zip, st: b.st } : null;
 };
 export function checkCity(): void {
   const a = cityAsked();
@@ -959,7 +1007,8 @@ export async function openCityPreview(): Promise<boolean> {
   if (!idx || !ids.length || cityAsked()?.code !== a.code) { toast('Your city’s ballot didn’t open. Try again in a few minutes.'); return false; }
   for (const id of ids) {
     if (S.index!.places[id]) continue;
-    S.index!.places[id] = { ...idx.places[id], preview: true };
+    // A new index, never a change to this one: lookupIndex keeps what it made of an index and hands it back.
+    S.index = { ...S.index!, places: { ...S.index!.places, [id]: { ...idx.places[id], preview: true } } };
     farPlaces.set(id, base);
     for (const f of idx.places[id].maps || []) if (typeof f === 'string' && /^maps\/[a-z0-9/._-]+$/.test(f)) farFiles.set(f, base);
   }
@@ -976,14 +1025,14 @@ export async function openCityLive(): Promise<void> {
   let fresh: Index;
   try { fresh = await farJSON(`${BASE}data/index.json`, 10_000) as Index; } catch { toast('We couldn’t reach the guide’s data. Check your connection.'); return; }
   if (!fresh || !fresh.places || !fresh.zips) { toast('We couldn’t reach the guide’s data. Check your connection.'); return; }
-  S.index = fresh;
+  S.index = withLater(fresh);
   cache.set('index.json', Promise.resolve(fresh));
   // A place opened from its preview earlier this visit now loads from the guide itself.
   for (const id of Object.keys(fresh.places)) { if (farPlaces.delete(id)) for (const f of fresh.places[id].maps || []) farFiles.delete(f); }
   cache.delete(`state-${a.st}.json`);
-  const ids = (S.index!.zips[a.zip] || []).filter((id) => S.index!.places[id]?.state === a.st);
-  if (ids.length === 1) await openBallot(a.st, ids, a.zip, { carry: S.b, how: 'zip' });
-  else toDoor(); // a ZIP with several places: the first page asks which, as it would for anyone
+  const { ids, sure } = zipPlaces(lookup(), a.zip);
+  if (sure && S.index.places[ids[0]].state === a.st) await openBallot(a.st, ids, a.zip, { carry: S.b, how: 'zip' });
+  else toDoor(); // several places, or one that shares the ZIP with a town outside: the first page asks which
 }
 
 /* "Welcome back. You've decided 12 of 43.": a returning visitor's started ballot, reopened from this
@@ -995,7 +1044,8 @@ export function offerResume(): void {
   const done = items.filter((i) => i.done).length;
   if (!done || done === items.length) return;
   S.ui.resume = true;
-  render(['restore']);
+  // Partway down after a reload, the note goes in above you and what you're reading stays put.
+  if (window.scrollY > 0) anchored(() => render(['restore'])); else render(['restore']);
 }
 export function dismissResume(): void {
   if (!S.ui.resume) return;
@@ -1018,7 +1068,7 @@ export async function openChosen(ids: string[], zip: string, how?: How, st0?: st
   const st = st0 || S.index!.places[ids[0]].state;
   const asked = S.zipChoice && S.zipChoice.zip === zip ? S.zipChoice : null;
   const after = async (): Promise<void> => {
-    if (!ids.length) S.b.away = [...away];
+    if (!ids.length) S.b.away = away;
     if (g && g.state === st) await applyGeo(g);
   };
   if (!await openBallot(st, ids, zip, { door: true, how: how || (g ? 'address' : 'zip'), after })) return false;
@@ -1107,18 +1157,25 @@ export async function runAddress(addr: string): Promise<void> {
   }
   await useMatch(list[0]);
 }
+/* The places a ZIP opens that an address isn't in: the state's ballot remembers them (S.b.away), so it never offers
+   one as the voter's city. */
+const ruledOut = (idx: Index, zip: string, st: string, r: GeoResult): string[] =>
+  (idx.zips[zip] || []).filter((id) => idx.places[id]?.state === st && outsideOf(idx.places[id], r));
 /* Why an address opened another ballot than the one its ZIP (or the voter) had open (Oct 29). `left`: the
-   places it isn't in, by its county; with none, the place it is in (`to`). */
-function movedWhy(idx: Index, st: string, r: GeoResult, left: string[], to: string | null): string {
-  const n = lastCarried;
+   places it isn't in, by its county; with none, the place it is in (`to`). `n`: how many picks came along. */
+function movedWhy(idx: Index, st: string, r: GeoResult, left: string[], to: string | null, n = lastCarried): string {
   const kept = !n ? '' : n === 1 ? ' We kept your pick for a race on both ballots.' : ` We kept your ${n} picks for races on both ballots.`;
   if (to) {
     // Two pages with one city name (Austin and Austin (Williamson County)): name the county, or it reads like nothing moved.
     const name = placeName(idx.places[to]);
     const county = /\(([^)]*)\)\s*$/.exec(idx.places[to].label)?.[1] || `${idx.places[to].counties[0]} County`;
     const twin = Object.values(idx.places).filter((p) => p.state === st && placeName(p) === name).length > 1;
-    return `Your address is in ${county && twin ? `${name} (${county})` : name}, so here is its ballot.${kept}`;
+    const day = idx.places[to].election; // November's is the ballot it came from, so a later one says its day
+    return `Your address is in ${county && twin ? `${name} (${county})` : name}, so here is its ${day ? `${fmtDate(day, { weekday: false })} ` : ''}ballot.${kept}`;
   }
+  // A city's own election is only its voters': a suburb's address never gets it (census_place).
+  const city = left.length === 1 ? idx.places[left[0]] : null;
+  if (city && city.election) return `Your address isn’t in ${placeName(city)}, so you don’t vote in its ${fmtDate(city.election, { weekday: false })} election. Here are ${idx.states[st]?.name || st}’s statewide races from ${fmtDate(idx.states[st]?.election_date, { weekday: false })}.${kept}`;
   const out = left.length === 1 ? `, outside ${placeName(idx.places[left[0]])}` : '';
   return `Your address is in ${r.countyName || 'another county'}${out}, so here are ${idx.states[st]?.name || st}’s statewide races.${kept}`;
 }
@@ -1135,7 +1192,7 @@ export async function useMatch(r: GeoResult): Promise<void> {
   const geo = r;
   if (door) {
     let idx: Index;
-    try { idx = await ensureIndex(); } catch { addrFailed('We couldn’t reach the guide’s data. Check your connection.', 'down'); return; }
+    try { await ensureIndex(); idx = lookup(); } catch { addrFailed('We couldn’t reach the guide’s data. Check your connection.', 'down'); return; }
     const hit = settleAddress(idx, r);
     if (hit.kind === 'open' || hit.kind === 'choose') warmPlaces(idx, hit.ids);
     if (hit.kind === 'none') { S.ui.addrMsg = 'We couldn’t tell which place that is. Try your ZIP.'; paintAddr(); return; }
@@ -1159,7 +1216,7 @@ export async function useMatch(r: GeoResult): Promise<void> {
     }
     // The state's races where the ZIP opens a place the address's county rules out: the ballot remembers
     // the voter isn't in it, and says why.
-    const left = !hit.ids.length && hit.zip ? (idx.zips[hit.zip] || []).filter((id) => idx.places[id]?.state === hit.st && outsideOf(idx.places[id], r)) : [];
+    const left = !hit.ids.length && hit.zip ? ruledOut(idx, hit.zip, hit.st, r) : [];
     const after = async (): Promise<void> => {
       if (left.length) { S.b.away = left; S.ui.addrMoved = movedWhy(idx, hit.st, r, left, null); }
       await applyGeo(geo);
@@ -1168,7 +1225,7 @@ export async function useMatch(r: GeoResult): Promise<void> {
     return;
   }
   if (choosing && S.zipChoice) {
-    const idx = S.index!;
+    const idx = lookup();
     const ids = S.zipChoice.placeIds;
     const hit = whichPlace(idx.places, ids, r);
     if (hit) warmPlaces(idx, [hit]);
@@ -1192,7 +1249,7 @@ export async function useMatch(r: GeoResult): Promise<void> {
   if (r.state && r.state !== b.st) { addrFailed(`That address is outside ${b.stateName}. Change your ZIP first.`, 'miss'); return; }
   // Which ballot the address belongs on (geo.ts ballotFor). Either way the picks for races both ballots share
   // come along (carry); a narrowing says nothing, a move says why.
-  const idx = S.index!;
+  const idx = lookup(b);
   const here = b.places.map((p) => p.id);
   const go = ballotFor(idx, here, r);
   if (go) {
@@ -1206,6 +1263,13 @@ export async function useMatch(r: GeoResult): Promise<void> {
     };
     await openBallot(b.st, to, S.b.zip, { noSetup: true, carry: S.b, after });
     return;
+  }
+  // Still the state's races, for an address in the town its ZIP shares with a city: the same words as from the first
+  // page, and the card stops asking which town.
+  if (!here.length) {
+    const not = ruledOut(idx, S.b.zip, b.st, r);
+    if (not.length) S.b.away = not;
+    S.ui.addrMoved = not.length ? movedWhy(idx, b.st, r, not, null, 0) : null;
   }
   await applyGeo(r);
 }

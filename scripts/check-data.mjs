@@ -538,7 +538,8 @@ all.places.forEach((p) => (p.by_county || []).forEach((c) => {
    state row, since DC has no counties); a county the place lists with no row is reported (San Marcos's small parts
    of Caldwell and Guadalupe); and a county row no place reads is an error, since it would never show. A place's own
    results button (`lookups.results`, by_county too) that differs from its row's results_url is reported, so the
-   two copies are checked by a person. */
+   two copies are checked by a person; on a later election it's an error, since a button copied from November's place
+   opens November's page (Chicago's did; the review of #179). */
 {
   const rf = path.join(DATA, 'results-sources.json');
   const rows = fs.existsSync(rf) ? ((load(rf) || {}).sources || []) : [];
@@ -557,7 +558,7 @@ all.places.forEach((p) => (p.by_county || []).forEach((c) => {
     for (const [c, u] of own) {
       if (!u) continue;
       const rs = c ? cty.filter((r) => (r.counties || []).some((x) => ckR(x) === ckR(c))) : mine.flatMap(([, x]) => x);
-      if (rs.length && !rs.some((r) => r.results_url === u)) warn('results-url-differs', `places/${p.id}${c ? ` ${c}` : ''}: results button ${u} differs from data/results-sources.json (${rs.map((r) => r.results_url).join(', ')})`);
+      if (rs.length && !rs.some((r) => r.results_url === u)) (LATER ? err : warn)('results-url-differs', `places/${p.id}${c ? ` ${c}` : ''}: results button ${u} differs from data/results-sources.json (${rs.map((r) => r.results_url).join(', ')})`);
     }
   }
   for (const r of rows) if (r.kind === 'county' && !read.has(r.id)) err('results-row-unread', `results-sources ${r.id}: no place reads this county row (counties ${(r.counties || []).join(', ') || 'missing'})`);

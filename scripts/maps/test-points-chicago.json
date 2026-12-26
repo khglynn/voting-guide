@@ -1,0 +1,11 @@
+{
+  "about": "Public buildings only, never a home: each one's point and its 2020 Census block's interior point, as the Census geocoder returned them for the building's own address on Dec 25, 2026. The street addresses aren't kept here: the coordinates are enough.",
+  "points": [
+    { "name": "Chicago City Hall", "point": [-87.632335, 41.883378], "block": [-87.6316707, 41.8838424], "census_county": "Cook" },
+    { "name": "Harold Washington Library Center", "point": [-87.627727, 41.876872], "block": [-87.6281738, 41.8763095], "census_county": "Cook" },
+    { "name": "Sulzer Regional Library", "point": [-87.684403, 41.962399], "block": [-87.6843048, 41.9627495], "census_county": "Cook" },
+    { "name": "Woodson Regional Library", "point": [-87.643121, 41.720948], "block": [-87.6425807, 41.7205343], "census_county": "Cook" },
+    { "name": "Logan Square Library", "point": [-87.703377, 41.92481], "block": [-87.7043528, 41.9254409], "census_county": "Cook" },
+    { "name": "Edgewater Library", "point": [-87.66043, 41.992785], "block": [-87.660701, 41.993173], "census_county": "Cook" }
+  ]
+}

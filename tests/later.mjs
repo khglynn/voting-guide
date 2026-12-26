@@ -199,6 +199,8 @@ block('The day, and the day after', async () => {
     const body = await text(page, 'body');
     check(`${name}: no row waits on a count that isn’t coming, and November’s file is never asked for`, !/Checking…|Checking results/.test(body) && !page.asked.some((x) => /^\/results\//.test(x)), page.asked.filter((x) => /results/.test(x)).join());
     if (day > '2027-02-23') {
+      const res = await page.$eval('[data-fk="plan-results"]', (e) => `${e.textContent} ${e.href}`);
+      check('The day after: the gold button opens the city’s results page', res === 'Chicago results https://chicagoelections.gov/elections/results', res);
       check('The day after: the first page has moved on', !/Names can still change/.test(body));
       await page.tap('.foot [data-act="cheat"]'); await page.waitForSelector('#cheat');
       await page.tap('.foot [data-v="pass"]'); await page.waitForSelector('#pass');

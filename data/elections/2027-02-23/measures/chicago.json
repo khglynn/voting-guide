@@ -1,0 +1,1135 @@
+[
+  {
+    "id": "il-chicago-2027-q-monument-chicago-s-global-contributions-music",
+    "state": "IL",
+    "level": "city",
+    "jurisdiction": "City of Chicago (every Chicago voter)",
+    "number": "Monument for Chicago's Global Contributions to Music and Arts",
+    "short_title": "Music and arts monument",
+    "official_title": "Should the City create a permanent monument celebrating Chicago's global contributions to music and the arts?",
+    "plain_summary": "Asks if the city should build a permanent monument to what Chicago has given the world in music and the arts. It doesn't give a cost, a place or a design.",
+    "yes_means": "A yes tells the city you want it to build this monument.",
+    "no_means": "A no tells the city you don't want it to build this monument.",
+    "current_law": null,
+    "fiscal_impact": null,
+    "pass_threshold": "Advisory only: the result is not binding and doesn’t change any law.",
+    "referred_by": "council",
+    "confusing_wording_note": null,
+    "supporters_case": null,
+    "opponents_case": null,
+    "official_text_url": "https://chicagoelections.gov/getting-ballot/candidates",
+    "official_guide_url": null,
+    "explainers": [],
+    "sources": [
+      {
+        "name": "Chicago Board of Elections, 2027 Guidelines for Advisory Referenda",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/2027%20Advisory%20Referenda%20Guidelines-WEB.pdf"
+      },
+      {
+        "name": "Chicago Board of Elections, Referenda & Local Options",
+        "url": "https://chicagoelections.gov/getting-ballot/referenda-local-options"
+      },
+      {
+        "name": "Chicago City Clerk, R2026-0025438",
+        "url": "https://chicityclerkelms.chicago.gov/Matter/?matterId=257F1B3B-6854-F111-BEC5-001DD801AB0F"
+      },
+      {
+        "name": "Chicago Sun-Times",
+        "url": "https://chicago.suntimes.com/city-hall/2026/07/22/advisory-referendums-city-council-battle-opposition-aldermen-mayor-brandon-johnson-tension"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-q-independent-legal-counsel-chicago-city-council",
+    "state": "IL",
+    "level": "city",
+    "jurisdiction": "City of Chicago (every Chicago voter)",
+    "number": "Independent Legal Counsel for the Chicago City Council",
+    "short_title": "Lawyer for City Council",
+    "official_title": "Should the Chicago City Council establish and fully fund its own independent legal counsel separate from the City's Law Department?",
+    "plain_summary": "Asks if the City Council should have its own lawyer, paid for by the council and separate from the city's Law Department. It doesn't give a cost.",
+    "yes_means": "A yes tells the city you want the council to have its own lawyer.",
+    "no_means": "A no tells the city you don't want the council to set up its own lawyer.",
+    "current_law": "State law makes the head of the city's Law Department the legal adviser to the City Council, the mayor's departments and other city officers. People disagree on whether the council can hire its own lawyer without a change in state law.",
+    "fiscal_impact": null,
+    "pass_threshold": "Advisory only: the result is not binding and doesn’t change any law.",
+    "referred_by": "council",
+    "confusing_wording_note": null,
+    "supporters_case": {
+      "text": "The council's resolution says one lawyer advising both the mayor's side and the council \"can present a conflict of interest.\"",
+      "source": "https://christophersweat.substack.com/p/the-millionaire-tax-ran-out-of-ballots"
+    },
+    "opponents_case": {
+      "text": "Mayor Brandon Johnson said the council can't do this unless the state gives it the power: \"That is the law.\"",
+      "source": "https://chicago.suntimes.com/city-hall/2026/07/22/advisory-referendums-city-council-battle-opposition-aldermen-mayor-brandon-johnson-tension"
+    },
+    "official_text_url": "https://chicagoelections.gov/getting-ballot/candidates",
+    "official_guide_url": null,
+    "explainers": [],
+    "sources": [
+      {
+        "name": "Chicago Board of Elections, 2027 Guidelines for Advisory Referenda",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/2027%20Advisory%20Referenda%20Guidelines-WEB.pdf"
+      },
+      {
+        "name": "Chicago Board of Elections, Referenda & Local Options",
+        "url": "https://chicagoelections.gov/getting-ballot/referenda-local-options"
+      },
+      {
+        "name": "Chicago City Clerk, R2026-0025457",
+        "url": "https://chicityclerkelms.chicago.gov/Matter/?matterId=D8B2EFD9-6F54-F111-BEC5-001DD801AB0F"
+      },
+      {
+        "name": "Illinois law, 65 ILCS 20/21-11",
+        "url": "https://ilga.gov/legislation/ilcs/documents/006500200K21-11.htm"
+      },
+      {
+        "name": "Chicago Sun-Times",
+        "url": "https://chicago.suntimes.com/city-hall/2026/07/22/advisory-referendums-city-council-battle-opposition-aldermen-mayor-brandon-johnson-tension"
+      },
+      {
+        "name": "GrayStak Media",
+        "url": "https://christophersweat.substack.com/p/the-millionaire-tax-ran-out-of-ballots"
+      },
+      {
+        "name": "ABC7 Chicago",
+        "url": "https://abc7chicago.com/post/chicago-mayor-brandon-johnson-talks-cpd-superintendent-opening-teen-takeovers/19555836/"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-q-funding-sister-agencies-without-employee-debt",
+    "state": "IL",
+    "level": "city",
+    "jurisdiction": "City of Chicago (every Chicago voter)",
+    "number": "Funding Sister Agencies Without Employee Debt Repayment Plans",
+    "short_title": "Agency workers' city debts",
+    "official_title": "Should the City of Chicago withhold funding from its sister agencies, namely, the Chicago Public Schools, Chicago Housing Authority, Chicago Park District, City Colleges, and the Chicago Transit Authority, that do not enforce employee debt repayment plans for outstanding debt owed to the City?",
+    "plain_summary": "Asks if the city should hold back money from five public agencies (the public schools, the housing authority, the park district, City Colleges and the CTA) if they don't make workers who owe the city money stick to a repayment plan.",
+    "yes_means": "A yes tells the city to hold back money from agencies that don't enforce repayment plans for their workers.",
+    "no_means": "A no tells the city not to hold back money from these agencies over their workers' debts.",
+    "current_law": "The city already checks these agencies' workers for unpaid debt three times a year. Those who don't pay or start a payment plan may have money taken from their paychecks. In 2026, the city's inspector general said the city should make formal agreements with the agencies about collecting it.",
+    "fiscal_impact": null,
+    "pass_threshold": "Advisory only: the result is not binding and doesn’t change any law.",
+    "referred_by": "council",
+    "confusing_wording_note": "It doesn't say how much money would be held back, or what that would mean for schools, trains, parks or housing.",
+    "supporters_case": null,
+    "opponents_case": null,
+    "official_text_url": "https://chicagoelections.gov/getting-ballot/candidates",
+    "official_guide_url": null,
+    "explainers": [
+      {
+        "source": "CBS News Chicago",
+        "title": "Public employees owe Chicago $23.5 million in debt for parking tickets, water bills, other fees",
+        "url": "https://www.cbsnews.com/chicago/news/chicago-city-employees-debt-unpaid-fines-fees-tickets"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Elections, 2027 Guidelines for Advisory Referenda",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/2027%20Advisory%20Referenda%20Guidelines-WEB.pdf"
+      },
+      {
+        "name": "Chicago Board of Elections, Referenda & Local Options",
+        "url": "https://chicagoelections.gov/getting-ballot/referenda-local-options"
+      },
+      {
+        "name": "Chicago City Clerk, R2026-0025460",
+        "url": "https://chicityclerkelms.chicago.gov/Matter/?matterId=486E9396-7054-F111-BEC5-001DD801AB0F"
+      },
+      {
+        "name": "CBS News Chicago",
+        "url": "https://www.cbsnews.com/chicago/news/chicago-city-employees-debt-unpaid-fines-fees-tickets"
+      },
+      {
+        "name": "Chicago Office of Inspector General, audit of city debt collection",
+        "url": "https://igchicago.org/wp-content/uploads/2026/05/Audit-of-DOFs-Management-of-Outstanding-Debt-Updated.pdf"
+      },
+      {
+        "name": "Chicago Sun-Times",
+        "url": "https://chicago.suntimes.com/city-hall/2026/07/22/advisory-referendums-city-council-battle-opposition-aldermen-mayor-brandon-johnson-tension"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-q-housing-ordinance-ease-rising-housing-costs",
+    "state": "IL",
+    "level": "city",
+    "jurisdiction": "Parts of Chicago (only in the 5th Ward; 7th Ward, precincts 5, 6 and 7; 20th Ward, precincts 15 and 16)",
+    "only_in": [
+      {
+        "district": "Ward 5"
+      },
+      {
+        "district": "Ward 7",
+        "precincts": [
+          "07005",
+          "07006",
+          "07007"
+        ]
+      },
+      {
+        "district": "Ward 20",
+        "precincts": [
+          "20015",
+          "20016"
+        ]
+      }
+    ],
+    "number": "Housing Ordinance to Ease Rising Housing Costs and Displacement",
+    "short_title": "Housing costs and rent limits",
+    "official_title": "Shall elected officials at the State, County & City levels support a housing ordinance that helps renters, condo & homeowners deal with rising housing cost and prevent displacement by taking steps that include but are not limited to (1) funding home repair, increasing homeownership & property tax relief (2) rent control policies that cap increases in rent (3) Banning RUBS (Ratio Utility Billing System): RUBS allows landlords to change tenants’ rent every month, without transparency, by bundling utility bills for the entire building and dividing them amongst all residents & (4) local hiring and jobs programs.",
+    "plain_summary": "Asks if state, county and city officials should back a housing law that does several things at once: pay for home repairs and property tax relief, cap how much rent can go up, ban a way of splitting a building's utility bills among its tenants, and add local jobs programs.",
+    "yes_means": "A yes tells officials you support a housing law with steps like these.",
+    "no_means": "A no tells officials you don't support a housing law with these steps.",
+    "current_law": "State law doesn't let Illinois cities limit rent on private homes, so a rent cap would need a change in state law. No Illinois law bans splitting a building's utility bills among its tenants.",
+    "fiscal_impact": null,
+    "pass_threshold": "Advisory only: the result is not binding and doesn’t change any law.",
+    "referred_by": "citizen_initiative",
+    "confusing_wording_note": "It's four ideas with one yes or no, so you can't back some and not others. The wording also argues its side: it says the law \"helps\" people and describes the utility billing method only by its critics' complaints.",
+    "supporters_case": {
+      "text": "On the utility billing part only: a lawyer at the National Consumer Law Center says it moves the risk of rising bills from landlords to tenants.",
+      "source": "https://chicago.suntimes.com/real-estate/2026/11/17/ratio-utility-billing-leads-to-volatile-gas-water-bills-rubs"
+    },
+    "opponents_case": {
+      "text": "On the utility billing part only: the Illinois Apartment Association says a fair formula gets renters to use less and eases pressure to raise rent.",
+      "source": "https://chicago.suntimes.com/real-estate/2026/11/17/ratio-utility-billing-leads-to-volatile-gas-water-bills-rubs"
+    },
+    "official_text_url": "https://chicagoelections.gov/getting-ballot/candidates",
+    "official_guide_url": null,
+    "explainers": [],
+    "sources": [
+      {
+        "name": "Chicago Board of Elections, 2027 Guidelines for Advisory Referenda",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/2027%20Advisory%20Referenda%20Guidelines-WEB.pdf"
+      },
+      {
+        "name": "Chicago Board of Elections, Referenda & Local Options",
+        "url": "https://chicagoelections.gov/getting-ballot/referenda-local-options"
+      },
+      {
+        "name": "Illinois law, 50 ILCS 825/5",
+        "url": "https://ilga.gov/legislation/ilcs/documents/005008250K5.htm"
+      },
+      {
+        "name": "Illinois law, 50 ILCS 825/10",
+        "url": "https://ilga.gov/legislation/ilcs/documents/005008250K10.htm"
+      },
+      {
+        "name": "Chicago Sun-Times",
+        "url": "https://chicago.suntimes.com/real-estate/2026/11/17/ratio-utility-billing-leads-to-volatile-gas-water-bills-rubs"
+      },
+      {
+        "name": "WBEZ Chicago",
+        "url": "https://www.wbez.org/housing/2026/12/07/chicago-renter-protection-ordinances-real-estate-industry-donations-city-council"
+      }
+    ],
+    "confidence": "sourced"
+  },
+  {
+    "id": "il-chicago-2027-q-bus-rapid-transit-changes-western-ave",
+    "state": "IL",
+    "level": "city",
+    "jurisdiction": "Parts of Chicago (only in the 26th Ward and the 40th Ward)",
+    "only_in": [
+      {
+        "district": "Ward 26"
+      },
+      {
+        "district": "Ward 40"
+      }
+    ],
+    "number": "Bus Rapid Transit Changes to Western Ave. from Howard to 79th",
+    "short_title": "Bus rapid transit on Western",
+    "official_title": "Should the City of Chicago utilize Western Avenue, from Howard to 79th, for Bus Rapid Transit – including dedicated lanes, robust stop amenities, and traffic signal modifications – to greatly improve commute time for buses and cars and access for bus riders?",
+    "plain_summary": "Asks if the city should run bus rapid transit on Western Avenue from Howard Street to 79th Street. That means lanes only for buses, better stops and traffic lights that help buses through.",
+    "yes_means": "A yes tells the city you want bus-only lanes, better stops and traffic light changes on Western Avenue.",
+    "no_means": "A no tells the city you don't want this on Western Avenue.",
+    "current_law": "In 2025, the CTA and the city started studying ways to speed up buses on five busy streets. Western is one of them.",
+    "fiscal_impact": null,
+    "pass_threshold": "Advisory only: the result is not binding and doesn’t change any law.",
+    "referred_by": "council",
+    "confusing_wording_note": "The wording argues for a yes: it says the change would \"greatly improve\" travel times for buses and cars. It doesn't mention cost, or that bus lanes use road space.",
+    "supporters_case": null,
+    "opponents_case": null,
+    "official_text_url": "https://chicagoelections.gov/getting-ballot/candidates",
+    "official_guide_url": null,
+    "explainers": [],
+    "sources": [
+      {
+        "name": "Chicago Board of Elections, 2027 Guidelines for Advisory Referenda",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/2027%20Advisory%20Referenda%20Guidelines-WEB.pdf"
+      },
+      {
+        "name": "Chicago Board of Elections, Referenda & Local Options",
+        "url": "https://chicagoelections.gov/getting-ballot/referenda-local-options"
+      },
+      {
+        "name": "Chicago Transit Authority",
+        "url": "https://www.transitchicago.com/cta-and-cdot-invite-public-input-on-bringing-bus-priority-infrastructure-to-five-bus-corridors/"
+      },
+      {
+        "name": "Streetsblog Chicago",
+        "url": "https://chi.streetsblog.org/2025/11/24/gimme-five-first-bus-priority-corridor-study-meeting-floated-upgrades-to-pulaski-western-cottage-grove-fullerton-55th"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-q-ranked-choice-voting-local-elections-eliminate",
+    "state": "IL",
+    "level": "city",
+    "jurisdiction": "Parts of Chicago (only in the 30th Ward)",
+    "only_in": [
+      {
+        "district": "Ward 30"
+      }
+    ],
+    "number": "Ranked-Choice Voting in Local Elections to Eliminate Runoffs",
+    "short_title": "Ranked-choice voting",
+    "official_title": "Do the voters of the 30th Ward support the adoption of ranked-choice voting – a system that allows voters to rank multiple candidates so they can vote their true preferences and that eliminates the need for runoff elections which cost the City 20 million dollars – for those office-holders elected in the consolidated primary election, namely the Mayor, Treasurer, Clerk, Alderperson, and District Councilors of the City of Chicago?",
+    "plain_summary": "Asks if city elections should use ranked-choice voting. You'd rank the candidates in order instead of picking one, and there would be no separate runoff election. It would cover mayor, clerk, treasurer, alderperson and police district council.",
+    "yes_means": "A yes tells the city you want ranked-choice voting for city offices.",
+    "no_means": "A no tells the city you don't want ranked-choice voting for city offices.",
+    "current_law": "Now, if nobody gets more than half the February vote for mayor, clerk, treasurer or alderperson, the top two meet in an April runoff. In 2024, a Cook County judge threw out ranked-choice voting in Evanston and said it conflicts with state election law.",
+    "fiscal_impact": null,
+    "pass_threshold": "Advisory only: the result is not binding and doesn’t change any law.",
+    "referred_by": "council",
+    "confusing_wording_note": "The wording argues for a yes: it says ranking lets people \"vote their true preferences\" and that runoffs cost the city $20 million, without saying where that number comes from. It also lists police district councils, which don't have runoffs now.",
+    "supporters_case": null,
+    "opponents_case": null,
+    "official_text_url": "https://chicagoelections.gov/getting-ballot/candidates",
+    "official_guide_url": null,
+    "explainers": [],
+    "sources": [
+      {
+        "name": "Chicago Board of Elections, 2027 Guidelines for Advisory Referenda",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/2027%20Advisory%20Referenda%20Guidelines-WEB.pdf"
+      },
+      {
+        "name": "Chicago Board of Elections, Referenda & Local Options",
+        "url": "https://chicagoelections.gov/getting-ballot/referenda-local-options"
+      },
+      {
+        "name": "Chicago City Clerk, R2026-0029263",
+        "url": "https://chicityclerkelms.chicago.gov/Matter/?matterId=CCD07E48-6DC2-F111-AAAE-001DD80B58E5"
+      },
+      {
+        "name": "Chicago Board of Elections, 2027 election calendar",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-06/2027%20Election%20Calendar-ADOPTED.pdf"
+      },
+      {
+        "name": "Patch",
+        "url": "https://patch.com/illinois/evanston/judge-strikes-down-evanston-ranked-choice-voting-referendum"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-q-ranked-choice-voting-local-elections-eliminate-2",
+    "state": "IL",
+    "level": "city",
+    "jurisdiction": "Parts of Chicago (only in the 40th Ward)",
+    "only_in": [
+      {
+        "district": "Ward 40"
+      }
+    ],
+    "number": "Ranked-Choice Voting in Local Elections to Eliminate Runoffs",
+    "short_title": "Ranked-choice voting",
+    "official_title": "Do the voters of the 40th Ward support the adoption of ranked-choice voting – a system that allows voters to rank multiple candidates so they can vote their true preferences and that eliminates the need for runoff elections which cost the City 20 Million Dollars – for those office-holders elected in the consolidated primary election, namely the Mayor, Treasurer, Clerk, Alderperson and District Councilors of the City of Chicago?",
+    "plain_summary": "Asks if city elections should use ranked-choice voting. You'd rank the candidates in order instead of picking one, and there would be no separate runoff election. It would cover mayor, clerk, treasurer, alderperson and police district council.",
+    "yes_means": "A yes tells the city you want ranked-choice voting for city offices.",
+    "no_means": "A no tells the city you don't want ranked-choice voting for city offices.",
+    "current_law": "Now, if nobody gets more than half the February vote for mayor, clerk, treasurer or alderperson, the top two meet in an April runoff. In 2024, a Cook County judge threw out ranked-choice voting in Evanston and said it conflicts with state election law.",
+    "fiscal_impact": null,
+    "pass_threshold": "Advisory only: the result is not binding and doesn’t change any law.",
+    "referred_by": "council",
+    "confusing_wording_note": "The wording argues for a yes: it says ranking lets people \"vote their true preferences\" and that runoffs cost the city $20 million, without saying where that number comes from. It also lists police district councils, which don't have runoffs now.",
+    "supporters_case": null,
+    "opponents_case": null,
+    "official_text_url": "https://chicagoelections.gov/getting-ballot/candidates",
+    "official_guide_url": null,
+    "explainers": [],
+    "sources": [
+      {
+        "name": "Chicago Board of Elections, 2027 Guidelines for Advisory Referenda",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/2027%20Advisory%20Referenda%20Guidelines-WEB.pdf"
+      },
+      {
+        "name": "Chicago Board of Elections, Referenda & Local Options",
+        "url": "https://chicagoelections.gov/getting-ballot/referenda-local-options"
+      },
+      {
+        "name": "Chicago Board of Elections, 2027 election calendar",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-06/2027%20Election%20Calendar-ADOPTED.pdf"
+      },
+      {
+        "name": "Patch",
+        "url": "https://patch.com/illinois/evanston/judge-strikes-down-evanston-ranked-choice-voting-referendum"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-q-idot-planning-future-north-dusable-lake",
+    "state": "IL",
+    "level": "city",
+    "jurisdiction": "Parts of Chicago (only in the 43rd Ward and the 46th Ward)",
+    "only_in": [
+      {
+        "district": "Ward 43"
+      },
+      {
+        "district": "Ward 46"
+      }
+    ],
+    "number": "IDOT Planning for the Future of North DuSable Lake Shore Drive",
+    "short_title": "Lake Shore Drive's future",
+    "official_title": "Should the Illinois Department of Transportation conduct an open and transparent public process to determine the future of North DuSable Lake Shore Drive, with transit, safety, pollution reduction, lakefront access, and preservation of the lakefront as public open space taken into consideration as part of this process?",
+    "plain_summary": "Asks if the state's transportation department should run an open public process to decide the future of North DuSable Lake Shore Drive. The process would take into account buses and trains, safety, less pollution, getting to the lakefront and keeping it as public open space.",
+    "yes_means": "A yes tells the state you want an open public process on the road's future that weighs these things.",
+    "no_means": "A no tells the state you don't support a process like the one described.",
+    "current_law": "The state and the city have been studying how to rebuild this part of the Drive. In spring 2026, regional planners said no design had been chosen and the two agencies would go back and look at the options again.",
+    "fiscal_impact": null,
+    "pass_threshold": "Advisory only: the result is not binding and doesn’t change any law.",
+    "referred_by": "council",
+    "confusing_wording_note": "It asks about how the decision gets made. It doesn't ask what the road should look like, or pick any design.",
+    "supporters_case": null,
+    "opponents_case": null,
+    "official_text_url": "https://chicagoelections.gov/getting-ballot/candidates",
+    "official_guide_url": null,
+    "explainers": [],
+    "sources": [
+      {
+        "name": "Chicago Board of Elections, 2027 Guidelines for Advisory Referenda",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/2027%20Advisory%20Referenda%20Guidelines-WEB.pdf"
+      },
+      {
+        "name": "Chicago Board of Elections, Referenda & Local Options",
+        "url": "https://chicagoelections.gov/getting-ballot/referenda-local-options"
+      },
+      {
+        "name": "Streetsblog Chicago",
+        "url": "https://chi.streetsblog.org/2026/05/27/chicagos-lakefront-highway-debate-enters-a-new-phase-as-public-pressure-mounts"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-q-idot-planning-future-north-dusable-lake-2",
+    "state": "IL",
+    "level": "city",
+    "jurisdiction": "Parts of Chicago (only in the 44th Ward)",
+    "only_in": [
+      {
+        "district": "Ward 44"
+      }
+    ],
+    "number": "IDOT Planning for the Future of North DuSable Lake Shore Drive",
+    "short_title": "Lake Shore Drive's future",
+    "official_title": "Should the Illinois Department of Transportation conduct an open and transparent public process to determine the future of North DuSable Lake Shore Drive, with transit, safety, pollution reduction, lakefront access, and preservation of the lakefront as public open space as priorities in that process?",
+    "plain_summary": "Asks if the state's transportation department should run an open public process to decide the future of North DuSable Lake Shore Drive. Buses and trains, safety, less pollution, getting to the lakefront and keeping it public would be the priorities.",
+    "yes_means": "A yes tells the state you want an open public process on the road's future, with these things as priorities.",
+    "no_means": "A no tells the state you don't support a process like the one described.",
+    "current_law": "The state and the city have been studying how to rebuild this part of the Drive. In spring 2026, regional planners said no design had been chosen and the two agencies would go back and look at the options again.",
+    "fiscal_impact": null,
+    "pass_threshold": "Advisory only: the result is not binding and doesn’t change any law.",
+    "referred_by": "council",
+    "confusing_wording_note": "It asks about how the decision gets made. It doesn't ask what the road should look like, or pick any design.",
+    "supporters_case": null,
+    "opponents_case": null,
+    "official_text_url": "https://chicagoelections.gov/getting-ballot/candidates",
+    "official_guide_url": null,
+    "explainers": [],
+    "sources": [
+      {
+        "name": "Chicago Board of Elections, 2027 Guidelines for Advisory Referenda",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/2027%20Advisory%20Referenda%20Guidelines-WEB.pdf"
+      },
+      {
+        "name": "Chicago Board of Elections, Referenda & Local Options",
+        "url": "https://chicagoelections.gov/getting-ballot/referenda-local-options"
+      },
+      {
+        "name": "Streetsblog Chicago",
+        "url": "https://chi.streetsblog.org/2026/05/27/chicagos-lakefront-highway-debate-enters-a-new-phase-as-public-pressure-mounts"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-q-idot-planning-future-north-dusable-lake-3",
+    "state": "IL",
+    "level": "city",
+    "jurisdiction": "Parts of Chicago (only in the 48th Ward)",
+    "only_in": [
+      {
+        "district": "Ward 48"
+      }
+    ],
+    "number": "IDOT Planning for the Future of North DuSable Lake Shore Drive",
+    "short_title": "Lake Shore Drive's future",
+    "official_title": "Should the Illinois Department of Transportation conduct an open and transparent public process to determine the future of North DuSable Lake Shore Drive, with transit, safety, pollution reduction, lakefront access, and preservation of lakefront public open space taken into consideration as part of this process?",
+    "plain_summary": "Asks if the state's transportation department should run an open public process to decide the future of North DuSable Lake Shore Drive. The process would take into account buses and trains, safety, less pollution, getting to the lakefront and keeping lakefront open space public.",
+    "yes_means": "A yes tells the state you want an open public process on the road's future that weighs these things.",
+    "no_means": "A no tells the state you don't support a process like the one described.",
+    "current_law": "The state and the city have been studying how to rebuild this part of the Drive. In spring 2026, regional planners said no design had been chosen and the two agencies would go back and look at the options again.",
+    "fiscal_impact": null,
+    "pass_threshold": "Advisory only: the result is not binding and doesn’t change any law.",
+    "referred_by": "council",
+    "confusing_wording_note": "It asks about how the decision gets made. It doesn't ask what the road should look like, or pick any design.",
+    "supporters_case": null,
+    "opponents_case": null,
+    "official_text_url": "https://chicagoelections.gov/getting-ballot/candidates",
+    "official_guide_url": null,
+    "explainers": [],
+    "sources": [
+      {
+        "name": "Chicago Board of Elections, 2027 Guidelines for Advisory Referenda",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/2027%20Advisory%20Referenda%20Guidelines-WEB.pdf"
+      },
+      {
+        "name": "Chicago Board of Elections, Referenda & Local Options",
+        "url": "https://chicagoelections.gov/getting-ballot/referenda-local-options"
+      },
+      {
+        "name": "Streetsblog Chicago",
+        "url": "https://chi.streetsblog.org/2026/05/27/chicagos-lakefront-highway-debate-enters-a-new-phase-as-public-pressure-mounts"
+      }
+    ],
+    "confidence": "verified"
+  },
+  {
+    "id": "il-chicago-2027-q-galewood-montclare-community-project-mars-wrigley",
+    "state": "IL",
+    "level": "city",
+    "jurisdiction": "Parts of Chicago (only in 29th Ward, precincts 4, 5, 6, 7 and 8)",
+    "only_in": [
+      {
+        "district": "Ward 29",
+        "precincts": [
+          "29004",
+          "29005",
+          "29006",
+          "29007",
+          "29008"
+        ]
+      }
+    ],
+    "number": "Galewood Montclare Community Project for Mars-Wrigley Site",
+    "short_title": "Mars candy factory site",
+    "official_title": "Shall the City of Chicago approve the Galewood Montclare Community Organization’s community-driven project for the Mars-Wrigley site at 2019 North Oak Park Avenue, which includes a state-of-the-art library, a job training center, an indoor sports facility, a parking garage, a Mars museum, and retail grocery/restaurant/café, and does not contain a high-density residential development?",
+    "plain_summary": "Asks if the city should approve one neighborhood group's plan for the closed Mars Wrigley candy factory on Oak Park Avenue. The plan has a library, job training, indoor sports, parking, a Mars museum, and a grocery store and places to eat. It leaves out large-scale housing.",
+    "yes_means": "A yes tells the city to approve the neighborhood group's plan.",
+    "no_means": "A no tells the city not to approve the neighborhood group's plan.",
+    "current_law": "The factory closed in 2024. A developer, McCaffery Interests, wants to build about 500 homes there. Community meetings on that plan were paused in January 2026, and as of September the next one hadn't been set.",
+    "fiscal_impact": null,
+    "pass_threshold": "Advisory only: the result is not binding and doesn’t change any law.",
+    "referred_by": "citizen_initiative",
+    "confusing_wording_note": "The question is about one group's plan only, and it calls that plan \"community-driven\" and its library \"state-of-the-art.\" It doesn't mention the other plan for the site, which has about 500 homes, or say who would pay.",
+    "supporters_case": {
+      "text": "Four neighborhood groups, including the one whose plan this is, say the developer's plan is \"too strongly focused on housing.\"",
+      "source": "https://www.austinweeklynews.com/2026/09/04/community-disagrees-over-mars-factory-development/"
+    },
+    "opponents_case": {
+      "text": "The developer of the other plan says new homes have to cover the cost of sewers, streets and other basics at the site. He says he's open to changing how much housing it has.",
+      "source": "https://www.austinweeklynews.com/2026/09/04/community-disagrees-over-mars-factory-development/"
+    },
+    "official_text_url": "https://chicagoelections.gov/getting-ballot/candidates",
+    "official_guide_url": null,
+    "explainers": [
+      {
+        "source": "FOX 32 Chicago",
+        "url": "https://www.fox32chicago.com/news/galewood-residents-push-back-500-unit-housing-plan-former-mars-site",
+        "title": "Galewood residents push back on 500-unit housing plan for former Mars site"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Chicago Board of Elections, 2027 Guidelines for Advisory Referenda",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/2027%20Advisory%20Referenda%20Guidelines-WEB.pdf"
+      },
+      {
+        "name": "Chicago Board of Elections, Referenda & Local Options",
+        "url": "https://chicagoelections.gov/getting-ballot/referenda-local-options"
+      },
+      {
+        "name": "FOX 32 Chicago",
+        "url": "https://www.fox32chicago.com/news/galewood-residents-push-back-500-unit-housing-plan-former-mars-site"
+      },
+      {
+        "name": "Austin Weekly News",
+        "url": "https://www.austinweeklynews.com/2026/02/02/mars-site-redevelopment-paused/"
+      },
+      {
+        "name": "Austin Weekly News, September 2026",
+        "url": "https://www.austinweeklynews.com/2026/09/04/community-disagrees-over-mars-factory-development/"
+      }
+    ],
+    "confidence": "sourced"
+  },
+  {
+    "id": "il-chicago-2027-q-public-mental-health-center-woodlawn-neighborhood",
+    "state": "IL",
+    "level": "city",
+    "jurisdiction": "Parts of Chicago (only in 5th Ward, precincts 14, 21 and 25; 20th Ward, precincts 16 and 17)",
+    "only_in": [
+      {
+        "district": "Ward 5",
+        "precincts": [
+          "05014",
+          "05021",
+          "05025"
+        ]
+      },
+      {
+        "district": "Ward 20",
+        "precincts": [
+          "20016",
+          "20017"
+        ]
+      }
+    ],
+    "number": "Public Mental Health Center in the Woodlawn Neighborhood",
+    "short_title": "Woodlawn mental health center",
+    "official_title": "Shall the City of Chicago reopen a Chicago Department of Public Health-operated public mental health center in the Woodlawn neighborhood?",
+    "plain_summary": "Asks if the city should reopen a public mental health center in Woodlawn, run by the city's health department.",
+    "yes_means": "A yes tells the city you want it to reopen a city-run mental health center in Woodlawn.",
+    "no_means": "A no tells the city you don't want it to reopen one there.",
+    "current_law": "The city closed six of its 12 mental health clinics in 2012. In recent years it reopened ones in Pilsen and Roseland. In October 2026, the mayor proposed money to reopen one more in 2027. He didn't say where.",
+    "fiscal_impact": null,
+    "pass_threshold": "Advisory only: the result is not binding and doesn’t change any law.",
+    "referred_by": "citizen_initiative",
+    "confusing_wording_note": null,
+    "supporters_case": {
+      "text": "In 2014, advocates said the 2012 closings left some patients traveling farther, away from doctors they knew, or without the help they need.",
+      "source": "https://www.cbsnews.com/chicago/news/advocates-slam-2012-mental-health-clinic-closures"
+    },
+    "opponents_case": {
+      "text": "In 2014, the city defended the closings. It said 85% of patients stayed with city clinics, and work with private agencies added more services.",
+      "source": "https://www.cbsnews.com/chicago/news/advocates-slam-2012-mental-health-clinic-closures"
+    },
+    "official_text_url": "https://chicagoelections.gov/getting-ballot/candidates",
+    "official_guide_url": null,
+    "explainers": [],
+    "sources": [
+      {
+        "name": "Chicago Board of Elections, 2027 Guidelines for Advisory Referenda",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/2027%20Advisory%20Referenda%20Guidelines-WEB.pdf"
+      },
+      {
+        "name": "Chicago Board of Elections, Referenda & Local Options",
+        "url": "https://chicagoelections.gov/getting-ballot/referenda-local-options"
+      },
+      {
+        "name": "CBS News Chicago",
+        "url": "https://www.cbsnews.com/chicago/news/advocates-slam-2012-mental-health-clinic-closures"
+      },
+      {
+        "name": "Chicago Sun-Times",
+        "url": "https://chicago.suntimes.com/health/2026/10/20/mayor-johnson-budget-seeks-to-reopen-city-mental-health-clinic-next-year"
+      },
+      {
+        "name": "NBC Chicago",
+        "url": "https://www.nbcchicago.com/news/health/patients__workers_protest_mental_health_facility_closures_chicago/1954146/"
+      }
+    ],
+    "confidence": "sourced"
+  },
+  {
+    "id": "il-chicago-2027-q-proposed-national-park-status-chicago-s",
+    "state": "IL",
+    "level": "city",
+    "jurisdiction": "Parts of Chicago (only in 5th Ward, precinct 23; 8th Ward, precinct 21; 49th Ward, precinct 5)",
+    "only_in": [
+      {
+        "district": "Ward 5",
+        "precincts": [
+          "05023"
+        ]
+      },
+      {
+        "district": "Ward 8",
+        "precincts": [
+          "08021"
+        ]
+      },
+      {
+        "district": "Ward 49",
+        "precincts": [
+          "49005"
+        ]
+      }
+    ],
+    "number": "Proposed National Park Status for Chicago's Lakefront",
+    "short_title": "Lakefront national park",
+    "official_title": "Shall the City of Chicago support the nomination of a Chicago Lakefront National Park, consisting of all of Chicago's park and public lands adjacent to Lake Michigan including their harbors, lagoons, and inlets?",
+    "plain_summary": "Asks if the city should support making Chicago's lakefront a national park. It would take in all the park and public land along Lake Michigan in the city, with its harbors, lagoons and inlets.",
+    "yes_means": "A yes tells the city you want it to support a lakefront national park.",
+    "no_means": "A no tells the city you don't want it to support a lakefront national park.",
+    "current_law": "Making the lakefront a national park would take a vote of Congress.",
+    "fiscal_impact": null,
+    "pass_threshold": "Advisory only: the result is not binding and doesn’t change any law.",
+    "referred_by": "citizen_initiative",
+    "confusing_wording_note": "The city can't create a national park by itself. The question only asks if the city should support the idea.",
+    "supporters_case": {
+      "text": "Preservation Chicago says working with the National Park Service would share the cost of upkeep and help protect the lakefront for everyone.",
+      "source": "https://www.cbsnews.com/chicago/news/3-chicago-precincts-lakefront-national-park"
+    },
+    "opponents_case": {
+      "text": "Critics say bringing in the federal government could make it harder to expand or even fix up what's there now.",
+      "source": "https://www.cbsnews.com/chicago/news/3-chicago-precincts-lakefront-national-park"
+    },
+    "official_text_url": "https://chicagoelections.gov/getting-ballot/candidates",
+    "official_guide_url": null,
+    "explainers": [],
+    "sources": [
+      {
+        "name": "Chicago Board of Elections, 2027 Guidelines for Advisory Referenda",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/2027%20Advisory%20Referenda%20Guidelines-WEB.pdf"
+      },
+      {
+        "name": "Chicago Board of Elections, Referenda & Local Options",
+        "url": "https://chicagoelections.gov/getting-ballot/referenda-local-options"
+      },
+      {
+        "name": "CBS News Chicago",
+        "url": "https://www.cbsnews.com/chicago/news/3-chicago-precincts-lakefront-national-park"
+      }
+    ],
+    "confidence": "sourced"
+  },
+  {
+    "id": "il-chicago-2027-q-public-funding-bears-stadium-contaminated-land",
+    "state": "IL",
+    "level": "city",
+    "jurisdiction": "Parts of Chicago (only in 7th Ward, precinct 7)",
+    "only_in": [
+      {
+        "district": "Ward 7",
+        "precincts": [
+          "07007"
+        ]
+      }
+    ],
+    "number": "Public Funding for Bears Stadium on Contaminated Land",
+    "short_title": "Public money for Bears",
+    "official_title": "Shall the State, County & City give public money to a new Chicago Bears stadium on contaminated land?",
+    "plain_summary": "Asks if the state, county and city should put public money into a new Chicago Bears stadium on polluted land. It doesn't name the land.",
+    "yes_means": "A yes tells officials you support public money for a stadium like this.",
+    "no_means": "A no tells officials you don't support public money for a stadium like this.",
+    "current_law": "A state law signed on December 15, 2026 lets Chicago and some suburbs set up public agencies to own and build stadiums. The team wouldn't pay property taxes, though a yearly payment would go to local schools and governments, and future sales taxes from the area could help pay off the stadium's debt. The law sets aside no state money to build one, but local governments could add their own. The Bears have pledged $3 billion in private money, a state senator says, and haven't picked a site.",
+    "fiscal_impact": null,
+    "pass_threshold": "Advisory only: the result is not binding and doesn’t change any law.",
+    "referred_by": "citizen_initiative",
+    "confusing_wording_note": "It asks about two things at once, public money and polluted land, and \"give public money\" and \"contaminated\" are words that lean toward a no. It doesn't say which site it means.",
+    "supporters_case": null,
+    "opponents_case": null,
+    "official_text_url": "https://chicagoelections.gov/getting-ballot/candidates",
+    "official_guide_url": null,
+    "explainers": [],
+    "sources": [
+      {
+        "name": "Chicago Board of Elections, 2027 Guidelines for Advisory Referenda",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/2027%20Advisory%20Referenda%20Guidelines-WEB.pdf"
+      },
+      {
+        "name": "Chicago Board of Elections, Referenda & Local Options",
+        "url": "https://chicagoelections.gov/getting-ballot/referenda-local-options"
+      },
+      {
+        "name": "Axios Chicago",
+        "url": "https://www.axios.com/local/chicago/2026/11/12/chicago-bears-stadium-proposals-south-side-arlington-heights"
+      },
+      {
+        "name": "Capitol News Illinois, on St. Louis Public Radio",
+        "url": "https://www.stlpr.org/government-politics-issues/2026-12-04/illinois-has-passed-stadium-authority-bill-bears"
+      },
+      {
+        "name": "Chicago Sun-Times, La Voz (in Spanish)",
+        "url": "https://chicago.suntimes.com/la-voz/2025/11/12/constructores-del-parque-cuantico-esperan-gastar-millones-en-la-remediacion-del-terreno-industrial"
+      },
+      {
+        "name": "Capitol News Illinois, on the signing",
+        "url": "https://capitolnewsillinois.com/news/pritzker-signs-stadium-authority-bill-clearing-path-for-bears-to-build-in-illinois/"
+      }
+    ],
+    "confidence": "sourced"
+  },
+  {
+    "id": "il-chicago-2027-q-zoning-change-tax-break-lakefront-development",
+    "state": "IL",
+    "level": "city",
+    "jurisdiction": "Parts of Chicago (only in 48th Ward, precincts 8 and 22)",
+    "only_in": [
+      {
+        "district": "Ward 48",
+        "precincts": [
+          "48008",
+          "48022"
+        ]
+      }
+    ],
+    "number": "Zoning Change and Tax Break for Lakefront Development",
+    "short_title": "Sheridan and Thorndale towers",
+    "official_title": "Shall the City grant a zoning change from “residential” to “community shopping district” and give a 30-year tax break to a multi-building high-rise development proposed to have approximately 600 units and retail businesses and to be built directly on the lakefront at the intersection of Sheridan Road and Thorndale, given that such development would exceed previously enacted Sheridan Road height and density zoning limitations designed to reduce traffic on busy Sheridan Road and that it would be the first private development constructed directly on Chicago’s Lake Michigan shore since the Chicago Lake Michigan and Lakefront Protection Ordinance was enacted in 1973?",
+    "plain_summary": "Asks if the city should change the zoning and give a 30-year tax break for a group of tall buildings on the lakefront at Sheridan Road and Thorndale. The question says it would have about 600 homes, plus shops and other businesses. It also says the project would go past the height and density limits set for Sheridan Road, and would be the first private development built right on the lakeshore since a 1973 law to protect it.",
+    "yes_means": "A yes tells the city to approve the zoning change and the tax break.",
+    "no_means": "A no tells the city not to approve the zoning change or the tax break.",
+    "current_law": "The Chicago Plan Commission approved this project on December 17, 2026. It still needs votes by the City Council and its zoning committee. The land belongs to Emanuel Congregation, a synagogue. Its website says the developer hasn't asked for any special tax break, but might qualify for the usual affordable housing programs.",
+    "fiscal_impact": null,
+    "pass_threshold": "Advisory only: the result is not binding and doesn’t change any law.",
+    "referred_by": "citizen_initiative",
+    "confusing_wording_note": "The wording argues for a no: most of it lists reasons against the project. It joins two things, the zoning change and the tax break, in one yes or no. It doesn't mention the new synagogue or the affordable homes in the plan.",
+    "supporters_case": {
+      "text": "Neighbors of Edgewater & Uptown, which backs the project, points to its more than 100 affordable homes, many of them big enough for families.",
+      "source": "https://chicago.suntimes.com/real-estate/2026/12/17/edgewater-synagogue-emanuel-project-chicago-plan-commission"
+    },
+    "opponents_case": {
+      "text": "Edgewater Residents for Responsible Development wants the land to be a public park. It says the project takes beach and shore \"away from the public forever.\"",
+      "source": "https://chicago.suntimes.com/real-estate/2026/12/17/edgewater-synagogue-emanuel-project-chicago-plan-commission"
+    },
+    "official_text_url": "https://chicagoelections.gov/getting-ballot/candidates",
+    "official_guide_url": null,
+    "explainers": [],
+    "sources": [
+      {
+        "name": "Chicago Board of Elections, 2027 Guidelines for Advisory Referenda",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/2027%20Advisory%20Referenda%20Guidelines-WEB.pdf"
+      },
+      {
+        "name": "Chicago Board of Elections, Referenda & Local Options",
+        "url": "https://chicagoelections.gov/getting-ballot/referenda-local-options"
+      },
+      {
+        "name": "Chicago Sun-Times",
+        "url": "https://chicago.suntimes.com/real-estate/2026/12/17/edgewater-synagogue-emanuel-project-chicago-plan-commission"
+      },
+      {
+        "name": "Chicago Sun-Times",
+        "url": "https://chicago.suntimes.com/real-estate/2026/12/11/battle-over-emanuel-congregations-new-lakefront-synagogue-continues-ahead-of-first-city-vote"
+      },
+      {
+        "name": "Emanuel Congregation, project questions and answers",
+        "url": "https://www.emanuelcong.org/faqs"
+      }
+    ],
+    "confidence": "sourced"
+  },
+  {
+    "id": "il-chicago-2027-q-zoning-change-tax-break-lakefront-development-2",
+    "state": "IL",
+    "level": "city",
+    "jurisdiction": "Parts of Chicago (only in 48th Ward, precinct 18)",
+    "only_in": [
+      {
+        "district": "Ward 48",
+        "precincts": [
+          "48018"
+        ]
+      }
+    ],
+    "number": "Zoning Change and Tax Break for Lakefront Development",
+    "short_title": "Sheridan and Thorndale towers",
+    "official_title": "Shall the City grant a zoning change and 30-year tax break for a 25-story tall, multi-building development with over 600 units to be built directly on the lakefront at the intersection of Sheridan Road and Thorndale Avenue given that such development would exceed previously enacted Sheridan Road height and density zoning limitations and that it would be the first private development constructed directly on Chicago’s Lake Michigan shore since the Chicago Lake Michigan and Lakefront Protection Ordinance was enacted in 1973?",
+    "plain_summary": "Asks if the city should change the zoning and give a 30-year tax break for a group of tall buildings on the lakefront at Sheridan Road and Thorndale. The question says it would be 25 stories tall with over 600 homes. It also says the project would go past the height and density limits set for Sheridan Road, and would be the first private development built right on the lakeshore since a 1973 law to protect it.",
+    "yes_means": "A yes tells the city to approve the zoning change and the tax break.",
+    "no_means": "A no tells the city not to approve the zoning change or the tax break.",
+    "current_law": "The Chicago Plan Commission approved this project on December 17, 2026. It still needs votes by the City Council and its zoning committee. The land belongs to Emanuel Congregation, a synagogue. Its website says the developer hasn't asked for any special tax break, but might qualify for the usual affordable housing programs.",
+    "fiscal_impact": null,
+    "pass_threshold": "Advisory only: the result is not binding and doesn’t change any law.",
+    "referred_by": "citizen_initiative",
+    "confusing_wording_note": "The wording argues for a no: most of it lists reasons against the project. It joins two things, the zoning change and the tax break, in one yes or no. It doesn't mention the new synagogue or the affordable homes in the plan.",
+    "supporters_case": {
+      "text": "Neighbors of Edgewater & Uptown, which backs the project, points to its more than 100 affordable homes, many of them big enough for families.",
+      "source": "https://chicago.suntimes.com/real-estate/2026/12/17/edgewater-synagogue-emanuel-project-chicago-plan-commission"
+    },
+    "opponents_case": {
+      "text": "Edgewater Residents for Responsible Development wants the land to be a public park. It says the project takes beach and shore \"away from the public forever.\"",
+      "source": "https://chicago.suntimes.com/real-estate/2026/12/17/edgewater-synagogue-emanuel-project-chicago-plan-commission"
+    },
+    "official_text_url": "https://chicagoelections.gov/getting-ballot/candidates",
+    "official_guide_url": null,
+    "explainers": [],
+    "sources": [
+      {
+        "name": "Chicago Board of Elections, 2027 Guidelines for Advisory Referenda",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/2027%20Advisory%20Referenda%20Guidelines-WEB.pdf"
+      },
+      {
+        "name": "Chicago Board of Elections, Referenda & Local Options",
+        "url": "https://chicagoelections.gov/getting-ballot/referenda-local-options"
+      },
+      {
+        "name": "Chicago Sun-Times",
+        "url": "https://chicago.suntimes.com/real-estate/2026/12/17/edgewater-synagogue-emanuel-project-chicago-plan-commission"
+      },
+      {
+        "name": "Chicago Sun-Times",
+        "url": "https://chicago.suntimes.com/real-estate/2026/12/11/battle-over-emanuel-congregations-new-lakefront-synagogue-continues-ahead-of-first-city-vote"
+      },
+      {
+        "name": "Emanuel Congregation, project questions and answers",
+        "url": "https://www.emanuelcong.org/faqs"
+      }
+    ],
+    "confidence": "sourced"
+  },
+  {
+    "id": "il-chicago-2027-q-traffic-barriers-signage-removals-at-granville",
+    "state": "IL",
+    "level": "city",
+    "jurisdiction": "Parts of Chicago (only in 48th Ward, precinct 25)",
+    "only_in": [
+      {
+        "district": "Ward 48",
+        "precincts": [
+          "48025"
+        ]
+      }
+    ],
+    "number": "Traffic Barriers and Signage Removals at Granville Avenue",
+    "short_title": "Granville Avenue barriers",
+    "official_title": "Shall the City remove all barriers and signage installed in 2025 which prevent motor vehicle access to Granville Avenue from both Broadway and Clark Street and have resulted in a diversion of traffic, including trucks and first responder emergency vehicles, to 48th Ward side streets?",
+    "plain_summary": "Asks if the city should take out the barriers and signs it put on Granville Avenue in 2025. The question says they keep drivers from getting onto Granville from Broadway and Clark Street.",
+    "yes_means": "A yes tells the city to take the barriers and signs out.",
+    "no_means": "A no tells the city to leave them in place.",
+    "current_law": "In 2025, the city made parts of Granville one-way for cars, including the blocks next to Clark Street and Broadway. The city says the street has more than its share of crashes, and much more traffic than other residential streets.",
+    "fiscal_impact": null,
+    "pass_threshold": "Advisory only: the result is not binding and doesn’t change any law.",
+    "referred_by": "citizen_initiative",
+    "confusing_wording_note": "A yes means take them out, and a no means keep them. The wording argues for a yes: it says the barriers pushed traffic, trucks and emergency vehicles onto side streets, and doesn't give the city's reason for them.",
+    "supporters_case": {
+      "text": "Before the change, the Edgewater Glen Association's board president argued against it and called Granville \"vital for emergency vehicle access.\"",
+      "source": "https://chi.streetsblog.org/2025/02/06/lets-debunk-edgewater-glen-associations-scary-post-claiming-the-granville-avenue-traffic-safety-proposal-would-cause-chaos"
+    },
+    "opponents_case": {
+      "text": "The city says the changes are meant to slow drivers down, and to make the street safer and easier to use for everyone.",
+      "source": "https://www.chicago.gov/city/en/sites/complete-streets-chicago/home/featured-projects-and-innovations/projects0/GranvilleCompleteStreets.html"
+    },
+    "official_text_url": "https://chicagoelections.gov/getting-ballot/candidates",
+    "official_guide_url": null,
+    "explainers": [],
+    "sources": [
+      {
+        "name": "Chicago Board of Elections, 2027 Guidelines for Advisory Referenda",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/2027%20Advisory%20Referenda%20Guidelines-WEB.pdf"
+      },
+      {
+        "name": "Chicago Board of Elections, Referenda & Local Options",
+        "url": "https://chicagoelections.gov/getting-ballot/referenda-local-options"
+      },
+      {
+        "name": "City of Chicago, Granville Avenue Complete Streets",
+        "url": "https://www.chicago.gov/city/en/sites/complete-streets-chicago/home/featured-projects-and-innovations/projects0/GranvilleCompleteStreets.html"
+      },
+      {
+        "name": "Streetsblog Chicago",
+        "url": "https://chi.streetsblog.org/2025/10/07/eyes-on-the-street-the-basically-completed-granville-greenway-has-likely-reduced-car-traffic-increased-sustainable-transportation-use"
+      },
+      {
+        "name": "Streetsblog Chicago",
+        "url": "https://chi.streetsblog.org/2025/02/06/lets-debunk-edgewater-glen-associations-scary-post-claiming-the-granville-avenue-traffic-safety-proposal-would-cause-chaos"
+      }
+    ],
+    "confidence": "sourced"
+  },
+  {
+    "id": "il-chicago-2027-q-traffic-barriers-signage-removals-at-granville-2",
+    "state": "IL",
+    "level": "city",
+    "jurisdiction": "Parts of Chicago (only in 48th Ward, precincts 30, 34 and 35)",
+    "only_in": [
+      {
+        "district": "Ward 48",
+        "precincts": [
+          "48030",
+          "48034",
+          "48035"
+        ]
+      }
+    ],
+    "number": "Traffic Barriers and Signage Removals at Granville Avenue",
+    "short_title": "Granville Avenue barriers",
+    "official_title": "Shall the City remove all barriers and signage installed in 2025 which prevent motor vehicle access to Granville Avenue from both Broadway and Clark Street and have resulted in a diversion of traffic, including trucks and first responder emergency vehicles, to nearby 48th Ward side streets?",
+    "plain_summary": "Asks if the city should take out the barriers and signs it put on Granville Avenue in 2025. The question says they keep drivers from getting onto Granville from Broadway and Clark Street.",
+    "yes_means": "A yes tells the city to take the barriers and signs out.",
+    "no_means": "A no tells the city to leave them in place.",
+    "current_law": "In 2025, the city made parts of Granville one-way for cars, including the blocks next to Clark Street and Broadway. The city says the street has more than its share of crashes, and much more traffic than other residential streets.",
+    "fiscal_impact": null,
+    "pass_threshold": "Advisory only: the result is not binding and doesn’t change any law.",
+    "referred_by": "citizen_initiative",
+    "confusing_wording_note": "A yes means take them out, and a no means keep them. The wording argues for a yes: it says the barriers pushed traffic, trucks and emergency vehicles onto side streets, and doesn't give the city's reason for them.",
+    "supporters_case": {
+      "text": "Before the change, the Edgewater Glen Association's board president argued against it and called Granville \"vital for emergency vehicle access.\"",
+      "source": "https://chi.streetsblog.org/2025/02/06/lets-debunk-edgewater-glen-associations-scary-post-claiming-the-granville-avenue-traffic-safety-proposal-would-cause-chaos"
+    },
+    "opponents_case": {
+      "text": "The city says the changes are meant to slow drivers down, and to make the street safer and easier to use for everyone.",
+      "source": "https://www.chicago.gov/city/en/sites/complete-streets-chicago/home/featured-projects-and-innovations/projects0/GranvilleCompleteStreets.html"
+    },
+    "official_text_url": "https://chicagoelections.gov/getting-ballot/candidates",
+    "official_guide_url": null,
+    "explainers": [],
+    "sources": [
+      {
+        "name": "Chicago Board of Elections, 2027 Guidelines for Advisory Referenda",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/2027%20Advisory%20Referenda%20Guidelines-WEB.pdf"
+      },
+      {
+        "name": "Chicago Board of Elections, Referenda & Local Options",
+        "url": "https://chicagoelections.gov/getting-ballot/referenda-local-options"
+      },
+      {
+        "name": "City of Chicago, Granville Avenue Complete Streets",
+        "url": "https://www.chicago.gov/city/en/sites/complete-streets-chicago/home/featured-projects-and-innovations/projects0/GranvilleCompleteStreets.html"
+      },
+      {
+        "name": "Streetsblog Chicago",
+        "url": "https://chi.streetsblog.org/2025/10/07/eyes-on-the-street-the-basically-completed-granville-greenway-has-likely-reduced-car-traffic-increased-sustainable-transportation-use"
+      },
+      {
+        "name": "Streetsblog Chicago",
+        "url": "https://chi.streetsblog.org/2025/02/06/lets-debunk-edgewater-glen-associations-scary-post-claiming-the-granville-avenue-traffic-safety-proposal-would-cause-chaos"
+      }
+    ],
+    "confidence": "sourced"
+  },
+  {
+    "id": "il-chicago-2027-q-zoning-change-tax-break-lakefront-development-3",
+    "state": "IL",
+    "level": "city",
+    "jurisdiction": "Parts of Chicago (only in 48th Ward, precinct 33)",
+    "only_in": [
+      {
+        "district": "Ward 48",
+        "precincts": [
+          "48033"
+        ]
+      }
+    ],
+    "number": "Zoning Change and Tax Break for Lakefront Development",
+    "short_title": "Sheridan and Thorndale towers",
+    "official_title": "Shall the City grant a zoning change from “residential” to a “community shopping district” and give a 30-year tax break to a multi-building high-rise development proposed to have approximately 600 units and retail stores and to be built directly on the lakefront at the intersection of Sheridan Road and Thorndale given that such development would exceed previously enacted Sheridan Road height and density zoning limitations designed to reduce traffic on busy Sheridan Road, and that it would be the first private development constructed directly on Chicago’s Lake Michigan shore since the Chicago Lake Michigan and Lakefront Protection Ordinance was enacted in 1973?",
+    "plain_summary": "Asks if the city should change the zoning and give a 30-year tax break for a group of tall buildings on the lakefront at Sheridan Road and Thorndale. The question says it would have about 600 homes, plus stores. It also says the project would go past the height and density limits set for Sheridan Road, and would be the first private development built right on the lakeshore since a 1973 law to protect it.",
+    "yes_means": "A yes tells the city to approve the zoning change and the tax break.",
+    "no_means": "A no tells the city not to approve the zoning change or the tax break.",
+    "current_law": "The Chicago Plan Commission approved this project on December 17, 2026. It still needs votes by the City Council and its zoning committee. The land belongs to Emanuel Congregation, a synagogue. Its website says the developer hasn't asked for any special tax break, but might qualify for the usual affordable housing programs.",
+    "fiscal_impact": null,
+    "pass_threshold": "Advisory only: the result is not binding and doesn’t change any law.",
+    "referred_by": "citizen_initiative",
+    "confusing_wording_note": "The wording argues for a no: most of it lists reasons against the project. It joins two things, the zoning change and the tax break, in one yes or no. It doesn't mention the new synagogue or the affordable homes in the plan.",
+    "supporters_case": {
+      "text": "Neighbors of Edgewater & Uptown, which backs the project, points to its more than 100 affordable homes, many of them big enough for families.",
+      "source": "https://chicago.suntimes.com/real-estate/2026/12/17/edgewater-synagogue-emanuel-project-chicago-plan-commission"
+    },
+    "opponents_case": {
+      "text": "Edgewater Residents for Responsible Development wants the land to be a public park. It says the project takes beach and shore \"away from the public forever.\"",
+      "source": "https://chicago.suntimes.com/real-estate/2026/12/17/edgewater-synagogue-emanuel-project-chicago-plan-commission"
+    },
+    "official_text_url": "https://chicagoelections.gov/getting-ballot/candidates",
+    "official_guide_url": null,
+    "explainers": [],
+    "sources": [
+      {
+        "name": "Chicago Board of Elections, 2027 Guidelines for Advisory Referenda",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/2027%20Advisory%20Referenda%20Guidelines-WEB.pdf"
+      },
+      {
+        "name": "Chicago Board of Elections, Referenda & Local Options",
+        "url": "https://chicagoelections.gov/getting-ballot/referenda-local-options"
+      },
+      {
+        "name": "Chicago Sun-Times",
+        "url": "https://chicago.suntimes.com/real-estate/2026/12/17/edgewater-synagogue-emanuel-project-chicago-plan-commission"
+      },
+      {
+        "name": "Chicago Sun-Times",
+        "url": "https://chicago.suntimes.com/real-estate/2026/12/11/battle-over-emanuel-congregations-new-lakefront-synagogue-continues-ahead-of-first-city-vote"
+      },
+      {
+        "name": "Emanuel Congregation, project questions and answers",
+        "url": "https://www.emanuelcong.org/faqs"
+      }
+    ],
+    "confidence": "sourced"
+  },
+  {
+    "id": "il-chicago-2027-q-alderperson-support-tax-big-corporations",
+    "state": "IL",
+    "level": "city",
+    "jurisdiction": "Parts of Chicago (only in 50th Ward, precincts 6, 7, 8, 13, 15, 19, 20 and 21)",
+    "only_in": [
+      {
+        "district": "Ward 50",
+        "precincts": [
+          "50006",
+          "50007",
+          "50008",
+          "50013",
+          "50015",
+          "50019",
+          "50020",
+          "50021"
+        ]
+      }
+    ],
+    "number": "Alderperson Support for a Tax on Big Corporations",
+    "short_title": "Tax on big companies",
+    "official_title": "Shall our alderperson vote to pass a tax on big corporations that have 500 or more employees (would not apply to grocery stores or nonprofits), in order to fund youth jobs, public mental healthcare, and violence prevention services?",
+    "plain_summary": "Asks if the 50th Ward's alderperson should vote for a tax on companies with 500 or more workers, not counting grocery stores and nonprofits. The money would go to youth jobs, public mental health care and violence prevention.",
+    "yes_means": "A yes tells the alderperson you want a vote for this tax.",
+    "no_means": "A no tells the alderperson you don't want a vote for this tax.",
+    "current_law": "Chicago doesn't have a tax like this. It ended an older one in 2014. The mayor's 2027 budget plan had one for companies with more than 125 workers, but he dropped it on December 11, 2026.",
+    "fiscal_impact": null,
+    "pass_threshold": "Advisory only: the result is not binding and doesn’t change any law.",
+    "referred_by": "citizen_initiative",
+    "confusing_wording_note": "It doesn't say how big the tax would be or how it would be figured.",
+    "supporters_case": {
+      "text": "On his own version of the tax, Mayor Brandon Johnson said it would affect about 2.8% of Chicago corporations and reward hiring in neighborhoods that need jobs.",
+      "source": "https://chicago.suntimes.com/city-hall/2026/11/24/brandon-johnson-revised-budget-proposal-alderpeople-opposition-vacant-land-tax"
+    },
+    "opponents_case": {
+      "text": "On the mayor's version, Ald. Bill Conway said it would reach nearly a third of the city's workforce, and called it \"a widespread tax on jobs.\"",
+      "source": "https://chicago.suntimes.com/city-hall/2026/11/24/brandon-johnson-revised-budget-proposal-alderpeople-opposition-vacant-land-tax"
+    },
+    "official_text_url": "https://chicagoelections.gov/getting-ballot/candidates",
+    "official_guide_url": null,
+    "explainers": [],
+    "sources": [
+      {
+        "name": "Chicago Board of Elections, 2027 Guidelines for Advisory Referenda",
+        "url": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/2027%20Advisory%20Referenda%20Guidelines-WEB.pdf"
+      },
+      {
+        "name": "Chicago Board of Elections, Referenda & Local Options",
+        "url": "https://chicagoelections.gov/getting-ballot/referenda-local-options"
+      },
+      {
+        "name": "FOX 32 Chicago",
+        "url": "https://www.fox32chicago.com/news/mayor-brandon-johnson-drops-head-tax-proposes-cuts-chicago-budget-battle"
+      },
+      {
+        "name": "Chicago Sun-Times",
+        "url": "https://chicago.suntimes.com/city-hall/2026/11/24/brandon-johnson-revised-budget-proposal-alderpeople-opposition-vacant-land-tax"
+      },
+      {
+        "name": "The TRiiBE",
+        "url": "https://thetriibe.com/2025/11/emanuel-killed-it-johnson-wants-it-back-chicagos-corporate-head-tax-debate-is-about-more-than-money/"
+      },
+      {
+        "name": "CBS News Chicago",
+        "url": "https://www.cbsnews.com/chicago/news/mayor-brandon-johnson-city-council-budget-impasse-head-tax"
+      },
+      {
+        "name": "Chicago Sun-Times",
+        "url": "https://chicago.suntimes.com/city-hall/2026/07/22/advisory-referendums-city-council-battle-opposition-aldermen-mayor-brandon-johnson-tension"
+      }
+    ],
+    "confidence": "sourced"
+  }
+]

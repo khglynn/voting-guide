@@ -1,0 +1,82 @@
+{
+  "kind": "wards",
+  "name": "ward",
+  "title": "Chicago wards, with the precincts a Feb 23, 2027 question is asked in",
+  "places": [
+    "chicago-il-2027-02-23"
+  ],
+  "source_url": "https://data.cityofchicago.org/resource/i8fv-xe4b.geojson?$limit=5000",
+  "source_org": "City of Chicago",
+  "plan": "The 2023 ward map, built from the ward precincts the Chicago Board of Election Commissioners approved on Dec 9, 2025.",
+  "plan_source": "https://data.cityofchicago.org/d/i8fv-xe4b",
+  "layer_dated": "2026-03-12",
+  "layer_dated_from": "the data portal's last update",
+  "fetched": "2026-12-25",
+  "license": "none stated",
+  "label_property": "ward",
+  "props": {
+    "asked": "asked"
+  },
+  "features": 83,
+  "dissolved": "1291 voting precincts merged by ward, asked: one piece per combination",
+  "simplified": "Douglas-Peucker to 10 m, TopoJSON quantized to 100000 steps across the map",
+  "bytes": 38085,
+  "checked": {
+    "on": "2026-12-25",
+    "simplified_vs_original": {
+      "points": 2773,
+      "agree": 2773,
+      "more_than_m_from_a_line": 12
+    },
+    "agrees_with": [
+      {
+        "what": "the city's own ward layer",
+        "source_url": "https://data.cityofchicago.org/resource/p293-wvbd.geojson?$limit=5000",
+        "features_checked": 83,
+        "agree": 83
+      }
+    ],
+    "public_buildings": [
+      {
+        "name": "Chicago City Hall",
+        "answer": "42",
+        "by": "both"
+      },
+      {
+        "name": "Harold Washington Library Center",
+        "answer": "4",
+        "by": "both"
+      },
+      {
+        "name": "Sulzer Regional Library",
+        "answer": "47",
+        "by": "both"
+      },
+      {
+        "name": "Woodson Regional Library",
+        "answer": "21",
+        "by": "both"
+      },
+      {
+        "name": "Logan Square Library",
+        "answer": "35",
+        "by": "both"
+      },
+      {
+        "name": "Edgewater Library",
+        "answer": "48",
+        "by": "both"
+      }
+    ]
+  },
+  "settles": [
+    {
+      "office": "^Alderperson$",
+      "district": "Ward {label}"
+    }
+  ],
+  "asks": {
+    "district": "Ward {label}",
+    "precinct": "{asked}"
+  }
+}

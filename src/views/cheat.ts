@@ -11,7 +11,7 @@ import { cheatTitle, pickLabel } from '../model/labels';
 import { nextStep, afterPolls } from '../model/plan';
 import { hoursLine, nextBodyHTML, countLines } from './planstrip';
 import { nextLine } from '../model/next-vote';
-import { sectionTitle } from './ledger';
+import { sectionTitle, areaWord } from './ledger';
 import { pageURL } from '../native';
 
 /* maybe: a pick on a race the ballot marks "Maybe on your ballot", so the sheet says "if it's on
@@ -24,7 +24,7 @@ const rankNote = (it: Contest): string => `Ranked choice: rank up to ${it.rank_u
 const MAYBE = 'If it’s on your ballot';
 /* An unanswered district question: where to find the answer, and a tap that takes you to it. */
 const Q_SUB = 'Your official sample ballot shows which';
-const Q_ACT = 'Pick your district';
+const qAct = (key: string): string => { const g = S.ballot!.groups.find((x) => x.key === key); return `Pick your ${g ? areaWord(g) : 'district'}`; };
 
 function lines(): Line[] {
   const b = S.ballot!;
@@ -123,7 +123,7 @@ function whatsNextHTML(forPrint: boolean): string {
       <div class="remind">${countLines(h).map((x) => `<p>${esc(x)}</p>`).join('')}</div></div>
     ${forPrint ? figureHTML(true) : ''}
     <div class="nexts nx-page">${nextBodyHTML(h, forPrint, false)}</div>
-    <p class="fine cs-foot">From Kevin’s 2026 voting guide. Official info: <span class="p-url" data-url="${esc(h.official_site.url)}">${esc(h.official_site.name)}</span>.</p>
+    <p class="fine cs-foot">From Kevin’s ${h.election_date.slice(0, 4)} voting guide. Official info: <span class="p-url" data-url="${esc(h.official_site.url)}">${esc(h.official_site.name)}</span>.</p>
   </div>`;
 }
 
@@ -166,7 +166,7 @@ function tableHTML(forPrint: boolean): string {
     if (l.question) {
       // The line goes back to the ballot with that question open, like every other line.
       const qgo = forPrint ? '' : ` data-act="goto" data-q="${esc(l.q!)}"`;
-      rows.push(`<tr class="cs-q"${qgo}><th scope="row">${esc(l.title)}<span class="cs-sub">${Q_SUB}</span>${qgo ? `<button class="cs-go"${qgo}>${Q_ACT}<span class="vh"> for ${esc(l.title)}</span></button>` : ''}</th><td class="undecided">${forPrint ? '________________' : Q_ACT}</td></tr>`);
+      rows.push(`<tr class="cs-q"${qgo}><th scope="row">${esc(l.title)}<span class="cs-sub">${Q_SUB}</span>${qgo ? `<button class="cs-go"${qgo}>${qAct(l.q!)}<span class="vh"> for ${esc(l.title)}</span></button>` : ''}</th><td class="undecided">${forPrint ? '________________' : qAct(l.q!)}</td></tr>`);
       continue;
     }
     const it = l.it;
@@ -206,7 +206,7 @@ export function cheatHTML(forPrint = false): string {
       <div class="remind">${essentials().map((x) => `<p>${esc(x)}</p>`).join('')}</div>
       ${save ? `<p class="notice save-go"><b>Save it before you go.</b> ${esc(save)}</p>` : ''}</div>
     ${tableHTML(forPrint)}
-    <p class="fine cs-foot">From Kevin’s 2026 voting guide.${b.howto.last_verified ? ` Checked ${esc(fmtDate(b.howto.last_verified, { weekday: false }))}.` : ''} Official info: <span class="p-url" data-url="${esc(b.howto.official_site.url)}">${esc(b.howto.official_site.name)}</span>.</p>
+    <p class="fine cs-foot">From Kevin’s ${b.howto.election_date.slice(0, 4)} voting guide.${b.howto.last_verified ? ` Checked ${esc(fmtDate(b.howto.last_verified, { weekday: false }))}.` : ''} Official info: <span class="p-url" data-url="${esc(b.howto.official_site.url)}">${esc(b.howto.official_site.name)}</span>.</p>
   </div>`;
 }
 

@@ -12,6 +12,8 @@ export interface Candidate {
   incumbent: boolean;
   website: string | null;
   website_confidence: Confidence;
+  /* the election office's list still has an objection open against this candidate, so the name can come off */
+  challenged?: true;
   background: string | null;
   own_words: { text: string; is_quote: boolean; source: string | null; source_label?: string | null }[];
   lwv_status: string | null;
@@ -110,6 +112,8 @@ export interface Contest {
   is_retention: boolean;
   /* Short distinguishing label ("Seat 3", "Subdistrict 4") when one office repeats on a ballot. */
   seat_label?: string;
+  /* filed for this race and off its ballot, by the election office's list */
+  off_ballot?: { name: string; why: 'removed' | 'withdrawn' }[];
   candidates: Candidate[];
   sources: Src[];
   confidence: Confidence;
@@ -122,6 +126,9 @@ export interface Measure {
   state: string;
   level: string;
   jurisdiction: string;
+  /* the only districts (by a race's own district on this ballot, "Ward 5"), and the precincts in them, whose ballots
+     ask this question (ballot.ts askedHere) */
+  only_in?: { district: string; precincts?: string[] }[];
   number: string;
   official_title: string | null;
   /* 2 to 5 plain words naming what it does ("Parks bond, $260M"), for rows and the cheat sheet */
@@ -249,6 +256,8 @@ export interface HowTo {
     end: string | null;
     hours_note: string | null;
     vote_centers: boolean | null;
+    /* where "any site" reaches, when it isn't the voter's county: "Chicago", for a city's own election */
+    area?: string;
     lookup_url: string | null;
     /* "minimum": the state's window is a floor every county offers (Florida); "varies": there is
        no statewide window, only a common last day (Illinois). */
@@ -346,7 +355,10 @@ export interface PlaceEarly { start: string; end: string; hours_note: string | n
 /* When a place votes next (data/next-elections.json; the fields are explained atop scripts/next-votes.mjs) */
 export interface NextDay { date: string; what: string; who: 'all' | 'part' | 'party'; if_needed?: true; register_by?: string; register_online?: string; early_start?: string; early_end?: string; mail?: 'will' | 'may' | 'starts'; source: string }
 export interface NextVote { days: NextDay[]; lookup?: { label: string; url: string } }
-export interface PlaceBundle {
+/* A later election's ballot for a place the guide has (data/elections/<day>/): `election` is its day, `of` the place's
+   November id, and its own id is the two joined ("chicago-il-2027-02-23"). `election_name`: "City election". */
+export interface LaterOf { election?: string; of?: string; election_name?: string }
+export interface PlaceBundle extends LaterOf {
   id: string;
   label: string;
   state: string;
@@ -359,6 +371,9 @@ export interface PlaceBundle {
   /* the Census county codes its voters all live in (Oct 29: the City of St. Louis is 29510); an address in
      another county is never this place's (geo.ts outsideOf) */
   county_fips?: string[];
+  /* the Census's name for the place, where only its own voters have this ballot (a city election): an address the
+     Census puts in another city, or none, is never this place's (geo.ts outsideOf) */
+  census_place?: string;
   /* a ZIP that also reaches a town the guide doesn't cover, named for the chooser ("Pine Lawn, in St. Louis
      County"): it never opens the place by itself (app.ts lookZip, geo.ts settleAddress) */
   zip_outside?: Record<string, string>;
@@ -429,6 +444,7 @@ export interface MapMeta {
   title: string;
   county: string | null;    // the county the map covers, when it is one county's
   settles: SettleRule[];
+  asks?: { district: string; precinct: string }; // the ward and precinct a feature is, for questions only some are asked (Measure.only_in)
   shows: string | null;     // a line naming the feature itself: "Your voting precinct: {label} (Travis County)."
   source_url: string;
   source_org: string;
@@ -452,16 +468,21 @@ export interface PlaceCoverage extends Coverage {
   local_races: number;
   local_races_with_picks: number;
 }
+export type IndexState = { name: string; as_of: string | null; election_date: string; official_site: Src; places: string[]; polls_close?: string; results_url?: string; results_source?: string; mail_tracking_url?: string; results_final_by?: string } & Coverage;
+export type IndexPlace = { label: string; state: string; counties: string[]; local_count: number; maps?: string[]; county_fips?: string[]; census_place?: string; zip_outside?: Record<string, string>; local_picks_checked?: LocalPicksChecked; preview?: true } & LaterOf & PlaceCoverage;
 export interface Index {
   generated: string;
+  /* the elections after November's (model/elections.ts): each place's later ballot, the ZIPs that open one, and its
+     state's dates, by state and day ("IL-2027-02-23") */
+  later?: { states: Record<string, IndexState>; places: Record<string, IndexPlace>; zips: Record<string, string[]> };
   /* polls_close, the results page and the mail-ballot tracker (Nov 3): the first page leads with each state's official
      results once its polls close, and its tracker once every state has closed */
-  states: Record<string, { name: string; as_of: string | null; election_date: string; official_site: Src; places: string[]; polls_close?: string; results_url?: string; results_source?: string; mail_tracking_url?: string; results_final_by?: string } & Coverage>;
+  states: Record<string, IndexState>;
   /* county_fips and zip_outside as in PlaceBundle, so the first page can use them before a bundle loads;
      local_picks_checked beside the coverage it speaks for */
   /* preview: a place this visit took in from a city request's preview (app.ts openCityPreview), not in the guide
      for everyone yet; never in the index build-data writes */
-  places: Record<string, { label: string; state: string; counties: string[]; local_count: number; maps?: string[]; county_fips?: string[]; zip_outside?: Record<string, string>; local_picks_checked?: LocalPicksChecked; preview?: true } & PlaceCoverage>;
+  places: Record<string, IndexPlace>;
   zips: Record<string, string[]>;
   /* true when data/get-involved.json was bundled (the app never asks for a file that isn't there) */
   involved?: boolean;

@@ -39,7 +39,13 @@ export interface SiteData {
   index: Index;
   states: Record<string, StateBundle>;
   places: Record<string, PlaceBundle>;
+  /* a later election's state bundles, by state and day ("IL-2027-02-23"); its places are in `places` (model/elections.ts) */
+  later?: Record<string, StateBundle>;
 }
+const laterPlaces = (d: SiteData): Index['places'] => (d.index.later && d.index.later.places) || {};
+/* The later ballot a November page points to: the next one after the build day, else none. */
+const nextBallot = (d: SiteData, id: string, today: string): string | null =>
+  Object.entries(laterPlaces(d)).filter(([, p]) => p.of === id && p.election! >= today).map(([x]) => x).sort()[0] || null;
 /* The built files a page links: the app's own stylesheet (cached for the step into the app) and the small
    script that counts a visit (src/pages/visit.ts). Placeholders when fingerprinting (see pageFingerprint). */
 export interface Assets { css: string; js: string | null }
@@ -102,9 +108,10 @@ const IDS: Record<string, string> = { // the same words as My plan's (views/plan
   photo: 'Photo ID required in person', non_photo_ok: 'ID required in person; non-photo ID is OK',
   first_time_only: 'ID needed only for some first-time voters', none: 'No ID needed for most voters',
 };
+const candName = (k: Contest['candidates'][number]): string => `${esc(k.name)}${k.party || k.challenged ? ` <span class="pg-pty">(${esc([k.party, k.challenged ? 'challenged' : ''].filter(Boolean).join(', '))})</span>` : ''}`;
 const candLine = (c: Contest): string => {
   if (!c.candidates.length) return '';
-  const names = c.candidates.map((k) => `${esc(k.name)}${k.party ? ` <span class="pg-pty">(${esc(k.party)})</span>` : ''}`);
+  const names = c.candidates.map(candName);
   if (c.is_retention) return `<p class="pg-c">${c.candidates.length > 1 ? `Vote to keep or remove: ${names.join(', ')}` : 'You vote on whether this judge stays in office.'}</p>`;
   return `<p class="pg-c">${c.candidates.length === 1 ? 'Unopposed: ' : ''}${names.join(', ')}</p>`;
 };
@@ -113,7 +120,7 @@ function memberHTML(c: Contest): string {
   const { title, sub } = rowTitle(c);
   // A judges' list is named by its court (rowTitle's title); one judge by name, so the court is its sub.
   const label = c.is_retention ? (c.candidates.length > 1 ? title : sub || title) : sub || c.district || title;
-  const names = c.candidates.map((k) => `${esc(k.name)}${k.party ? ` <span class="pg-pty">(${esc(k.party)})</span>` : ''}`);
+  const names = c.candidates.map(candName);
   const line = !names.length ? '' : c.is_retention ? `Vote to keep or remove: ${names.join(', ')}` : `${c.candidates.length === 1 ? 'Unopposed: ' : ''}${names.join(', ')}`;
   return `<li><b>${escP(label)}</b>${line ? ` <span class="pg-c">${line}</span>` : ''}</li>`;
 }
@@ -122,6 +129,7 @@ function memberHTML(c: Contest): string {
    "Only inside city limits": "Only in parts of Columbia" read as if some of the city didn't get it (audit, Oct 29). */
 const CITY_LIMITS = /\binside\b[^.;]*\bcity limits\b/i;
 export const mayLabel = (it: Item, where: string): string =>
+  it.kind === 'measure' && it.only_in ? (/\((only [^)]*)\)/i.exec(it.jurisdiction) || [])[1]?.replace(/^o/, 'O') || `Only in parts of ${where}` :
   it.level === 'city' && CITY_LIMITS.test(it.kind === 'contest' ? it.scope_plain || '' : it.jurisdiction || '') ? 'Only inside city limits' : `Only in parts of ${where}`;
 /* Past this many districts a statewide page says how many instead of listing them (Texas has 150 House seats). */
 const LIST_UP_TO = 12;
@@ -394,29 +402,35 @@ export function placePage(d: SiteData, id: string, a: Assets, today: string): Pa
   const p0 = d.places[id];
   if ((p0.dated || []).some((x) => namedField.test(x.path))) throw new Error(`${id}: a name the guide keys on (its own, its counties') is dated, so no page can say it`);
   // Dated text out first (undated), then the plan as of the build date, for the whole place (no voter's county).
-  const sb0 = d.states[p0.state];
+  const later = p0.election ? d.index.later!.places[id] : null;
+  const E = p0.election ? year(p0.election) : ELECTION;
+  const sb0 = p0.election ? d.later![`${p0.state}-${p0.election}`] : d.states[p0.state];
   const sh = undated(sb0.howto);
   const p = undated(p0);
   const sb = { ...sb0, howto: sh };
-  const ix = d.index.places[id];
+  const ix = later || d.index.places[id];
   const b = buildBallot(sb, [p]);
   b.howto = localHowto(sh, [p], null, today);
   const h = b.howto;
-  const short = pageLabel(d, id);
+  const short = pageLabel(d, p0.of || id);
   const name = placeName(p, short);
   const stName = d.index.states[p.state].name;
   const { races, measures } = countItems(b);
   const counties = countiesLine(p);
-  const lastmod = newest([sb.howto.last_verified, ix.checked, d.index.states[p.state].checked], today);
+  const lastmod = newest([sb.howto.last_verified, ix.checked, later ? null : d.index.states[p.state].checked], today);
   // A county in the name (Austin's pages) takes the room "your" had, to stay under a title's 65.
-  const title = `${name} voting guide: ${short === shortLabel(p.label) ? 'your ' : ''}${ELECTION} ballot`;
+  const title = `${name} voting guide: ${short === shortLabel(p.label) ? 'your ' : ''}${E} ballot`;
   const over = isOver(h, today);
   const counts = `${plural(races, 'race')}, ${plural(measures, 'measure')}`;
   const summary = over ? `${counts} and how they landed` : `${counts}, key dates and where to vote`;
-  const description = over ? `How the ${ELECTION} ballot landed in ${short}, in plain English: ${counts} and the official results.` : `Your ${short} ballot for ${ELECTION}, in plain English: ${summary}.`;
-  const others = d.index.states[p.state].places.filter((x) => x !== id);
+  const description = over ? `How the ${E} ballot landed in ${short}, in plain English: ${counts} and the official results.` : `Your ${short} ballot for ${E}, in plain English: ${summary}.`;
+  const others = later ? [] : d.index.states[p.state].places.filter((x) => x !== id);
+  const nextId = later ? null : nextBallot(d, id, today);
+  // What isn't settled about who's on it, said here as the ballot says it.
+  const still = later && !over ? (p.heads_up || []).filter((x) => x.applies_to === 'ballot' && x.until_close).map((x) => `\n<p>${esc(x.text)}</p>`).join('') : '';
   const body = `
-<p class="pg-lede">${over ? `The ${ELECTION} election is over. See how the races and measures on ${esc(short)} ballots landed, in plain English.` : `See the races and measures on ${esc(short)} ballots, plus when and where to vote, in plain English.`}${counties ? ` Covers ${esc(counties)}.` : ''}</p>
+${nextId ? `<p class="pg-lede"><b>${esc(short)} votes next on ${esc(year(laterPlaces(d)[nextId].election!))}.</b> <a href="${esc(placePath(nextId))}">See that ballot</a></p>
+` : ''}<p class="pg-lede">${over ? `The ${E} election is over. See how the races and measures on ${esc(short)} ballots landed, in plain English.` : `See the races and measures on ${esc(short)} ballots, plus when and where to vote, in plain English.`}${later ? ' Only people who live in the city vote in this one.' : counties ? ` Covers ${esc(counties)}.` : ''}</p>${still}
 <div class="pad">
 <span class="sheet-top" aria-hidden="true"></span><span class="sheet-fill" aria-hidden="true"></span><span class="sheet-bot" aria-hidden="true"></span>
 <a class="bigbtn" href="/?place=${esc(id)}">${over ? `See the ${esc(short)} results` : `Open your ${esc(short)} ballot`}</a>
@@ -426,21 +440,21 @@ ${datesHTML(dateRows(h, p))}
 <h2 class="pg-h2" id="where">${over ? 'Results and your election office' : 'Where to vote'}</h2>
 ${whereHTML(h, p, over)}
 <h2 class="pg-h2" id="id">What to bring</h2>
-${idHTML(h, false)}<p><a href="${esc(statePath(d, p.state))}#id">What counts as ID in ${esc(stName)}</a></p>
+${later ? idHTML(h, true) : `${idHTML(h, false)}<p><a href="${esc(statePath(d, p.state))}#id">What counts as ID in ${esc(stName)}</a></p>`}
 </div>
 <h2 class="pg-h2" id="ballot">What${over ? ' was' : "'s"} on the ballot in ${esc(short)}</h2>
 <p>${plural(races, 'race')} and ${plural(measures, 'measure')} across ${esc(short)}.${b.groups.length || b.mayApply.size ? (over ? ' Your address decided which ones were on yours.' : ' Your address decides which ones are on your ballot. Enter it in the guide to see yours.') : ''}</p>
 ${ballotHTML(b, short)}
 <p style="margin-top:22px"><a class="bigbtn" href="/?place=${esc(id)}">${over ? `See the ${esc(short)} results` : `Open your ${esc(short)} ballot`}</a></p>
 ${others.length ? `<h2 class="pg-h2">Other places in ${esc(stName)}</h2><ul class="pg-places">${others.map((x) => `<li><a href="${esc(placePath(x))}">${esc(pageLabel(d, x))}</a></li>`).join('')}</ul>` : ''}
-<p><a href="${esc(statePath(d, p.state))}">See the statewide ballot for ${esc(stName)}</a></p>`;
+${later ? (d.places[p0.of!] ? `<p><a href="${esc(placePath(p0.of!))}">See how ${esc(short)}’s ${ELECTION} ballot landed</a></p>` : '') : `<p><a href="${esc(statePath(d, p.state))}">See the statewide ballot for ${esc(stName)}</a></p>`}`;
   const path = placePath(id);
   const html = shell({
-    path, title, description, h1: short, kicker: `${stName}: ${ELECTION} ballot`, lastmod, body,
+    path, title, description, h1: short, kicker: `${stName}: ${E} ballot`, lastmod, body,
     crumbs: [[SITE_NAME, '/'], [stName, statePath(d, p.state)], [short, null]],
     about: { '@type': 'Place', name, containedInPlace: { '@type': 'AdministrativeArea', name: stName } },
   }, a, footerHTML(d, sb.howto.last_verified));
-  return { path, file: `${id}.html`, title, description, lastmod, html, kind: 'place', name, summary };
+  return { path, file: `${id}.html`, title, description, lastmod, html, kind: 'place', name: later ? `${name}, ${E}` : name, summary };
 }
 
 /* ---------- a state ---------- */
@@ -501,7 +515,8 @@ export function homeExtras(d: SiteData): { jsonLd: string; noscript: string } {
     }],
   }).replace(/</g, '\\u003c');
   const list = byState(d).map((st) => `<li><a href="${esc(statePath(d, st))}">${esc(d.index.states[st].name)}</a>: ${d.index.states[st].places.map((id) => `<a href="${esc(placePath(id))}">${esc(pageLabel(d, id))}</a>`).join(', ')}</li>`).join('');
-  const noscript = `<noscript><div style="padding:16px;font-family:Georgia,serif;max-width:640px"><p>Turn on JavaScript to build your ballot. Find official voting info for every state at <a href="https://vote.gov/">vote.gov</a>.</p><p>You can still read about the ballot where you live:</p><ul>${list}</ul></div></noscript>`;
+  const next = Object.entries(laterPlaces(d)).map(([id, p]) => `<li><a href="${esc(placePath(id))}">${esc(placeName(p))}, ${esc(year(p.election!))}</a></li>`).join('');
+  const noscript = `<noscript><div style="padding:16px;font-family:Georgia,serif;max-width:640px"><p>Turn on JavaScript to build your ballot. Find official voting info for every state at <a href="https://vote.gov/">vote.gov</a>.</p><p>You can still read about the ballot where you live:</p><ul>${next}${list}</ul></div></noscript>`;
   return { jsonLd: ld, noscript };
 }
 export function notFoundPage(d: SiteData, a: Assets, today: string): string {
@@ -581,7 +596,8 @@ Sitemap: ${ORIGIN}/sitemap.xml
 }
 /* llms.txt (https://llmstxt.org/): what the guide is, in plain words, and every page. */
 export function llmsTXT(d: SiteData, pages: Page[]): string {
-  const places = pages.filter((p) => p.kind === 'place');
+  const later = new Set(Object.keys(laterPlaces(d)).map(placePath));
+  const places = pages.filter((p) => p.kind === 'place' && !later.has(p.path)), next = pages.filter((p) => later.has(p.path));
   const states = pages.filter((p) => p.kind === 'state');
   const nStates = Object.keys(d.index.states).filter((s) => s !== 'DC').length;
   return `# ${SITE_NAME}
@@ -593,7 +609,11 @@ export function llmsTXT(d: SiteData, pages: Page[]): string {
 - At ${ORIGIN}/ a voter enters a ZIP code or address to build their own ballot. Their picks stay on their device.
 - The pages below have the same facts as plain HTML, one per state and one per place.
 
-## States
+${next.length ? `## Voting next
+
+${next.map((p) => `- [${p.name}](${ORIGIN}${p.path}): ${p.summary}`).join('\n')}
+
+` : ''}## States
 
 ${states.map((p) => `- [${p.name}](${ORIGIN}${p.path}): ${p.summary}`).join('\n')}
 
@@ -612,7 +632,7 @@ ${places.map((p) => `- [${p.name}](${ORIGIN}${p.path}): ${p.summary}`).join('\n'
 export function allPages(d: SiteData, a: Assets, today: string): Page[] {
   const states = byState(d).map((st) => statePage(d, st, a, today));
   const places = byState(d).flatMap((st) => d.index.states[st].places.map((id) => placePage(d, id, a, today)));
-  return [...states, ...places];
+  return [...states, ...places, ...Object.keys(laterPlaces(d)).map((id) => placePage(d, id, a, today))];
 }
 /* The newest date any page carries, for the home page's own lastmod. */
 export const homeLastmod = (pages: Page[], today: string): string => newest(pages.map((p) => p.lastmod), today);

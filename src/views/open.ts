@@ -2,7 +2,7 @@
    the buttons to decide. One tap deeper ("Full details") is the reader. */
 import type { Candidate, Contest, Endorser, Item, Measure } from '../types';
 import { S } from '../state';
-import { status, isRCV, isMultiSeat, isMultiJudge, isPartisan, rankMax, ranksOf, ordinal, chosen, chosenIds, contestDistrict, sameSeat } from '../ballot';
+import { status, isRCV, isMultiSeat, isMultiJudge, isPartisan, rankMax, ranksOf, ordinal, chosen, chosenIds, contestDistrict, sameSeat, askedHere } from '../ballot';
 import { andList, esc, fmtDate, hash, plural, host } from '../util';
 import { lineup, weighedIn, orderCandidates, type Lineup } from '../model/tally';
 import { candidateReview, judicialReview, judgesLead, surveyLines, surveySentence, pollsFor, raceRatings, hasRatings, type Review } from '../model/judges';
@@ -62,6 +62,7 @@ function whereHTML(it: Item): string {
   if (it.kind !== 'contest') {
     if (b.onlyIn[it.id]) return `<p class="ob-meta">Only on ballots in ${esc(b.onlyIn[it.id].join(', '))}.</p>`;
     if (!b.mayApply.has(it.id)) return '';
+    if (it.only_in && askedHere(it) === 'yes') return `<p class="ob-meta">Only some ballots here ask this, and yours does. <button class="linkbtn" data-act="notmine" data-id="${esc(it.id)}" data-fk="nm-${esc(it.id)}">Not on my ballot</button></p>`;
     // Another district's measure: who votes on it, and a way to clear every one like it at once.
     const same = [...b.mayApply].filter((id) => id !== it.id && !S.b.notMine.includes(id) && (b.byId.get(id) as Measure | undefined)?.jurisdiction === it.jurisdiction);
     return mayHTML(it, it.jurisdiction, same.length, 'Hide all N for this area');
@@ -277,7 +278,7 @@ function listHTML(c: Contest, l: Lineup, only?: Candidate[]): string {
   const cands = only || orderCandidates(c, l);
   const chosen = (k: Candidate) => (isRCV(c) ? ranksOf(c.id).includes(k.name) : isMultiSeat(c) ? S.b.picks[`${c.id}|${k.name}`] === 'PICK' : S.b.picks[c.id] === k.name);
   const row = (k: Candidate) => `<li class="cl${chosen(k) ? ' on' : ''}">
-      <span class="cl-n"><b>${esc(k.name)}</b><span class="py">${esc([partyText(c, k), k.incumbent ? 'incumbent' : ''].filter(Boolean).join(', '))}</span>${backedBy(c, k, l)}${wordsLine(k)}</span>
+      <span class="cl-n"><b>${esc(k.name)}</b><span class="py">${esc([partyText(c, k), k.incumbent ? 'incumbent' : '', k.challenged ? 'challenged' : ''].filter(Boolean).join(', '))}</span>${backedBy(c, k, l)}${wordsLine(k)}</span>
       ${pickBtn(c, k, 'pick cl-b')}</li>`;
   const wi = cands.filter((k) => isWriteIn(k) && !chosen(k));
   // With endorsements off there's no grid, so each candidate's own words show in full (UX walk, Oct 20).
@@ -329,7 +330,7 @@ function raceHTML(c: Contest): string {
     const mineIdx = cands.findIndex((k) => (multi ? S.b.picks[`${c.id}|${k.name}`] === 'PICK' : S.b.picks[c.id] === k.name));
     const page = Math.min(S.ui.page[c.id] ?? (mineIdx >= 0 ? Math.floor(mineIdx / PAGE) : 0), pages - 1);
     shown = cands.slice(page * PAGE, page * PAGE + PAGE);
-    const cols = shown.map((k) => ({ key: k.name, head: k.short, sub: [partyText(c, k), k.incumbent ? 'incumbent' : ''].filter(Boolean).join(', '), mine: multi ? S.b.picks[`${c.id}|${k.name}`] === 'PICK' : S.b.picks[c.id] === k.name }));
+    const cols = shown.map((k) => ({ key: k.name, head: k.short, sub: [partyText(c, k), k.incumbent ? 'incumbent' : '', k.challenged ? 'challenged' : ''].filter(Boolean).join(', '), mine: multi ? S.b.picks[`${c.id}|${k.name}`] === 'PICK' : S.b.picks[c.id] === k.name }));
     const foot = shown.map((k) => `<td>${pickBtn(c, k)}</td>`).join('');
     body += gridHTML(c, l, cols, foot);
     if (pages > 1) {
@@ -355,8 +356,24 @@ function raceHTML(c: Contest): string {
     ${rcv ? rcvHeadHTML(c) : ''}${nonpartisan}
     ${raceRatingsHTML(c)}
     ${body}
+    ${rosterHTML(c)}
     ${othersHTML(c)}
     ${useGrid ? voicesHTML(c, shown) : ''}`;
+}
+/* Who can still come off this ballot, and who has (Candidate.challenged, Contest.off_ballot): by the election office's own
+   list, as of its day. Nothing once the polls close. */
+export function rosterHTML(c: Contest): string {
+  if (resultsMode()) return '';
+  const open = c.candidates.filter((k) => k.challenged).map((k) => k.name);
+  const off = (why: string): string[] => (c.off_ballot || []).filter((x) => x.why === why).map((x) => x.name);
+  const lines = [
+    open.length ? `<b>Challenged:</b> ${esc(andList(open))}. Someone objected to ${open.length === 1 ? 'this candidate’s' : 'these candidates’'} paperwork, and the election board hasn’t decided yet.` : '',
+    off('removed').length ? `<b>Taken off the ballot:</b> ${esc(andList(off('removed')))}.` : '',
+    off('withdrawn').length ? `<b>Dropped out:</b> ${esc(andList(off('withdrawn')))}.` : '',
+  ].filter(Boolean);
+  if (!lines.length) return '';
+  const src = c.sources[0];
+  return `<div class="roster">${lines.map((l) => `<p>${l}</p>`).join('')}${src ? `<p class="fine">${ext(src.url, src.name)}</p>` : ''}</div>`;
 }
 const listNames = (ks: Candidate[]): string => ks.length <= 1 ? (ks[0]?.short || '') : `${ks.slice(0, -1).map((k) => k.short).join(', ')} and ${ks[ks.length - 1].short}`;
 const ARROW_LEFT_OR_RIGHT = (fwd: boolean): string => (fwd ? ARROW : '<svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M12 3L6 9l6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>');

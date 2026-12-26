@@ -4,7 +4,7 @@
      id="i-<item id>" + data-item on every item, data-undecided on undecided rows,
      data-q="<group key>" on district questions, data-act on every control,
      .sec[data-sec] with .sec-count, .unopp .disc for unopposed races, .bar-txt in the bar. */
-import type { Contest, HeadsUp, Item, PlaceBundle } from '../types';
+import type { Contest, HeadsUp, Item, Measure, PlaceBundle } from '../types';
 import { S, type BallotState } from '../state';
 import {
   SECTIONS, type SectionKey, type Entry, type Group, entriesBySection, status, isDecision, sectionOf, decisionItems, isMultiJudge, isMaybe,
@@ -18,14 +18,16 @@ import { FOUND_ONLY, CHECKING, addressKinds } from '../model/address';
 import { judgeBatch, judicialReview, judgesLead, judgesRule } from '../model/judges';
 import { ext, sampleBallot, isOpen, escP, leadRest, reportAttrs, HIDE, safeURL } from './common';
 import { lensSummary } from './lens';
-import { covOf, cardShows, cardAsks, headCovHTML } from './coverage';
+import { covOf } from '../model/coverage';
+import { cardShows, cardAsks, headCovHTML } from './coverage';
 import { noEndorsements } from '../model/lens';
 import { addrHTML } from './mast';
 import { messages } from './pass';
 import { openHTML, censusSettles, addressSettles } from './open';
-import { mapCounty, seatless } from '../model/maps';
+import { districtKey, mapCounty, seatless } from '../model/maps';
 import { nextStep, afterPolls } from '../model/plan';
 import { nearNow, fmtMiles } from '../model/sites';
+import { laterOf } from '../model/elections';
 import { outcomeNote, resultOf, resCol, noResCol, resultsOn, resultsMode, hasNumbers, footInfo, ballotSources, sourceDown, progressOf, fmtTime, checkedAt, figure, R, hideDecidedNow, labelWords, type ResCol } from '../model/results';
 import { figureHTML } from './figure';
 
@@ -67,11 +69,11 @@ function sectionSub(sec: SectionKey): string {
    A note can wait on what we know about you (Kevin, Nov 3: a 645-character "which county" note under the
    precinct his address had just found). `until_close`: how to mark or bring the ballot, gone once the polls close
    ("Your ballot has two cards. Check all four sides." sat over the results until Dec 24). `zips`: only for a voter whose ZIP is in the list, or whose ZIP we
-   don't know. `until_address`: a note about which page or county you're on, gone once an address lookup has
+   don't know (on a later election's ballot, only the listed ones). `until_address`: a note about which page or county you're on, gone once an address lookup has
    placed this ballot (S.b.addrNote, which only a lookup sets). At the top of the ballot such a note is a
    quiet line in the address box, beside the button that settles it (addrBoxHTML), not a callout. */
 export const headsShows = (h: HeadsUp, b: BallotState = S.b): boolean =>
-  !(h.until_address && b.addrNote) && !(h.until_close && afterPolls(S.ballot?.howto)) && !(h.zips && h.zips.length && b.zip && !h.zips.includes(b.zip));
+  !(h.until_address && b.addrNote) && !(h.until_close && afterPolls(S.ballot?.howto)) && !(h.zips && h.zips.length && (b.zip ? !h.zips.includes(b.zip) : !!laterOf(S.ballot?.places)));
 function headsAt(applies: string): HeadsUp[] {
   const b = S.ballot!;
   const all = [...(b.howto.heads_up || []), ...b.places.flatMap((p) => p.heads_up || [])];
@@ -154,6 +156,8 @@ export function rowHTML(it: Item): string {
   </li>`;
 }
 export const qId = (g: Group): string => `q-${hash(g.key)}`;
+/* What a voter calls the area this question is about: Chicago's alderpersons have wards, everything else here a district. */
+export const areaWord = (g: Group): string => (g.members.every((id) => /^Ward \d/.test((S.ballot!.byId.get(id) as Contest).district || '')) ? 'ward' : 'district');
 /* A district question's line under its title: "Depends on your address" while "Use my address" can
    still answer it; otherwise the sample ballot is what settles it (Kevin, Oct 20: after a lookup,
    "depends on your address" on every row it couldn't settle read as "your address wasn't enough"). */
@@ -163,7 +167,7 @@ function questionHTML(g: Group): string {
   return `<li class="row is-q${open ? ' is-open' : ''}" id="${qId(g)}" data-q="${esc(g.key)}" data-undecided>
     <button class="row-hd" data-act="row" data-id="${esc(`q:${g.key}`)}" aria-expanded="${open}" data-fk="row-${qId(g)}">
       <span class="mk" aria-hidden="true"><i></i></span><span class="ttl"><span class="t"><b>${esc(cleanOffice(g.office))}</b><small>${qSub(g)}</small></span></span>
-      ${qVerdict('Pick your district')}${CHEV}</button>
+      ${qVerdict(`Pick your ${areaWord(g)}`)}${CHEV}</button>
     ${open ? questionBodyHTML(g) : ''}
   </li>`;
 }
@@ -217,8 +221,8 @@ function questionBodyHTML(g: Group): string {
   const finders = findersFor(g);
   const sb = sampleBallot();
   return `<div class="ob dq">
-    <h3 class="dq-h">Pick your ${esc(cleanOffice(g.office))} district</h3>
-    <p class="ob-lede">${esc(where())} has ${choices.length} of these districts. Your official sample ballot lists yours.</p>
+    <h3 class="dq-h">Pick your ${areaWord(g) === 'ward' ? 'ward' : `${esc(cleanOffice(g.office))} district`}</h3>
+    <p class="ob-lede">${esc(where())} has ${choices.length} ${areaWord(g) === 'ward' ? 'wards' : 'of these districts'}. Your official sample ballot lists yours.</p>
     <div class="opts">${addressSettles(members[0]) && !S.b.addrNote ? `<button class="opt opt-addr" data-act="addr-open" data-fk="dq-addr"><b>Use my address</b><small>${censusSettles(members[0]) ? 'The Census lookup finds it for you' : 'Your address finds it on the official map'}</small></button>` : ''}${choices.map((c) => { const [l, sub] = optionLabel(c); return `<button class="opt" data-act="district" data-g="${esc(g.key)}" data-v="${esc(c.id)}" data-fk="d-${esc(c.id)}"><b>${esc(choices.length < members.length ? seatless(l) : l)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</button>`; }).join('')}
       <button class="opt opt-unsure" data-act="district" data-g="${esc(g.key)}" data-v="*" data-fk="d-${hash(g.key)}-x">${resultsMode() ? `<b>Show all ${members.length}</b><small>See each one’s count, marked “Maybe on your ballot”</small>` : `<b>Not sure? Skip for now</b><small>Show all ${members.length}, each marked “Maybe on your ballot”</small>`}</button>
       <button class="opt opt-unsure" data-act="district" data-g="${esc(g.key)}" data-v="none" data-fk="d-${hash(g.key)}-n"><b>${esc(noneLabel(g))}</b></button></div>
@@ -283,7 +287,7 @@ function unoppHTML(sec: SectionKey, list: Contest[]): string {
     ${isOpen(k) ? `<ul class="unopp-list">${list.map((c) => {
       const k1 = c.candidates[0];
       const r = rowTitle(c);
-      return `<li id="i-${esc(c.id)}" data-item="${esc(c.id)}"><span class="u-t">${esc(r.title)}${r.sub ? `, ${esc(r.sub)}` : ''}</span> <b>${esc(k1.name)}</b>${k1.party ? ` <span class="py">${esc(k1.party)}</span>` : ''}${b.mayApply.has(c.id) && !(S.b.mine || []).includes(c.id) ? ' <span class="tag">Maybe on your ballot</span>' : ''}</li>`;
+      return `<li id="i-${esc(c.id)}" data-item="${esc(c.id)}"><span class="u-t">${esc(r.title)}${r.sub ? `, ${esc(r.sub)}` : ''}</span> <b>${esc(k1.name)}</b>${k1.challenged ? ' (challenged, not settled yet)' : ''}${k1.party ? ` <span class="py">${esc(k1.party)}</span>` : ''}${b.mayApply.has(c.id) && !(S.b.mine || []).includes(c.id) ? ' <span class="tag">Maybe on your ballot</span>' : ''}</li>`;
     }).join('')}</ul>` : ''}</li>`;
 }
 
@@ -370,6 +374,7 @@ function blocks(sec: SectionKey, entries: Entry[]): Block[] | null {
   if (rows.length <= GROUP_AT) return null;
   const out: Block[] = [];
   for (const e of rows) {
+    if (e.t === 'asked') continue; // measures only
     const id = e.t === 'question' || e.t === 'groupline' ? e.group.members[0] : e.id;
     const it = b.byId.get(id) as Contest;
     const label = courtGroup(it);
@@ -384,11 +389,18 @@ export function groupCounts(sec: SectionKey): [string, string][] {
   const bl = blocks(sec, entriesBySection().get(sec) || []);
   return bl ? bl.map((g) => [g.key, sectionCount(g.entries)]) : [];
 }
+/* The questions only some of this ballot's voters are asked, until it knows which voter this is (ballot.ts askedHere). */
+function askedHTML(ids: string[]): string {
+  const g = S.ballot!.groups.find((x) => S.b.districts[x.key] === undefined && ids.some((id) => (S.ballot!.byId.get(id) as Measure).only_in!.some((o) => x.members.some((m) => districtKey((S.ballot!.byId.get(m) as Contest).district || '') === districtKey(o.district)))));
+  return `<li class="row asked"><div class="gl-in"><span class="gl-t"><b>${plural(ids.length, 'more question')}</b> ${ids.length === 1 ? 'is' : 'are'} only on some ballots. Your address or your ${esc(g ? cleanOffice(g.office).toLowerCase() === 'alderperson' ? 'ward' : 'district' : 'district')} shows if you get one.</span>
+    <button class="linkbtn" data-act="${S.b.addrNote && g ? 'goto' : 'addr-open'}"${S.b.addrNote && g ? ` data-q="${esc(g.key)}"` : ''} data-fk="asked">${S.b.addrNote && g ? 'Pick yours' : 'Use my address'}</button></div></li>`;
+}
 function entryHTML(e: Entry): string {
   const b = S.ballot!;
   if (e.t === 'question') return questionHTML(e.group);
   if (e.t === 'groupline') return glineHTML(e.group);
   if (e.t === 'notmine') return ''; // at the bottom (offHTML)
+  if (e.t === 'asked') return askedHTML(e.ids);
   return rowHTML(b.byId.get(e.id)!);
 }
 /* "Hide races I've decided" hides a row once it is decided, except the open one, the one in its beat
@@ -398,7 +410,7 @@ function entryHTML(e: Entry): string {
 export const hiddenByOnly = (e: Entry, sec: SectionKey): boolean => {
   // After the close every row carries its count, so the filter hides nothing (model/results.ts hideDecidedNow).
   if (!hideDecidedNow()) return false;
-  if (e.t === 'question' || S.ui.reveal.has(sec)) return false;
+  if (e.t === 'question' || e.t === 'asked' || S.ui.reveal.has(sec)) return false;
   if (e.t !== 'item') return true;
   if (e.id === S.ui.beat || e.id === S.ui.row) return false;
   return status(S.ballot!.byId.get(e.id)!) !== 'open';
@@ -647,9 +659,12 @@ function addrParts(): AddrParts | null {
     ? ` ${andList(left3.map((x) => `<button class="linkbtn" data-act="goto" ${x.act}>${esc(x.name)}</button>`))}.` : '';
   const rest = (k: number): string => `<p class="addr-n"><b>${k === 1 ? '1 race needs' : `${k} races need`} your official sample ballot${named ? ':' : '.'}</b>${named || why}</p>`;
   if (!note) {
-    if (!n) return null;
+    // With no race here waiting on an address, the form alone, when it's open: the coverage card asks for one to find
+    // the voter's city (a split ZIP on Illinois's statewide races, none of which depend on it).
+    const asked = form ? { lines: '', form, btns: [] } : null;
+    if (!n) return asked;
     const look = addressHelps();
-    if (over && !look) return null;
+    if (over && !look) return asked;
     // Before a lookup, what it can and can't do, so what's left after it is no surprise.
     const k = look ? addressRaces().filter((c) => addressSettles(c)).length : 0;
     const tail = !look ? ' Your official sample ballot shows which are yours.' : k < n ? ` Your address can find ${k} of them.${over ? '' : ` Your official sample ballot shows all ${n}.`}` : n > 1 ? ` Your address can find ${n === 2 ? 'both' : `all ${n}`}.` : '';
@@ -893,7 +908,7 @@ function resMenuHTML(where: 'toc' | 'rail'): string {
     ${secs}</ul>
     <div class="nv-from">${srcList}${links}</div>
     <ul class="nv-list nv-end nv-next-step">${row('data-act="cheat"', 'cheat', 'What’s next', '', ' nv-plan')}
-    ${row('data-act="picks"', 'picks', 'Endorsements', noEndorsements() ? 'Off' : lensSummary())}</ul>
+    ${row('data-act="picks"', 'picks', 'Endorsements', lensSummary())}</ul>
     <ul class="nv-list nv-end"><li><button class="nv nv-report" ${reportAttrs({ fk: `${where}-report` })}><span class="nv-t">Report a problem</span><span class="nv-n"></span>${ARROW}</button></li>
     ${row('data-act="shelf" data-kind="how" aria-haspopup="dialog"', 'how', 'How this guide works', '', ' nv-how')}</ul>`;
 }

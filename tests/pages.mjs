@@ -21,6 +21,7 @@ import vm from 'node:vm';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
+import ts from 'typescript';
 import { createServer } from 'vite';
 import { changedUrls } from '../scripts/indexnow.mjs';
 
@@ -32,6 +33,11 @@ const index = read('index.json');
 const data = { index, states: {}, places: {} };
 for (const st of Object.keys(index.states)) data.states[st] = read(`state-${st}.json`);
 for (const id of Object.keys(index.places)) data.places[id] = read(`place-${id}.json`);
+// The later elections' ballots (index.json's `later`) are places too, each with its own day's state bundle.
+const laterIds = Object.keys((index.later || { places: {} }).places);
+data.later = Object.fromEntries(Object.keys((index.later || { states: {} }).states).map((k) => [k, read(`state-${k}.json`)]));
+for (const id of laterIds) data.places[id] = read(`place-${id}.json`);
+const stateOf = (pb) => (pb.election ? data.later[`${pb.state}-${pb.election}`] : data.states[pb.state]);
 
 const vite = await createServer({ root: ROOT, configFile: false, logLevel: 'error', server: { middlewareMode: true, hmr: false }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } });
 const site = await vite.ssrLoadModule('/src/pages/site.ts');
@@ -51,7 +57,7 @@ const bodyOf = (html) => html.split('<body')[1] || '';
 const ldOf = (html) => { const m = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/); return m ? JSON.parse(m[1]) : null; };
 
 const pages = site.allPages(data, A, TODAY);
-const placeIds = Object.keys(index.places);
+const placeIds = [...Object.keys(index.places), ...laterIds];
 const stateCodes = Object.keys(index.states);
 
 /* ---------- one page per place and per state ---------- */
@@ -64,19 +70,19 @@ const OUR_WORDS = /—|–|\b[A-Z]{4,}\b/;
 for (const id of placeIds) {
   const p = pages.find((x) => x.path === `/${id}`);
   const pb = data.places[id];
-  const short = site.pageLabel(data, id);
+  const short = site.pageLabel(data, pb.of || id);
   if (!p) { bad.title.push(`${id}: no page`); continue; }
   if (!p.title.includes(short) || p.title.length > 65 || !p.description.includes(short) || p.description.length > 160) bad.title.push(`${id}: "${p.title}" / ${p.description.length} chars`);
   if (!p.html.includes(`<link rel="canonical" href="${site.ORIGIN}/${id}">`)) bad.canon.push(id);
   if (!new RegExp(`<h1 class="place">${short.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</h1>`).test(p.html.replace(/&#39;/g, "'"))) bad.h1.push(id);
   if (!p.html.includes(`href="/?place=${id}"`)) bad.button.push(id);
   // Every race and measure the app would show on this place's ballot, by its row title (district races once).
-  const ballot = bl.buildBallot(data.states[pb.state], [pb]);
+  const ballot = bl.buildBallot(stateOf(pb), [pb]);
   st8.S.ballot = ballot;
   const text = textOf(bodyOf(p.html));
   const missing = ballot.items.filter((it) => !text.includes(labels.rowTitle(it).title.replace(/\s+/g, ' ')));
   if (missing.length) bad.items.push(`${id}: ${missing.slice(0, 3).map((it) => labels.rowTitle(it).title).join(' | ')}${missing.length > 3 ? ` +${missing.length - 3}` : ''}`);
-  if (!text.includes('Election Day: Tue, Nov 3') || (ballot.howto.early_in_person.available && ballot.howto.early_in_person.start && !text.includes('voting: '))) bad.dates.push(id);
+  if (!text.includes(`Election Day: ${fmtDate(pb.election || '2026-11-03')}`) || (ballot.howto.early_in_person.available && ballot.howto.early_in_person.start && !text.includes('voting: '))) bad.dates.push(id);
   // Structured data: it parses, and it says what the page is.
   const ld = ldOf(p.html);
   const wp = ld && ld['@graph'].find((g) => g['@type'] === 'WebPage');
@@ -103,9 +109,16 @@ check('no place page carries an endorser, a pick, a lean, a ZIP list or a resear
 check('page titles and descriptions: no em dashes, no all caps', !bad.copy.length, bad.copy.join('; '));
 {
   const src = fs.readFileSync(path.join(ROOT, 'src', 'pages', 'site.ts'), 'utf8');
-  const strings = [...src.matchAll(/`[^`]*`|'[^'\n]*'/g)].map((m) => m[0]).filter((s) => /[a-z] [a-z]/i.test(s));
-  const dashes = strings.filter((s) => /—|–/.test(s));
-  const caps = strings.filter((s) => /\b(?!HTML|JSON|ZIP|NYC|ISD|DPS|CSS)[A-Z]{4,}\b/.test(s.replace(/\$\{[^}]*\}/g, '')));
+  // The words themselves, read by TypeScript: a template inside a template would fool a pattern into reading code as copy.
+  const strings = [];
+  const walk = (n) => {
+    if (ts.isStringLiteral(n) || ts.isNoSubstitutionTemplateLiteral(n) || ts.isTemplateHead(n) || ts.isTemplateMiddle(n) || ts.isTemplateTail(n)) strings.push(n.text);
+    ts.forEachChild(n, walk);
+  };
+  walk(ts.createSourceFile('site.ts', src, ts.ScriptTarget.Latest));
+  const copy = strings.filter((s) => /[a-z] [a-z]/i.test(s));
+  const dashes = copy.filter((s) => /—|–/.test(s));
+  const caps = copy.filter((s) => /\b(?!HTML|JSON|ZIP|NYC|ISD|DPS|CSS)[A-Z]{4,}\b/.test(s));
   check('the page copy in site.ts: no em or en dashes, no all caps, no uppercase transform', !dashes.length && !caps.length && !/text-transform:\s*uppercase/.test(src), [...dashes, ...caps].slice(0, 3).join(' | '));
 }
 // The walls, worded: a statement of fact on every page, never a recommendation.
@@ -118,6 +131,16 @@ check('page titles and descriptions: no em dashes, no all caps', !bad.copy.lengt
   const lastmod = [data.states.TX.howto.last_verified, index.places['austin-tx'].checked, index.states.TX.checked].filter(Boolean).sort().pop();
   check('Austin: lastmod is the newest date its own facts carry, never after today', p.lastmod === (lastmod > TODAY ? TODAY : lastmod), `${p.lastmod} vs ${lastmod}`);
   check('a date in the data past today never becomes a lastmod in the future', site.allPages(data, A, '2026-10-01').every((x) => x.lastmod <= '2026-10-01'));
+}
+/* ---------- a later election's page, beside November's (Dec 25) ---------- */
+for (const id of laterIds) {
+  const pb = data.places[id];
+  const at = (day) => { const all = site.allPages(data, A, day); return { later: all.find((x) => x.path === `/${id}`), nov: all.find((x) => x.path === `/${pb.of}`) }; };
+  const day = fmtDate(pb.election, { weekday: false });
+  const before = at('2026-12-25'), after = at('2027-12-31');
+  check(`${id}: its page is about its own day, never November's`, before.later.title.includes(day) && !/Nov 3/.test(before.later.title + before.later.description));
+  check(`${id}: November's page points to it while it is ahead, and not once it has passed`, before.nov.html.includes(`href="/${id}"`) && !after.nov.html.includes(`href="/${id}"`));
+  check(`${id}: once it has passed, its page says so`, /election is over/.test(textOf(after.later.html)) && !/election is over/.test(textOf(before.later.html)));
 }
 /* ---------- why a race is only on some ballots (audit, Oct 29) ---------- */
 // A city's own race the whole city votes in reads "Only inside city limits", never "Only in parts of Columbia";
@@ -168,7 +191,7 @@ check('page titles and descriptions: no em dashes, no all caps', !bad.copy.lengt
     // As the page reads it: a way back a `dated` entry names never goes on a static page (site.undated; Georgia's
     // drop boxes and Maryland's early voting centers close, Oct 30), so it isn't looked for.
     const place = p.kind === 'place' ? site.undated(data.places[p.path.slice(1)]) : null;
-    const opts = (place?.mail_ballot?.return_options || site.undated(data.states[st].howto).mail_ballot.return_options || []).filter(Boolean);
+    const opts = (place?.mail_ballot?.return_options || site.undated((place ? stateOf(place) : data.states[st]).howto).mail_ballot.return_options || []).filter(Boolean);
     const gone = opts.filter((o) => !text.toLowerCase().includes(norm(o).slice(0, 60).toLowerCase()));
     const oneRule = /Your mail ballot must/.test(p.html) || !/Mail ballot deadline: <b>/.test(p.html);
     if (gone.length || oneRule) ways.push(`${p.path}: ${gone.length} way(s) missing${oneRule ? ', a one-rule heading' : ''}`);
@@ -210,10 +233,10 @@ check('page titles and descriptions: no em dashes, no all caps', !bad.copy.lengt
   const lost = [];
   for (const id of placeIds) {
     const pb = data.places[id];
-    const h = bl.buildBallot(data.states[pb.state], [pb]).howto;
+    const h = bl.buildBallot(stateOf(pb), [pb]).howto;
     const html = pages.find((x) => x.path === `/${id}`).html;
     for (const k of ['early_in_person', 'election_day']) {
-      const st = k === 'early_in_person' ? data.states[pb.state].howto.early_in_person.lookup_url : data.states[pb.state].howto.election_day.lookup_url;
+      const st = stateOf(pb).howto[k].lookup_url;
       const cl = (pb.by_county || []).length > 1 ? pb.by_county : null;
       const has = cl ? cl.every((c) => c.lookups[k]) : false;
       const want = has ? cl.map((c) => c.lookups[k]) : [h[k].lookup_url || st].filter(Boolean);
@@ -257,7 +280,7 @@ check('page titles and descriptions: no em dashes, no all caps', !bad.copy.lengt
   check('no place page built Oct 31 to Nov 3 has a county row without a link, or the heading alone', !bare.length, bare.join(' '));
   // Built after the election, a page found by search says so, leads to the results, and has no way left to vote in it.
   const late = site.allPages(data, A, '2026-12-24'), early = site.allPages(data, A, '2026-11-03');
-  const places = (ps) => ps.filter((x) => x.kind === 'place' || x.kind === 'state');
+  const places = (ps) => ps.filter((x) => (x.kind === 'place' || x.kind === 'state') && !laterIds.includes(x.path.slice(1))); // a later ballot's page has its own checks, above
   const over = /The Nov 3, 2026 election is over\. See how/;
   const wayToVote = /Find your Election Day polling place|Find where to vote|Find early voting locations|Find a vote center|Find a ballot drop box|sample ballot<\/a>|On election night|make a voting plan you can print/;
   check('built after the election: every page says it is over and leads to the results, on both its buttons', places(late).every((x) => over.test(textOf(x.html)) && (x.html.match(/class="bigbtn"[^>]*>See the [^<]+ results</g) || []).length === 2 && /landed/.test(x.description)));

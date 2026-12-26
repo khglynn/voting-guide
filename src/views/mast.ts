@@ -16,15 +16,26 @@ import { inApp } from '../native';
 import { framed, folder } from '../address';
 import { anyPick } from '../model/results';
 import { resultsLead, DONE_HEAD, RACE_CALLS, type ResultsLead } from '../model/plan';
+import { ahead, laterOf, lookupIndex } from '../model/elections';
 
+/* The day the first page is about: the guide's November election (a later one is `upcoming`, below). */
 function electionDate(): string {
-  if (S.ballot) return S.ballot.howto.election_date;
   const counts: Record<string, number> = {};
   Object.values(S.index?.states || {}).forEach((s) => { counts[s.election_date] = (counts[s.election_date] || 0) + 1; });
   return Object.entries(counts).sort((a, b) => b[1] - a[1])[0]?.[0] || '';
 }
 /* The day after Election Day, and every day since. */
 export const electionOver = (): boolean => todayISO() > (electionDate() || ELECTION_DAY);
+/* The later ballot the first page is opening (model/elections.ts), while its election is still ahead: Chicago's of Feb
+   23, 2027, from the ZIP's last digit on. Then the page is the plan page again, whatever November's says. */
+function upcoming(): { election?: string; election_name?: string } | null {
+  if (!S.index || scenario() || asItWas()) return null;
+  const p = S.view === 'setup' && S.ballot ? laterOf(S.ballot.places)
+    : S.view === 'loading' && /^\d{5}$/.test(S.zip) ? (() => { const ids = lookupIndex(S.index!).zips[S.zip] || []; return ids.length === 1 ? S.index!.places[ids[0]] : null; })() : null;
+  return p && p.election && p.election >= todayISO() ? p : null;
+}
+/* "City election, Tue, Feb 23, 2027" */
+const laterLine = (p: { election?: string; election_name?: string }): string => `${p.election_name || 'Election'}, ${fmtDate(p.election)}, ${p.election!.slice(0, 4)}`;
 const dateline = (): string => { const d = electionDate(); return d ? `General election, ${fmtDate(d)}` : 'General election'; };
 /* The first page's opening line: about voting right now, not about the guide. Its source is numbered 1, as
    in "How this guide works" (Kevin, Oct 28: "sources should use superscript numbers"); the 1 links to it.
@@ -113,8 +124,11 @@ export function mastHTML(): string {
     const county = b.places.length === 1 && b.st !== 'DC' && b.places[0].counties.length === 1 ? countyName(b.places[0]) : '';
     // "Travis County, Texas · 78704 · Change". The election office is in the plan's details.
     const where = [b.places.length ? (county && county !== b.stateName ? `${county}, ${b.stateName}` : b.stateName) : 'Statewide races', S.b.zip].filter(Boolean).join(' · ');
+    // A later election's ballot says which one it is, with the way back to November's.
+    const later = laterOf(b.places);
     return `<header class="mast wrap">${tryBanner()}
       <h1 class="place" tabindex="-1" data-fk="place">${esc(name)}</h1>
+      ${later ? `<p class="elect"><b>${esc(laterLine(later))}</b>${S.index?.places[later.of!] ? ` <button class="linkbtn" data-act="other-ballot" data-ids="${esc(later.of!)}" data-fk="other-ballot">See ${esc(fmtDate(ELECTION_DAY, { weekday: false }))}’s</button>` : ''}</p>` : ''}
       ${note && !/county\)?$/i.test(note) ? `<p class="where-note">${esc(note.charAt(0).toUpperCase() + note.slice(1))}</p>` : ''}
       <p class="where"><span>${esc(where)} ·</span> <button class="linkbtn chg" data-act="change-place" data-fk="change-place">Change</button></p>
       ${offlineHTML()}
@@ -134,11 +148,12 @@ function doorHTML(): string {
   // sees the voting-plan page first. What the counts are up to, and each state's results, wait for the list.
   const lead = S.index ? resultsLead(S.index.states) : todayISO() > ELECTION_DAY ? { after: true, head: '', sub: [], rows: [] } : null;
   doorShown = S.index ? keyOf(lead) : null;
-  if (lead) return resultsDoorHTML(lead);
-  const ticks = ['Plain English', 'Full local details', 'Pick by endorsements or party'];
+  const next = upcoming();
+  if (lead && !next) return resultsDoorHTML(lead);
+  const ticks = ['Plain English', 'Full local details', next ? 'Pick by endorsements' : 'Pick by endorsements or party'];
   return `<header class="mast front wrap" data-door="plan">${tryBanner()}
     ${offlinePart()}
-    <div class="mast-top" data-part="kicker"><p class="dateline">${kickerHTML()}</p></div>
+    <div class="mast-top" data-part="kicker"><p class="dateline">${next ? esc(laterLine(next)) : kickerHTML()}</p></div>
     <h1 class="place">Quickly make your voting plan.</h1>
     <ul class="ticks">${ticks.map((t) => `<li><i aria-hidden="true"></i>${esc(t)}</li>`).join('')}</ul>
     ${padHTML(true)}
@@ -186,6 +201,7 @@ function resultsDoorHTML(lead: ResultsLead): string {
     <div class="mast-top" data-part="kicker"><p class="dateline">${esc(overLine(lead))}</p></div>
     <h1 class="place">See how your ballot landed.</h1>
     <ul class="ticks">${ticks.map((t) => `<li><i aria-hidden="true"></i>${esc(t)}</li>`).join('')}</ul>
+    <div data-part="ahead">${aheadHTML()}</div>
     ${padHTML(true, false)}
     <div data-part="before">${beforeHTML()}</div>
     <div data-part="results">${resultsPartHTML(lead)}</div>
@@ -207,11 +223,25 @@ function resultsDoorHTML(lead: ResultsLead): string {
     ${PILE}
   </header>`;
 }
+/* The next election the guide has a ballot for, on the first page after November's: the day, and the way in. Until the
+   list of places arrives, its room is kept (the build's guide-next line), so the sheet under it never moves. */
+function aheadHTML(): string {
+  if (S.tryMode) return '';
+  const line = (city: string, day: string, btn: string, wait = ''): string => `<div class="ahead${wait}"><p><b>${esc(city)} votes <span class="nw">${esc(fmtDate(day))}.</span></b> See who’s running.</p>
+      <button class="mini dark" type="button" ${btn}>See the ballot</button></div>`;
+  if (!S.index) {
+    const next = document.querySelector('meta[name="guide-next"]')?.getAttribute('content') || '';
+    return next.split('; ').map((x) => [x.slice(11), x.slice(0, 10)]).filter(([city, day]) => city && day >= todayISO()).map(([city, day]) => line(city, day, 'tabindex="-1"', ' ahead-wait')).join('');
+  }
+  return ahead(S.index).map(({ id, p }) => line(p.label.replace(/\s*\(.*\)$/, ''), p.election!, `data-act="choose-place" data-from="browse" data-ids="${esc(p.of || id)}" data-fk="ahead-${esc(id)}"`)).join('');
+}
 /* The election is over, said plainly, for someone who first meets the guide after it. On
    election night itself the polls have only just closed. */
 function overLine(lead: ResultsLead): string {
   const d = electionDate() || ELECTION_DAY;
   if (todayISO() <= d) return `Polls have closed. ${lead.head}`;
+  const p = S.ballot && !asItWas() ? laterOf(S.ballot.places) : null; // a later ballot's door names its own day
+  if (p && p.election! < todayISO()) return `The ${fmtDate(p.election, { weekday: false })}, ${p.election!.slice(0, 4)} election is over.`;
   const day = `The ${fmtDate(d, { weekday: false })}, ${d.slice(0, 4)} election is over`;
   return lead.head === DONE_HEAD ? `${day}, and so is the counting.` : `${day}. ${lead.head}`.trim();
 }
@@ -228,7 +258,7 @@ function beforeHTML(): string {
    covers several places at once, since the address names one. */
 export function ballotBeforeURL(): string | null {
   const b = S.ballot;
-  if (!b || S.tryMode || S.preview || b.places.length > 1 || todayISO() <= b.howto.election_date) return null;
+  if (!b || S.tryMode || S.preview || laterOf(b.places) || b.places.length > 1 || todayISO() <= b.howto.election_date) return null;
   return beforeURL(b.places.length ? `&place=${b.places[0].id}` : `&state=${b.st}`);
 }
 /* What the first page's results lead says (`doorShown`: as last painted, null before the door paints), so main.ts
@@ -238,7 +268,7 @@ export let doorShown: string | null = null;
 /* Whether "Show my ballot" fills picks: the switch is on, and the first page shows it. Once every covered state has
    closed, the page hides the endorsement and fill switches while the fill still defaults on, so a new voter's
    saved ballot got newspaper picks they never saw offered (review, Nov 3). */
-export const doorFills = (): boolean => S.door.fill && !scenario() && !resultsLead(S.index?.states)?.after;
+export const doorFills = (): boolean => S.door.fill && !scenario() && (!!upcoming() || !resultsLead(S.index?.states)?.after);
 export const doorKey = (): string => keyOf(resultsLead(S.index?.states));
 function resultsPartHTML(lead: ResultsLead): string {
   const a = (url: string, text: string, cls = ''): string => `<a${cls ? ` class="${cls}"` : ''} href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>`;
@@ -261,7 +291,8 @@ function savedLineHTML(): string {
   const [st, placesStr] = d.key.split('|');
   const places = placesStr === '-' ? [] : placesStr.split('+').filter((p) => idx.places[p]);
   const where = places.length ? places.map((p) => idx.places[p].label.replace(/\s*\(.*\)$/, '')).join(' or ') : idx.states[st]?.name || '';
-  return `<div class="door-saved" role="status"><p>Your ${esc(where)} ballot is saved${d.n ? `, ${d.n === 1 ? '1 race' : `${d.n} races`} decided` : ''}.</p><button class="mini dark" data-act="saved-open" data-fk="saved-open">Open my ballot</button></div>`;
+  const day = places.length ? idx.places[places[0]].election : null;
+  return `<div class="door-saved" role="status"><p>Your ${esc(where)} ballot${day ? ` for ${esc(fmtDate(day, { weekday: false }))}` : ''} is saved${d.n ? `, ${d.n === 1 ? '1 race' : `${d.n} races`} decided` : ''}.</p><button class="mini dark" data-act="saved-open" data-fk="saved-open">Open my ballot</button></div>`;
 }
 
 /* The states the guide covers, cut from paper and piled up at the foot of the first page (scripts/paper
@@ -313,7 +344,7 @@ function whereHTML(): string {
         return dc ? `<h2 id="which-h">${esc(zc.zip)} covers ${n} wards. Pick yours.</h2><p class="small">It’s on your voter registration card.</p>`
           : `<h2 id="which-h">${esc(zc.zip)} ${sameName ? 'is split between counties' : 'covers more than one city'}. Pick yours.</h2><p class="small">It’s on your voter registration or your ballot envelope.</p>`; })()}
       <div class="opts">${ordered.map((id) => { const p = idx.places[id]; return `<button class="opt" data-act="choose-place" data-ids="${esc(id)}" data-fk="cp-${esc(id)}"><b>${esc(p.label)}</b><small>${esc(optionNote(p))}</small></button>`; }).join('')}
-        ${outside.map((o, i) => `<button class="opt" data-act="choose-outside" data-away="1" data-fk="cp-outside${i ? `-${i}` : ''}"><b>${esc(o)}</b><small>${esc(stName)}’s statewide races only, for now</small></button>`).join('')}
+        ${outside.map((o, i) => `<button class="opt" data-act="choose-outside" data-away="1" data-fk="cp-outside${i ? `-${i}` : ''}"><b>${esc(o)}</b><small>${idx.places[zc.placeIds[0]].election ? `Not in ${esc(bare(zc.placeIds[0]))}’s election. See ${esc(stName)}’s statewide races.` : `${esc(stName)}’s statewide races only, for now`}</small></button>`).join('')}
         ${unsure}</div>
       ${S.ui.addrOpen ? addrHTML(true) : '<p class="addr-cta"><button class="linkbtn" data-act="addr-open" data-fk="addr-open">Use my address instead</button></p>'}</div>`;
   } else if (S.coverage && S.coverage.kind === 'not_covered') {

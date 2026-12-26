@@ -17,7 +17,7 @@ import { claimAnswer, claimOn, claimOff } from './model/address';
 import { basisWords, LEANS, FORM, reportWhere } from './views/common';
 import { reportBody, reportFallbackURL, requiredOf, isForm, isFollow, collectAlong, askBody, PICKS_FOLD } from './views/shelf';
 import { track, type Events } from './stats';
-import { covOf } from './views/coverage';
+import { covOf } from './model/coverage';
 import { rememberAsk } from './model/coverage';
 import { newCode, rememberAdd, forgetAdd, updateAdd } from './model/adds';
 import { cheatText, shareURL } from './views/cheat';

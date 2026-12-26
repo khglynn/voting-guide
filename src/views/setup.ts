@@ -9,7 +9,7 @@ import { chipsHTML, TICK } from './lens';
 import { partiesOnBallot, CHIPS, noEndorsements, endsOff, doorNone } from '../model/lens';
 import { planSetup, fillStands } from '../model/bulk';
 import { isOpen, FILL, HIDE, SHOW_ENDS } from './common';
-import { covOf } from './coverage';
+import { covOf } from '../model/coverage';
 import { laterOf } from '../model/elections';
 
 /* "Austin, Texas", "Aurora or Denver, Colorado", "Ward 1, Washington, DC", or the state alone for

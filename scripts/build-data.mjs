@@ -166,7 +166,7 @@ function placeByCounty(list, p, where) {
     if (c.sites != null) {
       const l = isStr(c.sites) ? siteLists.get(c.sites.trim()) : null;
       const ck = (x) => x.replace(/\s+county$/i, '').trim().toLowerCase();
-      if (l && ck(l.county) === ck(c.county) && l.state === String(p.state || '').toUpperCase()) sites = c.sites.trim();
+      if (l && ck(l.county) === ck(c.county) && l.state === String(p.state || '').toUpperCase()) sites = `${c.sites.trim()}${TAG}`;
       else warn(`${where}: by_county ${c.county} sites "${c.sites}" names no usable data/sites list for that county; dropped it`);
     }
     // Who publishes its results page (Nov 3), only beside a results link.
@@ -671,8 +671,8 @@ for (const f of listJson('states')) {
    the plan's "Closest to your address" after an address lookup (src/model/sites.ts). A place's by_county entry
    names its county's list (`sites`). Checked here: the shape, the election date (the state's), every site's name,
    address and point (inside the state's box), and names that aren't shouting or carry an em dash. A file that
-   fails is skipped (check-data blocks on that). Written to public/data/sites/{id}.json, sorted by name, fetched
-   only when the block would show. */
+   fails is skipped (check-data blocks on that). Written to public/data/sites/{id}.json ({id}-{day}.json for a later
+   election's), sorted by name, fetched only when the block would show. */
 const STATE_BOX = { TX: { lat: [25.8, 36.6], lng: [-106.7, -93.5] } };
 const SITE_FIELDS = ['county', 'state', 'election_date', 'list_source', 'coords_source', 'fetched', 'count_official', 'sites'];
 const siteLists = new Map(); // id -> the published list
@@ -729,7 +729,7 @@ for (const [st, s] of states) {
   if (typeof m !== 'object' || Array.isArray(m)) warn(`data/states/${st}.json: election_day.sites must map a county to a data/sites list; dropped it`);
   else for (const [county, id] of Object.entries(m)) {
     const l = isStr(id) ? siteLists.get(id.trim()) : null;
-    if (isStr(county) && l && siteCounty(l.county) === siteCounty(county) && l.state === st) keep[county.replace(/\s+county$/i, '').trim()] = id.trim();
+    if (isStr(county) && l && siteCounty(l.county) === siteCounty(county) && l.state === st) keep[county.replace(/\s+county$/i, '').trim()] = `${id.trim()}${TAG}`;
     else warn(`data/states/${st}.json: election_day.sites ${county} "${id}" names no usable data/sites list for that county; dropped it`);
   }
   if (Object.keys(keep).length) s.election_day.sites = keep; else delete s.election_day.sites;
@@ -782,7 +782,8 @@ for (const f of listJson('places')) {
    {kind}.json, its record: source, dates, the places whose ballots read it, and what it settles.
    A map that fails a check here is skipped and reported like any other file; the app never asks
    for one that isn't listed. Each place bundle lists its maps (`maps`), and the boundaries are
-   copied to public/data/maps/{area}/{kind}.topo.json (a .json name, so the host compresses it),
+   copied to public/data/maps/{area}/{kind}.topo.json (a .json name, so the host compresses it; a later election's
+   to maps/{day}/{area}/, since one city's wards can carry different lines or precincts at each vote),
    fetched only after an address lookup on that ballot. */
 const MAP_FIELDS = ['kind', 'name', 'title', 'places', 'source_url', 'source_org', 'fetched', 'settles', 'features'];
 const placeMaps = new Map(); // place id -> [bundle entries]
@@ -836,7 +837,7 @@ if (fs.existsSync(MAPS_DIR)) {
       if (why) { report.skippedFiles.push({ file: f, why: `district map: ${why}` }); continue; }
       const unknown = meta.places.filter((id) => !places.has(id));
       if (unknown.length) { report.skippedFiles.push({ file: f, why: `district map names places the guide doesn't have: ${unknown.join(', ')}` }); continue; }
-      const file = `maps/${area}/${kind}.topo.json`;
+      const file = `maps/${LATER ? `${LATER}/` : ''}${area}/${kind}.topo.json`;
       const bytes = fs.statSync(path.join(DATA, topoRel)).size;
       mapCopies.push([topoRel, file]);
       const entry = {
@@ -1313,7 +1314,7 @@ for (const [from, to] of mapCopies) {
 // Each county's Election Day vote centers, fetched only when the plan's closest-sites block would show.
 for (const [id, l] of siteLists) {
   fs.mkdirSync(path.join(OUT, 'sites'), { recursive: true });
-  sizes[`sites/${id}.json`] = write(`sites/${id}.json`, l);
+  sizes[`sites/${id}${TAG}.json`] = write(`sites/${id}${TAG}.json`, l);
 }
 // What each place's ballot reads after a lookup, and its total, for the size budget (about 150 KB a place).
 report.maps = Object.fromEntries([...placeMaps].map(([id, ms]) => [id, { maps: ms.map((m) => m.file), bytes: ms.reduce((a, m) => a + m.bytes, 0) }]));

@@ -16,7 +16,7 @@ const BASE = (process.env.BASE || 'http://localhost:4173').replace(/\/$/, '');
 const BYPASS = process.env.VERCEL_AUTOMATION_BYPASS_SECRET || '';
 const FEB = 'chicago-il-2027-02-23';
 const DATA = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'public', 'data');
-if (!fs.existsSync(path.join(DATA, `place-${FEB}.json`))) { console.log('No later election on file: nothing to test.'); process.exit(0); }
+if (!fs.existsSync(path.join(DATA, `place-${FEB}.json`))) { console.log('SKIP  No later election on file, so nothing to test.'); process.exit(0); }
 const bundle = JSON.parse(fs.readFileSync(path.join(DATA, `place-${FEB}.json`), 'utf8'));
 let failed = 0, passed = 0;
 const check = (name, ok, extra = '') => { if (ok) passed++; else failed++; console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${!ok && extra ? `  (${extra})` : ''}`); };
@@ -24,6 +24,7 @@ const check = (name, ok, extra = '') => { if (ok) passed++; else failed++; conso
 const browser = await chromium.launch();
 const HALL = { x: -87.63195, y: 41.88384, city: 'Chicago', zip: '60602' }; // Chicago City Hall, Ward 42, Police District 1
 const PARK = { x: -87.8093, y: 41.9211, city: 'Elmwood Park', zip: '60707' }; // Elmwood Park's village hall, outside the city
+const EDGE = { x: -87.7955, y: 41.9222, city: 'Chicago', zip: '60707' }; // Rutherford Sayre Park, on the city's side of the same ZIP
 async function visit(url, { day = '2026-12-25', census = HALL, before = null } = {}) {
   const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 380, height: 820 }, hasTouch: true, isMobile: true, timezoneId: 'America/Chicago' });
   const site = new URL(BASE).origin;
@@ -150,6 +151,46 @@ block('Out of the city', async () => {
   quiet(page, 'Out of the city'); await ctx.close();
 });
 
+block('A ZIP on the city’s edge', async () => {
+  const unsure = async (page) => {
+    await page.waitForSelector('.ahead:not(.ahead-wait)');
+    await page.fill('#zip', '60707');
+    await page.tap('.choose [data-fk="cp-unsure"]');
+    await toBallot(page);
+  };
+  const card = (page) => text(page, '.cov-card');
+  const { ctx, page } = await visit('/', { census: EDGE });
+  await unsure(page);
+  check('City’s edge: "I’m not sure" says the ZIP is split, never that the city is in the guide now', /^60707 is split between Chicago and Elmwood Park/.test(await card(page)) && !(await page.$('.elect')), (await card(page)).slice(0, 120));
+  await address(page);
+  await page.waitForSelector('.elect');
+  await page.waitForSelector('.addr-set');
+  await page.waitForFunction(() => !document.querySelector('.addr-map[data-pending], .is-q'));
+  check('City’s edge: a Chicago address there opens February’s ballot with its ward, and says why', /^City election, Tue, Feb 23, 2027/.test(await text(page, '.elect')) && /Your address is in Chicago, so here is its Feb 23 ballot\./.test(await text(page, '.addr-moved')) && /Ward \d+/.test(await text(page, '.addr-set')) && !(await page.$('.asked')), `${await text(page, '.addr-moved')} ${await text(page, '.addr-set')}`);
+  quiet(page, 'City’s edge'); await ctx.close();
+  const two = await visit('/', { census: PARK });
+  await unsure(two.page);
+  await address(two.page);
+  await two.page.waitForSelector('.addr-found');
+  check('City’s edge: an Elmwood Park address hears it has no vote on Feb 23', (await text(two.page, '.addr-moved')) === 'Your address isn’t in Chicago, so you don’t vote in its Feb 23 election. Here are Illinois’s statewide races from Nov 3.', await text(two.page, '.addr-moved'));
+  check('City’s edge: it stays on Illinois’s races, and the card stops asking which town', !(await two.page.$('.elect')) && !/split between|in the guide now/.test(await card(two.page)) && /Ask Kevin to add my city/.test(await card(two.page)), (await card(two.page)).slice(0, 120));
+  quiet(two.page, 'City’s edge, from Elmwood Park'); await two.ctx.close();
+});
+
+block('A ward the map couldn’t give', async () => {
+  const { ctx, page } = await visit('/', { before: (p) => p.route('**/wards.topo.json', (r) => r.abort()) });
+  await page.waitForSelector('.ahead:not(.ahead-wait)');
+  await address(page);
+  await toBallot(page);
+  await page.waitForSelector('.asked [data-act="goto"]');
+  await page.tap('.sec:has(.is-q) [data-act="sec-count"]');
+  await page.waitForFunction(() => !document.querySelector('.is-q'));
+  await page.tap('.asked [data-act="goto"]');
+  await page.waitForSelector('.is-q .ob');
+  check('No ward from the address: "Pick yours" opens the ward question, its folded section too', /Alderperson/.test(await text(page, '.is-q')), await text(page, '.is-q'));
+  quiet(page, 'A ward the map couldn’t give'); await ctx.close();
+});
+
 block('The day, and the day after', async () => {
   for (const [day, name, re] of [['2027-02-23', 'On the day', /^Today is Election Day\./], ['2027-02-24', 'The day after', /^Results are still coming in\./]]) {
     const { ctx, page } = await visit(`/?place=${FEB}`, { day });
@@ -157,7 +198,13 @@ block('The day, and the day after', async () => {
     check(`${name}: the plan says so`, re.test(await text(page, '.plan-h')), await text(page, '.plan-h'));
     const body = await text(page, 'body');
     check(`${name}: no row waits on a count that isn’t coming, and November’s file is never asked for`, !/Checking…|Checking results/.test(body) && !page.asked.some((x) => /^\/results\//.test(x)), page.asked.filter((x) => /results/.test(x)).join());
-    if (day > '2027-02-23') check('The day after: the first page has moved on', !/Names can still change/.test(body));
+    if (day > '2027-02-23') {
+      check('The day after: the first page has moved on', !/Names can still change/.test(body));
+      await page.tap('.foot [data-act="cheat"]'); await page.waitForSelector('#cheat');
+      await page.tap('.foot [data-v="pass"]'); await page.waitForSelector('#pass');
+      const pub = await text(page, '#msg-pub');
+      check('The day after: the message for groups is about the city’s count, with its one official link', /^Election results for Chicago are coming in\. Official results for Chicago: https:\S+/.test(pub) && !/Illinois|Commissioners results/.test(pub), pub.slice(0, 200));
+    }
     quiet(page, name); await ctx.close();
   }
   const { ctx, page } = await visit('/', { day: '2027-02-24' });

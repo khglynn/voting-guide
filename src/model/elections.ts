@@ -35,13 +35,15 @@ function current(idx: Index, t: string): Map<string, string> {
 }
 /* The index as a ZIP, an address or a city's name should read it. With no ballot open: each place at its current
    election. `here`, the places of the ballot open: that ballot's own election, so an address typed on November's
-   ballot settles November's. `asWas`: the guide as it was before November's election, which had no other. */
+   ballot settles November's. The state's races alone name no place, so there an address or a ZIP asks where you live,
+   the way the first page does. `asWas`: the guide as it was before November's election, which had no other. */
 let made: { idx: Index; sig: string; v: Index } | null = null;
 export function lookupIndex(idx: Index, here: string[] | null = null, asWas = false, t = todayISO()): Index {
   if (!idx.later) return idx;
-  const day = here ? dayOf(here[0]) : null;
-  const use = asWas || (here && !day) ? new Map<string, string>()
-    : here ? new Map(Object.entries(idx.places).filter(([, p]) => p.of && p.election === day).map(([id, p]) => [p.of!, id]))
+  const open = !!here && here.length > 0;
+  const day = open ? dayOf(here[0]) : null;
+  const use = asWas || (open && !day) ? new Map<string, string>()
+    : open ? new Map(Object.entries(idx.places).filter(([, p]) => p.of && p.election === day).map(([id, p]) => [p.of!, id]))
       : current(idx, t);
   const sig = [...use].join();
   if (made && made.idx === idx && made.sig === sig) return made.v;
@@ -57,6 +59,8 @@ export function lookupIndex(idx: Index, here: string[] | null = null, asWas = fa
 export function currentId(idx: Index, id: string, asWas = false, t = todayISO()): string {
   return (!asWas && idx.later && current(idx, t).get(id)) || id;
 }
+/* The city a ballot is of, whichever election: what a voter who isn't in it isn't in, either way (BallotState.away). */
+export const cityOf = (idx: Index, id: string): string => idx.places[id]?.of || id;
 /* The later elections still ahead (or today), soonest first, for the first page. */
 export function ahead(idx: Index | null, t = todayISO()): { id: string; p: IndexPlace }[] {
   if (!idx || !idx.later) return [];

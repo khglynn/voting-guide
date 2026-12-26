@@ -121,8 +121,9 @@ if (report) {
   // A report older than the data describes some other data. Compare with every input the build reads.
   // The district maps' boundaries are inputs too (.topojson beside each map's .json record).
   const topos = fs.existsSync(path.join(DATA, 'maps')) ? fs.readdirSync(path.join(DATA, 'maps')).flatMap((a) => { const d = path.join(DATA, 'maps', a); return fs.statSync(d).isDirectory() ? fs.readdirSync(d).filter((x) => x.endsWith('.topojson')).map((x) => path.join(d, x)) : []; }) : [];
-  // data/second-checks/ is not a build input (nothing in the app reads it), so a record written after the build leaves it current.
-  const inputs = [...files(DATA).filter((f) => rel(f).split(path.sep)[0] !== 'second-checks'), ...topos, path.join(ROOT, 'scripts', 'build-data.mjs'), path.join(ROOT, 'scripts', 'config.json')].filter((f) => fs.existsSync(f));
+  // A second-checks/ folder, November's or a later election's, is not a build input (nothing in the app reads it), so a
+  // record written after the build leaves it current.
+  const inputs = [...files(DATA).filter((f) => !rel(f).split(path.sep).includes('second-checks')), ...topos, path.join(ROOT, 'scripts', 'build-data.mjs'), path.join(ROOT, 'scripts', 'config.json')].filter((f) => fs.existsSync(f));
   const newest = inputs.reduce((a, f) => { const t = fs.statSync(f).mtimeMs; return t > a.t ? { t, f } : a; }, { t: 0, f: '' });
   const built = Date.parse(report.generated);
   if (!Number.isFinite(built) || newest.t > built + 1000) err('build-report-stale', `build-report.json (${report.generated}) is older than ${path.relative(ROOT, newest.f)}: run \`npm run data\` again`);
@@ -284,11 +285,15 @@ for (const p of all.places) {
 }
 // Nov 1: a ZIP one place marks as reaching an outside town gets the split card, which tells a voter who isn't
 // sure to use their address and promises their city's ballot. From the state's races, an address opens a place
-// only when that place names its county codes (geo.ts ballotFor), so every place on such a ZIP needs them
-// (the review of #80: Los Angeles shares 90810 with Long Beach and had none).
+// only when that place names its county codes, or the city as the Census does for its own election (geo.ts
+// ballotFor), so every place on such a ZIP needs one of them (the review of #80: Los Angeles shares 90810 with
+// Long Beach and had none). A later election's split ZIP is shared with November's places too (80247 is Denver's
+// and Aurora's), except the cities that vote again.
 const splitZips = new Set(all.places.flatMap((p) => (p.zip_outside && typeof p.zip_outside === 'object' ? Object.keys(p.zip_outside) : [])));
-for (const p of all.places) for (const z of (p.zips || []).map(String)) {
-  if (splitZips.has(z) && !(Array.isArray(p.county_fips) && p.county_fips.length)) err('place-county-fips', `${p._f}: shares ${z}, which a place marks as reaching a town outside, so it needs county_fips for the split card's address step to open it`);
+const again = new Set(all.places.map((p) => p.of));
+const beside = LATER ? files(path.join(ROOT, 'data', 'places')).map((f) => ({ ...load(f), _f: `places/${path.basename(f)}` })).filter((p) => !again.has(p.id)) : [];
+for (const p of [...all.places, ...beside]) for (const z of (p.zips || []).map(String)) {
+  if (splitZips.has(z) && !(Array.isArray(p.county_fips) && p.county_fips.length) && !isStr(p.census_place)) err('place-county-fips', `${p._f}: shares ${z}, which a place marks as reaching a town outside, so it needs county_fips${p.of ? ' or census_place' : ''} for the split card's address step to open it`);
 }
 
 /* ---------- 7b. what the build wrote, bundle by bundle ----------

@@ -16,12 +16,10 @@
 import { S } from '../state';
 import { framed } from '../address';
 import { andList, esc, fmtDate, orList, plural, todayISO } from '../util';
-import { ballotCoverage, askedWord, type Cov } from '../model/coverage';
+import { covOf, askedWord, type Cov } from '../model/coverage';
 import { noEndorsements } from '../model/lens';
 import { shelfAttrs, reportAttrs, sampleBallot, afterClose } from './common';
 import { askFallbackURL } from './shelf';
-
-export const covOf = (): Cov | null => (S.ballot && S.index ? ballotCoverage(S.ballot, S.index, S.b.zip, undefined, Array.isArray(S.b.away) ? S.b.away : []) : null);
 
 const day = (iso: string): string => fmtDate(iso, { weekday: false });
 // After "We looked hard on Oct 29." the same day once is enough.

@@ -2736,6 +2736,37 @@ function roundTrip(name, stCode, places, mutate) {
   check('results file: every race and candidate it names is the guide’s own, by the same spelling', !strangers.size, [...strangers].slice(0, 6).join(' | '));
 }
 
+/* ---------- a ZIP on the edge of a city that votes again (the review of #178, Dec 25) ----------
+   60707 is Chicago's and Elmwood Park's, and only Chicago votes on Feb 23. The voter says "I'm not sure", so the state's
+   races open: the card names both towns, and the address it asks for settles which. The later ballot here is made up from
+   November's Chicago, so this runs with no later election on file. */
+{
+  const el = await load('/src/model/elections.ts'), mc = await load('/src/model/coverage.ts');
+  const nov = 'chicago-il', feb = 'chicago-il-2027-02-23', zip = '60707', day = '2026-12-25';
+  const idx = JSON.parse(JSON.stringify(INDEX));
+  const { county_fips, zip_outside, ...city } = idx.places[nov];
+  idx.later = { states: {}, places: { [feb]: { ...city, election: '2027-02-23', of: nov, census_place: 'Chicago', zip_outside: { [zip]: 'Elmwood Park, or another suburb' } } }, zips: { [zip]: [feb], 60614: [feb] } };
+  el.withLater(idx);
+  const il = bl.buildBallot(read('state-IL.json'), []);
+  const card = (away = [], t = day) => mc.ballotCoverage(il, idx, zip, t, away);
+  check('City’s edge: not sure which town, the card says the ZIP is split and never "in the guide now"', card().state === 'none' && card().shared?.places.join() === 'Chicago' && card().shared.outside === 'Elmwood Park, or another suburb', JSON.stringify(card()));
+  check('City’s edge: a voter who isn’t in the city is offered theirs instead, whichever election they said it on', [[feb], [nov], [nov, feb]].every((away) => card(away).state === 'none' && !card(away).shared && card(away).ask?.key === `z:${zip}`), JSON.stringify(card([nov])));
+  check('City’s edge: a ZIP only the later election lists still has its city', (() => { const x = JSON.parse(JSON.stringify(idx)); delete x.zips['60614']; return mc.ballotCoverage(il, x, '60614', day).state === 'landed'; })());
+  check('City’s edge: with two cities on the ZIP, not being in the one that marks it split never makes the other "in the guide now"', (() => {
+    const x = JSON.parse(JSON.stringify(idx)); x.zips[zip] = ['chicago-il', 'aurora-co'];
+    const c = mc.ballotCoverage(il, x, zip, day, [feb]);
+    return c.state === 'none' && c.shared?.places.join() === 'Aurora' && mc.ballotCoverage(il, x, zip, day, [feb, 'aurora-co']).shared === null;
+  })());
+  const at = (place) => ({ matched: '', state: 'IL', county: 'Cook', countyId: '17031', countyName: 'Cook County', place, cd: null, upper: null, lower: null, zip });
+  const from = (here, t = day, was = false) => el.lookupIndex(idx, here, was, t);
+  const goes = (here, place, t, was) => JSON.stringify(geo.ballotFor(from(here, t, was), here, at(place)));
+  check('City’s edge: on the state’s races, an address in the city opens its next election, by the city’s name alone', !idx.places[feb].county_fips && goes([], 'Chicago') === JSON.stringify({ to: [feb], out: false }), goes([], 'Chicago'));
+  check('City’s edge: an address in the suburb stays on the state’s races', goes([], 'Elmwood Park') === 'null' && goes([], null) === 'null', goes([], 'Elmwood Park'));
+  check('City’s edge: on the city’s ballot, the suburb’s address moves to the state’s races', goes([feb], 'Elmwood Park') === JSON.stringify({ to: [], out: true }), goes([feb], 'Elmwood Park'));
+  check('City’s edge: on November’s ballot, an address stays with November’s', goes([nov], 'Chicago') === 'null' && !!from([nov]).places[nov] && !from([nov]).places[feb]);
+  check('City’s edge: before November’s vote, or looking back at it, the state’s races read November’s', from([], '2026-10-28').zips[zip].join() === nov && from([], day, true).zips[zip].join() === nov && card([], '2026-10-28').shared === null);
+}
+
 /* ---------- an election after November's (Dec 25, 2026: Chicago's Feb 23 city election, data/elections/<day>/) ----------
    Its ballot is a place of its own, beside November's. What names a ballot (a save link, a saved ballot) always opens that
    one; what names where you live opens the election that is current. With no later election on file, nothing to test. */

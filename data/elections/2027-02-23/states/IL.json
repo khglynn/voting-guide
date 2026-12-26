@@ -39,7 +39,7 @@
     "confidence": "verified"
   },
   "mail_ballot": {
-    "who_gets_one": "Anyone who asks. You don't need an excuse. If you registered by mail and haven't voted since, first send the Board an Illinois license or state ID number, the last 4 digits of your Social Security number, or a copy of an ID or a bill. Apply on the Board's website, by mail, or in person at 69 W. Washington St., Suite 600. If you're already on the Board's permanent vote-by-mail roster, a ballot comes to you without asking. The Board can start mailing ballots on Thursday, January 14, 2027, and it emails you when yours goes out. One application covers one election, so this one won't get you a ballot for an April 6 runoff.",
+    "who_gets_one": "Anyone who asks. You don't need an excuse. If you registered by mail and haven't voted since, first send the Board your Illinois license or state ID number. If you have neither, send the last 4 digits of your Social Security number, or a copy of a photo ID or a bill. Apply on the Board's website, by mail, or in person at 69 W. Washington St., Suite 600. If you're already on the Board's permanent vote-by-mail roster, a ballot comes to you without asking. The Board can start mailing ballots on Thursday, January 14, 2027, and it emails you when yours goes out. One application covers one election, so this one won't get you a ballot for an April 6 runoff.",
     "request_deadline": {
       "date": "2027-02-18",
       "rule": "The Board must have your online or mailed application by 5 PM on Thursday, February 18, 2027. You can still apply in person at the Board's office, 69 W. Washington St., through Monday, February 22. Call first: 312-269-7967. If you apply that late, plan to bring the ballot back by hand.",
@@ -102,7 +102,7 @@
     "notes_allowed": "allowed",
     "notes_detail": "Yes. The Board's Voters Bill of Rights says you can \"use endorsements, sample ballots, or notes while voting.\" Bring a printed plan or a marked-up sample ballot. Keep it to yourself: handing out sample ballots or campaign material near the voting room counts as campaigning.",
     "ballot_selfies": "prohibited",
-    "apparel_rule": "Leave campaign gear at home. The Board's handbook for election judges counts wearing candidate buttons, badges or stickers as campaigning, and state law bans campaigning within 100 feet of a polling place. (That handbook is the November 2026 edition, the newest one posted.)",
+    "apparel_rule": "Leave campaign gear at home. The Board's handbook for election judges counts wearing candidate buttons, badges or stickers as campaigning, and state law bans campaigning within 100 feet of a polling place. (That's from the November 2026 handbook.)",
     "confidence": "sourced"
   },
   "gotchas": [
@@ -111,8 +111,8 @@
       "short": "Mayor, clerk, treasurer and alderperson races can go to an April 6 runoff."
     },
     {
-      "text": "A mail ballot application covers one election. If you ask for a ballot for February 23 and there's a runoff, you have to ask again for April 6. The Board's calendar opens those applications on January 6 and closes them April 1. The permanent vote-by-mail roster is the way to get a ballot every time without asking.",
-      "short": "Voting by mail in an April 6 runoff takes a new application."
+      "text": "A mail ballot application covers one election. If you ask for a ballot for February 23 and there's a runoff, you have to ask again for April 6. The Board's calendar opens those applications on January 6. They close April 1 online and by mail, and April 5 in person. The permanent vote-by-mail roster is the way to get a ballot every time without asking.",
+      "short": "Not on the permanent roster? An April 6 runoff takes a new mail ballot application."
     },
     {
       "text": "The postmark trap. A mailed ballot counts if it's postmarked by February 23 and reaches the Board by March 9. But the Postal Service says it doesn't postmark every piece of mail, and the date it stamps can be later than the day you mailed it. Put your ballot in a drop box, or ask for a free postmark at a post office counter. Date the statement on the envelope too. If there's no postmark and no date, and the envelope's barcode can't show when it was mailed, a late-arriving ballot isn't counted.",
@@ -224,7 +224,7 @@
           "url": "https://chicagoelections.gov/voting/early-votingvote-centers"
         }
       ],
-      "answer": "On Election Day you can vote at your own precinct's polling place or at any of the 51 vote centers, no matter where in the city you live. At another precinct's polling place, you'd be asked to vote a provisional ballot, and some or all of it might not count. Your vote for alderperson is the one most at risk, because it depends on where you live.",
+      "answer": "On Election Day you can vote at your own precinct's polling place or at any of the 51 vote centers, no matter where in the city you live. At another precinct's polling place, you'd be asked to vote a provisional ballot, and some or all of it might not count. Votes that depend on where you live, like the one for alderperson, are the ones at risk.",
       "steps": [
         "Ask the judges to look you up. They can tell you your precinct's address.",
         "Or go to a vote center: any of the 50 ward early voting sites, or the Downtown Supersite, 137 S. State St."
@@ -275,7 +275,7 @@
     {
       "id": "mailed_but_want_in_person",
       "question": "I mailed my ballot but now want to vote in person.",
-      "short": "Once you've sent it back, that's your vote; if you haven't, hand it in and vote in person.",
+      "short": "Once the Board has it, that's your vote; if you haven't sent it, hand it in and vote in person.",
       "actions": [
         {
           "label": "Check my ballot status",
@@ -441,7 +441,7 @@
       "answer": "If you vote by mail, the Board emails you when it mails your ballot, when it gets it back, and when it's counted or rejected. Its lookup shows the status too. The Board has until Tuesday, March 16, 2027 to make the results official.",
       "steps": [
         "Mail ballot questions: 312-269-7967 or votebymail@chicagoelections.gov.",
-        "Voted a provisional ballot? The judges give you written instructions on how to find out if it counted."
+        "Voted a provisional ballot? The judges give you a written notice that you can find out if it counted."
       ],
       "deadline": null,
       "source": "https://chicagoelections.gov/voting/vote-mail",
@@ -769,7 +769,7 @@
     {
       "path": "situations.away_on_election_day.answer",
       "from": "2027-02-19",
-      "text": "Vote early at any site through Monday, February 22. Online and mailed applications for a mail ballot closed February 18. You can still apply in person at the Board's office, 69 W. Washington St., through February 22."
+      "text": "Vote early at any ward site or downtown through Monday, February 22. Online and mailed applications for a mail ballot closed February 18. You can still apply in person at the Board's office, 69 W. Washington St., through February 22."
     },
     {
       "path": "situations.away_on_election_day.steps.0",

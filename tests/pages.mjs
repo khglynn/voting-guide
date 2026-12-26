@@ -407,6 +407,12 @@ if (fs.existsSync(path.join(DIST, 'sitemap.xml'))) {
   const orbs = ['index.html', '404.html', ...pages.map((p) => p.file)].map((f) => fs.readFileSync(path.join(DIST, f), 'utf8').match(/<script>\s*if \(\/\(\?:\^\|; \)gs-me=1[\s\S]*?<\/script>/g) || []);
   const asks = (cookie) => { const added = []; vm.runInNewContext(orbs[0][0].replace(/<\/?script>/g, ''), { document: { cookie, createElement: () => ({ dataset: {} }), head: { append: (el) => added.push(el) } } }); return added.map((el) => `${el.dataset.app} ${el.src}`).join(); };
   check('built: every page checks for Kevin\'s feedback orb once, and a visitor loads nothing', orbs.every((o) => o.length === 1) && !asks('') && !asks('gs-me=0; a=1') && asks('a=1; gs-me=1') === 'vote https://gabby.kevinhg.com/api/mark.js');
+  // Kevin's own count (src/stats.ts): the guide asks for it itself, never a place's or a state's page, whose address is the place.
+  check('built: a static page never loads Kevin\'s own count of visits', !/beads/.test(visit) && ![...pages.map((p) => p.file), '404.html', 'privacy.html', 'help.html'].some((f) => /beads/.test(fs.readFileSync(path.join(DIST, f), 'utf8'))));
+  // A file that fails to load is told to it as its folder and stars, one for each step down, and until Dec 26 Chicago's maps alone were four down.
+  check('built: every data file sits in one folder, so none says by its depth whose ballot asked for it', fs.readdirSync(path.join(DIST, 'data'), { withFileTypes: true }).every((f) => f.isFile()));
+  const regions = [...html.matchAll(/id="r-([a-z]+)"([^>]*)>/g)].map(([, r, rest]) => [r, /data-quiet="[A-Z]/.test(rest)]);
+  check('built home page: every region but the foot is quiet to that count', regions.length === 10 && regions.every(([r, quiet]) => quiet === (r !== 'trust')), JSON.stringify(regions));
   /* Every file the built pages, styles and scripts ask this site for is in the build: a picture renamed in one place
      leaves a page with no paper, or a link shared with friends with no preview, and nothing else would notice. */
   const ORIGIN = site.ORIGIN, own = /(?:(?:href|src|content)=|url\()["']?((?:https:\/\/vote\.kevinhg\.com)?\/[^"')\s>]*)|["'`](\/(?:paper|assets)\/[\w./-]+)["'`]/g;

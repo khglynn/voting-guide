@@ -16,7 +16,7 @@ import { currentId } from './model/elections';
 import { claimAnswer, claimOn, claimOff } from './model/address';
 import { basisWords, LEANS, FORM, reportWhere } from './views/common';
 import { reportBody, reportFallbackURL, requiredOf, isForm, isFollow, collectAlong, askBody, PICKS_FOLD } from './views/shelf';
-import { track, type Events } from './stats';
+import { track, tellStep, type Events } from './stats';
 import { covOf } from './model/coverage';
 import { rememberAsk } from './model/coverage';
 import { newCode, rememberAdd, forgetAdd, updateAdd } from './model/adds';
@@ -163,6 +163,7 @@ A.row = (d) => {
   if (S.ui.beat === key) { window.clearTimeout(beatTimer); S.ui.beat = null; }
   const top = rowTop(key);
   S.ui.row = key;
+  if (!key.startsWith('q:')) tellStep('Opened a race'); // that one did, never which (stats.ts)
   endBeat();
   if (prev) renderRow(prev, false);
   renderRow(key, false);
@@ -195,6 +196,7 @@ function openAt(key: string): void {
   if (it.kind === 'contest') S.ui.unfolded.add(`${sec}|${courtGroup(it)}`); // its court group, if the section folds into groups
   const prev = S.ui.row;
   S.ui.row = key;
+  if (!key.startsWith('q:')) tellStep('Opened a race');
   const prevIt = prev && prev !== key ? itemOfKey(prev) : undefined;
   if (prevIt && sectionOf(prevIt) !== sec) renderSection(sectionOf(prevIt));
   renderSection(sec);

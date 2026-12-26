@@ -72,7 +72,7 @@ const rest = (page, ms = 120) => page.waitForTimeout(ms);
   check('an app with no ballot yet says how to bring one from Safari', /Made picks in Safari\?/.test(await page.innerText('.door')));
   await press(page, '.door-foot [data-k="how"], [data-act="shelf"][data-kind="how"], [data-act="how"]').catch(() => {}); await rest(page, 300);
   const how = await page.evaluate(() => document.querySelector('.how-priv')?.textContent || '');
-  check('How this guide works says the app counts no visits', /The app doesn’t count your visits\./.test(how) && !/analytics/i.test(how), how.slice(0, 200));
+  check('How this guide works says the app counts no visits', /The app doesn’t count your visits\./.test(how) && !/analytics|his own site|neither count/i.test(how), how.slice(0, 200));
   await ctx.close();
   // Apple sells the tip in the app, so the coffee link is the site's alone. The app fills <tip-jar> itself; without it, nothing.
   const tip = await phone(IPHONES[3], { query: '?today=2026-12-24' });
@@ -129,10 +129,12 @@ const rest = (page, ms = 120) => page.waitForTimeout(ms);
       if (u.pathname.startsWith('/results/')) return r.fulfill({ status: 404, body: '' });
       return r.fulfill({ response: await ctx.request.get(`${BASE}${u.pathname}${u.search}`) });
     });
+    await ctx.route('https://gabby.kevinhg.com/**', (r) => { asked.push(new URL(r.request().url()).pathname); return r.fulfill({ contentType: 'text/javascript', body: '' }); });
     if (door) await ctx.addInitScript(BRIDGE);
     const page = await ctx.newPage();
     await page.goto('https://vote.kevinhg.com/'); await page.waitForSelector('#zip'); await rest(page, 2500);
-    check(`visits are ${door ? 'never ' : ''}counted in ${who}`, asked.length > 0 === !door, asked.join());
+    // Both counts (stats.ts): Vercel's, and Kevin's own.
+    check(`visits are ${door ? 'never ' : ''}counted in ${who}`, door ? !asked.length : asked.some((x) => x.startsWith('/_vercel/')) && asked.includes('/api/beads.js'), asked.join());
     await ctx.close();
   }
 }

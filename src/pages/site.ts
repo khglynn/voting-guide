@@ -556,7 +556,7 @@ ${list([
     'We use it to fix the guide and answer you.',
     `To have one deleted, <a href="/help">ask us</a>.`,
   ])}
-<p>Nobody is tracked, and nothing is sold or shared for ads.</p>`),
+<p>Nobody is followed from site to site, and nothing is sold or shared for ads.</p>`),
     page('/help', 'Help', 'How to reach the person who makes the voting guide, and fixes for common questions.', 'Help', `
 <p class="pg-lede">Something wrong, missing or confusing? Tell us and we’ll fix it.</p>
 <p style="margin-top:18px"><a class="bigbtn" href="${esc(FORM.view)}" target="_blank" rel="noopener">Write to us</a></p>

@@ -348,18 +348,22 @@ function citiesHTML(idx: Index): string {
    still here, one to a line (model tests pin them). Then: "we add a 2 and 3 to sources so it doesn't look so
    sparse. we can move our last checked link and our list of sources (shelf) links in there": 2 opens each
    state's checked date in place, 3 the sources sheet (once a ballot is found). */
-export const PRIVACY = [
-  'No accounts, no ads, no cookies.',
+const NONE = 'No accounts, no ads, no cookies.';
+const COUNTED = [
   'We count visits with Vercel’s cookie-free analytics. It records the screens you open, when you send a form (never what’s in it), which state your ballot is for, and the site that sent you here. It also records your rough location, browser, operating system and device type.',
-  'Vercel’s analytics never gets your address, ZIP or picks, doesn’t keep your IP address, and can’t tell who you are.',
+  'Kevin counts them on his own site too: which screens open, whether you gave a ZIP or opened a race, which part of the page you tap, how far you scroll and for how long, the town your connection is in (only the country in Europe), the kind of device, the site that sent you, how fast the page loads and what breaks. He deletes each visit after 90 days.',
+  'Neither count ever gets your address, ZIP or picks, or which races you open. Neither keeps your IP address or can tell who you are.',
+];
+const YOURS = [
   'Your picks stay on your device unless you share your save link.',
   'An address you type goes only to the Census Bureau’s lookup, and we never keep it.',
   'If the page breaks, it sends us a crash report with no address, no picks and no IP address.',
 ];
-/* The iPhone app counts no visits (stats.ts), so it says that instead. */
-const PRIVACY_APP = [PRIVACY[0], 'The app doesn’t count your visits.', ...PRIVACY.filter((t) => !/analytics/.test(t)).slice(1)];
+export const PRIVACY = [NONE, ...COUNTED, ...YOURS];
+/* The iPhone app is in neither count (stats.ts), so it says that instead. */
+const PRIVACY_APP = [NONE, 'The app doesn’t count your visits.', ...YOURS];
 /* Inside Kevin's own site (framed.ts) nothing is counted, kept or sent. */
-const PRIVACY_FRAMED = [PRIVACY[0], 'This copy doesn’t count what you open, and your picks go when you leave.', PRIVACY[4]];
+const PRIVACY_FRAMED = [NONE, 'This copy doesn’t count what you open, and your picks go when you leave.', YOURS[1]];
 function howHTML(): string {
   const b = S.ballot;
   const idx = S.index;

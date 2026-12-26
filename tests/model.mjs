@@ -436,7 +436,7 @@ function roundTrip(name, stCode, places, mutate) {
   // setFromAddress with a fake council map, on and off.
   const ballot = open('TX', ['austin-tx']);
   const council = ballot.groups.find((x) => x.office === 'Austin City Council Member');
-  const fake = { kind: 'council', file: 'maps/test/council.topo.json', bytes: 1, name: 'council district', title: 'test', county: null, shows: null, source_url: 'https://example.org', source_org: 'test', layer_dated: null, fetched: '2026-10-21',
+  const fake = { kind: 'council', file: 'map-test-council.topo.json', bytes: 1, name: 'council district', title: 'test', county: null, shows: null, source_url: 'https://example.org', source_org: 'test', layer_dated: null, fetched: '2026-10-21',
     settles: [{ office: '^Austin City Council Member$', district: 'District {label}' }] };
   const none = { cd: null, upper: null, lower: null };
   let set = address.setFromAddress(ballot, st.S.b, none, [{ meta: fake, props: { label: '3' } }]);
@@ -730,10 +730,10 @@ function roundTrip(name, stCode, places, mutate) {
     const pf = open('TX', ['pflugerville-tx']);
     const au5 = open('TX', ['austin-tx']);
     const rrHall = { cd: 17, upper: 5, lower: 136, schools: ['Round Rock Independent School District'], county: 'Williamson' };
-    const kinds = (ballot) => maps.ballotMaps(ballot).map(({ meta }) => `${meta.file.split('/')[1]}/${meta.kind}`).sort().join(' ');
+    const kinds = (ballot) => maps.ballotMaps(ballot).map(({ meta }) => meta.file.replace(/^map-|\.topo\.json$/g, '')).sort().join(' ');
     check('maps, Williamson: Round Rock and Pflugerville read both counties’ precincts and the Williamson SBOE map; Austin adds only the SBOE map',
-      kinds(rr) === 'travis-county-tx/precincts williamson-county-tx/precincts williamson-county-tx/sboe' && kinds(pf) === kinds(rr)
-      && kinds(au5) === 'austin-tx/council travis-county-tx/aisd-trustee travis-county-tx/dvisd-trustee travis-county-tx/precincts williamson-county-tx/sboe', `${kinds(rr)} || ${kinds(au5)}`);
+      kinds(rr) === 'travis-county-tx-precincts williamson-county-tx-precincts williamson-county-tx-sboe' && kinds(pf) === kinds(rr)
+      && kinds(au5) === 'austin-tx-council travis-county-tx-aisd-trustee travis-county-tx-dvisd-trustee travis-county-tx-precincts williamson-county-tx-sboe', `${kinds(rr)} || ${kinds(au5)}`);
     // Round Rock City Hall: voting precinct 150, commissioner and JP precinct 1, SBOE District 10.
     const a = lookup(rr, rrHall, 'Round Rock City Hall');
     check('maps, Williamson: Round Rock City Hall: JP 1 on, commissioner "none" (precinct 1 isn’t up), SBOE 5 off, and the line names the JP race',
@@ -762,7 +762,7 @@ function roundTrip(name, stCode, places, mutate) {
     // A county's map answers only when the Census names that county (Codex on #23). The SBOE map
     // reaches 1.5 km past Williamson on purpose; Canyon Vista Middle School sits in Travis close to
     // the line, inside that reach, so it is the case that matters: the map has an answer there.
-    const sboeMeta = maps.ballotMaps(rr).find(({ meta }) => meta.file.includes('williamson-county-tx/sboe')).meta;
+    const sboeMeta = maps.ballotMaps(rr).find(({ meta }) => meta.file.includes('williamson-county-tx-sboe')).meta;
     const sboeAt = maps.answerAt(fcOf(sboeMeta), w('Canyon Vista Middle School'), { edge: maps.edgeOf(sboeMeta) });
     const fromWilco = (r, name) => address.localAnswers(resultsAt(rr, name), r).filter((x) => x.meta.county === 'Williamson').map((x) => `${x.meta.kind} ${x.props.label}`);
     check('maps, Williamson county guard: the SBOE map does answer at Canyon Vista Middle School (Travis, within its 1.5 km reach), so the guard is what keeps it out',
@@ -964,8 +964,10 @@ function roundTrip(name, stCode, places, mutate) {
   // Oct 28: one fact to a sub-bullet (Kevin: "give it sub-bullets so it's easy to skim"), every one still there.
   const priv = (how.match(/<li class="how-priv"><b>Your privacy\.<\/b><ul class="how-sub">([\s\S]*?)<\/ul><\/li>/) || [])[1] || '';
   const facts = ['<li>No accounts, no ads, no cookies.</li>', 'We count visits with Vercel’s cookie-free analytics.', 'the screens you open', 'when you send a form (never what’s in it)', 'which state your ballot is for', 'the site that sent you here', 'your rough location, browser, operating system and device type',
-    'never gets your address, ZIP or picks', 'doesn’t keep your IP address', 'can’t tell who you are', '<li>Your picks stay on your device unless you share your save link.</li>', '<li>An address you type goes only to the Census Bureau’s lookup, and we never keep it.</li>', '<li>If the page breaks, it sends us a crash report with no address, no picks and no IP address.</li>'];
-  check('stats: the How text says what is counted and what never is, one fact to a line', (priv.match(/<li>/g) || []).length === 6 && facts.every((f) => priv.includes(f)), facts.filter((f) => !priv.includes(f)).join(' | ') || priv.slice(0, 200));
+    'Neither count ever gets your address, ZIP or picks, or which races you open.', 'Neither keeps your IP address or can tell who you are.', '<li>Your picks stay on your device unless you share your save link.</li>', '<li>An address you type goes only to the Census Bureau’s lookup, and we never keep it.</li>', '<li>If the page breaks, it sends us a crash report with no address, no picks and no IP address.</li>',
+    // Kevin's own count (Dec 23): what it keeps, and for how long.
+    'Kevin counts them on his own site too: which screens open, whether you gave a ZIP or opened a race, which part of the page you tap, how far you scroll and for how long', 'the town your connection is in (only the country in Europe)', 'how fast the page loads and what breaks', 'He deletes each visit after 90 days.'];
+  check('stats: the How text says what is counted and what never is, one fact to a line', (priv.match(/<li>/g) || []).length === 7 && facts.every((f) => priv.includes(f)), facts.filter((f) => !priv.includes(f)).join(' | ') || priv.slice(0, 200));
   check('stats: no page says "no tracking" any more', !/no tracking/i.test(how) && !/no tracking/i.test(sup) && sup.includes('The guide is free, with no ads and no cookies.'));
 }
 
@@ -1414,9 +1416,9 @@ function roundTrip(name, stCode, places, mutate) {
     && sites.sitesIdFor([read('place-san-marcos-tx.json')], 'Hays County') === 'hays-tx' && sites.sitesIdFor([read('place-san-marcos-tx.json')], 'Caldwell') === null && sites.sitesIdFor([read('place-dallas-tx.json')], 'Dallas') === null);
   // Every list that ships: in Texas, today's date, at least one site, each with a name, an address and a point.
   for (const id of ['travis-tx', 'williamson-tx', 'hays-tx']) {
-    const pth = path.join(DATA, 'sites', `${id}.json`);
-    if (!fs.existsSync(pth)) { check(`sites: public/data/sites/${id}.json is built`, false, 'missing'); continue; }
-    const l = read(`sites/${id}.json`);
+    const pth = path.join(DATA, `sites-${id}.json`);
+    if (!fs.existsSync(pth)) { check(`sites: public/data/sites-${id}.json is built`, false, 'missing'); continue; }
+    const l = read(`sites-${id}.json`);
     check(`sites: ${id} ships ${l.sites.length} sites for Nov 3, every one named, addressed and inside Texas`, l.election_date === '2026-11-03' && l.state === 'TX' && l.sites.length > 0
       && l.sites.every((x) => x.name.trim() && x.address.trim() && x.lat > 25.8 && x.lat < 36.6 && x.lng > -106.7 && x.lng < -93.5 && /[a-z]/.test(x.name) && !/—/.test(x.name + x.address)), `${l.sites.length} of ${l.count_official}`);
   }
@@ -1544,7 +1546,7 @@ function roundTrip(name, stCode, places, mutate) {
       check('sites: no other state has lists of its own (a Williamson County, Tennessee address gets none)', others.length === 0 && sites.sitesIdFor([], 'Williamson', read('state-TN.json').howto.election_day.sites) === null, others.join(','));
       // Georgetown: a statewide Texas ballot, the Census at the Williamson County Courthouse (710 S Main St, a public building).
       const n1 = asked.length;
-      sites.putSites('williamson-tx', read('sites/williamson-tx.json'));
+      sites.putSites('williamson-tx', read('sites-williamson-tx.json'));
       const sw = open('TX', []);
       bl.localize(sw, '78626', 'Williamson');
       lookup('Williamson', { lat: 30.637338, lon: -97.677113 });
@@ -1589,7 +1591,7 @@ function roundTrip(name, stCode, places, mutate) {
         const f = sites.sitesFile('travis-tx');
         check('sites: a list is open until its own 7 PM, and a list with no zone never shows', sites.listOpen('travis-tx', f, '7:00 PM', 1139) && !sites.listOpen('travis-tx', f, '7:00 PM', 1140)
           && !sites.listOpen('nowhere-tx', f, '7:00 PM', 600) && !sites.listOpen('travis-tx', f, null, 600));
-        const built = fs.readdirSync(path.join(DATA, 'sites')).map((x) => x.replace(/\.json$/, ''));
+        const built = fs.readdirSync(DATA).filter((x) => /^sites-/.test(x)).map((x) => x.replace(/^sites-|\.json$/g, ''));
         check('sites: every built list has its county\u2019s time zone', built.length > 0 && built.every((id) => sites.LIST_ZONE[id]), built.filter((id) => !sites.LIST_ZONE[id]).join(',') || built.join(','));
       }
       const bx = open('TX', []);

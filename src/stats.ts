@@ -24,7 +24,8 @@
      the browser's storage or a cookie. The script itself is Vercel's, served from /_vercel/insights and
      not pinned (only the loader package is); beforeSend is the guard.
    The How text's "Your privacy" item (views/shelf.ts) promises this: read it before changing anything here.
-   Off switch: turn Web Analytics off for the project in Vercel, or take startStats() out of main.ts. */
+   Off switch: turn Web Analytics off for the project in Vercel, or take startStats() out of main.ts.
+   Kevin's own count (Dec 23), at the end of this file, is the second of the two, with rules of its own. */
 import type { BeforeSendEvent } from '@vercel/analytics';
 import { inApp } from './native';
 import { framed } from './address';
@@ -129,10 +130,74 @@ export function startStats(): void {
       })
       .catch(() => { settled = true; early.length = 0; });
   };
+  whenIdle(load);
+}
+/* Once the page has loaded and gone idle, so first paint never pays for counting. */
+function whenIdle(load: () => void): void {
   const later = (): void => {
     if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 4000 });
     else setTimeout(load, 2000);
   };
   if (document.readyState === 'complete') later();
   else window.addEventListener('load', later, { once: true });
+}
+
+/* ---------- Kevin's own count (Dec 23, 2026) ----------
+   The same visits on Kevin's own site, with no outside company: which screen shows, which part of it people tap, how
+   far down they go and for how long, the town their connection is in (only the country in Europe), the kind of
+   device, the site that sent them, and what broke. Each visit is deleted after 90 days. The script is
+   khglynn/gabby's, pages/worker/src/beads-script.js, which says exactly what it sends: no cookie, nothing typed,
+   and an address with its query and any save link gone. What this guide adds, so that no place, race or pick is in it:
+   - `data-private="all"` on the script: it then sends no words at all, neither a control's nor an error's. And a tap
+     in or under a quiet part has no place on the page, and how far down is said in half screens: a ballot is as tall
+     as what's on it, so the middle of it would say which race is open (Dec 23: 25 races, 22 different numbers).
+   - `data-quiet` on every region of the page (index.html), and on what util.ts draws beside them: a tap in one is a
+     tap on that region, never on which part, row or button. Only the foot (views/trust.ts) and the skip link are
+     without, being the same for everyone. Whole regions, because the way down to a button says things no word does:
+     a Chicago ZIP turns the results page back into the plan page, which has other parts, so until Dec 26, with only
+     some of the first page's parts marked, a tap on "Show my ballot" there could have said Chicago.
+   - So the rule the tests hold: with the quiet parts emptied, the page is the same whatever the ballot (tests/loud.mjs,
+     on November's ballots in the e2e and on Chicago's in later.mjs). A new region is quiet, or passes that.
+   - Only the steps and screens below, fixed words with no value to fill in.
+   - Only on vote.kevinhg.com, and only the guide itself (main.ts): a place's own page has the place in its
+     address, so pages/visit.ts never starts this one.
+   - Never in the iPhone app, whose page has the site's own name (native.ts), nor in the copy inside Kevin's own site
+     (address.ts `framed`): the privacy lists there, /privacy and Apple's privacy answers all say so.
+   With no signal the script just doesn't come: nothing waits for it, and the offline copy never holds it (another
+   site's file, which sw.js leaves alone), so that visit isn't counted.
+   Off switch: take startOwnCount() out of main.ts. */
+export type OwnStep = 'Gave a ZIP' | 'Saw their ballot' | 'Opened a race';
+export type OwnScreen = '' | 'The ballot' | 'My plan' | 'Help friends vote' | 'Full details'; // '' is the first page
+declare global { interface Window { beads?: (kind: 'step' | 'screen', name: string) => void } }
+const OWN = 'https://gabby.kevinhg.com/api/beads.js';
+const own = typeof location !== 'undefined' && !inApp && !framed && location.hostname === 'vote.kevinhg.com';
+const waiting: ['step' | 'screen', string][] = []; // said before the script is here (a saved ballot opens during boot)
+const said = new Set<OwnStep>();
+function tell(kind: 'step' | 'screen', name: string): void {
+  try {
+    if (!own) return;
+    if (window.beads) window.beads(kind, name);
+    else if (waiting.length < EARLY) waiting.push([kind, name]);
+  } catch { /* counting must never break the page */ }
+}
+/* How far this visit got, each step once: how many races someone opened is nobody's business either. */
+export function tellStep(name: OwnStep): void { if (!said.has(name)) { said.add(name); tell('step', name); } }
+export function tellScreen(name: OwnScreen): void { tell('screen', name); }
+/* The script takes a plain word after the address's # for a screen's name, and no link of the guide's has one, so
+   #chicago-il could only be someone's own. It goes before the script can read it; a save link isn't one, and stays. */
+function dropWord(): void {
+  if (/^#[/!]?[a-z][\w/-]*$/i.test(location.hash)) history.replaceState(history.state, '', location.pathname + location.search);
+}
+export function startOwnCount(): void {
+  if (!own) return;
+  window.addEventListener('hashchange', dropWord);
+  whenIdle(() => {
+    dropWord();
+    const s = document.createElement('script');
+    s.src = OWN;
+    s.dataset.app = 'vote';
+    s.dataset.private = 'all';
+    s.onload = () => { for (const [kind, name] of waiting.splice(0)) tell(kind, name); };
+    document.head.append(s);
+  });
 }

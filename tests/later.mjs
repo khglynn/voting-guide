@@ -11,6 +11,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { loud, onlyFoot, OWN, told } from './loud.mjs';
 const { chromium } = await import(process.env.PW_PATH || 'playwright');
 const BASE = (process.env.BASE || 'http://localhost:4173').replace(/\/$/, '');
 const BYPASS = process.env.VERCEL_AUTOMATION_BYPASS_SECRET || '';
@@ -25,7 +26,8 @@ const browser = await chromium.launch();
 const HALL = { x: -87.63195, y: 41.88384, city: 'Chicago', zip: '60602' }; // Chicago City Hall, Ward 42, Police District 1
 const PARK = { x: -87.8093, y: 41.9211, city: 'Elmwood Park', zip: '60707' }; // Elmwood Park's village hall, outside the city
 const EDGE = { x: -87.7955, y: 41.9222, city: 'Chicago', zip: '60707' }; // Rutherford Sayre Park, on the city's side of the same ZIP
-async function visit(url, { day = '2026-12-25', census = HALL, before = null } = {}) {
+const LIVE = 'https://vote.kevinhg.com'; // `live`: the same build at the guide's own address, where Kevin's own count runs (a stand-in here)
+async function visit(url, { day = '2026-12-25', census = HALL, before = null, live = false } = {}) {
   const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 380, height: 820 }, hasTouch: true, isMobile: true, timezoneId: 'America/Chicago' });
   const site = new URL(BASE).origin;
   if (BYPASS) await ctx.route((u) => u.origin === site, (r) => r.continue({ headers: { ...r.request().headers(), 'x-vercel-protection-bypass': BYPASS } }));
@@ -36,13 +38,21 @@ async function visit(url, { day = '2026-12-25', census = HALL, before = null } =
       States: [{ STATE: '17' }], Counties: [{ BASENAME: 'Cook', NAME: 'Cook County', GEOID: '17031' }], 'Incorporated Places': [{ BASENAME: census.city }], '2020 Census Blocks': [{ INTPTLAT: String(census.y), INTPTLON: String(census.x) }] } }] } };
     return r.fulfill({ status: 200, contentType: 'application/javascript', body: `${cb}(${JSON.stringify(answer)})` });
   });
+  if (live) {
+    await ctx.route(`${LIVE}/**`, async (r) => {
+      const u = new URL(r.request().url());
+      if (u.pathname.startsWith('/_vercel/')) return r.fulfill({ contentType: 'text/javascript', body: '' });
+      try { return await r.fulfill({ response: await ctx.request.get(`${BASE}${u.pathname}${u.search}`, { headers: BYPASS ? { 'x-vercel-protection-bypass': BYPASS } : {} }) }); } catch { /* the context closed meanwhile */ }
+    });
+    await ctx.route('https://gabby.kevinhg.com/**', (r) => r.fulfill({ contentType: 'text/javascript', body: OWN }));
+  }
   const page = await ctx.newPage();
   page.bad = []; page.asked = [];
   page.on('pageerror', (e) => page.bad.push(e.message));
   page.on('request', (r) => page.asked.push(new URL(r.url()).pathname));
   await page.clock.setFixedTime(new Date(`${day}T18:00:00Z`));
   if (before) await before(page);
-  await page.goto(`${BASE}${url}`);
+  await page.goto(`${live ? LIVE : BASE}${url}`);
   await page.waitForSelector('h1');
   return { ctx, page };
 }
@@ -200,7 +210,7 @@ block('A ZIP on the city’s edge', async () => {
 });
 
 block('A ward the map couldn’t give', async () => {
-  const { ctx, page } = await visit('/', { before: (p) => p.route('**/wards.topo.json', (r) => r.abort()) });
+  const { ctx, page } = await visit('/', { before: (p) => p.route('**/map-*-wards.topo.json', (r) => r.abort()) });
   await page.waitForSelector('.ahead:not(.ahead-wait)');
   await address(page);
   await toBallot(page);
@@ -254,6 +264,87 @@ block('A name that comes off', async () => {
   const kept = store.ballots[Object.keys(store.ballots).find((k) => k.includes(FEB))];
   check('Off the ballot: the pick is cleared, and the page says whose it was', kept.picks['il-chicago-2027-mayor'] === undefined && (await text(page, 'body')).includes(gone), JSON.stringify(kept.picks));
   quiet(page, 'A name that comes off'); await ctx.close();
+});
+
+/* Kevin's own count (src/stats.ts) must not learn that this is Chicago's ballot, the ward, a race or a pick. The same walk
+   on Chicago's ballot by ZIP, by address and from the first page's own line, and on Austin's of November: every screen has
+   to be the same page outside its quiet parts (loud.mjs), and the count has to be told the same words. */
+block('Kevin’s own count', async () => {
+  const seen = new Map(); // screen -> what's outside its quiet parts -> the walks that saw it
+  const walk = async (who, open) => {
+    const { ctx, page } = await visit('/', { live: true });
+    await page.waitForSelector('.ahead:not(.ahead-wait)');
+    const note = async (screen) => { const is = await loud(page), by = seen.get(screen) || seen.set(screen, new Map()).get(screen); by.set(is, [...(by.get(is) || []), who]); };
+    await told(page);
+    await note('first page');
+    await open(page, () => note('first page'));
+    await page.waitForSelector('.door-place');
+    await note('first page');
+    await toBallot(page);
+    await note('ballot');
+    // Each question about where you live: Chicago's ward and police district, answered by hand on the ZIP's ballot.
+    for (const id of await page.$$eval('.is-q .row-hd', (els) => els.map((e) => e.dataset.id))) {
+      await page.locator(`.row-hd[data-id="${id}"]`).first().tap();
+      await page.waitForSelector('.dq [data-act="district"]');
+      await note('ballot');
+      await page.locator('.dq [data-act="district"]').first().tap();
+      await note('ballot');
+    }
+    if (await page.$('[data-fk="asked"]')) await note('ballot');
+    // A race, a pick in it, a question, and the full details of one.
+    const race = await page.$$eval('.ledger .row-hd', (els) => els.map((e) => e.dataset.id).filter((x) => !x.startsWith('q:')));
+    for (const id of [race[0], race[race.length - 1]]) {
+      const hd = page.locator(`.row-hd[data-id="${id}"]`).first();
+      if ((await hd.getAttribute('aria-expanded')) !== 'true') await hd.tap();
+      await note('ballot');
+      const pick = page.locator('.row.is-open [data-act="pick"]').first();
+      if (await pick.count()) { await pick.tap(); await note('ballot'); }
+    }
+    if (!(await page.$('.row.is-open'))) await page.locator(`.row-hd[data-id="${race[0]}"]`).first().tap();
+    await page.locator('.row.is-open [data-act="reader"]').first().tap();
+    await page.waitForSelector('#r-sheet [data-act="reader-close"]');
+    await note('ballot');
+    await page.locator('[data-act="reader-close"]').last().tap();
+    await page.waitForFunction(() => !document.querySelector('#r-sheet [data-act="reader-close"]'));
+    for (const open1 of ['.foot [data-act="toc"]', '[data-act="picks"]']) {
+      if (!(await page.locator(open1).first().isVisible().catch(() => false))) continue;
+      await page.locator(open1).first().tap();
+      await page.waitForSelector('#r-sheet .sheet-panel');
+      await note('ballot');
+      await page.locator('.sheet-panel [data-act="sheet-close"]').first().tap();
+      await page.waitForFunction(() => !document.querySelector('#r-sheet .sheet-panel'));
+    }
+    await page.tap('.foot [data-act="cheat"]'); await page.waitForSelector('#cheat');
+    await note('ballot'); // the same foot
+    await page.tap('.foot [data-v="pass"]'); await page.waitForSelector('#pass');
+    await note('first page'); // no foot, as there: the page draws its own
+    const said = await told(page);
+    check(`Kevin’s own count, ${who}: it's asked for no words`, (await page.evaluate(() => [window.__own?.app, window.__own?.private].join())) === 'vote,all');
+    quiet(page, `Kevin’s own count, ${who}`);
+    await ctx.close();
+    return said;
+  };
+  // The script it stands in for reads the address too: a word someone put after its # is gone before it could.
+  const word = await visit('/#chicago-il', { live: true });
+  await told(word.page);
+  const first = word.page.url();
+  await word.page.evaluate(() => { location.hash = '#ward-42'; }); await word.page.waitForTimeout(100);
+  check('Kevin’s own count: a word after the address’s # is dropped, there at the start or put there later', first === `${LIVE}/` && word.page.url() === `${LIVE}/`, `${first} ${word.page.url()}`);
+  await word.ctx.close();
+  const zip = (z) => async (page) => { await page.fill('#zip', z); };
+  const walks = {
+    'Austin’s November ballot': zip('78704'),
+    'Chicago’s, by ZIP': zip('60614'),
+    'Chicago’s, on the ZIP it shares with Elmwood Park': async (page, note) => { await page.fill('#zip', '60707'); await page.waitForSelector('[data-act="choose-place"]'); await note(); await page.locator(`[data-act="choose-place"][data-ids="${FEB}"]`).tap(); },
+    'Chicago’s, by address': async (page, note) => { await page.tap('[data-act="addr-open"]'); await note(); await page.fill('#addr-in', 'a test lookup'); await page.tap('form[data-form="addr"] button[type=submit]'); },
+    'Chicago’s, from the first page’s line': async (page) => { await page.tap('.ahead button'); },
+  };
+  const said = await Promise.all(Object.entries(walks).map(([who, open]) => walk(who, open)));
+  for (const [screen, by] of seen) check(`Kevin’s own count: outside its quiet parts, the ${screen} is the same for Chicago as for Austin, whatever is open or picked`, by.size === 1 && onlyFoot([...by.keys()][0]), [...by].map(([is, who]) => `${[...new Set(who)].join(' and ')}: ${is.slice(0, 600)}`).join(' || '));
+  // The same fixed words, with "Gave a ZIP" only from those who typed one.
+  const plain = 'screen:  > step: Gave a ZIP > screen: The ballot > step: Saw their ballot > step: Opened a race > screen: Full details > screen: The ballot > screen: My plan > screen: Help friends vote';
+  const names = Object.keys(walks);
+  check('Kevin’s own count: it is told the same fixed words about each', said.every((x, i) => x === (/ZIP|Austin/.test(names[i]) ? plain : plain.replace(' > step: Gave a ZIP', ''))), said.join(' || '));
 });
 
 await Promise.all(all.map(([name, fn]) => fn().catch((e) => check(`${name}: finished`, false, String(e.message || e).split('\n')[0]))));

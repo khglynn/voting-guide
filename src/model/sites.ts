@@ -6,7 +6,7 @@
    - The point is the Census's for the address looked up (S.ui.addrPoint), in memory for this visit only. It is
      never saved, never in the save link, never sent anywhere: the distances are worked out here, on the device,
      and a directions link carries only the site's own address.
-   - A county's list (public/data/sites/<id>.json, from data/sites/, checked by scripts/build-data.mjs) loads only
+   - A county's list (public/data/sites-<id>.json, from data/sites/, checked by scripts/build-data.mjs) loads only
      when the block would show, once per visit. A list that doesn't load shows nothing new and logs nothing.
    - The place files name each county's list (`by_county[].sites`). A ballot no place names a list on (a statewide-only
      one: Georgetown, Cedar Park, Kyle, Buda) takes the state file's (`election_day.sites`, by the Census's county), so

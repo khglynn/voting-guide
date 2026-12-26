@@ -337,7 +337,7 @@ export type Office = { name: string; url: string | null; phone: string | null; p
 export interface Dated { path: string; from: string; text: string }
 /* One county's where-to-vote tools for a place that spans counties. `zips`: the place's ZIPs that lie wholly
    in this county (by the Census's ZIP-to-county file and the place's own research both), so a ZIP alone can
-   name the county. `sites`: the county's list of Election Day vote centers (public/data/sites/<id>.json, Nov 3),
+   name the county. `sites`: the county's list of Election Day vote centers (public/data/sites-<id>.json, Nov 3),
    for the plan's "Closest to your address" after an address lookup (model/sites.ts). */
 export interface CountyLinks { county: string; zips: string[]; lookups: Lookups; source: string; confidence: Confidence; office?: Office; sites?: string; results_source?: string }
 /* A county's own answer to a state question: what it gives replaces the state's (steps: null means none). */
@@ -438,7 +438,7 @@ export interface SettleRule { office: string; scope?: string; district: string }
    boundaries themselves (`file`, TopoJSON under /data/) load only after an address lookup. */
 export interface MapMeta {
   kind: string;
-  file: string;             // "maps/travis-county-tx/precincts.topo.json", under /data/
+  file: string;             // "map-travis-county-tx-precincts.topo.json", under /data/
   bytes: number;
   name: string;             // "council district": what the address box calls it
   title: string;

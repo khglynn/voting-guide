@@ -324,6 +324,13 @@ block('Kevin’s own count', async () => {
     await ctx.close();
     return said;
   };
+  // The script it stands in for reads the address too: a word someone put after its # is gone before it could.
+  const word = await visit('/#chicago-il', { live: true });
+  await told(word.page);
+  const first = word.page.url();
+  await word.page.evaluate(() => { location.hash = '#ward-42'; }); await word.page.waitForTimeout(100);
+  check('Kevin’s own count: a word after the address’s # is dropped, there at the start or put there later', first === `${LIVE}/` && word.page.url() === `${LIVE}/`, `${first} ${word.page.url()}`);
+  await word.ctx.close();
   const zip = (z) => async (page) => { await page.fill('#zip', z); };
   const walks = {
     'Austin’s November ballot': zip('78704'),

@@ -69,6 +69,7 @@ function load(f) {
 }
 const listOf = (j, key) => (Array.isArray(j) ? j : j && Array.isArray(j[key]) ? j[key] : j && j.id ? [j] : []);
 
+const PERSONAL_MAIL = /[\w.%+-]@(gmail|googlemail|yahoo|ymail|hotmail|outlook|live|msn|icloud|me|mac|aol|comcast|proton|protonmail|pm)\.[a-z]/i;
 const all = { contests: [], measures: [], endorsers: [], endorsements: [], places: [], states: [] };
 for (const f of files(DATA)) {
   const j = load(f);
@@ -76,6 +77,8 @@ for (const f of files(DATA)) {
   const top = rel(f).split(path.sep)[0];
   const base = path.basename(f);
   if (top === 'elections') continue; // its own run, below
+  // Contacts are offices only. The message says where, never the address: CI's log is public
+  fs.readFileSync(f, 'utf8').split('\n').forEach((line, i) => { if (PERSONAL_MAIL.test(line)) err('personal-email', `${rel(f)}:${i + 1}: an address at a personal mail service`); });
   if (top === 'contests') listOf(j, 'contests').forEach((c) => all.contests.push({ ...c, _f: rel(f) }));
   else if (top === 'measures') listOf(j, 'measures').forEach((m) => all.measures.push({ ...m, _f: rel(f) }));
   else if (top === 'places') all.places.push({ ...j, _f: rel(f) });

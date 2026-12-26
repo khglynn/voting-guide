@@ -354,7 +354,7 @@ export function nextStep(h: HowTo, t = todayISO(), absolute = false, now: number
   const look = ep.lookup_url || ed.lookup_url;
   const lookKind: keyof Lookups = ep.lookup_url ? 'early_in_person' : 'election_day';
   const sub: string[] = [];
-  if (ep.vote_centers) sub.push('You can vote at any early voting location in your county.');
+  if (ep.vote_centers) sub.push(`You can vote at any early voting location in ${ep.area || 'your county'}.`);
   if (ep.available && ep.start && t < ep.start) {
     const d = daysBetween(t, ep.start);
     return {

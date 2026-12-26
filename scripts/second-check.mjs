@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /*
  * second-check: a second model, from another family than the one that built a place (Claude), reads every fact the
- * place brings against the page that fact cites, and writes data/second-checks/<place-id>.json. Kevin, Dec 13, 2026:
+ * place brings against the page that fact cites, and writes data/second-checks/<place-id>.json (a later election's place:
+ * in data/elections/<day>/second-checks/). Kevin, Dec 13, 2026:
  * "voting facts only from official election sites and each group's own endorsement page; the asker sees it marked as
  * being checked, and it goes to everyone after a second model checks it against those pages." check-data's
  * `second-check` rule holds any place not in GUIDE_PLACES (scripts/second-check-facts.mjs) until its record says pass
@@ -41,7 +42,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { loadData, gatherFacts, factsHash, factHash, stalePlaces, RECORDS_DIR } from './second-check-facts.mjs';
+import { loadData, gatherFacts, factsHash, factHash, stalePlaces, recordsDir, dayOf } from './second-check-facts.mjs';
 
 const ROOT = process.env.VG_ROOT || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CMD = (process.env.SECOND_CHECK_CMD || 'gabby-gemini').trim().split(/\s+/);
@@ -405,13 +406,13 @@ async function pool(tasks, n) {
 
 /* ---------------- one place ---------------- */
 export async function checkPlace(id, opt) {
-  const data = opt.data || loadData(ROOT);
+  const data = opt.data || loadData(ROOT, dayOf(id));
   const all = gatherFacts(id, data);
   // --only asks about some facts, as a sample: its record goes to the system's temp folder, never data/, and can't pass.
   const only = opt.only && opt.only.length ? opt.only : null;
   const facts = only ? all.filter((f) => only.some((x) => f.id.startsWith(x))) : all;
   if (only && !facts.length) throw new Error(`no fact of ${id} starts with ${only.join(' or ')}`);
-  const file = only ? path.join(os.tmpdir(), `second-check-${id}-sample.json`) : path.join(ROOT, RECORDS_DIR, `${id}.json`);
+  const file = only ? path.join(os.tmpdir(), `second-check-${id}-sample.json`) : path.join(ROOT, recordsDir(id), `${id}.json`);
   let prev = null;
   if (!opt.fresh && fs.existsSync(file)) { try { prev = JSON.parse(fs.readFileSync(file, 'utf8')); } catch { prev = null; } }
   const pages = await readPages(facts.flatMap((f) => f.cites), { wb: opt.workbench, live: opt.live, fetchLive: opt.fetchLive });
@@ -512,7 +513,6 @@ async function main() {
   let opt;
   try { opt = parseArgs(process.argv.slice(2)); } catch (e) { console.error(`second-check: ${e.message}`); process.exit(2); }
   if (!fs.existsSync(path.join(opt.workbench, 'research', 'raw'))) console.log(`second-check: no research/raw/ in ${opt.workbench}, so every page is read live (--workbench DIR or VG_WORKBENCH points at the workbench)`);
-  const data = loadData(ROOT);
   if (opt.stale) {
     const stale = stalePlaces(ROOT);
     if (!stale.length && !opt.ids.length) { console.log('second-check: no checked place has changed since its check'); return; }
@@ -521,7 +521,8 @@ async function main() {
   }
   let code = 0;
   for (const id of opt.ids) {
-    if (!data.places.has(id)) { console.error(`second-check: no data/places/${id}.json`); code = Math.max(code, 2); continue; }
+    const data = loadData(ROOT, dayOf(id)); // a later election's place reads that election's folder
+    if (!data.places.has(id)) { console.error(`second-check: no place ${id} in ${dayOf(id) ? `data/elections/${dayOf(id)}` : 'data'}/places`); code = Math.max(code, 2); continue; }
     const r = await checkPlace(id, { ...opt, data });
     if (r.dry) {
       const ps = [...r.pages.values()];

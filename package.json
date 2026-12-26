@@ -15,6 +15,7 @@
     "test:second-check": "node tests/second-check.mjs",
     "check": "node scripts/check-addresses.mjs && node scripts/build-data.mjs && node scripts/check-data.mjs",
     "test:after": "node tests/after.mjs",
+    "test:later": "node tests/later.mjs",
     "test:offline": "node tests/offline.mjs",
     "test:reload": "node tests/reload.mjs",
     "sweep": "node tests/sweep.mjs",

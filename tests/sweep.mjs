@@ -106,8 +106,8 @@ const kindOf = (it) => {
 };
 /* Mirrors the documented rules (PROGRESS.md "Decisions made"), not the code in src/. */
 const strings = (v) => (typeof v === 'string' ? v : v && typeof v === 'object' ? Object.values(v).map(strings).join(' ') : '');
-async function oracle(st, placeIds) {
-  const sb = await getJSON(`state-${st}.json`);
+async function oracle(st, placeIds, election = '') {
+  const sb = await getJSON(`state-${st}${election && `-${election}`}.json`);
   const pbs = await Promise.all(placeIds.map((id) => getJSON(`place-${id}.json`)));
   const byId = new Map();
   sb.items.forEach((i) => byId.set(i.id, i));
@@ -156,6 +156,11 @@ function expected(o, answers) {
     if (a === undefined) { unanswered.push(g); g.members.forEach((m) => hidden.add(m)); }
     else if (a !== '*') g.members.filter((m) => m !== a && !sameSeat(o, a, m)).forEach((m) => hidden.add(m));
   }
+  // A question only some districts' ballots carry (`only_in`) shows once the answered district is one of them; until
+  // then, and under "Not sure", it waits in the one folded line.
+  const num = (d) => (/\d+/.exec(d || '') || [])[0];
+  const mine = Object.values(answers).map((a) => o.byId.get(a)).filter(Boolean);
+  for (const it of o.items) if (it.only_in && !it.only_in.some((x) => mine.some((c) => (c.district || '').startsWith(x.district.replace(/\d+$/, '')) && num(c.district) === num(x.district)))) hidden.add(it.id);
   const visible = o.items.filter((i) => !hidden.has(i.id));
   const perSec = {};
   for (const it of visible) {
@@ -423,9 +428,9 @@ async function phone(browser) {
 async function open(browser, ballot, R) {
   const { ctx, page } = await phone(browser);
   try {
-    await page.goto(`${BASE}/?today=${TODAY}`, { waitUntil: 'domcontentloaded' });
+    await page.goto(ballot.election ? `${BASE}/?place=${ballot.placeIds[0]}&today=${dayFrom(ballot.election, -30)}` : `${BASE}/?today=${TODAY}`, { waitUntil: 'domcontentloaded' });
     await page.waitForSelector('#zip');
-    if (ballot.combo) { // a multi-place ZIP only exists behind the ZIP box: it asks as soon as it's typed
+    if (ballot.election) { /* a later election's ballot opens from its own link, as its page's button does */ } else if (ballot.combo) { // a multi-place ZIP only exists behind the ZIP box: it asks as soon as it's typed
       await page.fill('#zip', ballot.zip);
       await page.locator(`[data-act="choose-place"][data-ids="${ballot.placeIds.join('+')}"]`).click();
     } else {
@@ -528,6 +533,7 @@ async function sweepSplit(browser, ballot) {
    Then the page must open straight to that ballot with every race, each pick still kept and beside its result, the
    winner or outcome the data holds, and every row must open. The results feed is absent, as it will be once its Worker
    is retired: what shows is the guide's own official results (data/outcomes/). */
+const dayFrom = (day, n) => new Date(Date.parse(`${day}T12:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
 const LATER = ['2026-12-24', '2027-01-15', '2027-04-06', '2027-11-03'];
 const saveOf = (plan) => {
   const picks = {}, ranks = {};
@@ -569,9 +575,10 @@ const RESULTS = () => {
 /* What a bug leaves in the text, unless the race's own data says the word ("vague and undefined" in a wording note). */
 const JUNK = /\bundefined\b|\bNaN\b|\[object |\bnull\b/;
 async function comesBack(browser, ballot, o, R) {
-  const day = LATER[hashStr(ballot.name) % LATER.length];
+  const day = ballot.election ? dayFrom(ballot.election, 1) : LATER[hashStr(ballot.name) % LATER.length];
   const where = `${ballot.name}, back on ${day}`;
-  const plan = planFor(expected(o, Object.fromEntries(o.groups.map((g) => [g.key, '*']))));
+  const ex = expected(o, Object.fromEntries(o.groups.map((g) => [g.key, '*'])));
+  const plan = planFor(ex);
   const key = `${ballot.st}|${ballot.placeIds.join('+') || '-'}`;
   const zip = ballot.zip || Object.keys(zips).find((z) => zips[z].join() === ballot.placeIds.join()) || '';
   const { picks, ranks } = saveOf(plan);
@@ -592,7 +599,7 @@ async function comesBack(browser, ballot, o, R) {
     await page.evaluate(() => { for (let i = 0; i < 20; i++) { const b = document.querySelector('.sec [data-act="sec-count"][aria-expanded="false"]'); if (!b) break; window.__press(b); } });
     await page.evaluate(OPEN_UNOPP);
     const snap = await page.evaluate(SNAPSHOT, W);
-    const missing = o.items.filter((i) => !snap.ids.includes(i.id));
+    const missing = ex.visible.filter((i) => !snap.ids.includes(i.id));
     if (missing.length) R.fail(where, `${missing.length} races are not on the page`, missing.slice(0, 4).map((i) => i.id).join(', '));
     if (snap.scrollWidth > W) R.fail(where, `sideways scroll (${snap.scrollWidth}px)`, snap.over.join(' | '));
     const rows = await page.evaluate(RESULTS);
@@ -624,7 +631,7 @@ async function sweepBallot(browser, ballot) {
   if (ballot.split) return sweepSplit(browser, ballot);
   const t0 = Date.now();
   const R = { n: 0, fail: (b, w, d) => { R.n++; fail(b, w, d); } };
-  const o = await oracle(ballot.st, ballot.placeIds);
+  const o = await oracle(ballot.st, ballot.placeIds, ballot.election);
   const { ctx, page } = await open(browser, ballot, R);
   try {
 
@@ -694,6 +701,8 @@ const zips = index && typeof index.zips === 'object' && index.zips ? index.zips 
 const ballots = [];
 for (const st of Object.keys(states)) ballots.push({ name: `state-${st}`, st, placeIds: [] });
 for (const [id, p] of Object.entries(places)) ballots.push({ name: id, st: p.state, placeIds: [id] });
+// The elections after November's, each place's ballot on its own day (index.json's `later`).
+for (const [id, p] of Object.entries((index.later || { places: {} }).places)) ballots.push({ name: id, st: p.state, placeIds: [id], election: p.election });
 const combos = new Map();
 // A ZIP that one of its places marks as also reaching a town outside (zip_outside) never offers its places' races
 // together: the first page asks, with the outside town and "I'm not sure" both starting from the state's races

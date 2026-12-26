@@ -56,6 +56,13 @@ export function holdings(root = ROOT) {
     for (const it of b.items) items.set(it.id, it);
     add(id, b, b.order.map((x) => items.get(x)).filter(Boolean), { state: p.state, zips: (zips[id] || []).sort() });
   }
+  // A later election's ballots (index.json's `later`): their own state bundle, and a name that has come off the ballot
+  // still counts as held, because the page knows it and tells whoever picked it (state.ts dropOff).
+  for (const [id, p] of Object.entries((index.later && index.later.places) || {})) {
+    const b = read(`place-${id}.json`);
+    add(id, b, b.items, { state: p.state, zips: Object.keys(index.later.zips).filter((z) => index.later.zips[z].includes(id)).sort() });
+    for (const it of b.items) for (const o of it.off_ballot || []) if (!out.races[it.id].includes(o.name)) out.races[it.id].push(o.name);
+  }
   out.sources = [...sources].sort();
   return out;
 }

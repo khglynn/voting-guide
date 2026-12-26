@@ -2,21 +2,22 @@
    v2's pick vocabulary byte for byte (YES/NO/SKIP/DONE/PICK, candidate names, "id|name" keys),
    because the save link and saved picks depend on it. */
 import type { Contest, Item } from './types';
-import { S, persist, emptyBallotState, type View, type Shelf, type ShelfKind } from './state';
+import { S, persist, emptyBallotState, asItWas, type View, type Shelf, type ShelfKind } from './state';
 import { status, sectionOf, rankMax, ordinal, chosenIds, entriesBySection, pageWalk, sameSeat, OTH_KEY, type SectionKey } from './ballot';
-import { toast, hideToast, copyText, announce, hash, plural, topEdge } from './util';
+import { toast, hideToast, copyText, announce, hash, plural, todayISO, topEdge } from './util';
 import { render, renderRow, renderSection, renderSummaries, renderOff, renderLens, flushLens, markBehind, renderBallot, renderAddr, rowEl, scrollRowIntoView, rowTop, holdRow, opensLow, anchored, $, withFocusKept } from './render';
 import { growOpen, inkRow, followFold, glideTo, land, stopGlide, shrinkAway, collapseRow, finishCollapse, glide } from './motion';
 import { openBallot, openChosen, go, visitDay, openReader, runAddress, reopenAddr, repaintNear, useMatch, toDoor, showBallot, rechoose, openSaved, fillWhy, leaveBallot, viewed, openFilled, doorStep, toOpened, switchOnNow, watchAdds, checkCity, openCityPreview, openCityLive } from './app';
 import { judgeBatch } from './model/judges';
 import { planAgree, planParty, planJudges, planSetup, applyFills, undoFills, emptyPlan, touchUndo, type Plan } from './model/bulk';
-import { toggleChip, setParty, setSources, noEndorsements, doorNone, chipState, unreadHere, backOn, CHIPS, type ChipKey } from './model/lens';
+import { toggleChip, setParty, setSources, noEndorsements, endsOff, doorNone, chipState, unreadHere, backOn, CHIPS, type ChipKey } from './model/lens';
 import { courtGroup } from './model/labels';
+import { currentId } from './model/elections';
 import { claimAnswer, claimOn, claimOff } from './model/address';
 import { basisWords, LEANS, FORM, reportWhere } from './views/common';
 import { reportBody, reportFallbackURL, requiredOf, isForm, isFollow, collectAlong, askBody, PICKS_FOLD } from './views/shelf';
 import { track, type Events } from './stats';
-import { covOf } from './views/coverage';
+import { covOf } from './model/coverage';
 import { rememberAsk } from './model/coverage';
 import { newCode, rememberAdd, forgetAdd, updateAdd } from './model/adds';
 import { cheatText, shareURL } from './views/cheat';
@@ -450,6 +451,8 @@ A.rdone = (d) => {
 A.note = (d) => { S.ui.noteOpen.add(d.id!); renderRow(d.id!); $(`[data-note="${CSS.escape(d.id!)}"]`)?.focus(); };
 
 /* ---------- districts and "May apply" ---------- */
+/* An answer about your ward can settle which questions you're asked (ballot.ts askedHere), so their section redraws too. */
+const renderAsked = (drawn: string): void => { if (drawn !== 'measures' && B().items.some((i) => i.kind === 'measure' && i.only_in)) renderSection('measures'); };
 A.district = (d) => {
   const g = B().groups.find((x) => x.key === d.g)!;
   claimAnswer(S.b, g.key, d.v!); // your answer now, not the address's (model/address.ts)
@@ -458,7 +461,7 @@ A.district = (d) => {
   const one = d.v !== '*' && d.v !== 'none';
   S.ui.row = one ? d.v! : null;
   const sec = sectionOf(B().byId.get(g.members[0])!);
-  anchored(() => renderSection(sec));
+  anchored(() => { renderSection(sec); renderAsked(sec); });
   renderSummaries();
   persist();
   if (one) scrollRowIntoView(d.v!);
@@ -479,7 +482,8 @@ A['district-change'] = (d) => {
     }
   }
   S.ui.row = `q:${g.key}`;
-  renderSection(sectionOf(B().byId.get(g.members[0])!));
+  const sec = sectionOf(B().byId.get(g.members[0])!);
+  renderSection(sec); renderAsked(sec);
   renderSummaries();
   persist();
   scrollRowIntoView(`q:${g.key}`);
@@ -603,7 +607,7 @@ A.ends = () => {
   S.ui.lensEmptied = false;
   if (S.view !== 'ballot') {
     // With a ballot found, the switch shows that ballot's choice (it may have its own): turn that over.
-    const off = doorBallot() ? !noEndorsements() : !doorNone();
+    const off = doorBallot() ? !endsOff() : !doorNone();
     S.door.chips = { papers: !off, progressive: false, conservative: false, unions: false };
     S.door.party = null;
     if (off) S.door.fill = false;
@@ -614,7 +618,7 @@ A.ends = () => {
     announce(off ? 'Turned off.' : 'Turned on.');
     return;
   }
-  const off = !noEndorsements();
+  const off = !endsOff();
   S.b.sources = off ? [] : backOn(B());
   S.b.party = null;
   if (off) S.ui.setupFill = false;
@@ -1150,10 +1154,17 @@ A['choose-place'] = (d) => {
   const browse = d.from === 'browse';
   if (browse) fromList();
   const look = d.from === 'look';
-  const opening = openChosen(d.ids!.split('+'), !browse && S.zipChoice ? S.zipChoice.zip : '', browse || look ? 'list' : undefined);
+  // A city's name opens its current ballot (model/elections.ts): Chicago's of Feb 23 while that's the next one.
+  const ids = d.ids!.split('+').map((id) => (browse || look ? currentId(S.index!, id, asItWas()) : id));
+  const opening = openChosen(ids, !browse && S.zipChoice ? S.zipChoice.zip : '', browse || look ? 'list' : undefined);
   // Once the election is over there's no step 2 to answer first, so a city opened to look at opens its results.
   // (Typing a ZIP meanwhile cancels it.)
-  if (look && electionOver()) void opening.then((opened) => { if (opened) void showBallot(); });
+  if (look && electionOver() && !((S.index!.places[ids[0]]?.election || '') >= todayISO())) void opening.then((opened) => { if (opened) void showBallot(); });
+};
+/* One place's ballot for another election, from the ballot open: November's from Feb 23's, and back. Each keeps its own picks. */
+A['other-ballot'] = (d) => {
+  const id = d.ids!, st = S.index?.places[id]?.state;
+  if (st) void openBallot(st, [id], S.b.zip, { noSetup: true, how: 'list' });
 };
 /* The place question's town the guide doesn't cover ("Pine Lawn, in St. Louis County"), or its "I'm not sure"
    when there is one: the state's races. The town is remembered as not being any place the ZIP offered

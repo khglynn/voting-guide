@@ -205,6 +205,9 @@ div.trybar { padding: 9px 12px; font-size: 15px; line-height: 1.4; }
 .front .place { font-size: clamp(40px, 12vw, 52px); text-wrap: balance; }
 .where { margin-top: 8px; font-size: 15.5px; color: var(--ink-2); display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 6px; }
 .phone a, a[href^="tel:"] { white-space: nowrap; }
+.elect { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; margin-top: 8px; font-size: 15.5px; color: var(--ink); }
+.elect .linkbtn { margin: 0; padding: 0; color: var(--ink-2); }
+.elect + .where { margin-top: 0; }
 .where-note { font-size: 14.5px; color: var(--muted); margin-top: 4px; }
 .mast:not(.front) .where { display: block; }
 .where .chg { color: var(--ink-2); margin-left: 0; margin-right: 0; padding: 0; }
@@ -244,7 +247,7 @@ div.trybar { padding: 9px 12px; font-size: 15px; line-height: 1.4; }
 .zipform label.zip-h { display: flex; margin: 0 0 12px; font-size: 22px; font-weight: 800; }
 .zip-h { --mx: 9px; --my: 27px; }
 .front .addr-cta { margin-top: 10px; font-size: 15.5px; }
-.look-wait { visibility: hidden; }
+.look-wait, .ahead-wait { visibility: hidden; }
 .look { margin-top: 12px; font-size: 15.5px; line-height: 1.45; color: var(--ink-2); }
 .look .linkbtn { display: inline; min-height: 0; margin: -8px 0; padding: 8px 0; color: var(--ink); }
 .door-place { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 44px; margin-top: 6px; font-size: 16px; color: var(--ink-2); }
@@ -259,6 +262,9 @@ div.trybar { padding: 9px 12px; font-size: 15px; line-height: 1.4; }
 /* The ballot you left, saved: one line above step 1 with the way back. */
 .door-saved { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: -6px 0 18px; padding: 10px 12px; border-left: 3px solid var(--gold); background: var(--gold-wash); font-size: 15px; line-height: 1.35; }
 .door-saved p { margin: 0; }
+/* The next election the guide has a ballot for, on the first page after November's (mast.ts aheadHTML). */
+.ahead { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 22px; padding: 12px 14px; border-left: 3px solid var(--gold); background: var(--gold-wash); font-size: 15.5px; line-height: 1.4; }
+.ahead .mini { flex: none; }
 .door-saved .mini { flex: none; }
 .door .bigbtn { margin-top: 16px; }
 .door-foot { margin-top: 14px; }
@@ -528,6 +534,8 @@ div.trybar { padding: 9px 12px; font-size: 15px; line-height: 1.4; }
 .ttl .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
 .gl-in { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 4px 0; min-height: 44px; font-size: 14.5px; color: var(--muted); }
 .gl-in b { color: var(--ink-2); }
+.asked .gl-in { padding: 10px 0; line-height: 1.4; }
+.asked .linkbtn { flex: none; }
 .unopp .disc { width: 100%; min-height: 48px; padding: 8px 0; text-align: left; font-size: 14.5px; color: var(--muted); font-style: italic; }
 .unopp .disc::after { content: "Show"; margin-left: .3em; font-style: normal; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; color: var(--ink-2); }
 .unopp .disc[aria-expanded="true"]::after { content: "Hide"; }
@@ -601,6 +609,8 @@ div.trybar { padding: 9px 12px; font-size: 15px; line-height: 1.4; }
 .pager span { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .gridnote { margin-top: 10px; font-size: 13.5px; color: var(--muted); line-height: 1.45; }
 .seats { font-size: 14.5px; margin-top: 10px; }
+.roster { margin-top: 14px; padding-left: 12px; border-left: 3px solid var(--rule); font-size: 14.5px; line-height: 1.45; color: var(--ink-2); }
+.roster p + p { margin-top: 6px; }
 .clist { margin-top: 12px; border-top: 1px solid var(--rule); }
 .cl { display: grid; grid-template-columns: minmax(0, 1fr) 108px; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--rule); }
 .cl.wi-fold { grid-template-columns: minmax(0, 1fr) auto; font-size: 14.5px; color: var(--ink-2); }

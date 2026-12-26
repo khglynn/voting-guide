@@ -45,6 +45,20 @@ for (const [size, viewport] of [['phone', { width: 390, height: 844 }], ['laptop
     now = await again();
     check(`${name}: reloaded twice, the second before the ballot came, still the same row`, near(was, now), JSON.stringify([was, now]));
   }
+  if (wait) {
+    const down = (r) => r.abort();
+    await ctx.route('**/data/state-*.json', down);
+    await page.reload();
+    const retry = page.locator('[data-act="retry"]').first();
+    await retry.waitFor({ timeout: 15000 });
+    await ctx.unroute('**/data/state-*.json', down);
+    await page.waitForTimeout(700);
+    await retry.click();
+    await page.waitForSelector('#plan', { timeout: 15000 });
+    await page.waitForTimeout(700);
+    now = await page.evaluate(atTop);
+    check(`${name}: the ballot didn't load, and Try again comes back to the same row`, near(was, now), JSON.stringify([was, now]));
+  }
   // A row open and read partway down is closed after a reload, so its own line is what comes back.
   const id = await page.evaluate(() => { const r = [...document.querySelectorAll('#sec-measures .row[data-item]')][5]; r.scrollIntoView(); return r.id; });
   await page.waitForTimeout(750);

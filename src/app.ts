@@ -284,9 +284,8 @@ if (!framed) {
     } catch { /* ignore */ }
   });
 }
-/* The spot, once, if it's this ballot's. It's erased here, once used, and not when it's read: a page reloaded before it
-   has finished loading may never hear that it's going (Safari). The browser's own scroll is back on when the page has
-   finished loading: sooner, and it could still move the page. */
+/* The spot, once, if it's this ballot's. The browser's own scroll is back on when the page has finished loading: sooner,
+   and it could still move the page. */
 function takeSpot(key: string): Spot | null {
   const at = kept;
   if (!at) return null;
@@ -296,8 +295,10 @@ function takeSpot(key: string): Spot | null {
   if (document.readyState === 'complete') on(); else window.addEventListener('load', on, { once: true });
   return at.key === key ? at : null;
 }
-/* The page has started, whatever it opened: a spot nothing used is let go, so it can't move a ballot opened later. */
-export function dropSpot(): void { takeSpot(''); }
+/* The page has started, whatever it opened: a spot nothing used is let go, so it can't move a ballot opened later. Not
+   when the ballot didn't load: "Try again" still wants it. So does a second quick reload, since Safari calls off the
+   page's requests before it tells the page it's going, and that looks the same. */
+export function dropSpot(): void { if (!S.loadErr) takeSpot(''); }
 onBack((st, at) => {
   const day = query().get('try') === 'before' ? 'before' : 'after';
   if (asItWas() && S.tryMode !== day) turnDay(day);

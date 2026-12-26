@@ -7,6 +7,7 @@ import type { Ballot } from '../ballot';
 import { S } from '../state';
 import { chosenIds, isPartisan, entriesBySection, status, isDecision, unclaimed } from '../ballot';
 import { heldIds } from './adds';
+import { laterOf } from './elections';
 
 export type ChipKey = 'papers' | 'progressive' | 'conservative' | 'unions';
 const LEFT = ['left', 'lean_left'];
@@ -130,8 +131,11 @@ export function ballotPartyLabels(b: Ballot): string[] {
   return l;
 }
 export interface PartyChoice { party: string; sources: Endorser[]; picks: number; nominees: number }
-/* Every party on this ballot: with party sources that made picks, or with nominees. A-Z. */
+/* Every party on this ballot: with party sources that made picks, or with nominees. A-Z. None on a later
+   election's ballot where no candidate carries a party (Chicago's city election): one ward's Democrats backing one
+   alderperson isn't the Democratic Party's endorsement, so their pick is in the sources sheet and never behind "A party". */
 export function partiesOnBallot(b: Ballot): PartyChoice[] {
+  if (laterOf(b.places) && !ballotPartyLabels(b).length) return [];
   const map = new Map<string, PartyChoice>();
   const get = (p: string) => { let x = map.get(p); if (!x) { x = { party: p, sources: [], picks: 0, nominees: 0 }; map.set(p, x); } return x; };
   for (const e of b.endorsers) {

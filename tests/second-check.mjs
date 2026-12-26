@@ -208,7 +208,8 @@ r = run({}, ['--stale'], null);
 check('--stale: it checks that place again, asking only what changed', /changed since their check: newtown-tx/.test(r.out) && r.code === 1 && r.rec.counts.carried > 0, r.out);
 run({}, ['--fresh']); // back to a pass on the original data before the stale case below
 writeSite({ second: 'Bo Chan' });
-r = run();
+r = run({ FAKE_NAME: 'other-model' });
+check('run: the record keeps the model that read the rest, and each fact another one read names it', r.rec.model === 'fake-model' && r.rec.facts.filter((f) => f.model === 'other-model').length === r.rec.counts.facts - r.rec.counts.carried && r.rec.facts.filter((f) => f.model && f.model !== 'other-model').length === 0, JSON.stringify(r.rec.facts.map((f) => f.model)));
 check('run: a name the page doesn\'t have fails (exit 1) and is listed plainly', r.code === 1 && r.rec.verdict === 'fail' && r.rec.not_confirmed.includes('contest:newtown-mayor/Bo Chan') && /NOT SUPPORTED.*Bo Chan/.test(r.out), r.out);
 check('run: only the changed facts were asked again', r.rec.counts.carried > 0 && r.rec.counts.carried < r.rec.counts.facts);
 g = gate();
@@ -246,6 +247,7 @@ check('run --only: a sample leaves the record in data/ as it was', fs.readFileSy
 /* the gate's other answers */
 const passRec = JSON.parse(before);
 check('gate: a record by Claude is refused', /not a second model family/.test(recordProblem({ ...passRec, model: 'claude-opus-5-5' }, nf) || ''));
+check('gate: a fact read by Claude is refused, whoever read the rest', /"claude-opus-5-5", not a second model family/.test(recordProblem({ ...passRec, facts: passRec.facts.map((f, i) => (i ? f : { ...f, model: 'claude-opus-5-5' })) }, nf) || ''));
 check('gate: a "pass" that lists an unsupported fact is refused', /lists a fact that is not supported/.test(recordProblem({ ...passRec, facts: [{ ...passRec.facts[0], verdict: 'cant_tell' }] }, nf) || ''));
 check('gate: an unreadable record is refused', /not readable/.test(recordProblem(null, nf) || ''));
 check('gate: the passing record holds', recordProblem(passRec, nf) === null);

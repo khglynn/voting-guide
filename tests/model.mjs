@@ -2809,6 +2809,8 @@ if (INDEX.later) {
   check('Feb 23: mayor, clerk, treasurer, 50 wards and 22 police district councils, and nothing of November’s', wards.length === 50 && police.length === 22 && b.items.filter((i) => i.kind === 'contest').length === 75 && !Object.values(read(`place-${nov}.json`).items).some((x) => b.byId.has(x.id)), `${wards.length} ${police.length} ${b.items.length}`);
   const cited = (i) => (i.kind === 'measure' ? /^https:/.test(i.official_text_url || '') : (i.sources || []).length > 0);
   check('Feb 23: every contest and question names its source', b.items.every(cited), b.items.filter((i) => !cited(i)).map((i) => i.id).slice(0, 4).join());
+  const partied = b.endorsers.filter((e) => e.type === 'party');
+  check('Feb 23: no candidate runs under a party, so "A party" isn’t offered, though a ward’s Democrats made a pick', partied.some((e) => e.id === 'dems-45' && mods.lens.picksOnBallot(b, e.id) > 0) && mods.lens.partiesOnBallot(b).length === 0 && partied.every((e) => mods.lens.chipOf(e) === null), partied.map((e) => e.id).join());
   check('Feb 23: the deadlines are Illinois’s for this vote', b.howto.election_date === '2027-02-23');
 
   // The questions only some wards or precincts are asked.

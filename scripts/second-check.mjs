@@ -467,6 +467,8 @@ export async function checkPlace(id, opt) {
     try { await pool(t2, JOBS); } catch (e) { if (e instanceof NeedsKevin) stopped = e; else throw e; }
   }
 
+  // The record names the model whose answers it began with; a fact another one read since names its own.
+  const reader = usage.model || opt.model || path.basename(CMD[CMD.length - 1]);
   for (const f of todo) {
     const rs = answers.get(f.id);
     const best = rs.find((r) => r.verdict === 'supported') || rs.find((r) => r.verdict === 'not_supported' && r.quote) || rs.find((r) => r.verdict === 'not_supported') || rs.find((r) => r.note) || rs[0];
@@ -480,17 +482,19 @@ export async function checkPlace(id, opt) {
     }
     // When no page supports it, what each page said, so the builder sees where to look.
     const asked = verdict === 'supported' ? undefined : rs.filter((r) => r.page).map((r) => ({ page: r.page, verdict: r.verdict, ...(r.joint ? { together: true } : {}), note: scrub(r.note || '') }));
-    result.set(f.id, { id: f.id, what: f.what, verdict, page: (best && best.page) || f.cites[0], quote: scrub(best && best.quote), note: scrub(note), ...(asked && asked.length > 1 ? { asked } : {}), h: factHash(f), checked_on: today() });
+    result.set(f.id, { id: f.id, what: f.what, verdict, page: (best && best.page) || f.cites[0], quote: scrub(best && best.quote), note: scrub(note), ...(asked && asked.length > 1 ? { asked } : {}), h: factHash(f), checked_on: today(), model: reader });
   }
-  const list = facts.map((f) => { const r = result.get(f.id); const { carried, ...keep } = r; return { ...keep, id: f.id, what: f.what }; });
-  const counts = { facts: list.length, supported: 0, not_supported: 0, cant_tell: 0, carried: facts.length - todo.length };
+  const carriedN = facts.length - todo.length;
+  const main = (carriedN && prev.model) || reader;
+  const list = facts.map((f) => { const { carried, model, ...keep } = result.get(f.id); return { ...keep, id: f.id, what: f.what, ...(model && model !== main ? { model } : {}) }; });
+  const counts = { facts: list.length, supported: 0, not_supported: 0, cant_tell: 0, carried: carriedN };
   for (const r of list) counts[r.verdict]++;
   const pass = !stopped && list.length > 0 && counts.supported === list.length;
   const record = {
     place: id,
     checked_on: today(),
-    checker: path.basename(CMD[CMD.length - 1]),
-    model: usage.model || opt.model || (prev && prev.model) || null,
+    checker: (carriedN && prev.checker) || path.basename(CMD[CMD.length - 1]),
+    model: main,
     facts_hash: factsHash(facts),
     verdict: only ? 'sample' : pass ? 'pass' : 'fail',
     ...(stopped ? { stopped: scrub(stopped.message) } : {}),
@@ -535,7 +539,7 @@ async function main() {
     }
     const { record, file, stopped } = r;
     const c = record.counts;
-    console.log(`${id}: ${record.verdict.toUpperCase()}, ${c.supported} of ${c.facts} facts supported${c.carried ? ` (${c.carried} kept from the last check)` : ''}. ${record.usage.calls} calls to ${record.model || 'the model'}, ${record.usage.tokens_in.toLocaleString('en-US')} tokens in. Record: ${file.startsWith(ROOT) ? path.relative(ROOT, file) : file}`);
+    console.log(`${id}: ${record.verdict.toUpperCase()}, ${c.supported} of ${c.facts} facts supported${c.carried ? ` (${c.carried} kept from the last check)` : ''}. ${record.usage.calls} calls to ${CMD[CMD.length - 1].split('/').pop()}, ${record.usage.tokens_in.toLocaleString('en-US')} tokens in. Record: ${file.startsWith(ROOT) ? path.relative(ROOT, file) : file}`);
     if (stopped) console.log(`  STOPPED: ${stopped.message}. The model needs Kevin (no key, or the spend brake is on); nothing passes until it runs.`);
     const bad = record.facts.filter((f) => f.verdict !== 'supported');
     for (const f of bad.slice(0, 40)) console.log(`  ${f.verdict === 'not_supported' ? 'NOT SUPPORTED' : "CAN'T TELL   "}  ${f.what}\n      page: ${f.page}${f.quote ? `\n      page says: "${f.quote.slice(0, 200)}"` : ''}${f.note ? `\n      note: ${f.note.slice(0, 240)}` : ''}`);

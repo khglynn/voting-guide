@@ -1,0 +1,483 @@
+[
+  {
+    "id": "chicago-federation-of-labor",
+    "name": "Chicago Federation of Labor",
+    "type": "labor",
+    "lean": null,
+    "lean_basis": "Not rated: the central labor council for Chicago and Cook County, which says it “fights to support workers in Chicago, Cook County, and beyond” (https://chicagolabor.org/about/). Its own words name no political side, and no outside rating was found.",
+    "geography": [
+      "chicago-il-2027-02-23"
+    ],
+    "guide_url": "https://chicagolabor.org/wp-content/uploads/CFL_2027_MunicipalEndorsementList_v4.pdf",
+    "default_on": false,
+    "endorses_candidates": true,
+    "endorses_measures": true
+  },
+  {
+    "id": "iuoe-150",
+    "name": "International Union of Operating Engineers Local 150",
+    "short": "Operating Engineers 150",
+    "type": "labor",
+    "lean": null,
+    "lean_basis": "Not rated: a union that says it “is a labor union representing over 24,000 working men and women in Illinois, Indiana and Iowa” (https://local150.org/local150/about/). Its own words name no political side, and no outside rating was found.",
+    "geography": [
+      "chicago-il-2027-02-23"
+    ],
+    "guide_url": "https://local150.org/wp-content/uploads/2026/12/2027-IL-Primary-Endorsements_onepage.pdf",
+    "default_on": false,
+    "endorses_candidates": true,
+    "endorses_measures": false
+  },
+  {
+    "id": "chicago-laborers-district-council",
+    "name": "Chicago Laborers' District Council (LIUNA)",
+    "short": "Chicago Laborers' District Council",
+    "type": "labor",
+    "lean": null,
+    "lean_basis": "Not rated: a union that says it “represents a diverse group of over 20,000 hard working men and women in the construction, municipal, and industrial sectors” (https://www.liunachicago.org/about-us). Its own words name no political side, and no outside rating was found.",
+    "geography": [
+      "chicago-il-2027-02-23"
+    ],
+    "guide_url": "https://www.liunachicago.org/content/documents/cldc2027.pdf",
+    "default_on": false,
+    "endorses_candidates": true,
+    "endorses_measures": false
+  },
+  {
+    "id": "chicago-teachers-union",
+    "name": "Chicago Teachers Union, Local 1",
+    "short": "Chicago Teachers Union",
+    "type": "labor",
+    "lean": null,
+    "lean_basis": "Not rated: a union that says it is “more than 25,000 teachers, paraprofessionals and clinicians acting as one” (https://www.ctulocal1.org/union/). Its own words name no political side, and no outside rating was found.",
+    "geography": [
+      "chicago-il-2027-02-23"
+    ],
+    "guide_url": "https://www.ctulocal1.org/posts/ctu-endorses-mayor-re-election/",
+    "default_on": false,
+    "endorses_candidates": true,
+    "endorses_measures": false
+  },
+  {
+    "id": "seiu-local-1",
+    "name": "SEIU Local 1",
+    "type": "labor",
+    "lean": null,
+    "lean_basis": "Not rated: a union that says it “represents 50,000 working people across five states and 10 cities throughout the Midwest” (https://www.seiu1.org/about). Its own words name no political side, and no outside rating was found.",
+    "geography": [
+      "chicago-il-2027-02-23"
+    ],
+    "guide_url": "https://seiu73.org/2026/10/seiu-local-1-and-seiu-local-73-announce-endorsement-of-alexi-giannoulias-for-mayor-of-chicago-citing-affordability-crisis-and-need-to-protect-working-families/",
+    "default_on": false,
+    "endorses_candidates": true,
+    "endorses_measures": false
+  },
+  {
+    "id": "seiu-local-73",
+    "name": "SEIU Local 73",
+    "type": "labor",
+    "lean": null,
+    "lean_basis": "Not rated: a union that says it “represents more than 37,000 workers, primarily in public service and publicly funded positions” (https://seiu73.org/about/). Its own words name no political side, and no outside rating was found.",
+    "geography": [
+      "chicago-il-2027-02-23"
+    ],
+    "guide_url": "https://seiu73.org/2026/10/seiu-local-1-and-seiu-local-73-announce-endorsement-of-alexi-giannoulias-for-mayor-of-chicago-citing-affordability-crisis-and-need-to-protect-working-families/",
+    "default_on": false,
+    "endorses_candidates": true,
+    "endorses_measures": false
+  },
+  {
+    "id": "unite-here-local-1",
+    "name": "UNITE HERE Local 1",
+    "type": "labor",
+    "lean": null,
+    "lean_basis": "Not rated: a union that says it “represents more than 15,000 hospitality workers in Chicago and Northwest Indiana” (https://www.unitehere1.org/about). Its own words name no political side, and no outside rating was found.",
+    "geography": [
+      "chicago-il-2027-02-23"
+    ],
+    "guide_url": "https://capitolfax.com/2026/11/30/roundup-chicago-mayoral-race-and-other-local-political-news/",
+    "default_on": false,
+    "endorses_candidates": true,
+    "endorses_measures": false
+  },
+  {
+    "id": "apwu-chicago-local-1",
+    "name": "American Postal Workers Union, Chicago Area Local 0001",
+    "short": "Postal Workers, Chicago Local",
+    "type": "labor",
+    "lean": null,
+    "lean_basis": "Not rated: a postal workers’ union whose own site we did not read. No outside rating was found.",
+    "geography": [
+      "chicago-il-2027-02-23"
+    ],
+    "guide_url": "https://www.fox32chicago.com/news/johnson-giannoulias-compete-labor-support-chicago-mayors-race",
+    "default_on": false,
+    "endorses_candidates": true,
+    "endorses_measures": false
+  },
+  {
+    "id": "workers-united-chicago-midwest",
+    "name": "Workers United, Chicago and Midwest Regional Board",
+    "short": "Workers United, Chicago",
+    "type": "labor",
+    "lean": null,
+    "lean_basis": "Not rated: a union whose own site we did not read. No outside rating was found.",
+    "geography": [
+      "chicago-il-2027-02-23"
+    ],
+    "guide_url": "https://www.fox32chicago.com/news/johnson-giannoulias-compete-labor-support-chicago-mayors-race",
+    "default_on": false,
+    "endorses_candidates": true,
+    "endorses_measures": false
+  },
+  {
+    "id": "sierra-club-il",
+    "name": "Sierra Club Illinois Chapter",
+    "type": "advocacy",
+    "lean": "lean_left",
+    "lean_basis": "AllSides rates the national Sierra Club Lean Left (think tank/policy group; independent review, low or initial confidence, as of Oct. 2026). This is its Illinois chapter. Rating source: https://www.allsides.com/news-source/sierra-club-media-bias.",
+    "lean_basis_kind": "outside_rating",
+    "geography": [
+      "IL",
+      "chicago-il-2027-02-23"
+    ],
+    "guide_url": "https://www.sierraclub.org/illinois/chicago/blog/2026/10/meet-our-first-round-environmental-champions-2027-chicago-municipal",
+    "default_on": false,
+    "endorses_candidates": true,
+    "endorses_measures": true
+  },
+  {
+    "id": "chicago-dsa",
+    "name": "Chicago Democratic Socialists of America",
+    "short": "Chicago DSA",
+    "type": "advocacy",
+    "lean": "left",
+    "lean_basis": "Its stated mission or political identity includes: \"Make more socialists. We must work to expand democratic socialist consciousness in the working class.\" Source: https://www.chicagodsa.org/.",
+    "lean_basis_kind": "mission",
+    "geography": [
+      "chicago-il-2027-02-23"
+    ],
+    "guide_url": "https://chicagodsa.org/2026/08/15/announcing-chicago-dsas-2027-endorsements/",
+    "default_on": false,
+    "endorses_candidates": true,
+    "endorses_measures": false
+  },
+  {
+    "id": "peoples-lobby",
+    "name": "The People's Lobby",
+    "type": "advocacy",
+    "lean": "left",
+    "lean_basis": "Says it works to “organize support for progressive legislation” and “endorse progressive candidates” (https://thepeopleslobbyusa.org/about-us/). No outside rating found; lean reflects its stated mission.",
+    "lean_basis_kind": "mission",
+    "geography": [
+      "chicago-il-2027-02-23"
+    ],
+    "guide_url": "https://thepeopleslobbyusa.org/2027-endorsements",
+    "default_on": false,
+    "endorses_candidates": true,
+    "endorses_measures": false
+  },
+  {
+    "id": "one-peoples-campaign",
+    "name": "ONE People's Campaign",
+    "type": "advocacy",
+    "lean": "left",
+    "lean_basis": "Says it “builds electoral power statewide around a progressive agenda” (https://onepeoplescampaign.org/about/). No outside rating found; lean reflects its stated mission.",
+    "lean_basis_kind": "mission",
+    "geography": [
+      "IL",
+      "chicago-il-2027-02-23"
+    ],
+    "guide_url": "https://onepeoplescampaign.org/2026/10/our-first-round-of-2027-chicago-municipal-election-endorsements/",
+    "default_on": false,
+    "endorses_candidates": true,
+    "endorses_measures": false
+  },
+  {
+    "id": "33rd-ward-working-families",
+    "name": "33rd Ward Working Families",
+    "type": "advocacy",
+    "lean": "left",
+    "lean_basis": "Says it supports “working-class candidates from our own ranks who can advance a bold, progressive agenda” (https://www.workingfamilies33.org/about). No outside rating found; lean reflects its stated mission.",
+    "lean_basis_kind": "mission",
+    "geography": [
+      "chicago-il-2027-02-23"
+    ],
+    "guide_url": "https://www.workingfamilies33.org/why-we-re-endorsing-brandon-johnson",
+    "default_on": false,
+    "endorses_candidates": true,
+    "endorses_measures": false
+  },
+  {
+    "id": "working-families-party",
+    "name": "Working Families Party",
+    "type": "party",
+    "party": "Working Families",
+    "lean": "left",
+    "lean_basis": "Minor party that calls itself 'a multiracial party that fights for workers over bosses and people over the powerful' (https://workingfamilies.org/about/). No outside rating found; lean reflects its stated mission.",
+    "lean_basis_kind": "party",
+    "geography": [
+      "chicago-il-2027-02-23"
+    ],
+    "guide_url": "https://workingfamilies.org/candidates/",
+    "default_on": false,
+    "endorses_candidates": true,
+    "endorses_measures": false
+  },
+  {
+    "id": "hana-action",
+    "name": "HANA Action",
+    "type": "advocacy",
+    "lean": null,
+    "lean_basis": "Not rated: a group that says it “organizes, advocates and fights for the civil, immigrant and human rights of all people in our community” (https://www.hanaaction.org/about). Its own words name no political side, and no outside rating was found.",
+    "geography": [
+      "chicago-il-2027-02-23"
+    ],
+    "guide_url": "https://nakasecactionfund.org/illinois/2027-chicago-endorsements/",
+    "default_on": false,
+    "endorses_candidates": true,
+    "endorses_measures": false
+  },
+  {
+    "id": "abundant-housing-illinois",
+    "name": "Abundant Housing Illinois",
+    "type": "advocacy",
+    "lean": null,
+    "lean_basis": "Not rated: a group that says it “advocates for housing abundance and sustainable, inclusive cities in Illinois” (https://abundanthousingillinois.org/). Its own words name no political side, and no outside rating was found.",
+    "geography": [
+      "IL",
+      "chicago-il-2027-02-23"
+    ],
+    "guide_url": "https://abundanthousingillinois.org/endorsements/",
+    "default_on": false,
+    "endorses_candidates": true,
+    "endorses_measures": false
+  },
+  {
+    "id": "delia-ramirez",
+    "name": "U.S. Rep. Delia Ramirez (IL-3)",
+    "type": "elected_official",
+    "lean": "lean_left",
+    "lean_basis": "Democratic congresswoman for the 3rd District. Endorsement as reported by the Chicago Sun-Times.",
+    "lean_basis_kind": "party",
+    "geography": [
+      "chicago-il-2027-02-23"
+    ],
+    "guide_url": "https://chicago.suntimes.com/elections/2026/12/04/delia-ramirez-endorsement-brandon-johnson-2027-mayoral-campaign",
+    "default_on": false,
+    "endorses_candidates": true,
+    "endorses_measures": false
+  },
+  {
+    "id": "emma-mitts",
+    "name": "Ald. Emma Mitts (37th Ward)",
+    "type": "elected_official",
+    "lean": null,
+    "lean_basis": "Not rated: city offices in Chicago are elected without party labels. Endorsement as reported by the Chicago Sun-Times.",
+    "geography": [
+      "chicago-il-2027-02-23"
+    ],
+    "guide_url": "https://chicago.suntimes.com/city-hall/2026/11/20/chicago-park-district-board-carlos-ramirez-rosa-three-year-contract-extension",
+    "default_on": false,
+    "endorses_candidates": true,
+    "endorses_measures": false
+  },
+  {
+    "id": "ift-ctu",
+    "name": "Illinois Federation of Teachers",
+    "short": "Illinois Federation of Teachers",
+    "type": "labor",
+    "lean": null,
+    "lean_basis": "Not rated: a statewide teachers’ union whose stated vision is “Members fighting powerfully for a strong union and the future we all deserve” (https://www.ift-aft.org/about). Its own words name no political side, and no outside rating was found.",
+    "geography": [
+      "IL",
+      "chicago-il-2027-02-23"
+    ],
+    "guide_url": "http://www.lawndalenews.com/2026/12/mayor-johnson-receives-endorsements-from-illinois-federation-of-teachers-and-cook-county-college-teachers-union-local-1600/",
+    "default_on": false,
+    "endorses_candidates": true,
+    "endorses_measures": true
+  },
+  {
+    "id": "cook-county-college-teachers-1600",
+    "name": "Cook County College Teachers Union, Local 1600",
+    "short": "College Teachers Local 1600",
+    "type": "labor",
+    "lean": null,
+    "lean_basis": "Not rated: a union that says it “represents over 5,000 members in 25 chapters in Cook County” (https://www.ccctu.org/). Its own words name no political side, and no outside rating was found.",
+    "geography": [
+      "chicago-il-2027-02-23"
+    ],
+    "guide_url": "http://www.lawndalenews.com/2026/12/mayor-johnson-receives-endorsements-from-illinois-federation-of-teachers-and-cook-county-college-teachers-union-local-1600/",
+    "default_on": false,
+    "endorses_candidates": true,
+    "endorses_measures": false
+  },
+  {
+    "id": "better-streets-chicago-action",
+    "name": "Better Streets Chicago Action Fund",
+    "type": "advocacy",
+    "lean": null,
+    "lean_basis": "Not rated: a group that says it “advocates and lobbies to make our streets better for walking, rolling, bicycling and public transit in the City of Chicago” (https://bscactionfund.org/about). Its own words name no political side, and no outside rating was found.",
+    "geography": [
+      "chicago-il-2027-02-23"
+    ],
+    "guide_url": "https://bscactionfund.org/elections?election=2027-municipal",
+    "default_on": false,
+    "endorses_candidates": true,
+    "endorses_measures": false
+  },
+  {
+    "id": "chicago-growth-project",
+    "name": "Chicago Growth Project",
+    "type": "advocacy",
+    "lean": null,
+    "lean_basis": "Not rated: a group that calls itself “Chicago’s urbanist political action committee” and backs “more housing, better transit, and people-centered neighborhoods” (https://www.chicagogrowthproject.org/). Its own words name no political side, and no outside rating was found.",
+    "geography": [
+      "chicago-il-2027-02-23"
+    ],
+    "guide_url": "https://www.chicagogrowthproject.org/endorsements",
+    "default_on": false,
+    "endorses_candidates": true,
+    "endorses_measures": false
+  },
+  {
+    "id": "jcua-votes",
+    "name": "JCUA Votes (Jewish Council on Urban Affairs)",
+    "short": "JCUA Votes",
+    "type": "advocacy",
+    "lean": "left",
+    "lean_basis": "Says it works “to elect, co-govern, and hold accountable progressive leaders at the local and state levels” (https://www.jcuavotes.org/about/). No outside rating found; lean reflects its stated mission.",
+    "lean_basis_kind": "mission",
+    "geography": [
+      "chicago-il-2027-02-23"
+    ],
+    "guide_url": "https://www.jcuavotes.org/endorsements/",
+    "default_on": false,
+    "endorses_candidates": true,
+    "endorses_measures": false
+  },
+  {
+    "id": "northside-dfa",
+    "name": "Northside Democracy for America",
+    "type": "advocacy",
+    "lean": "left",
+    "lean_basis": "Says it is “committed to electing socially progressive, ethically committed candidates to all levels of government” (https://www.northsidedfa.com/). No outside rating found; lean reflects its stated mission.",
+    "lean_basis_kind": "mission",
+    "geography": [
+      "chicago-il-2027-02-23"
+    ],
+    "guide_url": "https://www.northsidedfa.com/",
+    "default_on": false,
+    "endorses_candidates": true,
+    "endorses_measures": false
+  },
+  {
+    "id": "sunrise-chicago",
+    "name": "Sunrise Movement Chicago",
+    "type": "advocacy",
+    "lean": "left",
+    "lean_basis": "Calls itself a chapter of “a youth-led (under 35) movement fighting to end billionaire rule, combat the climate crisis, and win a Green New Deal” (https://www.sunrisemovementchicago.org/). No outside rating found; lean reflects its stated mission.",
+    "lean_basis_kind": "mission",
+    "geography": [
+      "chicago-il-2027-02-23"
+    ],
+    "guide_url": "https://www.sunrisemovementchicago.org/endorsements",
+    "default_on": false,
+    "endorses_candidates": true,
+    "endorses_measures": false
+  },
+  {
+    "id": "run-for-something",
+    "name": "Run for Something",
+    "type": "advocacy",
+    "lean": "left",
+    "lean_basis": "Describes its work as “Recruiting and Supporting Young Progressives” (https://runforsomething.net/). No outside rating found; lean reflects its stated mission.",
+    "lean_basis_kind": "mission",
+    "geography": [
+      "chicago-il-2027-02-23"
+    ],
+    "guide_url": "https://directory.runforsomething.net/candidates/2027/",
+    "default_on": false,
+    "endorses_candidates": true,
+    "endorses_measures": false
+  },
+  {
+    "id": "dems-45",
+    "name": "Dems 45 (45th Ward Democratic organization)",
+    "short": "Dems 45",
+    "type": "party",
+    "party": "Democratic",
+    "lean": "left",
+    "lean_basis": "The 45th Ward organization of the ward’s elected Democratic committeeperson, Michael Rabbitt. Endorsement as reported by Nadig Newspapers.",
+    "lean_basis_kind": "party",
+    "geography": [
+      "chicago-il-2027-02-23"
+    ],
+    "guide_url": "https://nadignewspapers.com/45th-ward-dems-endorse-s-gronkiewicz-doran-for-alderperson/",
+    "default_on": false,
+    "endorses_candidates": true,
+    "endorses_measures": false
+  },
+  {
+    "id": "united-northwest-side",
+    "name": "United Northwest Side",
+    "type": "advocacy",
+    "lean": null,
+    "lean_basis": "Not rated: its own site did not load for us, and no outside rating was found. Endorsement as reported by Nadig Newspapers.",
+    "geography": [
+      "chicago-il-2027-02-23"
+    ],
+    "guide_url": "https://nadignewspapers.com/45th-ward-dems-endorse-s-gronkiewicz-doran-for-alderperson/",
+    "default_on": false,
+    "endorses_candidates": true,
+    "endorses_measures": false
+  },
+  {
+    "id": "lwv-chicago",
+    "name": "League of Women Voters of Chicago",
+    "type": "civic_nonpartisan",
+    "lean": "neutral",
+    "lean_basis": "Describes itself as 'a nonpartisan, grassroots organization working to protect and expand voting rights' (https://www.lwvchicago.org/news/good-government-groups-release-joint-candidate-questionnaire-for-2027-chicago-municipal-election). The same page says it 'never endorses nor opposes political parties or candidates.' No outside rating found; lean reflects its stated mission.",
+    "lean_basis_kind": "mission",
+    "geography": [
+      "chicago-il-2027-02-23"
+    ],
+    "guide_url": "https://www.lwvchicago.org/news/good-government-groups-release-joint-candidate-questionnaire-for-2027-chicago-municipal-election",
+    "default_on": false,
+    "endorses_candidates": false,
+    "endorses_measures": true
+  },
+  {
+    "id": "reform-for-illinois",
+    "name": "Reform for Illinois",
+    "type": "civic_nonpartisan",
+    "lean": "neutral",
+    "lean_basis": "Describes itself as 'a nonprofit, nonpartisan 501(c)3 that educates the public and advocates for reforms that transcend party lines' (https://www.reformforillinois.org/). It says it does not endorse candidates. No outside rating found; lean reflects its stated mission.",
+    "lean_basis_kind": "mission",
+    "geography": [
+      "IL",
+      "chicago-il-2027-02-23"
+    ],
+    "guide_url": "https://www.lwvchicago.org/news/good-government-groups-release-joint-candidate-questionnaire-for-2027-chicago-municipal-election",
+    "default_on": false,
+    "endorses_candidates": false,
+    "endorses_measures": false
+  },
+  {
+    "id": "chicago-sun-times-eb",
+    "name": "Chicago Sun-Times editorial board",
+    "type": "publication",
+    "lean": "lean_left",
+    "lean_basis": "Owned since 2022 by nonprofit Chicago Public Media (WBEZ's parent), a 501(c)(3), so it does not endorse candidates; it publishes voter guides and candidate questionnaires instead. AllSides rates its news Lean Left (medium confidence, Oct. 2026). Rating source: https://www.allsides.com/news-source/chicago-sun-times.",
+    "lean_basis_kind": "outside_rating",
+    "geography": [
+      "IL",
+      "chicago-il-2027-02-23"
+    ],
+    "guide_url": "https://chicago.suntimes.com/2026/12/09/what-questions-would-you-ask-chicagos-next-mayor-and-city-council",
+    "default_on": false,
+    "endorses_candidates": false,
+    "endorses_measures": false
+  }
+]

@@ -415,6 +415,8 @@ export async function run({ st, bl, geo, common, mods, views, open, head, read, 
     const dc = open('DC', ['dc-ward-1']);
     const dcp = lens.partiesOnBallot(dc).map((p) => p.party);
     check('lens: DC lists the Statehood Green party by its ballot name', dcp.some((p) => /Statehood Green/.test(p)), dcp.join(', '));
+    const wa = open('WA', []);
+    check('lens: Washington’s statewide ballot, with no candidate under a party, still offers the parties that took sides', lens.ballotPartyLabels(wa).length === 0 && lens.partiesOnBallot(wa).some((p) => p.party === 'Republican'), lens.partiesOnBallot(wa).map((p) => p.party).join(', '));
     // Choosing a party turns its sources on and back off.
     const co = open('CO', ['lakewood-co']);
     lens.setParty(co, 'Democratic');

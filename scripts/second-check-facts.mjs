@@ -297,7 +297,8 @@ export function stalePlaces(root, guide = GUIDE_PLACES) {
 /* What check-data says about one record against the data today: null when it holds, else the reason. */
 export function recordProblem(record, facts, dir = path.join('data', 'second-checks')) {
   if (!record || typeof record !== 'object') return 'the record is not readable JSON';
-  if (!isStr(record.model) || /claude|anthropic|opus|sonnet|haiku|fable/i.test(record.model)) return `it was checked by "${record.model || 'no model'}", not a second model family`;
+  const own = [record.model, ...(Array.isArray(record.facts) ? record.facts : []).map((f) => f && f.model).filter(Boolean)].find((m) => !isStr(m) || /claude|anthropic|opus|sonnet|haiku|fable/i.test(m));
+  if (!isStr(record.model) || own) return `it was checked by "${own || 'no model'}", not a second model family`;
   if (record.verdict !== 'pass') {
     const n = Array.isArray(record.facts) ? record.facts.filter((f) => f && f.verdict !== 'supported').length : 0;
     return `its last check failed${n ? ` (${n} facts not confirmed: see ${dir}/${record.place}.json)` : ''}`;

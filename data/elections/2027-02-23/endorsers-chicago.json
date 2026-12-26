@@ -211,10 +211,11 @@
   {
     "id": "working-families-party",
     "name": "Working Families Party",
-    "type": "advocacy",
+    "type": "party",
+    "party": "Working Families",
     "lean": "left",
-    "lean_basis": "National political group that calls itself 'a multiracial party that fights for workers over bosses and people over the powerful' (https://workingfamilies.org/about/). No outside rating found; lean reflects its stated mission.",
-    "lean_basis_kind": "mission",
+    "lean_basis": "Minor party that calls itself 'a multiracial party that fights for workers over bosses and people over the powerful' (https://workingfamilies.org/about/). No outside rating found; lean reflects its stated mission.",
+    "lean_basis_kind": "party",
     "geography": [
       "chicago-il-2027-02-23"
     ],
@@ -405,7 +406,8 @@
     "id": "dems-45",
     "name": "Dems 45 (45th Ward Democratic organization)",
     "short": "Dems 45",
-    "type": "advocacy",
+    "type": "party",
+    "party": "Democratic",
     "lean": "left",
     "lean_basis": "The 45th Ward organization of the ward’s elected Democratic committeeperson, Michael Rabbitt. Endorsement as reported by Nadig Newspapers.",
     "lean_basis_kind": "party",

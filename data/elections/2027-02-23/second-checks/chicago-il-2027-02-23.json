@@ -1,22 +1,22 @@
 {
  "place": "chicago-il-2027-02-23",
- "checked_on": "2026-12-25",
+ "checked_on": "2026-12-26",
  "checker": "gabby-gemini",
  "model": "gemini-3.8-flash",
- "facts_hash": "sha256:f1eca9ec5341f57d28953ef1db4e4f58ed8a09af6158a0fac869dc818d2be72b",
+ "facts_hash": "sha256:81e94f5a929547fedc062279c227f1e5b477db8c4b8de81ade5a4a155726e4b7",
  "verdict": "pass",
  "counts": {
-  "facts": 1514,
-  "supported": 1514,
+  "facts": 1513,
+  "supported": 1513,
   "not_supported": 0,
   "cant_tell": 0,
-  "carried": 1503
+  "carried": 1512
  },
  "not_confirmed": [],
  "usage": {
-  "calls": 9,
-  "tokens_in": 20316,
-  "tokens_out": 1274
+  "calls": 4,
+  "tokens_in": 109902,
+  "tokens_out": 1087
  },
  "pages": [
   {
@@ -1774,7 +1774,7 @@
   {
    "url": "https://voteforallyson.com/",
    "from": "live",
-   "fetched": "2026-12-25T22:15:07.028Z",
+   "fetched": "2026-12-26T00:40:56.947Z",
    "source_sha256": "9554a8e864d9dbe405dd2d1f5f072c6fbd19489db4c380fe151bfe5568b6b3b0",
    "chars": 42
   },
@@ -3517,7 +3517,7 @@
   {
    "url": "https://www.scottforchicago.com/",
    "from": "live",
-   "fetched": "2026-12-25T22:15:06.817Z",
+   "fetched": "2026-12-26T00:40:56.791Z",
    "source_sha256": "8d29f660b15eb6f84e850b8b990687d6e1720fb018e14c03bad02cfb7e5e62d2",
    "chars": 1956
   },
@@ -8897,11 +8897,12 @@
    "id": "contest:il-chicago-2027-ward-18/Derrick G. Curtis/background",
    "what": "Alderperson, Ward 18 (Ashburn) (IL): Derrick G. Curtis: background",
    "verdict": "supported",
-   "page": "https://chicago.suntimes.com/graphics/city-hall/chicago-city-council/2023-2027/",
-   "quote": "Ward 18\nDerrick Curtis\nAge: 56 years old\nJoined council: 2015",
-   "note": "",
-   "h": "02b799e2256b1d17",
-   "checked_on": "2026-12-25"
+   "page": "https://chicago.suntimes.com/politics/18th-ward-candidate-alderman-office-derrick-curtis-2019-mayoral-election/",
+   "quote": "Who is Derrick G. Curtis?\nHe’s running for: 18th Ward alderman His political/civic background: Democratic Committeeman, over 25yrs as Precinct Capt/Coordinator",
+   "note": "Page 1 lists Curtis as joining the council in 2015 and winning a third term. Page 3 describes the fine as occurring the previous summer in its January 2023 report.",
+   "h": "aaf610fc86ec7ed9",
+   "checked_on": "2026-12-26",
+   "model": "gpt-6.2-sol"
   },
   {
    "id": "contest:il-chicago-2027-ward-18/Derrick G. Curtis/own_words[0]",
@@ -18981,16 +18982,6 @@
    "quote": "Early Voting/Vote Centers | Chicago Board of Elections",
    "note": "The page lists early voting sites across Chicago.",
    "h": "a3c10140e531e595",
-   "checked_on": "2026-12-25"
-  },
-  {
-   "id": "place:chicago-il-2027-02-23/lookups.results",
-   "what": "Chicago, IL: lookups.results",
-   "verdict": "supported",
-   "page": "https://chicagoelections.gov/",
-   "quote": "Election Results\nContest Results",
-   "note": "",
-   "h": "686ecd36fec03125",
    "checked_on": "2026-12-25"
   },
   {

@@ -5,7 +5,7 @@
    state is kept on the device (offline.ts keepResults, never in vg2 or the link), for a ballot opened with no signal. The rules for what the rows say are in model/results.ts. */
 import { S } from './state';
 import { afterPolls } from './model/plan';
-import { R, resetResults, readable, fetchedSig, newestUpdate } from './model/results';
+import { R, resetResults, readable, fetchedSig, newestUpdate, allEnded, COUNTED } from './model/results';
 import { render, anchored, renderRow } from './render';
 import { reportError } from './errors';
 import { live } from './native';
@@ -13,16 +13,17 @@ import { figureHTML } from './views/figure';
 import { menuHTML } from './views/ledger';
 import { KEPT, keepResults, lastResults } from './offline';
 
-const ELECTION = '2026-11-03';
+const ELECTION = COUNTED;
 const EVERY = 60_000;
 /* ?results=test shows a hand-written file marked `test: true` (the Worker's plumbing check); otherwise it is ignored. */
 const testOK = (): boolean => { try { return new URLSearchParams(location.search).get('results') === 'test'; } catch { return false; } };
 
-/* The state whose results this ballot wants, or null: a ballot showing, its polls closed, a results source on it. */
+/* The state whose results this ballot wants, or null: a ballot showing, its polls closed, a results source on it, and a
+   race on it the guide has no certified ending for. */
 export function wanted(): string | null {
   const b = S.ballot;
-  if (!b || S.view !== 'ballot') return null;
-  if (!afterPolls(b.howto) || !(b.howto.results?.sources || []).length) return null;
+  if (!b || S.view !== 'ballot' || b.howto.election_date !== ELECTION) return null;
+  if (!afterPolls(b.howto) || !(b.howto.results?.sources || []).length || allEnded()) return null;
   return b.st;
 }
 
@@ -133,7 +134,7 @@ let owed = false;
 const typing = (): boolean => { const a = typeof document !== 'undefined' ? document.activeElement : null; return !!a && (a.tagName === 'TEXTAREA' || (a.tagName === 'INPUT' && (a as HTMLInputElement).type !== 'checkbox')); };
 export function tickResults(): void {
   const st = wanted();
-  if (!st) { if (R.st && (!S.ballot || S.ballot.st !== R.st)) resetResults(); return; }
+  if (!st) { if (R.st && (!S.ballot || S.ballot.st !== R.st || S.ballot.howto.election_date !== ELECTION)) resetResults(); return; }
   if (typeof document !== 'undefined' && document.hidden) return;
   // A screen change calls this too: no second read within 20 seconds of the last, unless it's another state's ballot.
   if (R.st === st && Date.now() - lastAt < 20_000) { if (owed && !typing()) { owed = false; repaintResults(); } return; }

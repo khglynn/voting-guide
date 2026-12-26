@@ -15,6 +15,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
+import { loud, onlyFoot, OWN, told } from './loud.mjs';
 const { chromium } = await import(process.env.PW_PATH || 'playwright');
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -404,7 +405,7 @@ async function mapsSettled(page, timeout = 10000) {
   await tap(page, '#r-trust [data-fk="help-support"]');
   await page.waitForSelector('.sheet-panel.shelf[data-kind="support"]');
   const coffee = await page.$eval('.sheet-panel.shelf a.bigbtn', (a) => [a.textContent.trim(), a.getAttribute('href'), a.getAttribute('target'), a.getAttribute('rel')].join('|'));
-  check('Support: "Buy Kevin a coffee", a plain link to Buy Me a Coffee in a new tab, rel=noopener', coffee === 'Buy Kevin a coffee|https://buymeacoffee.com/kevinhg|_blank|noopener' && (await text(page, '.sheet-panel.shelf #sh-h')) === 'Support the guide', coffee);
+  check('Support: "Buy Kevin a coffee", a plain link to Buy Me a Coffee in a new tab, rel=noopener', coffee === 'Buy Kevin a coffee|https://buymeacoffee.com/kevinhg|_blank|noopener' && (await text(page, '.sheet-panel.shelf #sh-h')) === 'Support the guide' && !(await page.$('tip-jar')), coffee);
   check('Support: nothing third-party loads for it', !(await page.evaluate(() => performance.getEntriesByType('resource').some((r) => /buymeacoffee/.test(r.name)))) && !(await page.$('.sheet-panel.shelf script, .sheet-panel.shelf iframe')));
   check('Support: then "Or send the guide to a friend."', (await text(page, '.sheet-panel.shelf .sp-share')) === 'Or send the guide to a friend.' && (await page.$$('.sheet-panel.shelf .sp a, .sheet-panel.shelf .sp button')).length === 2);
   await tap(page, '.sheet-panel.shelf [data-act="shelf-share"]');
@@ -981,7 +982,7 @@ async function mapsSettled(page, timeout = 10000) {
     return route.fulfill({ status: 200, contentType: 'application/javascript', body: `${cb}(${JSON.stringify(answer)})` });
   });
   const mapsAsked = [];
-  page.on('request', (r) => { if (/\/data\/maps\//.test(r.url())) mapsAsked.push(r.url()); });
+  page.on('request', (r) => { if (/\/data\/map-/.test(r.url())) mapsAsked.push(r.url()); });
   await openBallot(page, '78701');
   check('Maps: none load before a lookup', mapsAsked.length === 0, mapsAsked.join(' '));
   const before = await text(page, '.addrbox .addr-n');
@@ -1014,7 +1015,7 @@ async function mapsSettled(page, timeout = 10000) {
     const cb = new URL(route.request().url()).searchParams.get('callback');
     return route.fulfill({ status: 200, contentType: 'application/javascript', body: `${cb}(${JSON.stringify(answer)})` });
   });
-  await two.page.route('**/data/maps/travis-county-tx/precincts.topo.json', (route) => route.fulfill({ status: 503, body: 'down' }));
+  await two.page.route('**/data/map-travis-county-tx-precincts.topo.json', (route) => route.fulfill({ status: 503, body: 'down' }));
   await openBallot(two.page, '78701');
   await tap(two.page, '.addrbox [data-act="addr-open"]');
   await two.page.fill('#addr-in', 'a test lookup');
@@ -1064,7 +1065,7 @@ async function mapsSettled(page, timeout = 10000) {
     const cb = new URL(route.request().url()).searchParams.get('callback');
     return route.fulfill({ status: 200, contentType: 'application/javascript', body: `${cb}(${JSON.stringify(answer)})` });
   });
-  const PRECINCTS = '**/data/maps/travis-county-tx/precincts.topo.json';
+  const PRECINCTS = '**/data/map-travis-county-tx-precincts.topo.json';
   let asks = 0;
   four.page.on('request', (r) => { if (/precincts\.topo\.json/.test(r.url())) asks++; });
   await four.page.route(PRECINCTS, () => { /* never answers */ });
@@ -1101,7 +1102,7 @@ async function mapsSettled(page, timeout = 10000) {
   });
   let releaseDv = () => {};
   const dvGate = new Promise((res) => { releaseDv = res; });
-  await six.page.route('**/data/maps/travis-county-tx/dvisd-trustee.topo.json', async (route) => { await dvGate; return route.continue().catch(() => {}); });
+  await six.page.route('**/data/map-travis-county-tx-dvisd-trustee.topo.json', async (route) => { await dvGate; return route.continue().catch(() => {}); });
   const CD = 'federal|U.S. Representative';
   const vg6 = async () => Object.values(JSON.parse((await savedVG(six.page)) || '{}').ballots || {}).find((x) => x && x.districts && x.districts[CD]) || {};
   await openBallot(six.page, '78701');
@@ -1140,7 +1141,7 @@ async function mapsSettled(page, timeout = 10000) {
     return route.fulfill({ status: 200, contentType: 'application/javascript', body: `${cb}(${JSON.stringify(answer)})` });
   });
   let mapAt = 0, bundleAt = 0;
-  five.page.on('request', (r) => { if (/\/data\/maps\//.test(r.url()) && !mapAt) mapAt = Date.now(); });
+  five.page.on('request', (r) => { if (/\/data\/map-/.test(r.url()) && !mapAt) mapAt = Date.now(); });
   await five.page.route('**/data/place-austin-tx.json', async (route) => { await new Promise((res) => setTimeout(res, 1500)); bundleAt = Date.now(); return route.continue(); });
   await five.page.goto(`${BASE}/?today=${TODAY}`);
   await five.page.waitForSelector('#zip');
@@ -1166,7 +1167,7 @@ async function mapsSettled(page, timeout = 10000) {
     return route.fulfill({ status: 200, contentType: 'application/javascript', body: `${cb}(${JSON.stringify(answer)})` });
   });
   const mapsAsked = [];
-  page.on('request', (r) => { if (/\/data\/maps\//.test(r.url())) mapsAsked.push(r.url().replace(/^.*\/data\/maps\//, '')); });
+  page.on('request', (r) => { if (/\/data\/map-/.test(r.url())) mapsAsked.push(r.url().replace(/^.*\/data\/map-/, '')); });
   await openBallot(page, '78664');
   const before = await text(page, '.addrbox .addr-n');
   check('Round Rock maps: before a lookup, the address can find every race that depends on it', /^(\d+) races depend on your address\. Your address can find all \1\.$/.test(before), before);
@@ -1183,7 +1184,7 @@ async function mapsSettled(page, timeout = 10000) {
   const s = Object.values(saved.ballots || {}).find((x) => x && x.districts && x.districts['judicial|Justice of the Peace']) || {};
   check('Round Rock maps: JP answered Precinct 1, commissioner "none" (precinct 1 isn’t up), SBOE 5 off (City Hall is in District 10)',
     s.districts && s.districts['judicial|Justice of the Peace'] === 'tx-wilco-jp-1' && s.districts['county|County Commissioner'] === 'none' && (s.notMine || []).includes('tx-sboe-5'), JSON.stringify([s.districts, s.notMine]));
-  check('Round Rock maps: the three maps Round Rock reads loaded after the lookup, each once', mapsAsked.length === 3 && new Set(mapsAsked).size === 3 && mapsAsked.every((u) => /^(travis|williamson)-county-tx\//.test(u)), mapsAsked.join(' '));
+  check('Round Rock maps: the three maps Round Rock reads loaded after the lookup, each once', mapsAsked.length === 3 && new Set(mapsAsked).size === 3 && mapsAsked.every((u) => /^(travis|williamson)-county-tx-/.test(u)), mapsAsked.join(' '));
   noErrors(page, 'Round Rock maps');
   await ctx.close();
 }
@@ -1201,7 +1202,7 @@ async function mapsSettled(page, timeout = 10000) {
     return route.fulfill({ status: 200, contentType: 'application/javascript', body: `${cb}(${JSON.stringify(answer)})` });
   });
   const mapsAsked = [];
-  page.on('request', (r) => { if (/\/data\/maps\//.test(r.url())) mapsAsked.push(r.url().replace(/^.*\/data\/maps\//, '')); });
+  page.on('request', (r) => { if (/\/data\/map-/.test(r.url())) mapsAsked.push(r.url().replace(/^.*\/data\/map-/, '')); });
   await openBallot(page, '75201');
   const before = await text(page, '.addrbox .addr-n');
   check('Dallas maps: before a lookup, the address can find every race that depends on it', /^(\d+) races depend on your address\. Your address can find all \1\.$/.test(before), before);
@@ -1217,7 +1218,7 @@ async function mapsSettled(page, timeout = 10000) {
   const saved = JSON.parse((await savedVG(page)) || '{}');
   const s = Object.values(saved.ballots || {}).find((x) => x && x.districts && x.districts['judicial|Justice of the Peace']) || {};
   check('Dallas maps: commissioner "none" (precinct 3 isn’t up), constable 1, SBOE 13', s.districts && s.districts['county|County Commissioner'] === 'none' && s.districts['county|Constable'] === 'tx-dallas-constable-1' && s.districts['state|Member, State Board of Education'] === 'tx-sboe-13', JSON.stringify(s.districts));
-  check('Dallas maps: one map, loaded once after the lookup', mapsAsked.join(' ') === 'dallas-county-tx/county-districts.topo.json', mapsAsked.join(' '));
+  check('Dallas maps: one map, loaded once after the lookup', mapsAsked.join(' ') === 'dallas-county-tx-county-districts.topo.json', mapsAsked.join(' '));
   noErrors(page, 'Dallas maps');
   await ctx.close();
 }
@@ -1234,7 +1235,7 @@ async function mapsSettled(page, timeout = 10000) {
     return route.fulfill({ status: 200, contentType: 'application/javascript', body: `${cb}(${JSON.stringify(answer)})` });
   });
   const mapsAsked = [];
-  page.on('request', (r) => { if (/\/data\/maps\//.test(r.url())) mapsAsked.push(r.url().replace(/^.*\/data\/maps\//, '')); });
+  page.on('request', (r) => { if (/\/data\/map-/.test(r.url())) mapsAsked.push(r.url().replace(/^.*\/data\/map-/, '')); });
   await openBallot(page, '77002');
   const before = await text(page, '.addrbox .addr-n');
   check('Houston maps: before a lookup, the address can find every race that depends on it', /^(\d+) races depend on your address\. Your address can find all \1\.$/.test(before), before);
@@ -1249,7 +1250,7 @@ async function mapsSettled(page, timeout = 10000) {
   const saved = JSON.parse((await savedVG(page)) || '{}');
   const s = Object.values(saved.ballots || {}).find((x) => x && x.districts && x.districts['judicial|Justice of the Peace']) || {};
   check('Houston maps: JP 1’s Place 2, SBOE 4, commissioner "none" (precinct 1 isn’t up)', s.districts && s.districts['judicial|Justice of the Peace'] === 'tx-harris-jp-1-2' && s.districts['state|Member, State Board of Education'] === 'tx-sboe-4' && s.districts['county|County Commissioner'] === 'none', JSON.stringify(s.districts));
-  check('Houston maps: one map, loaded once after the lookup', mapsAsked.join(' ') === 'harris-county-tx/county-districts.topo.json', mapsAsked.join(' '));
+  check('Houston maps: one map, loaded once after the lookup', mapsAsked.join(' ') === 'harris-county-tx-county-districts.topo.json', mapsAsked.join(' '));
   noErrors(page, 'Houston maps');
   await ctx.close();
 }
@@ -1413,6 +1414,57 @@ async function mapsSettled(page, timeout = 10000) {
   const op = await text(orl.page, '#msg-pub');
   check('Share page: Orlando’s work message links Orange County’s early voting sites', /Find early voting places in Orlando: https:\/\/voteorangefl\.gov\/vote-early\//.test(op) && !/find-your-polling-place/.test(op), op);
   await orl.ctx.close();
+}
+
+/* ---------- what you carry away, and what stays on the phone (Dec 24): the plan's Copy, Copy link, Text and Email each hand
+   over the picks on the screen; the work message stays the work message; a pick made and one cleared just before the page
+   closes are both kept ---------- */
+{
+  const { ctx, page } = await newPage();
+  await page.addInitScript(() => { Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (t) => { window.__copied = t; } } }); });
+  const copiedBy = async (sel) => { await page.evaluate(() => { window.__copied = null; }); await tap(page, sel); await page.waitForFunction(() => window.__copied !== null, null, { timeout: 3000 }).catch(() => {}); return (await page.evaluate(() => window.__copied)) || ''; };
+  await openBallot(page, '80202');
+  const pickOn = async (id, v) => { await tap(page, `#i-${id} [data-act="row"]`); await tap(page, `#i-${id} [data-act="pick"][data-v="${v}"]`); };
+  await pickOn('co-amendment-81', 'NO');
+  await pickOn('co-amendment-82', 'YES');
+  await tap(page, '#i-co-amendment-81 [data-act="row"]');
+  // The next tap and the page closing land inside the quarter second the save waits for.
+  await page.evaluate(() => { document.querySelector('#i-co-amendment-81 [data-act="clear"]').dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, button: 0, pointerType: 'mouse' })); location.href = 'about:blank'; });
+  await page.waitForURL('about:blank');
+  await page.goto(`${BASE}/?today=${TODAY}`);
+  await page.waitForSelector('#plan', { timeout: 15000 });
+  const kept = await page.evaluate(() => ['81', '82'].map((n) => document.getElementById(`i-co-amendment-${n}`)?.hasAttribute('data-undecided')));
+  check('Closed right after a tap: the pick cleared is cleared, the one made before it is kept', kept.join() === 'true,false', kept.join());
+  await tap(page, '.foot [data-act="cheat"]');
+  await page.waitForSelector('#cheat');
+  const plan = await copiedBy('[data-act="copy"]');
+  check('My plan, Copy as text: the picks on the screen, and blanks for the rest', /^My ballot: Denver 80202\./.test(plan) && /^Amendment 82[^\n]*: Yes$/m.test(plan) && /^Amendment 81[^\n]*: ____$/m.test(plan), plan.slice(0, 300));
+  await tap(page, '[data-act="save-open"]');
+  const link = await copiedBy('[data-act="copy-link"]');
+  const hrefs = await page.$$eval('.save a[href]', (as) => as.map((a) => decodeURIComponent(a.getAttribute('href'))));
+  check('My plan: Copy link, Text it to me and Email it to me all carry the link on the screen', /#v[12]~CO~denver-co~80202~/.test(link) && link === (await page.inputValue('.save-url')) && /^sms:/.test(hrefs[0]) && /^mailto:/.test(hrefs[1]) && hrefs.every((h) => h.endsWith(link)), `${link} | ${hrefs.join(' | ')}`);
+  await tap(page, '#cheat [data-act="view"][data-v="pass"]');
+  await page.waitForSelector('#pass');
+  const [fam, pub] = [await copiedBy('[data-act="copy-msg"][data-k="fam"]'), await copiedBy('[data-act="copy-msg"][data-k="pub"]')];
+  const shows = async (sel) => (await text(page, sel)).replace(/\s+/g, ' ');
+  check('Share page: each Copy button copies the message above it, and only the friends one names this guide', fam.replace(/\s+/g, ' ').trim() === await shows('#msg-fam') && pub.replace(/\s+/g, ' ').trim() === await shows('#msg-pub') && fam.includes('vote.kevinhg.com') && !!pub && !pub.includes('kevinhg.com'), `${fam.slice(0, 160)} || ${pub.slice(0, 160)}`);
+  noErrors(page, 'What you carry away');
+  await ctx.close();
+}
+/* ---------- a phone that blocks storage (a private window, cookies off): nothing can be saved, and everything still works ---------- */
+{
+  const { ctx, page } = await newPage();
+  await page.addInitScript(() => { for (const k of ['localStorage', 'sessionStorage']) Object.defineProperty(window, k, { configurable: true, get() { throw new DOMException('The operation is insecure.', 'SecurityError'); } }); });
+  await openBallot(page, '80202');
+  await tap(page, '#i-co-amendment-81 [data-act="row"]');
+  await tap(page, '#i-co-amendment-81 [data-act="pick"][data-v="NO"]');
+  await tap(page, '.foot [data-act="cheat"]');
+  await page.waitForSelector('#cheat');
+  await tap(page, '[data-act="save-open"]');
+  const link = await page.inputValue('.save-url');
+  check('Storage blocked: a ballot opens, takes a pick, and the plan and its link carry it', /Amendment 81[^|]*No/.test(await page.$$eval('#cheat tbody tr', (rs) => rs.map((r) => r.textContent.replace(/\s+/g, ' ')).join(' | '))) && !!link.split('~')[4], link);
+  noErrors(page, 'Storage blocked');
+  await ctx.close();
 }
 
 /* ---------- resume (flow, Oct 20): "Welcome back" on a started ballot, once per visit ---------- */
@@ -3136,18 +3188,8 @@ const LOOKED = thinPlaces(true);
     send('pageview');
     window.__vaCut = (url) => (before ? before({ type: 'pageview', url }) : 'no beforeSend');
   })();`;
-  // A stand-in for Kevin's own count (stats.ts startOwnCount): what the page tells it, and how it was loaded.
-  const OWN = `(() => {
-    const d = document.currentScript.dataset;
-    window.__own = { app: d.app, private: d.private, told: [] };
-    window.beads = (kind, name) => { window.__own.told.push([kind, name].join(': ')); };
-  })();`;
   const { ctx, page } = await newPage();
   await ctx.route('https://gabby.kevinhg.com/**', (route) => route.fulfill({ status: 200, contentType: 'text/javascript', body: OWN }));
-  const told = async () => { await page.waitForFunction(() => !!window.__own, null, { timeout: 15000 }).catch(() => {}); return page.evaluate(() => (window.__own ? window.__own.told.join(' > ') : 'not loaded')); };
-  /* Everything on the page now that holds a race, a pick, a place or a person's own words, outside a data-quiet. */
-  const loud = () => page.evaluate(() => [...document.querySelectorAll('[data-item], [data-q], [data-id], [data-ids], [data-st], [data-act="pick"], [data-act="chip"], [data-note], .place, .where, .door-place, .res-st, .toast, .save-url, .rail')]
-    .filter((el) => !el.closest('[data-quiet], [data-husk]') && !/^(Quickly make|See how|Results are)/.test(el.textContent.trim())).map((el) => el.outerHTML.slice(0, 120)));
   await ctx.route(`${HOST}/**`, async (route) => {
     const u = new URL(route.request().url());
     if (u.pathname.startsWith('/_vercel/insights/')) return route.fulfill({ status: 200, contentType: 'text/javascript', body: FAKE });
@@ -3167,15 +3209,20 @@ const LOOKED = thinPlaces(true);
   check('Visit counts, on vote.kevinhg.com: once idle, the package adds Vercel’s script in production mode', !!(await page.$('script[src="/_vercel/insights/script.js"]')) && (await page.evaluate(() => [window.__vaSdk, window.vam].join())) === '@vercel/analytics,production', await page.evaluate(() => [window.__vaSdk, window.vam].join()));
   const cut = await page.evaluate(() => [window.__vaCut('https://vote.kevinhg.com/?try=aunt&today=2026-11-03#v1~TX~austin-tx~78704~x'), window.__vaCut('https://vote.kevinhg.com/78704'), window.__vaCut('https://vote.kevinhg.com/me@example.org')]);
   check('Visit counts, on vote.kevinhg.com: its beforeSend cuts the address to the path, and drops one with a ZIP or an at sign', JSON.stringify(cut) === '[{"type":"pageview","url":"https://vote.kevinhg.com/"},null,null]', JSON.stringify(cut));
+  // Kevin's own count: with the quiet parts emptied, the page never changes with the ballot (loud.mjs).
+  const door = await loud(page);
   await page.fill('#zip', '78704');
+  await page.waitForSelector('.door-place');
+  check('Kevin’s own count: the first page with a place found is, outside its quiet parts, the first page', onlyFoot(door) && (await loud(page)) === door, await loud(page));
   await throughSetup(page);
   await page.waitForFunction(() => (window.__vaSeen || []).some(([t, e]) => t === 'event' && e.name === 'ballot'), null, { timeout: 5000 }).catch(() => {});
   check('Kevin’s own count: loaded once idle, as the voting guide, asking for no words and no places on the ballot', JSON.stringify(await page.evaluate(() => window.__own && [window.__own.app, window.__own.private])) === '["vote","all"]');
-  check('Kevin’s own count: a ZIP and the ballot are told as fixed words, with no ZIP, place or state', (await told()) === 'screen:  > step: Gave a ZIP > screen: The ballot > step: Saw their ballot', await told());
-  check('Kevin’s own count: nothing on the ballot that names a place, a race or a pick is outside a quiet part', (await loud()).length === 0, JSON.stringify((await loud()).slice(0, 5)));
+  check('Kevin’s own count: a ZIP and the ballot are told as fixed words, with no ZIP, place or state', (await told(page)) === 'screen:  > step: Gave a ZIP > screen: The ballot > step: Saw their ballot', await told(page));
+  const bare = await loud(page);
+  check('Kevin’s own count: outside its quiet parts the ballot is only its foot', onlyFoot(bare), bare);
   await tap(page, '.ledger .row [data-act="row"]');
   await page.waitForSelector('.row.is-open');
-  check('Kevin’s own count: a race opened is one step, never which', (await told()).endsWith(' > step: Saw their ballot > step: Opened a race') && (await loud()).length === 0, `${await told()} ${JSON.stringify((await loud()).slice(0, 5))}`);
+  check('Kevin’s own count: a race opened is one step, never which', (await told(page)).endsWith(' > step: Saw their ballot > step: Opened a race') && (await loud(page)) === bare, `${await told(page)} ${await loud(page)}`);
   check('Visit counts, on vote.kevinhg.com: "Show my ballot" counts the ballot, how zip', JSON.stringify(await ballotsOf()) === '[{"state":"TX","how":"zip"}]', JSON.stringify(await ballotsOf()));
   await tap(page, '.foot [data-act="cheat"]');
   await tap(page, '[data-act="save-open"]');
@@ -3184,7 +3231,7 @@ const LOOKED = thinPlaces(true);
   await page.reload();
   await page.waitForSelector('#plan', { timeout: 15000 });
   await page.waitForFunction(() => (window.__vaSeen || []).some(([t, e]) => t === 'event' && e.name === 'ballot'), null, { timeout: 15000 }).catch(() => {});
-  check('Kevin’s own count: a saved ballot opened during boot is told once the script is there', (await told()) === 'screen: The ballot > step: Saw their ballot', await told());
+  check('Kevin’s own count: a saved ballot opened during boot is told once the script is there', (await told(page)) === 'screen: The ballot > step: Saw their ballot', await told(page));
   check('Visit counts, on vote.kevinhg.com: a returning ballot opened during boot is counted once, after the script loads', JSON.stringify(await ballotsOf()) === '[{"state":"TX","how":"returning"}]', JSON.stringify(await ballotsOf()));
   // A save link opened fresh: shared, and the link counted as opened, never its picks or its ZIP.
   await page.goto(link);
@@ -3398,7 +3445,7 @@ const panelNames = (page, card) => page.$$eval(`${card} .rank-row .rank-nm`, (el
   await tap(page, `${card} [data-act="rank"][data-v="Kellie Torres"]`);
   let order = await panelNames(page, card);
   check('Portland: three taps rank three candidates in order', order.join('|') === 'Steve Novick|Tiffany Koyama Lane|Kellie Torres', order.join(' | '));
-  check('Portland: a ranked candidate shows their rank', (await text(page, `${card} [data-act="rank"][data-v="Tiffany Koyama Lane"]`)).startsWith('Your 2nd: Lane'));
+  check('Portland: a ranked candidate shows their rank', (await text(page, `${card} [data-act="rank"][data-v="Tiffany Koyama Lane"]`)).startsWith('Your 2nd: Koyama Lane'));
   check('Portland: the row stays open while ranking', !!(await page.$(`${card}.is-open[data-undecided]`)));
   await shot(page, '05-portland-ranking');
   await tap(page, `${card} [data-act="rank"][data-v="Tiffany Koyama Lane"]`);
@@ -5127,7 +5174,7 @@ const ADDRESS = /testing lane|testing%20lane|testing\+lane|test one/i;
 {
   const { ctx, page } = await newPage();
   const sitesAsked = [];
-  page.on('request', (r) => { if (/\/data\/sites\//.test(r.url())) sitesAsked.push(new URL(r.url()).pathname); });
+  page.on('request', (r) => { if (/\/data\/sites-/.test(r.url())) sitesAsked.push(new URL(r.url()).pathname); });
   await page.goto(`${BASE}/?today=2026-11-03&now=12:00`);
   await page.waitForSelector('#zip');
   await page.fill('#zip', '78702');
@@ -5156,7 +5203,7 @@ const ADDRESS = /testing lane|testing%20lane|testing\+lane|test one/i;
   check('Closest sites: Austin City Hall, at the address, comes first', rows[0]?.name === 'Austin City Hall' && rows[0]?.mi === 'under 0.1 mi', rows[0] && `${rows[0].name} ${rows[0].mi}`);
   check('Closest sites: each Directions link is Google Maps to the site’s address, never the voter’s point', rows.every((r) => r.link === 'Directions' && r.href.startsWith('https://www.google.com/maps/dir/?api=1&destination=') && !/30\.26|97\.74|origin=/.test(r.href)), rows.map((r) => r.href).join(' '));
   check('Closest sites: "You can vote at any site in Travis County." under them', (await text(page, '#plan .plan-near-any')) === 'You can vote at any site in Travis County.');
-  check('Closest sites: Travis’s list loaded once, and no other', sitesAsked.join(' ') === '/data/sites/travis-tx.json', sitesAsked.join(' '));
+  check('Closest sites: Travis’s list loaded once, and no other', sitesAsked.join(' ') === '/data/sites-travis-tx.json', sitesAsked.join(' '));
   const after = await page.$$eval('#plan .plan-acts a.pbtn', (els) => els.map((e) => `${e.textContent.trim()} ${e.getAttribute('href')}`));
   check('Closest sites: the where-to-vote button and the wait-times line stay', after[0] === where[0] && /See live wait times/.test(await text(page, '#plan .plan-waits')), after.join(' | '));
   check('Closest sites: nothing in all caps', (await upperCased(page)).length === 0, (await upperCased(page)).join(' | '));
@@ -5212,7 +5259,7 @@ async function doorLookup(page) {
 {
   const { ctx, page } = await newPage();
   const sitesAsked = [];
-  page.on('request', (r) => { if (/\/data\/sites\//.test(r.url())) sitesAsked.push(new URL(r.url()).pathname); });
+  page.on('request', (r) => { if (/\/data\/sites-/.test(r.url())) sitesAsked.push(new URL(r.url()).pathname); });
   await page.goto(`${BASE}/?today=2026-11-03&now=12:00`);
   await page.waitForSelector('#zip');
   await page.fill('#zip', '78626');
@@ -5224,7 +5271,7 @@ async function doorLookup(page) {
 {
   const { ctx, page } = await newPage();
   const sitesAsked = [];
-  page.on('request', (r) => { if (/\/data\/sites\//.test(r.url())) sitesAsked.push(new URL(r.url()).pathname); });
+  page.on('request', (r) => { if (/\/data\/sites-/.test(r.url())) sitesAsked.push(new URL(r.url()).pathname); });
   const answer = { result: { addressMatches: [{ matchedAddress: '710 S MAIN ST, GEORGETOWN, TX, 78626', coordinates: { x: -97.677112983413, y: 30.637337671838 }, geographies: {
     States: [{ STATE: '48' }], Counties: [{ BASENAME: 'Williamson', NAME: 'Williamson County', GEOID: '48491' }], 'Incorporated Places': [{ BASENAME: 'Georgetown' }], '120th Congressional Districts': [{ BASENAME: '31' }],
     '2026 State Legislative Districts - Upper': [{ BASENAME: '5' }], '2026 State Legislative Districts - Lower': [{ BASENAME: '20' }],
@@ -5245,7 +5292,7 @@ async function doorLookup(page) {
   check('Closest sites, Georgetown: "You can vote at any site in Williamson County."', (await text(page, '#plan .plan-near-any')) === 'You can vote at any site in Williamson County.');
   const line = await text(page, '.addrbox .addr-near');
   check('Closest sites, Georgetown: "Closest vote center: Georgetown City Hall, 0.2 mi. See all 3" under "Found:"', line === 'Closest vote center: Georgetown City Hall, 0.2 mi. See all 3' && !!(await page.$('.addrbox .addr-found + .addr-near')), line);
-  check('Closest sites, Georgetown: Williamson\u2019s list loaded once, and no other', sitesAsked.join(' ') === '/data/sites/williamson-tx.json', sitesAsked.join(' '));
+  check('Closest sites, Georgetown: Williamson\u2019s list loaded once, and no other', sitesAsked.join(' ') === '/data/sites-williamson-tx.json', sitesAsked.join(' '));
   check('Closest sites, Georgetown: nothing in all caps', (await upperCased(page)).length === 0, (await upperCased(page)).join(' | '));
   await noSideScroll(page, 'Closest sites, Georgetown');
   await page.screenshot({ path: path.join(SHOTS, 'closest-sites-georgetown-line-380.png') });
@@ -5300,14 +5347,15 @@ for (const [zip, label, county, place, x, y, first] of [
 
 await browser.close();
 
-/* The offline copy (tests/offline.mjs) and the page as the iPhone app opens it (tests/app.mjs): suites of their own, on
-   the build in dist/, so only on a local run. */
+/* The offline copy (tests/offline.mjs), the page as the iPhone app opens it (tests/app.mjs), the guide once its
+   election is over (tests/after.mjs), the next one's ballot (tests/later.mjs) and your place after a reload (tests/reload.mjs): suites of their own, on the build in dist/, so only on a local run. */
 if (/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(BASE)) {
-  for (const [name, file] of [['offline', 'offline.mjs'], ['the iPhone app', 'app.mjs']]) {
+  for (const [name, file] of [['offline', 'offline.mjs'], ['the iPhone app', 'app.mjs'], ['after the election', 'after.mjs'], ['the election after it', 'later.mjs'], ['a reload keeps your place', 'reload.mjs']]) {
     const ran = spawnSync(process.execPath, [path.join(ROOT, 'tests', file)], { encoding: 'utf8', env: { ...process.env, SHOTS_DIR: path.join(SHOTS, 'offline') } });
     const lines = `${ran.stdout}\n${ran.stderr}`.split('\n');
     for (const l of lines.filter((x) => /^SKIP/.test(x))) console.log(l);
-    check(`${name}: ${lines.map((l) => l.match(/\d+ of \d+ (?:checks )?passed/)?.[0]).find(Boolean) || 'its suite did not finish'}`, ran.status === 0, lines.filter((l) => /^FAIL|Error/.test(l)).slice(0, 5).join(' | '));
+    const none = ran.status === 0 && lines.some((x) => /^SKIP/.test(x)) ? 'nothing to test' : 'its suite did not finish';
+    check(`${name}: ${lines.map((l) => l.match(/\d+ of \d+ (?:checks )?passed/)?.[0]).find(Boolean) || none}`, ran.status === 0, lines.filter((l) => /^FAIL|Error/.test(l)).slice(0, 5).join(' | '));
   }
 }
 const failed = results.filter((r) => !r.ok);

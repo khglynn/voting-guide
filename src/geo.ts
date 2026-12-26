@@ -67,13 +67,15 @@ const STATE_FIPS: Record<string, string> = {
 };
 
 /* A place's own: what the index (and a place bundle) says about where its voters live. */
-type PlaceLike = { label: string; state: string; county_fips?: string[]; zip_outside?: Record<string, string> };
+type PlaceLike = { label: string; state: string; county_fips?: string[]; census_place?: string; zip_outside?: Record<string, string> };
 
 /* An address the Census puts outside this place: the place names its Census county codes and the address's
    county isn't one of them (Oct 29: a Pine Lawn address in 63120 is St. Louis County's, 29189, never the
-   City's, 29510). With no code on either side, nothing is ruled out. */
+   City's, 29510). With no code on either side, nothing is ruled out. A city's own election is only its voters', so its
+   place also names the city as the Census does (`census_place`), and an address in another town, or none, is outside. */
 export const outsideOf = (p: PlaceLike | undefined, r: GeoResult): boolean =>
-  !!p && !!p.county_fips && p.county_fips.length > 0 && !!r.countyId && !p.county_fips.includes(r.countyId);
+  !!p && ((!!p.county_fips && p.county_fips.length > 0 && !!r.countyId && !p.county_fips.includes(r.countyId))
+    || (!!p.census_place && !!r.countyId && (r.place || '').toLowerCase() !== p.census_place.toLowerCase()));
 
 /* A place as a sentence names it: "Brooklyn", "Baltimore City", and "the City of St. Louis" where the label
    alone would read like the county beside it. */
@@ -147,16 +149,16 @@ export function settleAddress(idx: IndexLike, r: GeoResult): AddressHit {
    every place open. Ruled out, the place the Census names, as the first page would open it, else the
    state's races (Denver's ballot, an Aurora address in Arapahoe County: Aurora's, which lists each of its
    three counties' races with who votes in them). Several places narrow to the one the address is in. The
-   state's races take the place the Census names only where its county codes can rule out the wrong county:
-   a place without them stays the state's races, as before Oct 29, rather than open with county races that
-   may not be the voter's (the review of #46: Portland reaches into Washington County, its ballot is
-   Multnomah's). */
+   state's races take the place the Census names only where it can rule out the wrong address (outsideOf), by its
+   county codes or, for a city's own election, by the city's name: any other place stays the state's races, as
+   before Oct 29, rather than open with county races that may not be the voter's (the review of #46: Portland
+   reaches into Washington County, its ballot is Multnomah's). */
 export function ballotFor(idx: IndexLike, here: string[], r: GeoResult): { to: string[]; out: boolean } | null {
   const all = Object.keys(idx.places);
   const out = here.length > 0 && here.every((id) => outsideOf(idx.places[id], r));
   if (out) { const n = whichPlace(idx.places, all, r); return { to: n ? [n] : [], out }; }
   const n = !here.length ? whichPlace(idx.places, all, r) : here.length > 1 ? whichPlace(idx.places, here, r) : null;
-  if (!n || (!here.length && !idx.places[n].county_fips?.length)) return null;
+  if (!n || (!here.length && !idx.places[n].county_fips?.length && !idx.places[n].census_place)) return null;
   return { to: [n], out };
 }
 

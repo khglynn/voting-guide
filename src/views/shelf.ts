@@ -13,15 +13,17 @@
    form's place (Codex, Oct 21). */
 import { S, type Shelf, type ShelfKind, type Along } from '../state';
 import type { Index } from '../types';
-import { ballotCoverage, askedWord, type Ask } from '../model/coverage';
-import { esc, fmtDate } from '../util';
+import { covOf, askedWord, type Ask } from '../model/coverage';
+import { esc, fmtDate, todayISO } from '../util';
 import { afterPolls } from '../model/plan';
+import { ahead } from '../model/elections';
 import { lastErrors, lastErrorId } from '../errors';
 import { inApp } from '../native';
+import { framed } from '../address';
 import { FORM, formURL, ext, isOpen, kevinLink, reportWhere, BUY_ME_A_COFFEE_URL, UNDERWAY_SRC, shelfAttrs, afterClose } from './common';
 
 export const SHELF_TITLE: Record<ShelfKind, string> = {
-  cities: 'Cities in the guide', how: 'How this guide works', report: 'Report a problem', city: 'Request a city', support: 'Support the guide', source: 'Add a source',
+  cities: 'Cities in the guide', how: 'How this guide works', report: 'Report a problem', city: 'Request a city', support: inApp ? 'Say thanks' : 'Support the guide', source: 'Add a source',
 };
 export const isForm = (k: ShelfKind): boolean => k === 'report' || k === 'city' || k === 'source';
 
@@ -80,7 +82,7 @@ const FOLLOW_FIELDS: Field[] = [
 interface Follow { title: string; intro: string; request: string; button: string; sent: string; what: string; wrong: string }
 export const isFollow = (r: Pick<Shelf, 'kind' | 'hint'>): boolean => r.kind === 'city' && r.hint === 'follow';
 export function followOf(): Follow {
-  const c = S.ballot && S.index ? ballotCoverage(S.ballot, S.index, S.b.zip, undefined, Array.isArray(S.b.away) ? S.b.away : []) : null;
+  const c = covOf();
   const on = c ? c.askedOn : null;
   const sentOn = on ? ` Sent ${askedWord(on)}.` : '';
   const from = on ? `Follow-up to the one-tap request from ${fmtDate(on, { weekday: false })}.` : 'Follow-up to the one-tap request.';
@@ -332,9 +334,10 @@ function formHTML(r: Shelf): string {
 function citiesHTML(idx: Index): string {
   const states = Object.entries(idx.states).sort((a, b) => a[1].name.localeCompare(b[1].name));
   const onBallot = S.view === 'ballot' && !!S.ballot;
-  return `<p class="sh-lede">${onBallot ? 'Pick a place to open its ballot. The one you have open stays saved.' : 'Pick a place to open its ballot.'}</p>
+  const next = new Map(S.tryMode ? [] : ahead(idx).map(({ p }) => [p.of, fmtDate(p.election, { weekday: false })]));
+  return `<p class="sh-lede">${onBallot && !(framed && S.tryMode) ? 'Pick a place to open its ballot. The one you have open stays saved.' : 'Pick a place to open its ballot.'}</p>
     <ul class="browse-list">${states.map(([st, s]) => `<li><b>${esc(s.name)}</b>
-      ${s.places.map((id) => `<button class="linkbtn" data-act="choose-place" data-from="browse" data-ids="${esc(id)}">${esc(idx.places[id].label)}</button>`).join('')}
+      ${s.places.map((id) => `<button class="linkbtn" data-act="choose-place" data-from="browse" data-ids="${esc(id)}">${esc(idx.places[id].label)}${next.has(id) ? `, voting ${esc(next.get(id)!)}` : ''}</button>`).join('')}
       <button class="linkbtn" data-act="choose-state" data-from="browse" data-st="${esc(st)}">${s.places.length ? 'Elsewhere in the state: statewide races only' : 'Statewide races'}</button></li>`).join('')}</ul>`;
 }
 /* How this guide works. "Built for family and friends", not "Kevin built this...": the foot line names
@@ -348,7 +351,7 @@ function citiesHTML(idx: Index): string {
 const NONE = 'No accounts, no ads, no cookies.';
 const COUNTED = [
   'We count visits with Vercel’s cookie-free analytics. It records the screens you open, when you send a form (never what’s in it), which state your ballot is for, and the site that sent you here. It also records your rough location, browser, operating system and device type.',
-  'Kevin counts them on his own site too: which screens open, whether you gave a ZIP or opened a race, where you tap, how far you scroll and for how long, the town your connection is in (only the country in Europe), the kind of device, the site that sent you, how fast the page loads and what breaks. He deletes each visit after 90 days.',
+  'Kevin counts them on his own site too: which screens open, whether you gave a ZIP or opened a race, which part of the page you tap, how far you scroll and for how long, the town your connection is in (only the country in Europe), the kind of device, the site that sent you, how fast the page loads and what breaks. He deletes each visit after 90 days.',
   'Neither count ever gets your address, ZIP or picks, or which races you open. Neither keeps your IP address or can tell who you are.',
 ];
 const YOURS = [
@@ -359,6 +362,8 @@ const YOURS = [
 export const PRIVACY = [NONE, ...COUNTED, ...YOURS];
 /* The iPhone app is in neither count (stats.ts), so it says that instead. */
 const PRIVACY_APP = [NONE, 'The app doesn’t count your visits.', ...YOURS];
+/* Inside Kevin's own site (framed.ts) nothing is counted, kept or sent. */
+const PRIVACY_FRAMED = [NONE, 'This copy doesn’t count what you open, and your picks go when you leave.', YOURS[1]];
 function howHTML(): string {
   const b = S.ballot;
   const idx = S.index;
@@ -367,6 +372,8 @@ function howHTML(): string {
   // the registration check, and the line on where results come from.
   const after = !!b && afterPolls(b.howto);
   const res = after ? [b!.stateHowto.results_url ? ext(b!.stateHowto.results_url, `Official results: ${b!.stateHowto.results_source || b!.stateName}`) : '', b!.howto.results_url && b!.howto.results_url !== b!.stateHowto.results_url ? ext(b!.howto.results_url, `Official results: ${b!.howto.results_source || 'your county'}`) : ''] : [];
+  // The first page's one cited claim, while the first page makes it (mast.ts kickerHTML).
+  const underway = !!idx && Object.values(idx.states).some((s) => todayISO() <= s.election_date);
   const official = b ? [ext(b.howto.official_site.url, b.howto.official_site.name), ...(after ? res : [b.howto.registration.check_url ? ext(b.howto.registration.check_url, 'Check your registration') : ''])].filter(Boolean) : [];
   return `<div class="how-bd"><p>Built for family and friends. It never tells you how to vote. It shows what’s on your ballot in plain words, candidates in their own words, and who endorsed whom, with a source link for every claim.</p>
     <ul class="trust-list">
@@ -375,12 +382,12 @@ function howHTML(): string {
       <li><b>Honest gaps.</b> “Took no stand” means a source looked and chose not to endorse. “No endorsement found” means we looked and found none. “Not checked yet” means we haven’t looked. We never fill gaps to look balanced.</li>
       <li><b>Judges.</b> A review comes from the official body or bar association that wrote it, worded as their rating, not ours.</li>
       ${after ? '<li class="how-res"><b>Results.</b> Results links open election offices’ own pages. Their counts can change until they make results official. We never call a race.</li>' : ''}
-      <li class="how-priv"><b>Your privacy.</b><ul class="how-sub">${(inApp ? PRIVACY_APP : PRIVACY).map((t) => `<li>${esc(t)}</li>`).join('')}</ul></li>
+      <li class="how-priv"><b>Your privacy.</b><ul class="how-sub">${(inApp ? PRIVACY_APP : framed ? PRIVACY_FRAMED : PRIVACY).map((t) => `<li>${esc(t)}</li>`).join('')}</ul></li>
       <li><b>Mistakes.</b> Open any race or measure and tap <button class="linkbtn" ${shelfAttrs({ kind: 'report', fk: 'how-report' })}>Report a problem</button>.</li>
     </ul>
     <div class="how-end">
       ${official.length ? `<div class="how-grp"><h3 class="how-h">Official voting info for ${esc(b!.stateName)}</h3><ul class="how-ul">${official.map((a) => `<li>${a}</li>`).join('')}</ul></div>` : ''}
-      <div class="how-grp"><h3 class="how-h">Sources</h3><ol class="how-src"><li id="src-1">“Voting is underway in every state”: ${ext(UNDERWAY_SRC.url, UNDERWAY_SRC.name)}</li>
+      <div class="how-grp"><h3 class="how-h">Sources</h3><ol class="how-src">${underway ? `<li id="src-1">“Voting is underway in every state”: ${ext(UNDERWAY_SRC.url, UNDERWAY_SRC.name)}</li>` : ''}
         ${asOf.length ? `<li id="src-2"><button class="linkbtn" data-act="open" data-k="asof" data-fk="asof" aria-expanded="${isOpen('asof')}">When we last checked each state’s rules</button>, with links to their official sites.${isOpen('asof') ? `<ul class="asof">${asOf.map(([, s]) => `<li>${esc(s.name)}: ${esc(s.as_of || 'unknown')}. ${ext(s.official_site.url, 'Official site')}</li>`).join('')}</ul>` : ''}</li>` : ''}
         ${S.ballot ? '<li id="src-3"><button class="linkbtn" data-act="sheet" data-s="sources" aria-haspopup="dialog" data-fk="how-src">Every source on your ballot</button>. Choose whose picks you see.</li>' : ''}</ol></div>
       <p class="fine">Data built ${esc(idx ? idx.generated.slice(0, 10) : '')}. Made by ${kevinLink()}. Not affiliated with any campaign, party or government office.</p>
@@ -396,12 +403,21 @@ function supportHTML(): string {
     <a class="bigbtn" href="${esc(BUY_ME_A_COFFEE_URL)}" target="_blank" rel="noopener" data-fk="coffee">Buy Kevin a coffee</a>
     <p class="sp-share">Or <button class="linkbtn" data-act="shelf-share" data-fk="shelf-share">send the guide to a friend</button>.</p></div>`;
 }
+/* The same sheet in the iPhone app (Kevin, Dec 24: "just recurring tips for now"). Apple sells the tip there, so there's no
+   coffee link. The app fills <tip-jar> with its button, prices and words, all of which Apple reviewed (khglynn/ios-apps,
+   kit/Shell/tips.js; the look is ours, styles.css), and leaves it empty when it has nothing to sell, so the words here
+   never point at it. They say thanks, never support, donate or fund: beside a ballot those mean a campaign. */
+function thanksHTML(): string {
+  return `<div class="sp"><p>The guide is free, with no ads and no cookies. It’s built for family and friends, and it stays that way.</p>
+    <tip-jar></tip-jar>
+    <p class="sp-share"><button class="linkbtn" data-act="shelf-share" data-fk="shelf-share">Send the guide to a friend</button></p></div>`;
+}
 
 export function shelfHTML(): string {
   const r = S.ui.report;
   if (!r) return '';
   const form = isForm(r.kind);
-  const body = form ? formHTML(r) : r.kind === 'cities' ? (S.index ? citiesHTML(S.index) : '') : r.kind === 'how' ? howHTML() : supportHTML();
+  const body = form ? formHTML(r) : r.kind === 'cities' ? (S.index ? citiesHTML(S.index) : '') : r.kind === 'how' ? howHTML() : inApp ? thanksHTML() : supportHTML();
   return `<div class="scrim shelf screen-only" data-act="sheet-close"></div>
   <div class="sheet-panel shelf screen-only" role="dialog" aria-modal="true" aria-labelledby="sh-h" data-kind="${r.kind}"${isFollow(r) ? ' data-hint="follow"' : isPaste(r) ? ' data-hint="paste"' : ''}>
     <div class="sheet-hd"><h2 id="sh-h">${esc(isFollow(r) ? followOf().title : SHELF_TITLE[r.kind])}</h2><button class="closebtn" data-act="sheet-close" data-fk="sheet-x">${form && r.state !== 'sent' ? 'Cancel' : 'Close'}</button></div>

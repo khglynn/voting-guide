@@ -241,9 +241,9 @@
         "AGAINST": "no"
       },
       "reaches": [
-        "Harris",
-        "other counties"
+        "Harris"
       ],
+      "reaches_source": "https://meetings.boardbook.org/Public/Agenda/1018?meeting=748896 (the order calling the election: the district is \"located in Harris County, Texas\"; Liberty County's official canvass lists no Crosby race)",
       "item_url": null,
       "pass_threshold": "simple majority"
     },
@@ -258,9 +258,9 @@
         "AGAINST": "no"
       },
       "reaches": [
-        "Harris",
-        "other counties"
+        "Harris"
       ],
+      "reaches_source": "https://meetings.boardbook.org/Public/Agenda/1018?meeting=748896 (the order calling the election: the district is \"located in Harris County, Texas\"; Liberty County's official canvass lists no Crosby race)",
       "item_url": null,
       "pass_threshold": "simple majority"
     },
@@ -1953,9 +1953,9 @@
         "AGAINST": "no"
       },
       "reaches": [
-        "Harris",
-        "other counties"
+        "Harris"
       ],
+      "reaches_source": "https://meetings.boardbook.org/Public/Agenda/2641?meeting=775283 (the board accepted one canvass, Harris County's, on Nov 16; Liberty County's official canvass lists no Huffman race)",
       "item_url": null,
       "pass_threshold": "simple majority"
     },
@@ -1972,9 +1972,9 @@
         "Vernon Reed": "Vernon Reed"
       },
       "reaches": [
-        "Harris",
-        "other counties"
+        "Harris"
       ],
+      "reaches_source": "https://meetings.boardbook.org/Public/Agenda/2641?meeting=775283 (the board accepted one canvass, Harris County's, on Nov 16; Liberty County's official canvass lists no Huffman race)",
       "item_url": null
     },
     {
@@ -1989,9 +1989,9 @@
         "Luke Hight": "Luke Hight"
       },
       "reaches": [
-        "Harris",
-        "other counties"
+        "Harris"
       ],
+      "reaches_source": "https://meetings.boardbook.org/Public/Agenda/2641?meeting=775283 (the board accepted one canvass, Harris County's, on Nov 16; Liberty County's official canvass lists no Huffman race)",
       "item_url": null
     },
     {
@@ -2006,9 +2006,9 @@
         "Ray Burt": "Ray Burt"
       },
       "reaches": [
-        "Harris",
-        "other counties"
+        "Harris"
       ],
+      "reaches_source": "https://meetings.boardbook.org/Public/Agenda/2641?meeting=775283 (the board accepted one canvass, Harris County's, on Nov 16; Liberty County's official canvass lists no Huffman race)",
       "item_url": null
     },
     {

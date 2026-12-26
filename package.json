@@ -11,9 +11,13 @@
     "preview": "vite preview",
     "test:e2e": "node tests/e2e.mjs",
     "test:model": "node scripts/build-data.mjs && node tests/model.mjs",
+    "test:framed": "node tests/framed.mjs",
     "test:second-check": "node tests/second-check.mjs",
     "check": "node scripts/check-addresses.mjs && node scripts/build-data.mjs && node scripts/check-data.mjs",
+    "test:after": "node tests/after.mjs",
+    "test:later": "node tests/later.mjs",
     "test:offline": "node tests/offline.mjs",
+    "test:reload": "node tests/reload.mjs",
     "sweep": "node tests/sweep.mjs",
     "shots": "node tests/shots.mjs",
     "playwright:install": "playwright install chromium",
@@ -23,7 +27,7 @@
     "@sentry/vite-plugin": "11.17.0",
     "playwright": "^1.64.1",
     "typescript": "^5.6.3",
-    "vite": "^6.4.5"
+    "vite": "^6.4.6"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "5.3.1",

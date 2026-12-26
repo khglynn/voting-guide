@@ -22,14 +22,22 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { isThin } from './coverage.mjs';
-import { secondCheckFindings } from './second-check-facts.mjs';
+import { secondCheckFindings, laterDays } from './second-check-facts.mjs';
+import { registerProblem, earlyProblem } from './next-votes.mjs';
+import { holdings, kept, losses } from './never-lose.mjs';
 
 const ROOT = process.env.VG_ROOT || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const DATA = path.join(ROOT, 'data');
+// A later election's folder (data/elections/<day>/, the shape of data/) gets the same rules in a run of its own, started
+// at the end of this one: its own day, no baseline (it starts clean), and none of what only November's has.
+const LATER = process.env.VG_ELECTION || null;
+const TAG = LATER ? `-${LATER}` : '';
+const DATA = path.join(ROOT, 'data', ...(LATER ? ['elections', LATER] : []));
 const BASELINE_FILE = process.env.BASELINE || path.join(ROOT, 'scripts', 'data-baseline.json');
-const ELECTION = '2026-11-03';
+const ELECTION = LATER || '2026-11-03';
+const plusDays = (iso, n) => new Date(Date.parse(`${iso}T00:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
 const TODAY = process.env.TODAY || new Date().toISOString().slice(0, 10);
 const args = process.argv.slice(2);
 const ALL = args.includes('--all');
@@ -67,6 +75,7 @@ for (const f of files(DATA)) {
   if (j == null) continue;
   const top = rel(f).split(path.sep)[0];
   const base = path.basename(f);
+  if (top === 'elections') continue; // its own run, below
   if (top === 'contests') listOf(j, 'contests').forEach((c) => all.contests.push({ ...c, _f: rel(f) }));
   else if (top === 'measures') listOf(j, 'measures').forEach((m) => all.measures.push({ ...m, _f: rel(f) }));
   else if (top === 'places') all.places.push({ ...j, _f: rel(f) });
@@ -90,11 +99,11 @@ const BUILD_WARNINGS = [
   [/is missing yes_means or no_means/, 'measure-means'],
   [/: short is not one plain line; dropped it|: actions is not a list; dropped it|: an action needs a label and an http\(s\) URL; dropped it|: more than 2 actions; dropped the rest|: a gotcha has no text; dropped it|: registration\.register_url(_source)? is not an http\(s\) URL; dropped it|: sample_ballot_url is not an http\(s\) URL; dropped it|: results_url is not an http\(s\) URL; dropped it|: results_source is not text; dropped it/, 'build-dropped-help'],
   [/: early_in_person\.latest_end needs .*; dropped it/, 'date-order'],
-  [/: heads_up (until_address|zips) is not .*; dropped the field/, 'heads-up-field'],
+  [/: heads_up (until_address|until_close|zips) is not .*; dropped the field/, 'heads-up-field'],
   [/: by_county .* sites ".*" names no usable data\/sites list for that county; dropped it/, 'sites-link-dropped'],
   [/: official_by_sure with no certification_source URL; shown as no date/, 'results-date-unsourced'],
 ];
-const reportFile = path.join(ROOT, 'public', 'data', 'build-report.json');
+const reportFile = path.join(ROOT, 'public', 'data', `build-report${TAG}.json`);
 const BUNDLES = path.join(ROOT, 'public', 'data');
 let report = null;
 // A report must be a real build report. Anything else (missing, unreadable, `null`, an array, missing
@@ -112,8 +121,9 @@ if (report) {
   // A report older than the data describes some other data. Compare with every input the build reads.
   // The district maps' boundaries are inputs too (.topojson beside each map's .json record).
   const topos = fs.existsSync(path.join(DATA, 'maps')) ? fs.readdirSync(path.join(DATA, 'maps')).flatMap((a) => { const d = path.join(DATA, 'maps', a); return fs.statSync(d).isDirectory() ? fs.readdirSync(d).filter((x) => x.endsWith('.topojson')).map((x) => path.join(d, x)) : []; }) : [];
-  // data/second-checks/ is not a build input (nothing in the app reads it), so a record written after the build leaves it current.
-  const inputs = [...files(DATA).filter((f) => rel(f).split(path.sep)[0] !== 'second-checks'), ...topos, path.join(ROOT, 'scripts', 'build-data.mjs'), path.join(ROOT, 'scripts', 'config.json')].filter((f) => fs.existsSync(f));
+  // A second-checks/ folder, November's or a later election's, is not a build input (nothing in the app reads it), so a
+  // record written after the build leaves it current.
+  const inputs = [...files(DATA).filter((f) => !rel(f).split(path.sep).includes('second-checks')), ...topos, path.join(ROOT, 'scripts', 'build-data.mjs'), path.join(ROOT, 'scripts', 'config.json')].filter((f) => fs.existsSync(f));
   const newest = inputs.reduce((a, f) => { const t = fs.statSync(f).mtimeMs; return t > a.t ? { t, f } : a; }, { t: 0, f: '' });
   const built = Date.parse(report.generated);
   if (!Number.isFinite(built) || newest.t > built + 1000) err('build-report-stale', `build-report.json (${report.generated}) is older than ${path.relative(ROOT, newest.f)}: run \`npm run data\` again`);
@@ -128,7 +138,7 @@ if (report) {
 /* ---------- 2. dates ---------- */
 for (const s of all.states) {
   const st = s.state || s._f;
-  const d = (v, what, { max = ELECTION, min = '2026-01-01' } = {}) => {
+  const d = (v, what, { max = ELECTION, min = LATER ? plusDays(LATER, -120) : '2026-01-01' } = {}) => {
     if (v == null) return null;
     if (!isoOk(v)) { err('date-invalid', `${st} ${what}: "${v}" is not a real YYYY-MM-DD date`); return null; }
     if (v > max) err('date-after-election', `${st} ${what}: ${v} is after ${max}`);
@@ -150,7 +160,7 @@ for (const s of all.states) {
     else if ((new Date(TODAY) - new Date(s.last_verified)) / 864e5 > 10) warn('stale-verification', `${st} last verified ${s.last_verified}`);
   } else warn('stale-verification', `${st} has no last_verified`);
   // situations may point past the election (cure and certification deadlines); cap at year end.
-  (s.situations || []).forEach((x) => { if (x.deadline != null) { if (!isoOk(x.deadline)) err('date-invalid', `${st} situation ${x.id}: "${x.deadline}"`); else if (x.deadline > '2026-12-31') warn('date-oddly-late', `${st} situation ${x.id}: ${x.deadline}`); } });
+  (s.situations || []).forEach((x) => { if (x.deadline != null) { if (!isoOk(x.deadline)) err('date-invalid', `${st} situation ${x.id}: "${x.deadline}"`); else if (x.deadline > (LATER ? plusDays(LATER, 60) : '2026-12-31')) warn('date-oddly-late', `${st} situation ${x.id}: ${x.deadline}`); } });
 }
 for (const p of all.places) if (p.last_verified && (!isoOk(p.last_verified) || p.last_verified > TODAY)) err('date-last-verified', `place ${p.id} last_verified "${p.last_verified}"`);
 for (const r of all.endorsements) {
@@ -275,11 +285,15 @@ for (const p of all.places) {
 }
 // Nov 1: a ZIP one place marks as reaching an outside town gets the split card, which tells a voter who isn't
 // sure to use their address and promises their city's ballot. From the state's races, an address opens a place
-// only when that place names its county codes (geo.ts ballotFor), so every place on such a ZIP needs them
-// (the review of #80: Los Angeles shares 90810 with Long Beach and had none).
+// only when that place names its county codes, or the city as the Census does for its own election (geo.ts
+// ballotFor), so every place on such a ZIP needs one of them (the review of #80: Los Angeles shares 90810 with
+// Long Beach and had none). A later election's split ZIP is shared with November's places too (80247 is Denver's
+// and Aurora's), except the cities that vote again.
 const splitZips = new Set(all.places.flatMap((p) => (p.zip_outside && typeof p.zip_outside === 'object' ? Object.keys(p.zip_outside) : [])));
-for (const p of all.places) for (const z of (p.zips || []).map(String)) {
-  if (splitZips.has(z) && !(Array.isArray(p.county_fips) && p.county_fips.length)) err('place-county-fips', `${p._f}: shares ${z}, which a place marks as reaching a town outside, so it needs county_fips for the split card's address step to open it`);
+const again = new Set(all.places.map((p) => p.of));
+const beside = LATER ? files(path.join(ROOT, 'data', 'places')).map((f) => ({ ...load(f), _f: `places/${path.basename(f)}` })).filter((p) => !again.has(p.id)) : [];
+for (const p of [...all.places, ...beside]) for (const z of (p.zips || []).map(String)) {
+  if (splitZips.has(z) && !(Array.isArray(p.county_fips) && p.county_fips.length) && !isStr(p.census_place)) err('place-county-fips', `${p._f}: shares ${z}, which a place marks as reaching a town outside, so it needs county_fips${p.of ? ' or census_place' : ''} for the split card's address step to open it`);
 }
 
 /* ---------- 7b. what the build wrote, bundle by bundle ----------
@@ -328,7 +342,7 @@ else if (report) {
     const fromFile = (x) => isStr(x.id) && path.basename(x._f).toLowerCase().startsWith(`${st.toLowerCase()}-statewide`);
     const want = [...all.contests.filter(fromFile), ...all.measures.filter(fromFile)].map((x) => x.id.trim());
     statewide.set(st, new Set(want));
-    const b = readBundle(`state-${st}.json`);
+    const b = readBundle(`state-${st}${TAG}.json`);
     if (!b) continue;
     if (!same(want, list(b.order))) err('bundle-order-differ', `state-${st}.json: order ${firstDiff(want, list(b.order))}`);
     checkItems(`state-${st}.json`, b, want);
@@ -359,7 +373,8 @@ const INDEX_FILE = path.join(BUNDLES, 'index.json');
 if (fs.existsSync(INDEX_FILE)) {
   let idx = null;
   try { idx = JSON.parse(fs.readFileSync(INDEX_FILE, 'utf8')); } catch { err('bundle-unreadable', 'index.json'); }
-  for (const [id, p] of Object.entries((idx && idx.places) || {})) {
+  for (const [id, p] of Object.entries((idx && (LATER ? idx.later && idx.later.places : idx.places)) || {})) {
+    if (LATER && !all.places.some((x) => x.id === id)) continue;
     if (!(p.local_sources > 0 && p.local_with_picks === 0) && !isThin(p)) continue;
     warn('place-thin', `${id}: ${p.local_sources} local sources, none with picks; ${p.local_races_with_picks} of its ${p.local_races} own races have a pick from anyone${!isThin(p) ? '' : p.local_picks_checked ? `. We looked hard for its picks on ${p.local_picks_checked.on}, so the guide says so and asks nothing.` : '. The first page offers to gather its endorsements.'}`);
   }
@@ -382,7 +397,7 @@ all.contests.forEach((c) => (c.candidates || []).forEach((k) => harvest(k.name))
 const STRESS = /^(NOT|ONLY|MUST|NEVER|ALWAYS|TODAY|AGAINST|FAVOR|OPPOSITION|SUPPORT|OPPOSE|EVERY|ALL|ANY|ONE|TWO|THE|AND|FOR|NEW|CITY|VOTE|RECEIVED|POSTMARKED|NOON|DEADLINE|BEFORE|AFTER|YOUR|THIS|WITH|FROM|MEETS|DOES|STANDARDS|PERFORMANCE|ELECTION|EARLY|VOTING|BALLOT|IMPORTANT|WARNING|CANNOT)$/;
 function stripQuoted(s) { return s.replace(/"[^"]*"|“[^”]*”|'[^']{4,}'|‘[^’]{4,}’/g, ' '); }
 // Names written in caps by their owners. Add to scripts/acronyms.txt rather than here.
-const NAME_PHRASES = /\bUSA TODAY\b/g;
+const NAME_PHRASES = /\bUSA TODAY\b|\bONE (?=Northside\b|People['’]s Campaign\b)/g; // ONE Northside and ONE People's Campaign are Chicago groups
 function scanCopy(text, where) {
   if (!isStr(text)) return;
   const t = stripQuoted(text).replace(NAME_PHRASES, ' ');
@@ -523,13 +538,14 @@ all.places.forEach((p) => (p.by_county || []).forEach((c) => {
    state row, since DC has no counties); a county the place lists with no row is reported (San Marcos's small parts
    of Caldwell and Guadalupe); and a county row no place reads is an error, since it would never show. A place's own
    results button (`lookups.results`, by_county too) that differs from its row's results_url is reported, so the
-   two copies are checked by a person. */
+   two copies are checked by a person; on a later election it's an error, since a button copied from November's place
+   opens November's page (Chicago's did; the review of #179). */
 {
   const rf = path.join(DATA, 'results-sources.json');
   const rows = fs.existsSync(rf) ? ((load(rf) || {}).sources || []) : [];
   if (!rows.length) err('results-sources-missing', 'data/results-sources.json is missing or has no sources');
   const ckR = (x) => String(x).replace(/\s*\(.*?\)\s*/g, ' ').replace(/\s+county$/i, '').trim().toLowerCase();
-  for (const s of all.states) if (s.state && !rows.some((r) => r.kind === 'state' && r.state === s.state)) err('results-state-missing', `${s.state}: no state row in data/results-sources.json`);
+  if (!LATER) for (const s of all.states) if (s.state && !rows.some((r) => r.kind === 'state' && r.state === s.state)) err('results-state-missing', `${s.state}: no state row in data/results-sources.json`);
   const read = new Set();
   for (const p of all.places) {
     const cty = rows.filter((r) => r.kind === 'county' && r.state === p.state);
@@ -542,10 +558,52 @@ all.places.forEach((p) => (p.by_county || []).forEach((c) => {
     for (const [c, u] of own) {
       if (!u) continue;
       const rs = c ? cty.filter((r) => (r.counties || []).some((x) => ckR(x) === ckR(c))) : mine.flatMap(([, x]) => x);
-      if (rs.length && !rs.some((r) => r.results_url === u)) warn('results-url-differs', `places/${p.id}${c ? ` ${c}` : ''}: results button ${u} differs from data/results-sources.json (${rs.map((r) => r.results_url).join(', ')})`);
+      if (rs.length && !rs.some((r) => r.results_url === u)) (LATER ? err : warn)('results-url-differs', `places/${p.id}${c ? ` ${c}` : ''}: results button ${u} differs from data/results-sources.json (${rs.map((r) => r.results_url).join(', ')})`);
     }
   }
   for (const r of rows) if (r.kind === 'county' && !read.has(r.id)) err('results-row-unread', `results-sources ${r.id}: no place reads this county row (counties ${(r.counties || []).join(', ') || 'missing'})`);
+}
+
+/* ---------- a later election's own rules (Dec 25, 2026) ----------
+   Who is on the ballot has to add up: a place names the November place it follows, a name is never both running and off,
+   and a question asked in only some districts names races on that ballot, since the page works out who gets it from the
+   voter's own ward (ballot.ts askedHere): one that names a ward with no race would never show to anyone. */
+if (LATER) {
+  const bare = (s) => String(s || '').replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+  for (const p of all.places) {
+    if (p.id !== `${p.of}${TAG}` || !fs.existsSync(path.join(ROOT, 'data', 'places', `${p.of}.json`))) err('later-place', `${p._f}: its id must be "<of>${TAG}", for a place in data/places`);
+    if (!isStr(p.census_place)) warn('later-census-place', `${p._f}: no census_place, so a suburb's address on a shared ZIP gets this city's ballot`);
+    const on = all.contests.filter((c) => (p.contest_ids || []).includes(c.id));
+    const districts = new Set(on.map((c) => bare(c.district)).filter(Boolean));
+    for (const m of all.measures.filter((x) => (p.measure_ids || []).includes(x.id) && x.only_in)) for (const x of m.only_in) if (!districts.has(bare(x.district))) err('asked-nowhere', `${m._f} ${m.id}: only_in names "${x.district}", which no race on ${p.id} is for`);
+  }
+  for (const c of all.contests) for (const o of c.off_ballot || []) if ((c.candidates || []).some((k) => k.name === o.name)) err('off-and-on', `${c._f} ${c.id}: ${o.name} is both running and off the ballot`);
+}
+
+/* ---------- when each place votes next (Dec 23) ----------
+   data/next-elections.json (the shape: scripts/next-votes.mjs; build-data refuses a bad entry, which is an error here).
+   A wrong day could cost someone their vote, so a day that isn't one those elections fall on (a Tuesday, a Saturday in
+   Texas, a Thursday in Tennessee) is an error, and so is a day to register by that the state's own rules don't bear
+   out (registerProblem: Illinois closes mail and online on different days) or an end to early voting that isn't Texas
+   law's on that day (earlyProblem: it changes on Nov 2, 2027). A place with no entry says nothing on the
+   page, and is reported, as is one whose last day has passed or that no one has looked at in 90 days: cities call
+   special elections all year. */
+if (!LATER) {
+  const nf = path.join(DATA, 'next-elections.json'), entries = (fs.existsSync(nf) && (load(nf) || {}).places) || {};
+  for (const p of all.places) {
+    const e = entries[p.id];
+    if (!e) { warn('next-vote-missing', `places/${p.id}: no entry in data/next-elections.json, so the page can't say when it votes next`); continue; }
+    for (const d of e.days || []) {
+      const wd = isoOk(d.date) ? new Date(`${d.date}T00:00:00Z`).getUTCDay() : null;
+      if (wd !== null && !(wd === 2 || (p.state === 'TX' && wd === 6) || (p.state === 'TN' && wd === 4))) err('next-vote-weekday', `${p.id} ${d.date}: not a day elections fall on there`);
+      const how = all.states.find((s) => s.state === p.state), bad = how && registerProblem(d, how);
+      if (bad) err('next-vote-register', `${p.id} ${d.date}: ${bad}`);
+      const early = earlyProblem(d, p.state);
+      if (early) err('next-vote-early', `${p.id} ${d.date}: ${early}`);
+    }
+    if ((e.days || []).length && e.days.every((d) => d.date < TODAY)) warn('next-vote-past', `${p.id}: every day in data/next-elections.json has passed; find the next one`);
+    if (isoOk(e.checked) && daysBetween(e.checked, TODAY) > 90) warn('next-vote-old', `${p.id}: last looked at ${e.checked}; look again for a special election or a moved date`);
+  }
 }
 
 /* ---------- 12. the second check (Dec 21, 2026) ----------
@@ -554,12 +612,21 @@ all.places.forEach((p) => (p.by_county || []).forEach((c) => {
    scripts/second-check.mjs whose verdict is pass, by a model that isn't Claude, and whose fact hash matches the facts
    the place brings today, so any edit to them after the check needs the check again. Places already in the guide are
    left alone. A record for a place that doesn't exist is reported. */
-for (const x of secondCheckFindings(ROOT)) (x.sev === 'ERROR' ? err : warn)(x.rule, x.msg);
+for (const x of secondCheckFindings(ROOT, undefined, LATER)) (x.sev === 'ERROR' ? err : warn)(x.rule, x.msg);
+
+/* ---------- 13. what people already saved (Dec 24, 2026) ----------
+   Saved picks and save links point at ids and names in the data, and the page drops one it can't find without a word.
+   scripts/never-lose.json lists every one of them; losing one blocks (scripts/never-lose.mjs says what to do). */
+if (!LATER && report && fs.existsSync(INDEX_FILE) && !found['bundle-missing'] && !found['bundle-unreadable']) {
+  const { lost, fresh } = losses(kept(ROOT), holdings(ROOT));
+  for (const l of lost) err('saved-pick-lost', l);
+  if (fresh) warn('saved-pick-unlisted', `${fresh} new (places, races or sources) since scripts/never-lose.json was written: \`node scripts/never-lose.mjs --update\` protects them too (not in an Add a source pull request)`);
+}
 
 /* ---------- report with the ratchet ---------- */
 // WARN rules ratchet by count. ERROR rules ratchet by exact finding, so fixing one old problem
 // cannot hide a new one. {counts: {rule: n}, keys: {rule: [finding, ...]}}
-const baseline = fs.existsSync(BASELINE_FILE) ? JSON.parse(fs.readFileSync(BASELINE_FILE, 'utf8')) : { counts: {}, keys: {} };
+const baseline = !LATER && fs.existsSync(BASELINE_FILE) ? JSON.parse(fs.readFileSync(BASELINE_FILE, 'utf8')) : { counts: {}, keys: {} };
 if (args.includes('--update-baseline')) {
   const next = { counts: {}, keys: {} };
   for (const [r, m] of Object.entries(found).sort()) { if (RULE_SEV[r] === 'ERROR') next.keys[r] = [...m].sort(); else next.counts[r] = m.length; }
@@ -579,5 +646,11 @@ for (const [rule, msgs] of Object.entries(found).sort()) {
   if (!ALL && fresh.length > 8) console.log(`        ... ${fresh.length - 8} more (--all)`);
 }
 for (const rule of new Set([...Object.keys(baseline.counts || {}), ...Object.keys(baseline.keys || {})])) if (!found[rule]) console.log(`fixed  ${rule}: now zero (run --update-baseline to lock it in)`);
-console.log(`check-data: ${all.contests.length} contests, ${all.measures.length} measures, ${all.endorsers.length} endorsers, ${all.endorsements.length} endorsements, ${all.places.length} places, ${all.states.length} states. ${blocked ? `${blocked} error rules have new findings.` : 'No new errors.'}`);
-process.exit(blocked ? 1 : 0);
+console.log(`check-data${LATER ? ` (${LATER})` : ''}: ${all.contests.length} contests, ${all.measures.length} measures, ${all.endorsers.length} endorsers, ${all.endorsements.length} endorsements, ${all.places.length} places, ${all.states.length} states. ${blocked ? `${blocked} error rules have new findings.` : 'No new errors.'}`);
+// The later elections, each in its own run; one that fails fails this.
+let later = 0;
+if (!LATER) for (const day of laterDays(ROOT)) {
+  console.log('');
+  try { execFileSync(process.execPath, [fileURLToPath(import.meta.url), ...args], { env: { ...process.env, VG_ELECTION: day }, stdio: 'inherit' }); } catch { later++; }
+}
+process.exit(blocked || later ? 1 : 0);

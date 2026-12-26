@@ -74,6 +74,23 @@ const rest = (page, ms = 120) => page.waitForTimeout(ms);
   const how = await page.evaluate(() => document.querySelector('.how-priv')?.textContent || '');
   check('How this guide works says the app counts no visits', /The app doesn’t count your visits\./.test(how) && !/analytics|his own site|neither count/i.test(how), how.slice(0, 200));
   await ctx.close();
+  // Apple sells the tip in the app, so the coffee link is the site's alone. The app fills <tip-jar> itself; without it, nothing.
+  const tip = await phone(IPHONES[3], { query: '?today=2026-12-24' });
+  await tip.page.waitForSelector('#zip'); await rest(tip.page, 300);
+  const foot = await tip.page.innerText('.door-foot');
+  await press(tip.page, '[data-fk="help-support"]'); await rest(tip.page, 300);
+  const thanks = await tip.page.innerText('.sheet-panel.shelf');
+  check('in the app, Support is Say thanks: a place for the app’s own tip, and no coffee link', /Say thanks/.test(foot) && /^Say thanks/.test(thanks) && !!(await tip.page.$('.sheet-panel.shelf tip-jar')) && !(await tip.page.$('a[href*="buymeacoffee"]')) && !/coffee/i.test(thanks), thanks.slice(0, 200));
+  check('and nothing there could read as money for a campaign', !/support|donat|contribut|fund|back us/i.test(foot + thanks), foot + thanks);
+  check('with no tip to sell, no empty box and nothing pointing at one', (await tip.page.$eval('tip-jar', (el) => el.offsetHeight)) === 0 && !/tip/i.test(thanks));
+  check('the link to share it is big enough for a thumb', (await tip.page.$eval('[data-fk="shelf-share"]', (el) => el.offsetHeight)) >= 44);
+  // The app opens its tip sheet over ours, a <dialog> of its own. With a keyboard, Tab stays in it and Escape closes only it.
+  await tip.page.evaluate(() => { const d = document.createElement('dialog'); d.innerHTML = '<button id="t1">One</button><button id="t2">Two</button>'; document.body.append(d); d.showModal(); document.getElementById('t1').focus(); });
+  await tip.page.keyboard.press('Tab');
+  const second = await tip.page.evaluate(() => document.activeElement?.id);
+  await tip.page.keyboard.press('Escape'); await rest(tip.page, 300);
+  check('a keyboard works in the app’s tip sheet, and Escape closes that one alone', second === 't2' && !(await tip.page.$('dialog[open]')) && !!(await tip.page.$('.sheet-panel.shelf tip-jar')), `focus on ${second}`);
+  await tip.ctx.close();
   const two = await phone(IPHONES[3], { query: '?today=2026-10-19', saved: JSON.stringify({ v: 1, prefs: {}, ballots: { 'TX|austin-tx': { zip: '78704', picks: {}, setupDone: true } }, last: { key: 'TX|austin-tx', zip: '78704', left: true } }) });
   await two.page.waitForSelector('#zip'); await rest(two.page, 300);
   check('and stops once it has one', !(await two.page.$('.bring')));

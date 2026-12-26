@@ -1,0 +1,267 @@
+{
+  "id": "chicago-il-2027-02-23",
+  "of": "chicago-il",
+  "election_name": "City election",
+  "label": "Chicago",
+  "state": "IL",
+  "counties": [
+    "Cook"
+  ],
+  "county_election_office": {
+    "name": "Chicago Board of Election Commissioners, 69 W. Washington St., 6th floor",
+    "url": "https://chicagoelections.gov/",
+    "phone": "312-269-7900",
+    "phone_label": "General",
+    "lines": [
+      {
+        "label": "Vote by mail",
+        "phone": "312-269-7967",
+        "source": "https://chicagoelections.gov/voting/vote-mail"
+      },
+      {
+        "label": "Early voting",
+        "phone": "312-263-1394",
+        "source": "https://chicagoelections.gov/voting/how-vote"
+      },
+      {
+        "label": "Election Day",
+        "phone": "312-269-7870",
+        "source": "https://chicagoelections.gov/voting/how-vote"
+      }
+    ]
+  },
+  "sample_ballot_url": "https://chicagoelections.gov/voting/your-voter-information",
+  "zips": [
+    "60601",
+    "60602",
+    "60603",
+    "60604",
+    "60605",
+    "60606",
+    "60607",
+    "60608",
+    "60609",
+    "60610",
+    "60611",
+    "60612",
+    "60613",
+    "60614",
+    "60615",
+    "60616",
+    "60617",
+    "60618",
+    "60619",
+    "60620",
+    "60621",
+    "60622",
+    "60623",
+    "60624",
+    "60625",
+    "60626",
+    "60628",
+    "60629",
+    "60630",
+    "60631",
+    "60632",
+    "60633",
+    "60634",
+    "60636",
+    "60637",
+    "60638",
+    "60639",
+    "60640",
+    "60641",
+    "60642",
+    "60643",
+    "60644",
+    "60645",
+    "60646",
+    "60647",
+    "60649",
+    "60651",
+    "60652",
+    "60653",
+    "60654",
+    "60655",
+    "60656",
+    "60657",
+    "60659",
+    "60660",
+    "60661",
+    "60707",
+    "60827"
+  ],
+  "zip_caveats": "A ZIP code covers several wards. Your address decides your ward, your police district and any neighborhood question.",
+  "zip_outside": {
+    "60633": "Burnham, or another suburb",
+    "60707": "Elmwood Park, or another suburb",
+    "60827": "Riverdale, Calumet Park or another suburb"
+  },
+  "census_place": "Chicago",
+  "county_fips": [
+    "17031"
+  ],
+  "contest_ids": [
+    "il-chicago-2027-mayor",
+    "il-chicago-2027-clerk",
+    "il-chicago-2027-treasurer",
+    "il-chicago-2027-ward-1",
+    "il-chicago-2027-ward-2",
+    "il-chicago-2027-ward-3",
+    "il-chicago-2027-ward-4",
+    "il-chicago-2027-ward-5",
+    "il-chicago-2027-ward-6",
+    "il-chicago-2027-ward-7",
+    "il-chicago-2027-ward-8",
+    "il-chicago-2027-ward-9",
+    "il-chicago-2027-ward-10",
+    "il-chicago-2027-ward-11",
+    "il-chicago-2027-ward-12",
+    "il-chicago-2027-ward-13",
+    "il-chicago-2027-ward-14",
+    "il-chicago-2027-ward-15",
+    "il-chicago-2027-ward-16",
+    "il-chicago-2027-ward-17",
+    "il-chicago-2027-ward-18",
+    "il-chicago-2027-ward-19",
+    "il-chicago-2027-ward-20",
+    "il-chicago-2027-ward-21",
+    "il-chicago-2027-ward-22",
+    "il-chicago-2027-ward-23",
+    "il-chicago-2027-ward-24",
+    "il-chicago-2027-ward-25",
+    "il-chicago-2027-ward-26",
+    "il-chicago-2027-ward-27",
+    "il-chicago-2027-ward-28",
+    "il-chicago-2027-ward-29",
+    "il-chicago-2027-ward-30",
+    "il-chicago-2027-ward-31",
+    "il-chicago-2027-ward-32",
+    "il-chicago-2027-ward-33",
+    "il-chicago-2027-ward-34",
+    "il-chicago-2027-ward-35",
+    "il-chicago-2027-ward-36",
+    "il-chicago-2027-ward-37",
+    "il-chicago-2027-ward-38",
+    "il-chicago-2027-ward-39",
+    "il-chicago-2027-ward-40",
+    "il-chicago-2027-ward-41",
+    "il-chicago-2027-ward-42",
+    "il-chicago-2027-ward-43",
+    "il-chicago-2027-ward-44",
+    "il-chicago-2027-ward-45",
+    "il-chicago-2027-ward-46",
+    "il-chicago-2027-ward-47",
+    "il-chicago-2027-ward-48",
+    "il-chicago-2027-ward-49",
+    "il-chicago-2027-ward-50",
+    "il-chicago-2027-police-council-1",
+    "il-chicago-2027-police-council-2",
+    "il-chicago-2027-police-council-3",
+    "il-chicago-2027-police-council-4",
+    "il-chicago-2027-police-council-5",
+    "il-chicago-2027-police-council-6",
+    "il-chicago-2027-police-council-7",
+    "il-chicago-2027-police-council-8",
+    "il-chicago-2027-police-council-9",
+    "il-chicago-2027-police-council-10",
+    "il-chicago-2027-police-council-11",
+    "il-chicago-2027-police-council-12",
+    "il-chicago-2027-police-council-14",
+    "il-chicago-2027-police-council-15",
+    "il-chicago-2027-police-council-16",
+    "il-chicago-2027-police-council-17",
+    "il-chicago-2027-police-council-18",
+    "il-chicago-2027-police-council-19",
+    "il-chicago-2027-police-council-20",
+    "il-chicago-2027-police-council-22",
+    "il-chicago-2027-police-council-24",
+    "il-chicago-2027-police-council-25"
+  ],
+  "measure_ids": [
+    "il-chicago-2027-q-monument-chicago-s-global-contributions-music",
+    "il-chicago-2027-q-independent-legal-counsel-chicago-city-council",
+    "il-chicago-2027-q-funding-sister-agencies-without-employee-debt",
+    "il-chicago-2027-q-housing-ordinance-ease-rising-housing-costs",
+    "il-chicago-2027-q-bus-rapid-transit-changes-western-ave",
+    "il-chicago-2027-q-ranked-choice-voting-local-elections-eliminate",
+    "il-chicago-2027-q-ranked-choice-voting-local-elections-eliminate-2",
+    "il-chicago-2027-q-idot-planning-future-north-dusable-lake",
+    "il-chicago-2027-q-idot-planning-future-north-dusable-lake-2",
+    "il-chicago-2027-q-idot-planning-future-north-dusable-lake-3",
+    "il-chicago-2027-q-galewood-montclare-community-project-mars-wrigley",
+    "il-chicago-2027-q-public-mental-health-center-woodlawn-neighborhood",
+    "il-chicago-2027-q-proposed-national-park-status-chicago-s",
+    "il-chicago-2027-q-public-funding-bears-stadium-contaminated-land",
+    "il-chicago-2027-q-zoning-change-tax-break-lakefront-development",
+    "il-chicago-2027-q-zoning-change-tax-break-lakefront-development-2",
+    "il-chicago-2027-q-traffic-barriers-signage-removals-at-granville",
+    "il-chicago-2027-q-traffic-barriers-signage-removals-at-granville-2",
+    "il-chicago-2027-q-zoning-change-tax-break-lakefront-development-3",
+    "il-chicago-2027-q-alderperson-support-tax-big-corporations"
+  ],
+  "heads_up": [
+    {
+      "text": "Names can still change. This is the election board’s list from Dec 22, and 27 candidates’ challenges weren’t settled yet.",
+      "applies_to": "ballot",
+      "source": "https://chicagoelections.gov/getting-ballot/candidates",
+      "until_close": true
+    },
+    {
+      "text": "Every question on this ballot is advisory. It asks what you think and changes no law.",
+      "applies_to": "section:measures"
+    },
+    {
+      "text": "A few homes in 60638 are in Bedford Park or Forest View, and don’t vote in this election.",
+      "applies_to": "ballot",
+      "zips": [
+        "60638"
+      ],
+      "until_address": true
+    }
+  ],
+  "district_finders": [
+    {
+      "office_match": "Alderperson",
+      "label": "Ward maps",
+      "url": "https://chicagoelections.gov/districts-maps/ward-maps-electeds"
+    },
+    {
+      "office_match": "Police District Council",
+      "label": "Find my police district",
+      "url": "https://ccpsa.chicago.gov/2027dcelection/"
+    }
+  ],
+  "early_in_person": {
+    "start": "2027-01-21",
+    "end": "2027-02-22",
+    "hours_note": "Any Chicago voter can use any site. Downtown opens Thursday, January 21: the Downtown Voting Supersite, 137 S. State St., and the Board's office, 69 W. Washington St., 6th floor. Downtown hours through February 14 are Monday to Friday 9 AM to 6 PM, Saturday 9 AM to 5 PM, and Sunday 10 AM to 4 PM. From February 15 to 22, weekdays run until 7 PM. All 50 ward sites open Monday, February 8 through Monday, February 22: Monday to Friday 9 AM to 6 PM, Saturday 9 AM to 5 PM, Sunday 10 AM to 4 PM. Three campus sites open Wednesday, February 17 to Friday, February 19: Chicago State, Northeastern Illinois, and the University of Chicago's Reynolds Club. The Board hasn't posted the campus hours yet. Check its list before you go.",
+    "hours_short": "It starts downtown, and all 50 ward sites open Feb 8.",
+    "lookup_url": "https://chicagoelections.gov/voting/early-votingvote-centers",
+    "source": "https://chicagoelections.gov/voting/early-votingvote-centers",
+    "confidence": "verified"
+  },
+  "dated": [
+    {
+      "path": "early_in_person.hours_short",
+      "from": "2027-01-21",
+      "text": "Only downtown sites are open until all 50 ward sites open on Feb 8."
+    },
+    {
+      "path": "early_in_person.hours_short",
+      "from": "2027-02-08",
+      "text": "Use any of the 50 ward sites, or one downtown."
+    }
+  ],
+  "lookups": {
+    "early_in_person": "https://chicagoelections.gov/voting/early-votingvote-centers",
+    "drop_box": "https://chicagoelections.gov/voting/drop-boxes",
+    "tracking": "https://chicagoelections.gov/voting/your-voter-information"
+  },
+  "sources": [
+    {
+      "name": "Chicago Board of Election Commissioners: candidate list, Dec 22",
+      "url": "https://chicagoelections.gov/getting-ballot/candidates"
+    }
+  ]
+}

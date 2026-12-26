@@ -28,6 +28,7 @@
    Kevin's own count (Dec 23), at the end of this file, is the second of the two, with rules of its own. */
 import type { BeforeSendEvent } from '@vercel/analytics';
 import { inApp } from './native';
+import { framed } from './address';
 
 /* The dashboard's vocabulary. Keep names, keys and values stable. */
 export interface Events {
@@ -89,7 +90,7 @@ export const plainData = (data: Record<string, unknown>): boolean =>
    visitor's ballot both open during boot, before the page goes idle), a few at most, and go once it
    has. Without this nearly every ballot would count as "zip". */
 // The iPhone app's page has the site's own name in its address, and isn't counted.
-const wanted = typeof location !== 'undefined' && !inApp && onVercel(location.hostname);
+const wanted = typeof location !== 'undefined' && !inApp && !framed && onVercel(location.hostname);
 const EARLY = 20;
 const early: [EventName, Record<string, string>][] = [];
 let settled = false; // the chunk has loaded, or failed to
@@ -142,7 +143,7 @@ function whenIdle(load: () => void): void {
 }
 
 /* ---------- Kevin's own count (Dec 23, 2026) ----------
-   The same visits on Kevin's own site, with no outside company: which screen shows, where on it people tap, how
+   The same visits on Kevin's own site, with no outside company: which screen shows, which part of it people tap, how
    far down they go and for how long, the town their connection is in (only the country in Europe), the kind of
    device, the site that sent them, and what broke. Each visit is deleted after 90 days. The script is
    khglynn/gabby's, pages/worker/src/beads-script.js, which says exactly what it sends: no cookie, nothing typed,
@@ -150,15 +151,18 @@ function whenIdle(load: () => void): void {
    - `data-private="all"` on the script: it then sends no words at all, neither a control's nor an error's. And a tap
      in or under a quiet part has no place on the page, and how far down is said in half screens: a ballot is as tall
      as what's on it, so the middle of it would say which race is open (Dec 23: 25 races, 22 different numbers).
-   - `data-quiet` around every part that shows a place, a race or a pick (index.html's regions, the first page's
-     parts in views/mast.ts, util.ts toast): a tap in one counts as a tap on the whole part, never on which row or
-     button, because an id names the race and a position is the pick. It goes around the whole set, never on each
-     choice. A new part that shows any of these needs it too; tests/pages.mjs and the e2e hold the ones here.
+   - `data-quiet` on every region of the page (index.html), and on what util.ts draws beside them: a tap in one is a
+     tap on that region, never on which part, row or button. Only the foot (views/trust.ts) and the skip link are
+     without, being the same for everyone. Whole regions, because the way down to a button says things no word does:
+     a Chicago ZIP turns the results page back into the plan page, which has other parts, so until Dec 26, with only
+     some of the first page's parts marked, a tap on "Show my ballot" there could have said Chicago.
+   - So the rule the tests hold: with the quiet parts emptied, the page is the same whatever the ballot (tests/loud.mjs,
+     on November's ballots in the e2e and on Chicago's in later.mjs). A new region is quiet, or passes that.
    - Only the steps and screens below, fixed words with no value to fill in.
    - Only on vote.kevinhg.com, and only the guide itself (main.ts): a place's own page has the place in its
      address, so pages/visit.ts never starts this one.
-   - Never in the iPhone app, whose page has the site's own name (native.ts): its privacy list, /privacy and
-     Apple's privacy answers all say the app counts no visits.
+   - Never in the iPhone app, whose page has the site's own name (native.ts), nor in the copy inside Kevin's own site
+     (address.ts `framed`): the privacy lists there, /privacy and Apple's privacy answers all say so.
    With no signal the script just doesn't come: nothing waits for it, and the offline copy never holds it (another
    site's file, which sw.js leaves alone), so that visit isn't counted.
    Off switch: take startOwnCount() out of main.ts. */
@@ -166,7 +170,7 @@ export type OwnStep = 'Gave a ZIP' | 'Saw their ballot' | 'Opened a race';
 export type OwnScreen = '' | 'The ballot' | 'My plan' | 'Help friends vote' | 'Full details'; // '' is the first page
 declare global { interface Window { beads?: (kind: 'step' | 'screen', name: string) => void } }
 const OWN = 'https://gabby.kevinhg.com/api/beads.js';
-const own = typeof location !== 'undefined' && !inApp && location.hostname === 'vote.kevinhg.com';
+const own = typeof location !== 'undefined' && !inApp && !framed && location.hostname === 'vote.kevinhg.com';
 const waiting: ['step' | 'screen', string][] = []; // said before the script is here (a saved ballot opens during boot)
 const said = new Set<OwnStep>();
 function tell(kind: 'step' | 'screen', name: string): void {

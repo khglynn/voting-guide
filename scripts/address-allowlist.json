@@ -6,19 +6,14 @@
       "source": "https://chicagoelections.gov/"
     },
     {
+      "address": "2019 North Oak Park Avenue",
+      "reason": "Not a residence: the old Mars-Wrigley factory site, named in the text of a Chicago advisory question (29th Ward, Feb 23, 2027).",
+      "source": "https://chicagoelections.gov/getting-ballot/candidates"
+    },
+    {
       "address": "2019 Harding Street",
       "reason": "False alarm: \"2019 Harding Street raid\" is the name of a 2019 police raid in a Houston measure summary, not an address.",
       "source": ""
-    },
-    {
-      "address": "4380 Memorial Dr",
-      "reason": "DeKalb County elections office, named in the Georgia absentee instructions.",
-      "source": "https://dekalbcountyga.gov/voter-registration-and-elections"
-    },
-    {
-      "address": "136 Peachtree St",
-      "reason": "Fulton County Government Center, county elections office.",
-      "source": "https://www.fultoncountyga.gov/inside-fulton-county/fulton-county-departments/registration-and-elections"
     },
     {
       "address": "5501 Airport Blvd.",
@@ -219,16 +214,6 @@
       "address": "520 N. Columbus Blvd.",
       "reason": "Philadelphia Voter Registration Office.",
       "source": "https://vote.phila.gov/"
-    },
-    {
-      "address": "701 N. Homewood Ave.",
-      "reason": "CCAC Homewood, Allegheny County satellite election office.",
-      "source": "https://www.alleghenycounty.us/Government/Elections"
-    },
-    {
-      "address": "1200 Pearce Mill Rd.",
-      "reason": "North Park Ice Rink, Allegheny County satellite election office.",
-      "source": "https://www.alleghenycounty.us/Government/Elections"
     },
     {
       "address": "3000 Landerholm Cir SE",

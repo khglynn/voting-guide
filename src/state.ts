@@ -33,6 +33,7 @@ export interface BallotState {
   mine: string[];                    // races on your ballot that might not have been: put there by an address lookup (then also in addrSet) or by your own "It's on my ballot"; never in the save link
   secs: SectionsShown;               // the sections and court groups you folded, opened or showed decided rows in, on this device; never in the save link
   away: string[];                    // places this ballot's ZIP opens that the voter isn't in, by their own answer ("Pine Lawn, in St. Louis County") or their address's county (Oct 29), so a statewide ballot never offers one as their city; never the address, never in the save link
+  asked: string | null;              // the precinct an address lookup found, where a question is asked in only some ("<the ward race's id>|<precinct>", ballot.ts askedHere); never the address, never in the save link
   addrSet: string[];                 // what the last address lookup settled and the voter hasn't changed since: district questions (group keys), so the race says so, and the "may apply" races it moved (item ids), so a corrected address can undo them; never the address, never in the save link
 }
 /* What you did to the ballot's sections, kept with it so a reload looks the way you left it (Kevin,
@@ -42,7 +43,7 @@ export const noSections = (): SectionsShown => ({ folded: [], unfolded: [], reve
 export const emptyBallotState = (zip = ''): BallotState => ({
   zip, picks: {}, ranks: {}, auto: {}, noAuto: [], notes: {}, districts: {}, notMine: [], sources: null,
   planSeen: false, offerDismissed: null, addrNote: null, party: null, ticks: [], setupDone: false, hideDecided: false, mine: [],
-  secs: noSections(), addrSet: [], away: [],
+  secs: noSections(), asked: null, addrSet: [], away: [],
 });
 
 /* View state for the ledger. Nothing here is saved, except the section sets, which persist() copies to
@@ -140,6 +141,9 @@ export interface Pending { kind: 'restore' | 'shared'; key: string; incoming: Ba
    become its sources and party (app.ts applyDoor), and the switches apply on "Show my ballot". */
 export interface Door { chips: Record<ChipKey, boolean>; party: string | null; fill: boolean; only: boolean; fillSet?: boolean }
 
+/* Framed only: a ballot opened by the address it was given, ?ballot= (app.ts openFilled): the place, its ZIP and the row to open, either may be ''. */
+export interface Filled { place: string; zip: string; open: string }
+
 export const S = {
   index: null as Index | null,
   /* The first page shows for start, loading and setup. setup: a ballot is loaded for the first page's
@@ -160,11 +164,16 @@ export const S = {
     noteOpen: new Set(), reader: null, sheet: null, report: null, sheetFrom: null, sheetBack: null, addrOpen: false, addrBusy: false, addrMsg: null, addrFail: '', addrCounty: null, addrPoint: null, addrFound: null, addrMoved: null, addrWhich: null, addrMaps: [], addrMapsPending: false, saveOpen: false, copyFallback: null, bulk: null, bulkWhy: null, addrFilled: null, lensEmptied: false,
     setupFill: false, setupOnly: false, resume: false, covAsk: '', srcQ: '', wiQ: '',
   } as UI,
-  /* ?try=fresh|aunt|straight|sources: a scenario on whatever ballot opens, never saved. */
+  /* A visit that is never saved and never touches the picks this device has. ?try=fresh|aunt|straight|sources puts
+     a scenario on whatever ballot opens (`scenario` below). ?try=before is the guide as it was the Friday before the
+     election, working as it did then; "See how it landed" on it turns this to `after`: today, with the picks made
+     there beside the results (app.ts visitDay). `after` has no address of its own: a reload is an ordinary visit. */
   tryMode: null as string | null,
   /* ?on=<source id>, from a "Your source is in" reply (Oct 28): switched on once a ballot that has it shows
      (app.ts switchOnNow), then cleared. Read at boot and taken out of the address bar; never saved. */
   switchOn: null as string | null,
+  /* The ballot this visit opened on, when a link named one (app.ts openFilled). */
+  filled: null as Filled | null,
   pending: null as Pending | null,
   loadErr: null as string | null,
   /* What "Try again" under a load error does: the same ZIP, ballot or first visit again. */
@@ -179,6 +188,10 @@ export const S = {
      guide for everyone yet, so the page says it's still being checked. This visit only; never saved. */
   preview: null as null | { base: string; ids: string[]; zip: string },
 };
+
+export const asItWas = (): boolean => S.tryMode === 'before' || S.tryMode === 'after';
+/* The four scenarios fill the ballot in for you, so they skip the first page's step 2; the guide as it was doesn't. */
+export const scenario = (): string | null => (S.tryMode && /^(fresh|aunt|straight|sources)$/.test(S.tryMode) ? S.tryMode : null);
 
 /* ---------- saved state (localStorage, per ballot) ---------- */
 const KEY = 'vg2';
@@ -452,4 +465,24 @@ export function normalizeRanks(ballot: Ballot, b: BallotState): number {
     else { delete b.ranks[it.id]; if (b.picks[it.id] === 'DONE') delete b.picks[it.id]; }
   }
   return cleared;
+}
+/* A name that has come off the ballot since it was picked (Contest.off_ballot; an objection upheld, a candidate out):
+   the pick goes, so a plan never sends anyone to look for it. Returns the names, for the line that says so. */
+/* A saved ballot, read against today's data. In this order: normalizeRanks drops any name it doesn't know, so a ranked
+   name that came off the ballot has to be found, and told, first. */
+export function settleSaved(ballot: Ballot, b: BallotState): { gone: string[]; reopened: number } {
+  const gone = dropOff(ballot, b);
+  return { gone, reopened: normalizeRanks(ballot, b) };
+}
+export function dropOff(ballot: Ballot, b: BallotState): string[] {
+  const gone: string[] = [];
+  for (const it of ballot.items) {
+    if (it.kind !== 'contest') continue;
+    for (const { name } of it.off_ballot || []) {
+      if (b.picks[it.id] === name) { delete b.picks[it.id]; delete b.auto[it.id]; gone.push(name); }
+      if (b.picks[`${it.id}|${name}`]) { delete b.picks[`${it.id}|${name}`]; if (b.picks[it.id] === 'DONE') delete b.picks[it.id]; gone.push(name); }
+      if ((b.ranks[it.id] || []).includes(name)) { b.ranks[it.id] = b.ranks[it.id].filter((n) => n !== name); delete b.auto[it.id]; gone.push(name); }
+    }
+  }
+  return gone;
 }

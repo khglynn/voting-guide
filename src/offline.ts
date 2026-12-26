@@ -14,8 +14,10 @@
    None of it but the last results runs in the iPhone app (native.ts inApp: its files are inside it), in dev, or in a browser without
    service workers. Every failure here is quiet: the guide then works as it does without a copy. */
 import { inApp, live } from './native';
+import { framed } from './address';
 import { S, readSaved } from './state';
 import { esc } from './util';
+import { stateFile } from './model/elections';
 import { render, anchored } from './render';
 
 const COPY = 'vg-copy-', NEXT = 'vg-next', RESULTS = 'vg-results'; // sw.js has the first two
@@ -23,7 +25,7 @@ const DONE = '/offline.json';
 const BALLOTS = 12; // the most ballots a copy holds: the last ones this device first opened
 const SLOW = 8000; // how long a ballot's data gets before a copy that has it opens instead
 const browser = typeof window !== 'undefined' && typeof document !== 'undefined';
-const stores = import.meta.env.PROD && browser && 'caches' in window;
+const stores = import.meta.env.PROD && browser && 'caches' in window && !framed; // framed, the storage is another page's
 const on = stores && 'serviceWorker' in navigator && !inApp;
 
 /* The release of the copy this page was opened from, or '' for a page from the network. */
@@ -82,6 +84,7 @@ export type Next = { st: string; places: string[]; zip: string; door: boolean } 
 export type Entry = { place: string } | { state: string };
 const NEXT_KEY = 'vg-open', HOP_KEY = 'vg-hop';
 export function takeNext(): Next | null {
+  if (framed) return null;
   try {
     const n = JSON.parse(window.sessionStorage.getItem(NEXT_KEY) || 'null') as Next | null;
     window.sessionStorage.removeItem(NEXT_KEY);
@@ -139,7 +142,8 @@ async function save(list: List): Promise<void> {
   const now = S.ballot && S.view === 'ballot' ? [S.ballot.key] : [];
   const data = [...ballots.slice(-BALLOTS), ...now].flatMap((key) => {
     const [st, places] = key.split('|');
-    return [`state-${st}`, ...(places === '-' ? [] : places.split('+').map((p) => `place-${p}`))];
+    const ids = places === '-' ? [] : places.split('+');
+    return [stateFile(st, ids).replace(/\.json$/, ''), ...ids.map((p) => `place-${p}`)];
   });
   const want = new Set([...Object.keys(list.files).filter((f) => !f.startsWith('/data/')), ...['index', 'get-involved', ...data].map((d) => `/data/${d}.json`)].filter((f) => list.files[f]));
   await Promise.all([...want].map(async (f) => { if (!await c.match(f)) await c.put(f, await theFile(f, list, old)); }));

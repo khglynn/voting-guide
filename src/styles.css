@@ -141,7 +141,7 @@ b, strong { font-weight: 600; }
 .kick { font-size: 13.5px; color: var(--muted); }
 .host { font-size: 12.5px; color: var(--faint); }
 .dot { color: var(--faint); }
-.linkbtn { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; min-height: 44px; display: inline-flex; align-items: center; padding: 0 2px; margin: -10px 0; text-align: left; }
+.linkbtn { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; min-height: 44px; display: inline-flex; align-items: center; padding: 0 2px; margin: -10px -2px; text-align: left; }
 .mini { min-height: 44px; padding: 0 12px; border: 1.25px solid var(--ink); border-radius: 2px; font-weight: 600; font-size: 14.5px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; text-align: center; line-height: 1.2; }
 .mini.dark { background: var(--paper-green); color: var(--on-dusk); border-color: var(--paper-green); box-shadow: var(--lie); }
 .mini.quiet { border-color: transparent; background: none; font-weight: 400; text-decoration: underline; text-underline-offset: 3px; padding: 0 6px; color: var(--ink-2); }
@@ -170,6 +170,30 @@ b, strong { font-weight: 600; }
 .resume .row-btns, .adds .row-btns { margin-top: 8px; }
 .resume-x { position: absolute; top: 2px; right: 2px; color: var(--ink-2); }
 .trybar { margin: 6px 0 0; padding: 6px 10px; background: var(--dusk-tint); color: var(--dusk-ink); font-size: 13.5px; }
+/* The guide as it was (?try=before) says so, with the way on to the results and the way out. */
+div.trybar { padding: 9px 12px; font-size: 15px; line-height: 1.4; }
+.trybar .nw, .look .nw { white-space: nowrap; }
+.try-acts { display: flex; flex-wrap: wrap; column-gap: 20px; }
+.try-acts a, .try-acts .linkbtn { display: inline-flex; align-items: center; min-height: 44px; margin: 0 0 -8px; padding: 0; color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.try-acts .linkbtn { font-weight: 600; }
+.mast div.trybar { margin-bottom: 12px; }
+
+/* Inside Kevin's own site (views/strip.ts, framed.ts): one strip along the top, in the banner's own colors, says what this is and
+   goes on to step 1 or the results. --edge keeps every jump, the rail and the page's top clear of it. */
+.framed { --edge: 66px; }
+.framed .reader { --edge: 0px; }
+.framed .toast a { display: inline-flex; align-items: center; }
+#r-was { position: fixed; top: 0; left: 0; right: 0; height: var(--edge); z-index: 51; box-sizing: border-box; background: var(--dusk-tint); color: var(--dusk-ink); border-bottom: 1px solid var(--rule-2); }
+#r-was:empty { display: none; }
+.was-in { max-width: 640px; margin: 0 auto; padding: 7px 16px 0; font-size: 14.5px; line-height: 19px; }
+.was-acts { display: flex; column-gap: 22px; }
+.was-acts .linkbtn { min-height: 44px; margin: -3px 0 -4px; padding: 0; font-weight: 600; }
+.framed .rail { top: calc(20px + var(--edge)); max-height: calc(100vh - var(--foot-h) - 40px - var(--edge)); }
+@media (min-width: 700px) {
+  .framed { --edge: 44px; }
+  .was-in { display: flex; align-items: center; justify-content: space-between; gap: 22px; padding: 0; font-size: 15px; }
+  .was-acts .linkbtn { margin: 0; }
+}
 
 /* ---------- masthead and the front door ---------- */
 .mast { padding-top: 6px; padding-bottom: 12px; }
@@ -177,12 +201,16 @@ b, strong { font-weight: 600; }
 .mast-top { display: flex; align-items: center; justify-content: space-between; min-height: 30px; }
 .dateline { font-family: var(--f-display); font-weight: 600; font-variation-settings: "wdth" 88; letter-spacing: .015em; font-size: 13.5px; color: var(--muted); }
 .place { font-family: var(--f-display); font-weight: 800; font-size: clamp(44px, 15vw, 60px); line-height: .98; letter-spacing: -.01em; font-variation-settings: "wdth" 78; color: var(--print); margin-top: 4px; overflow-wrap: anywhere; }
-.front .place { font-size: clamp(40px, 12vw, 52px); }
+.place:focus { outline: none; }
+.front .place { font-size: clamp(40px, 12vw, 52px); text-wrap: balance; }
 .where { margin-top: 8px; font-size: 15.5px; color: var(--ink-2); display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 6px; }
 .phone a, a[href^="tel:"] { white-space: nowrap; }
+.elect { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; margin-top: 8px; font-size: 15.5px; color: var(--ink); }
+.elect .linkbtn { margin: 0; padding: 0; color: var(--ink-2); }
+.elect + .where { margin-top: 0; }
 .where-note { font-size: 14.5px; color: var(--muted); margin-top: 4px; }
 .mast:not(.front) .where { display: block; }
-.where .chg { color: var(--ink-2); padding: 0; }
+.where .chg { color: var(--ink-2); margin-left: 0; margin-right: 0; padding: 0; }
 .office { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--rule-2); display: grid; gap: 2px; font-size: 15px; color: var(--ink-2); line-height: 1.35; }
 .office-k { font-family: var(--f-display); font-weight: 600; font-variation-settings: "wdth" 88; letter-spacing: .015em; font-size: 13px; color: var(--muted); }
 .office-v { display: flex; flex-wrap: wrap; column-gap: 16px; row-gap: 2px; }
@@ -219,6 +247,9 @@ b, strong { font-weight: 600; }
 .zipform label.zip-h { display: flex; margin: 0 0 12px; font-size: 22px; font-weight: 800; }
 .zip-h { --mx: 9px; --my: 27px; }
 .front .addr-cta { margin-top: 10px; font-size: 15.5px; }
+.look-wait, .ahead-wait { visibility: hidden; }
+.look { margin-top: 12px; font-size: 15.5px; line-height: 1.45; color: var(--ink-2); }
+.look .linkbtn { display: inline; min-height: 0; margin: -8px 0; padding: 8px 0; color: var(--ink); }
 .door-place { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 44px; margin-top: 6px; font-size: 16px; color: var(--ink-2); }
 .door-place b { color: var(--ink); }
 .door-place .linkbtn { margin: 0; flex: none; }
@@ -231,6 +262,9 @@ b, strong { font-weight: 600; }
 /* The ballot you left, saved: one line above step 1 with the way back. */
 .door-saved { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: -6px 0 18px; padding: 10px 12px; border-left: 3px solid var(--gold); background: var(--gold-wash); font-size: 15px; line-height: 1.35; }
 .door-saved p { margin: 0; }
+/* The next election the guide has a ballot for, on the first page after November's (mast.ts aheadHTML). */
+.ahead { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 22px; padding: 12px 14px; border-left: 3px solid var(--gold); background: var(--gold-wash); font-size: 15.5px; line-height: 1.4; }
+.ahead .mini { flex: none; }
 .door-saved .mini { flex: none; }
 .door .bigbtn { margin-top: 16px; }
 .door-foot { margin-top: 14px; }
@@ -277,6 +311,8 @@ b, strong { font-weight: 600; }
 .plan-h { font-family: var(--f-display); font-weight: 800; font-size: 31px; color: var(--on-dusk); line-height: 1.02; letter-spacing: -.004em; font-variation-settings: "wdth" 78; text-wrap: balance; margin-top: 2px; }
 .plan-h .d { display: inline; /* not the results figure's dot, .d below, which cut "Oct 19" off at the edge */ color: var(--gold-on-dusk); font-weight: 600; white-space: nowrap; }
 .plan-sub { margin-top: 6px; font-size: 14.5px; color: var(--on-dusk-2); line-height: 1.4; text-wrap: pretty; }
+.plan-next { margin: 12px 0 16px; padding-top: 12px; border-top: 1px solid var(--dusk-rule); font-size: 14.5px; line-height: 1.4; color: var(--on-dusk); text-wrap: pretty; }
+.plan-next a { color: var(--on-dusk); }
 .plan-reg { margin-top: 8px; font-size: 14px; line-height: 1.38; padding: 4px 0 4px 12px; border-left: 3px solid var(--gold-on-dusk); }
 .plan-reg a { color: var(--on-dusk); }
 .plan-reg .pbtn { display: inline-flex; margin-top: 8px; padding: 0 14px; min-height: 44px; }
@@ -308,7 +344,7 @@ b, strong { font-weight: 600; }
 .plan-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; margin-top: 18px; border-top: 1px solid var(--dusk-rule); }
 .whatif-tog { min-height: 46px; display: flex; align-items: center; font-size: 15px; color: var(--on-dusk); text-align: left; }
 /* The arrow follows the last word, so it never floats in the middle of a wrapped line. */
-.whatif-tog .nw { white-space: nowrap; }
+.whatif-tog .nw, .plan-next .nw { white-space: nowrap; }
 .whatif-tog .chev { display: inline-block; vertical-align: -1px; margin-left: 9px; }
 .whatif-tog[aria-expanded="true"] .chev { transform: rotate(180deg); }
 .chev { width: 14px; height: 14px; flex: none; transition: transform .2s ease; }
@@ -343,7 +379,7 @@ b, strong { font-weight: 600; }
 .pd-end { white-space: nowrap; }
 .pdates li.past { color: var(--muted); }
 .pd-d { font-weight: 600; font-variant-numeric: tabular-nums; }
-.pd-more { background: none; border: 0; padding: 4px 2px; margin: -4px 0; font: inherit; font-size: .9em; color: var(--gold-ink); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; min-height: 32px; }
+.pd-more { background: none; border: 0; padding: 4px 2px; margin: -4px -2px; font: inherit; font-size: .9em; color: var(--gold-ink); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; min-height: 32px; }
 .pd-x { display: block; margin-top: 4px; color: var(--ink-2); font-size: .95em; line-height: 1.45; }
 .passed { font-size: 12.5px; font-style: italic; }
 .bul { list-style: disc; padding-left: 20px; display: grid; gap: 4px; margin-top: 6px; }
@@ -498,6 +534,8 @@ b, strong { font-weight: 600; }
 .ttl .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
 .gl-in { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 4px 0; min-height: 44px; font-size: 14.5px; color: var(--muted); }
 .gl-in b { color: var(--ink-2); }
+.asked .gl-in { padding: 10px 0; line-height: 1.4; }
+.asked .linkbtn { flex: none; }
 .unopp .disc { width: 100%; min-height: 48px; padding: 8px 0; text-align: left; font-size: 14.5px; color: var(--muted); font-style: italic; }
 .unopp .disc::after { content: "Show"; margin-left: .3em; font-style: normal; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; color: var(--ink-2); }
 .unopp .disc[aria-expanded="true"]::after { content: "Hide"; }
@@ -571,6 +609,8 @@ b, strong { font-weight: 600; }
 .pager span { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .gridnote { margin-top: 10px; font-size: 13.5px; color: var(--muted); line-height: 1.45; }
 .seats { font-size: 14.5px; margin-top: 10px; }
+.roster { margin-top: 14px; padding-left: 12px; border-left: 3px solid var(--rule); font-size: 14.5px; line-height: 1.45; color: var(--ink-2); }
+.roster p + p { margin-top: 6px; }
 .clist { margin-top: 12px; border-top: 1px solid var(--rule); }
 .cl { display: grid; grid-template-columns: minmax(0, 1fr) 108px; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--rule); }
 .cl.wi-fold { grid-template-columns: minmax(0, 1fr) auto; font-size: 14.5px; color: var(--ink-2); }
@@ -721,11 +761,14 @@ body:has(#r-bar > .foot) { --rmb-places-room: calc(var(--foot-h) + 22px); }
   .rail .nv-sw .su-l b { font-size: 15px; }
   .rail .nv-t { font-size: 15.5px; }
   .rail .nv-n { font-size: 13.5px; }
+  /* "Endorsements" beside every source group that's on: the words wrap, never over the label. */
+  .rail .nv-next-step .nv { grid-template-columns: auto minmax(0, 1fr) 12px; }
+  .rail .nv-next-step .nv-n { white-space: normal; text-align: right; line-height: 1.25; }
 }
 
 /* ---------- toast ---------- */
 .toast { position: fixed; left: 12px; right: 12px; bottom: calc(var(--foot-h) + env(safe-area-inset-bottom, 0px) + 10px); z-index: 80; background: var(--paper-green); box-shadow: var(--lie); color: var(--on-dusk); border-radius: 3px; padding: 8px 6px 8px 14px; min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 14.5px; line-height: 1.35; max-width: 600px; margin: 0 auto; }
-.toast button { min-height: 44px; padding: 0 12px; color: var(--on-dusk); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; flex: none; }
+.toast button, .framed .toast a { min-height: 44px; padding: 0 12px; color: var(--on-dusk); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; flex: none; }
 
 /* ---------- sheets: more sources, party chooser ---------- */
 .scrim, .scrim-gone { position: fixed; inset: 0; background: var(--scrim); z-index: 60; }
@@ -837,6 +880,31 @@ details.rp-along ul { margin-top: 0; padding-bottom: 6px; }
 .sp .bigbtn { margin-top: 16px; text-decoration: none; }
 .sp .sp-share { margin-top: 14px; font-size: 15px; text-align: center; }
 .sp .sp-share .linkbtn { display: inline; min-height: 0; margin: 0; padding: 0; }
+/* The monthly tip, in the iPhone app only (views/shelf.ts thanksHTML). The app brings the button and the sheet it opens
+   (khglynn/ios-apps, kit/Shell/tips.js) with only enough style to stand up, and it loses to any rule here: this is the
+   guide's paper, green and pen on them. */
+:root { --tip-ground: var(--bone); --tip-ink: var(--ink); --tip-accent: var(--paper-green); --tip-on-accent: var(--on-dusk); --tip-face: var(--f-body); --tip-round: 2px; }
+tip-jar .tip-open, .tip-amount, .tip-manage, .tip-again, .tip-price, .tip-close { font-family: var(--f-display); font-weight: 600; font-variation-settings: "wdth" 84; letter-spacing: .015em; }
+tip-jar .tip-open { margin-top: 16px; width: 100%; min-height: 52px; background: var(--paper-green); color: var(--on-dusk); box-shadow: var(--lie); border-radius: 2px; font-size: 16px; text-align: center; }
+tip-jar[data-on] .tip-line { margin-top: 12px; font-weight: 600; }
+tip-jar[data-on] .tip-open { background: none; color: inherit; box-shadow: none; border: 1.25px solid var(--ink); text-decoration: none; }
+.sp tip-jar + .sp-share .linkbtn { display: inline-flex; min-height: 44px; }
+.tip-sheet { max-width: 640px; max-height: 88vh; padding: 0 16px calc(10px + env(safe-area-inset-bottom, 0px)); background-color: var(--bone); background-image: var(--tile); background-size: 256px; background-blend-mode: var(--tile-blend); border-top: 2px solid var(--ink); border-radius: 0; font-size: 15.5px; overscroll-behavior: contain; }
+dialog.tip-sheet::backdrop { background: var(--scrim); }
+.tip-title { margin: 0 -16px; padding: 18px 16px 14px; border-bottom: 1px solid var(--rule-2); font-family: var(--f-display); font-size: 22px; font-weight: 800; line-height: 1.05; font-variation-settings: "wdth" 78; color: var(--print); }
+.tip-sheet p { margin-top: 12px; }
+.tip-sheet .tip-said:empty { margin: 0; }
+.tip-amounts { margin-top: 16px; display: grid; gap: 10px; }
+.tip-amount, .tip-manage, .tip-again { width: 100%; min-height: 52px; padding: 8px 14px; border: 1.25px solid var(--ink); border-radius: 2px; background: none; color: inherit; font-size: 16px; text-decoration: none; }
+.tip-amount { align-items: center; }
+.tip-price { font-size: 16px; }
+.tip-manage, .tip-again { margin-top: 14px; text-align: center; }
+.tip-line, .tip-said { font-weight: 600; }
+.tip-sheet .tip-terms { font-size: 13.5px; line-height: 1.45; color: var(--muted); }
+.tip-sheet .tip-links { margin-top: 6px; font-size: 13.5px; color: var(--muted); }
+.tip-sheet .tip-ends { margin-top: 2px; align-items: center; }
+.tip-restore { font-size: 14.5px; }
+.tip-close { padding: 0 14px; border: 1.25px solid var(--ink); border-radius: 2px; font-size: 14.5px; text-decoration: none; }
 /* Where a sentence opens the sheet ("Send it to us.", "Ask Kevin.", Full details' "Report a problem
    with this page."), the button reads as the link it replaced: inline, wrapping, no padding. */
 .pw-note .linkbtn, .notice .linkbtn, .rd .report .linkbtn { display: inline; min-height: 0; margin: 0; padding: 0; }
@@ -1003,7 +1071,7 @@ details.rp-along ul { margin-top: 0; padding-bottom: 6px; }
 .trust { padding-top: 28px; padding-bottom: 12px; font-size: 15px; }
 .door-foot .trust { padding-top: 0; padding-bottom: 0; }
 .foot-line { line-height: 1.65; text-wrap: pretty; }
-.foot-line .linkbtn { min-height: 0; padding: 0; }
+.foot-line .linkbtn { min-height: 0; margin-left: 0; margin-right: 0; padding: 0; }
 .foot-acts { margin-top: 2px; }
 /* A link's words stay together: on a phone the line breaks between links, at a dot. */
 .foot-acts .linkbtn { white-space: nowrap; }
@@ -1097,14 +1165,17 @@ body.v-cheat .plan, body.v-pass .plan, body.v-cheat #r-mast, body.v-pass #r-mast
 .front.res .res-h { margin-top: 2px; }
 .res-sub { margin-top: 10px; font-size: 17px; line-height: 1.4; color: var(--ink-2); }
 .res-list { margin-top: 16px; border-top: 1px solid var(--rule); }
-.res-row { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--rule); }
-.res-st { font-family: var(--f-display); font-weight: 600; font-size: 18px; line-height: 1.3; padding: 6px 0; }
+.res-row { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 12px; padding: 2px 0; border-bottom: 1px solid var(--rule); }
+.res-st { font-family: var(--f-display); font-weight: 600; font-size: 18px; line-height: 1.3; padding: 10px 0; }
 a.res-st { color: var(--ink); text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .res-src { flex: 1 1 10em; font-size: 14.5px; line-height: 1.35; color: var(--muted); }
 .res-row.is-open .res-st { color: var(--ink-2); }
 .res-calls { margin-top: 12px; font-size: 15px; color: var(--muted); }
 .res-calls a { color: var(--ink); display: inline-block; padding: 6px 0; }
 .res-zip-h { margin-top: 28px; font-family: var(--f-display); font-weight: 600; font-size: 20px; line-height: 1.25; }
+.as-was { margin-top: 28px; }
+.as-was .res-zip-h { margin-top: 0; }
+.as-was .cbtn { margin-top: 14px; min-height: 52px; width: 100%; font-size: 16px; text-decoration: none; }
 .front.res [data-part="saved"]:not(:empty) { margin-top: 18px; }
 .front.res .door-saved { margin: 0; }
 .door-after { margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--rule); }

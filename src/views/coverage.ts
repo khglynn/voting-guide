@@ -14,17 +14,16 @@
    Never "minutes": the pipeline runs scouts, a judge and Kevin's review, so "about a day" is honest. After the
    polls close (Nov 5), no time at all: the card offers a city's races and how they came out, and "he'll try". */
 import { S } from '../state';
-import { andList, esc, fmtDate, orList, plural } from '../util';
-import { ballotCoverage, askedWord, type Cov } from '../model/coverage';
+import { framed } from '../address';
+import { andList, esc, fmtDate, orList, plural, todayISO } from '../util';
+import { covOf, askedWord, type Cov } from '../model/coverage';
 import { noEndorsements } from '../model/lens';
 import { shelfAttrs, reportAttrs, sampleBallot, afterClose } from './common';
 import { askFallbackURL } from './shelf';
 
-export const covOf = (): Cov | null => (S.ballot && S.index ? ballotCoverage(S.ballot, S.index, S.b.zip, undefined, Array.isArray(S.b.away) ? S.b.away : []) : null);
-
 const day = (iso: string): string => fmtDate(iso, { weekday: false });
 // After "We looked hard on Oct 29." the same day once is enough.
-const when = (c: Cov): string => (c.checked && c.checked !== c.searched?.on ? ` Last checked ${day(c.checked)}.` : '');
+const when = (c: Cov): string => (c.checked && c.checked !== c.searched?.on && !(framed && S.tryMode === 'before' && c.checked > todayISO()) ? ` Last checked ${day(c.checked)}.` : '');
 const withWord = (c: Cov): string => (c.withPicks === 0 ? 'none with picks' : c.withPicks === c.sources ? 'all with picks' : `${c.withPicks} with picks`);
 /* The ballot head's count opens "Every source on your ballot" right where it is (Kevin, Oct 25: "show a count
    and a way to expand to see all sources and then individually check and uncheck within that list"). It stays

@@ -12,6 +12,8 @@ export interface Candidate {
   incumbent: boolean;
   website: string | null;
   website_confidence: Confidence;
+  /* the election office's list still has an objection open against this candidate, so the name can come off */
+  challenged?: true;
   background: string | null;
   own_words: { text: string; is_quote: boolean; source: string | null; source_label?: string | null }[];
   lwv_status: string | null;
@@ -48,17 +50,40 @@ export interface Evaluation {
    including "no opinion", so yes and no need not add to 100. */
 export interface SurveyRow { yes_pct: number; no_pct: number | null; n: number | null }
 
-/* A short note on a known confusion point, shown once where it applies. Two optional fields hold it back
+/* A short note on a known confusion point, shown once where it applies. Three optional fields hold it back
    when it isn't yours (views/ledger.ts headsUp): `until_address`, a note about which page or county you're
-   on, hides once an address lookup has placed this ballot; `zips` shows it only to a voter whose ZIP is in
+   on, hides once an address lookup has placed this ballot; `until_close`, a note about filling in or bringing the
+   ballot, hides once the polls close; `zips` shows it only to a voter whose ZIP is in
    the list, or whose ZIP we don't know. */
-export interface HeadsUp { text: string; applies_to: string; source?: string | null; until_address?: boolean; zips?: string[] }
+export interface HeadsUp { text: string; applies_to: string; source?: string | null; until_address?: boolean; until_close?: boolean; zips?: string[] }
 
-/* How a race or measure ended, from the office that made it official (data/outcomes.json through build-data), where the
-   results feed can't say: shown over the feed from `official_on` (model/results.ts outcomeOf). */
-interface Ended { official_on: string; source: string }
-export interface ContestOutcome extends Ended { winner: string; votes: Record<string, number>; /* the runoff's day */ runoff?: string }
-export interface MeasureOutcome extends Ended { passed: boolean; for: number; against: number }
+/* How a race or measure ended, from the office that certified it (data/outcomes/<ST>.json through scripts/outcomes.mjs),
+   shown over the results feed from `official_on` (model/results.ts outcomeOf). `parts`: the offices that each count
+   part of a race (Cook: Chicago and the suburbs; a district in two or more counties), each with its own document, or the
+   precincts that each counted one question, all in the same document. `as_of`:
+   `official_on` is the day the official count was posted or due, because no page says which day it was certified. */
+export interface Ended {
+  official_on: string; as_of?: true; source: string; parts?: { name: string; source: string }[];
+  /* one thing the count alone doesn't say (a runoff its second candidate gave up), with its own source */
+  note?: { text: string; source: string };
+}
+export interface RaceOutcome extends Ended {
+  winners: string[];
+  /* the office named the winner and gave no totals for the whole race */
+  no_totals?: boolean;
+  /* the guide's own names; `other` is everyone else in the count. None when no one ran against the winner (`unopposed`). */
+  votes?: Record<string, number>; other?: number; unopposed?: boolean;
+  /* the runoff's day; ranked choice's last round, for one seat */
+  runoff?: string; final_round?: Record<string, number>;
+}
+/* A measure, or one judge to keep; `needs`: the yes share a judge needs where that is more than half (Illinois, 60);
+   `options`: what "yes" and "no" stand for where the ballot offered two choices instead ("Option 1: five districts";
+   Boulder County's 201). The row shows the part before the colon. */
+export interface YesNoOutcome extends Ended { passed: boolean; for?: number; against?: number; needs?: number; options?: [string, string]; no_totals?: boolean }
+/* A line that holds several judges. */
+export interface JudgesOutcome extends Ended { judges: JudgeEnd[] }
+export interface JudgeEnd { name: string; passed: boolean; for: number; against: number }
+export type ContestOutcome = RaceOutcome | YesNoOutcome | JudgesOutcome;
 
 export interface Contest {
   kind: 'contest';
@@ -87,6 +112,8 @@ export interface Contest {
   is_retention: boolean;
   /* Short distinguishing label ("Seat 3", "Subdistrict 4") when one office repeats on a ballot. */
   seat_label?: string;
+  /* filed for this race and off its ballot, by the election office's list */
+  off_ballot?: { name: string; why: 'removed' | 'withdrawn' }[];
   candidates: Candidate[];
   sources: Src[];
   confidence: Confidence;
@@ -94,11 +121,14 @@ export interface Contest {
 
 export interface Measure {
   kind: 'measure';
-  outcome?: MeasureOutcome;
+  outcome?: YesNoOutcome;
   id: string;
   state: string;
   level: string;
   jurisdiction: string;
+  /* the only districts (by a race's own district on this ballot, "Ward 5"), and the precincts in them, whose ballots
+     ask this question (ballot.ts askedHere) */
+  only_in?: { district: string; precincts?: string[] }[];
   number: string;
   official_title: string | null;
   /* 2 to 5 plain words naming what it does ("Parks bond, $260M"), for rows and the cheat sheet */
@@ -226,6 +256,8 @@ export interface HowTo {
     end: string | null;
     hours_note: string | null;
     vote_centers: boolean | null;
+    /* where "any site" reaches, when it isn't the voter's county: "Chicago", for a city's own election */
+    area?: string;
     lookup_url: string | null;
     /* "minimum": the state's window is a floor every county offers (Florida); "varies": there is
        no statewide window, only a common last day (Illinois). */
@@ -305,7 +337,7 @@ export type Office = { name: string; url: string | null; phone: string | null; p
 export interface Dated { path: string; from: string; text: string }
 /* One county's where-to-vote tools for a place that spans counties. `zips`: the place's ZIPs that lie wholly
    in this county (by the Census's ZIP-to-county file and the place's own research both), so a ZIP alone can
-   name the county. `sites`: the county's list of Election Day vote centers (public/data/sites/<id>.json, Nov 3),
+   name the county. `sites`: the county's list of Election Day vote centers (public/data/sites-<id>.json, Nov 3),
    for the plan's "Closest to your address" after an address lookup (model/sites.ts). */
 export interface CountyLinks { county: string; zips: string[]; lookups: Lookups; source: string; confidence: Confidence; office?: Office; sites?: string; results_source?: string }
 /* A county's own answer to a state question: what it gives replaces the state's (steps: null means none). */
@@ -320,7 +352,13 @@ export interface PlaceElectionDay { polls_open: string; source: string; confiden
 /* `hours_short`: the county's early voting hours in one line ("Travis County sites are open 7 AM to 7 PM every day.") */
 export interface PlaceEarly { start: string; end: string; hours_note: string | null; hours_short?: string; lookup_url: string | null; source: string | null; confidence: string }
 
-export interface PlaceBundle {
+/* When a place votes next (data/next-elections.json; the fields are explained atop scripts/next-votes.mjs) */
+export interface NextDay { date: string; what: string; who: 'all' | 'part' | 'party'; if_needed?: true; register_by?: string; register_online?: string; early_start?: string; early_end?: string; mail?: 'will' | 'may' | 'starts'; source: string }
+export interface NextVote { days: NextDay[]; lookup?: { label: string; url: string } }
+/* A later election's ballot for a place the guide has (data/elections/<day>/): `election` is its day, `of` the place's
+   November id, and its own id is the two joined ("chicago-il-2027-02-23"). `election_name`: "City election". */
+export interface LaterOf { election?: string; of?: string; election_name?: string }
+export interface PlaceBundle extends LaterOf {
   id: string;
   label: string;
   state: string;
@@ -333,12 +371,17 @@ export interface PlaceBundle {
   /* the Census county codes its voters all live in (Oct 29: the City of St. Louis is 29510); an address in
      another county is never this place's (geo.ts outsideOf) */
   county_fips?: string[];
+  /* the Census's name for the place, where only its own voters have this ballot (a city election): an address the
+     Census puts in another city, or none, is never this place's (geo.ts outsideOf) */
+  census_place?: string;
   /* a ZIP that also reaches a town the guide doesn't cover, named for the chooser ("Pine Lawn, in St. Louis
      County"): it never opens the place by itself (app.ts lookZip, geo.ts settleAddress) */
   zip_outside?: Record<string, string>;
   /* a hard look for the place's own picks that came up empty: the day, and the papers and groups checked
      (Oct 29). While it stays thin the coverage card says we looked instead of offering to (model/coverage.ts) */
   local_picks_checked?: LocalPicksChecked;
+  /* when it votes next, once the guide's own election is over (model/next-vote.ts) */
+  next_vote?: NextVote;
   notes: string | null;
   county_label?: string | null;
   district_finders?: { office_match: string; label: string; url: string }[];
@@ -395,12 +438,13 @@ export interface SettleRule { office: string; scope?: string; district: string }
    boundaries themselves (`file`, TopoJSON under /data/) load only after an address lookup. */
 export interface MapMeta {
   kind: string;
-  file: string;             // "maps/travis-county-tx/precincts.topo.json", under /data/
+  file: string;             // "map-travis-county-tx-precincts.topo.json", under /data/
   bytes: number;
   name: string;             // "council district": what the address box calls it
   title: string;
   county: string | null;    // the county the map covers, when it is one county's
   settles: SettleRule[];
+  asks?: { district: string; precinct: string }; // the ward and precinct a feature is, for questions only some are asked (Measure.only_in)
   shows: string | null;     // a line naming the feature itself: "Your voting precinct: {label} (Travis County)."
   source_url: string;
   source_org: string;
@@ -424,16 +468,21 @@ export interface PlaceCoverage extends Coverage {
   local_races: number;
   local_races_with_picks: number;
 }
+export type IndexState = { name: string; as_of: string | null; election_date: string; official_site: Src; places: string[]; polls_close?: string; results_url?: string; results_source?: string; mail_tracking_url?: string; results_final_by?: string } & Coverage;
+export type IndexPlace = { label: string; state: string; counties: string[]; local_count: number; maps?: string[]; county_fips?: string[]; census_place?: string; zip_outside?: Record<string, string>; local_picks_checked?: LocalPicksChecked; preview?: true } & LaterOf & PlaceCoverage;
 export interface Index {
   generated: string;
+  /* the elections after November's (model/elections.ts): each place's later ballot, the ZIPs that open one, and its
+     state's dates, by state and day ("IL-2027-02-23") */
+  later?: { states: Record<string, IndexState>; places: Record<string, IndexPlace>; zips: Record<string, string[]> };
   /* polls_close, the results page and the mail-ballot tracker (Nov 3): the first page leads with each state's official
      results once its polls close, and its tracker once every state has closed */
-  states: Record<string, { name: string; as_of: string | null; election_date: string; official_site: Src; places: string[]; polls_close?: string; results_url?: string; results_source?: string; mail_tracking_url?: string; results_final_by?: string } & Coverage>;
+  states: Record<string, IndexState>;
   /* county_fips and zip_outside as in PlaceBundle, so the first page can use them before a bundle loads;
      local_picks_checked beside the coverage it speaks for */
   /* preview: a place this visit took in from a city request's preview (app.ts openCityPreview), not in the guide
      for everyone yet; never in the index build-data writes */
-  places: Record<string, { label: string; state: string; counties: string[]; local_count: number; maps?: string[]; county_fips?: string[]; zip_outside?: Record<string, string>; local_picks_checked?: LocalPicksChecked; preview?: true } & PlaceCoverage>;
+  places: Record<string, IndexPlace>;
   zips: Record<string, string[]>;
   /* true when data/get-involved.json was bundled (the app never asks for a file that isn't there) */
   involved?: boolean;
@@ -469,6 +518,13 @@ export interface ItemResult {
   rounds?: { round: number; tallies: { name: string; votes: number }[]; eliminated: string[] }[];
   /* set by the Worker only when the source marks the count complete or official, never for a race across sources */
   final?: { winners: string[] } | { passed: boolean } | null;
+  /* only from an official ending the guide holds: each judge on a line of several, ranked choice's last round, and a
+     winner no one ran against (no votes were counted), an ending whose office gave no totals, and a measure's two choices */
+  judges?: JudgeEnd[];
+  last?: ResultCand[];
+  unopposed?: boolean;
+  no_totals?: boolean;
+  options?: [string, string];
   unmatched?: string[];
   /* a race whose voters span sources: one slice per source, largest first; the app never adds them up */
   slices?: ResultSlice[];

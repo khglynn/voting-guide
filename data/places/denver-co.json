@@ -129,7 +129,8 @@
   "heads_up": [
     {
       "text": "Your ballot has two cards. Check all four sides: Denver’s local measures are on the back of card B.",
-      "applies_to": "ballot"
+      "applies_to": "ballot",
+      "until_close": true
     }
   ],
   "district_finders": [

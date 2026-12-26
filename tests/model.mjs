@@ -326,6 +326,12 @@ function roundTrip(name, stCode, places, mutate) {
   }
 }
 
+/* The first page goes by util.ELECTION_DAY until its data arrives, so the day written there must be the data's own. */
+{
+  const days = [...new Set(Object.values(INDEX.states).map((x) => x.election_date))];
+  check('ELECTION_DAY is the election the data is for, and BEFORE_DAY is in the week before it', days.length === 1 && days[0] === util.ELECTION_DAY && util.BEFORE_DAY < util.ELECTION_DAY && Date.parse(util.ELECTION_DAY) - Date.parse(util.BEFORE_DAY) < 7 * 864e5, days.join(' '));
+}
+
 /* ---------- 2b. saved state: a field added since a save is back-filled; the new one is kept ---------- */
 {
   // A tiny localStorage for util.load and util.save (the model has no browser).
@@ -430,7 +436,7 @@ function roundTrip(name, stCode, places, mutate) {
   // setFromAddress with a fake council map, on and off.
   const ballot = open('TX', ['austin-tx']);
   const council = ballot.groups.find((x) => x.office === 'Austin City Council Member');
-  const fake = { kind: 'council', file: 'maps/test/council.topo.json', bytes: 1, name: 'council district', title: 'test', county: null, shows: null, source_url: 'https://example.org', source_org: 'test', layer_dated: null, fetched: '2026-10-21',
+  const fake = { kind: 'council', file: 'map-test-council.topo.json', bytes: 1, name: 'council district', title: 'test', county: null, shows: null, source_url: 'https://example.org', source_org: 'test', layer_dated: null, fetched: '2026-10-21',
     settles: [{ office: '^Austin City Council Member$', district: 'District {label}' }] };
   const none = { cd: null, upper: null, lower: null };
   let set = address.setFromAddress(ballot, st.S.b, none, [{ meta: fake, props: { label: '3' } }]);
@@ -724,10 +730,10 @@ function roundTrip(name, stCode, places, mutate) {
     const pf = open('TX', ['pflugerville-tx']);
     const au5 = open('TX', ['austin-tx']);
     const rrHall = { cd: 17, upper: 5, lower: 136, schools: ['Round Rock Independent School District'], county: 'Williamson' };
-    const kinds = (ballot) => maps.ballotMaps(ballot).map(({ meta }) => `${meta.file.split('/')[1]}/${meta.kind}`).sort().join(' ');
+    const kinds = (ballot) => maps.ballotMaps(ballot).map(({ meta }) => meta.file.replace(/^map-|\.topo\.json$/g, '')).sort().join(' ');
     check('maps, Williamson: Round Rock and Pflugerville read both counties’ precincts and the Williamson SBOE map; Austin adds only the SBOE map',
-      kinds(rr) === 'travis-county-tx/precincts williamson-county-tx/precincts williamson-county-tx/sboe' && kinds(pf) === kinds(rr)
-      && kinds(au5) === 'austin-tx/council travis-county-tx/aisd-trustee travis-county-tx/dvisd-trustee travis-county-tx/precincts williamson-county-tx/sboe', `${kinds(rr)} || ${kinds(au5)}`);
+      kinds(rr) === 'travis-county-tx-precincts williamson-county-tx-precincts williamson-county-tx-sboe' && kinds(pf) === kinds(rr)
+      && kinds(au5) === 'austin-tx-council travis-county-tx-aisd-trustee travis-county-tx-dvisd-trustee travis-county-tx-precincts williamson-county-tx-sboe', `${kinds(rr)} || ${kinds(au5)}`);
     // Round Rock City Hall: voting precinct 150, commissioner and JP precinct 1, SBOE District 10.
     const a = lookup(rr, rrHall, 'Round Rock City Hall');
     check('maps, Williamson: Round Rock City Hall: JP 1 on, commissioner "none" (precinct 1 isn’t up), SBOE 5 off, and the line names the JP race',
@@ -756,7 +762,7 @@ function roundTrip(name, stCode, places, mutate) {
     // A county's map answers only when the Census names that county (Codex on #23). The SBOE map
     // reaches 1.5 km past Williamson on purpose; Canyon Vista Middle School sits in Travis close to
     // the line, inside that reach, so it is the case that matters: the map has an answer there.
-    const sboeMeta = maps.ballotMaps(rr).find(({ meta }) => meta.file.includes('williamson-county-tx/sboe')).meta;
+    const sboeMeta = maps.ballotMaps(rr).find(({ meta }) => meta.file.includes('williamson-county-tx-sboe')).meta;
     const sboeAt = maps.answerAt(fcOf(sboeMeta), w('Canyon Vista Middle School'), { edge: maps.edgeOf(sboeMeta) });
     const fromWilco = (r, name) => address.localAnswers(resultsAt(rr, name), r).filter((x) => x.meta.county === 'Williamson').map((x) => `${x.meta.kind} ${x.props.label}`);
     check('maps, Williamson county guard: the SBOE map does answer at Canyon Vista Middle School (Travis, within its 1.5 km reach), so the guard is what keeps it out',
@@ -960,7 +966,7 @@ function roundTrip(name, stCode, places, mutate) {
   const facts = ['<li>No accounts, no ads, no cookies.</li>', 'We count visits with Vercel’s cookie-free analytics.', 'the screens you open', 'when you send a form (never what’s in it)', 'which state your ballot is for', 'the site that sent you here', 'your rough location, browser, operating system and device type',
     'Neither count ever gets your address, ZIP or picks, or which races you open.', 'Neither keeps your IP address or can tell who you are.', '<li>Your picks stay on your device unless you share your save link.</li>', '<li>An address you type goes only to the Census Bureau’s lookup, and we never keep it.</li>', '<li>If the page breaks, it sends us a crash report with no address, no picks and no IP address.</li>',
     // Kevin's own count (Dec 23): what it keeps, and for how long.
-    'Kevin counts them on his own site too: which screens open, whether you gave a ZIP or opened a race, where you tap, how far you scroll and for how long', 'the town your connection is in (only the country in Europe)', 'how fast the page loads and what breaks', 'He deletes each visit after 90 days.'];
+    'Kevin counts them on his own site too: which screens open, whether you gave a ZIP or opened a race, which part of the page you tap, how far you scroll and for how long', 'the town your connection is in (only the country in Europe)', 'how fast the page loads and what breaks', 'He deletes each visit after 90 days.'];
   check('stats: the How text says what is counted and what never is, one fact to a line', (priv.match(/<li>/g) || []).length === 7 && facts.every((f) => priv.includes(f)), facts.filter((f) => !priv.includes(f)).join(' | ') || priv.slice(0, 200));
   check('stats: no page says "no tracking" any more', !/no tracking/i.test(how) && !/no tracking/i.test(sup) && sup.includes('The guide is free, with no ads and no cookies.'));
 }
@@ -1410,9 +1416,9 @@ function roundTrip(name, stCode, places, mutate) {
     && sites.sitesIdFor([read('place-san-marcos-tx.json')], 'Hays County') === 'hays-tx' && sites.sitesIdFor([read('place-san-marcos-tx.json')], 'Caldwell') === null && sites.sitesIdFor([read('place-dallas-tx.json')], 'Dallas') === null);
   // Every list that ships: in Texas, today's date, at least one site, each with a name, an address and a point.
   for (const id of ['travis-tx', 'williamson-tx', 'hays-tx']) {
-    const pth = path.join(DATA, 'sites', `${id}.json`);
-    if (!fs.existsSync(pth)) { check(`sites: public/data/sites/${id}.json is built`, false, 'missing'); continue; }
-    const l = read(`sites/${id}.json`);
+    const pth = path.join(DATA, `sites-${id}.json`);
+    if (!fs.existsSync(pth)) { check(`sites: public/data/sites-${id}.json is built`, false, 'missing'); continue; }
+    const l = read(`sites-${id}.json`);
     check(`sites: ${id} ships ${l.sites.length} sites for Nov 3, every one named, addressed and inside Texas`, l.election_date === '2026-11-03' && l.state === 'TX' && l.sites.length > 0
       && l.sites.every((x) => x.name.trim() && x.address.trim() && x.lat > 25.8 && x.lat < 36.6 && x.lng > -106.7 && x.lng < -93.5 && /[a-z]/.test(x.name) && !/—/.test(x.name + x.address)), `${l.sites.length} of ${l.count_official}`);
   }
@@ -1540,7 +1546,7 @@ function roundTrip(name, stCode, places, mutate) {
       check('sites: no other state has lists of its own (a Williamson County, Tennessee address gets none)', others.length === 0 && sites.sitesIdFor([], 'Williamson', read('state-TN.json').howto.election_day.sites) === null, others.join(','));
       // Georgetown: a statewide Texas ballot, the Census at the Williamson County Courthouse (710 S Main St, a public building).
       const n1 = asked.length;
-      sites.putSites('williamson-tx', read('sites/williamson-tx.json'));
+      sites.putSites('williamson-tx', read('sites-williamson-tx.json'));
       const sw = open('TX', []);
       bl.localize(sw, '78626', 'Williamson');
       lookup('Williamson', { lat: 30.637338, lon: -97.677113 });
@@ -1585,7 +1591,7 @@ function roundTrip(name, stCode, places, mutate) {
         const f = sites.sitesFile('travis-tx');
         check('sites: a list is open until its own 7 PM, and a list with no zone never shows', sites.listOpen('travis-tx', f, '7:00 PM', 1139) && !sites.listOpen('travis-tx', f, '7:00 PM', 1140)
           && !sites.listOpen('nowhere-tx', f, '7:00 PM', 600) && !sites.listOpen('travis-tx', f, null, 600));
-        const built = fs.readdirSync(path.join(DATA, 'sites')).map((x) => x.replace(/\.json$/, ''));
+        const built = fs.readdirSync(DATA).filter((x) => /^sites-/.test(x)).map((x) => x.replace(/^sites-|\.json$/g, ''));
         check('sites: every built list has its county\u2019s time zone', built.length > 0 && built.every((id) => sites.LIST_ZONE[id]), built.filter((id) => !sites.LIST_ZONE[id]).join(',') || built.join(','));
       }
       const bx = open('TX', []);
@@ -1795,6 +1801,54 @@ function roundTrip(name, stCode, places, mutate) {
       const dec8 = [over('GA', ['atlanta-ga'], null, '2026-12-08'), over('OR', ['portland-or'], null, '2026-12-08')];
       check('phase: Dec 13: Austin, Dallas, San Antonio, statewide Texas, Atlanta, Pennsylvania, Portland, Chicago and Nashville say counting is over; on Dec 8 Portland still counts', tx13.every((p) => p === 'results_done') && rest.every((p) => p === 'results_done') && dec8.join() === 'results_done,results_counting', `${tx13} | ${rest} | ${dec8}`);
     }
+    // When a place votes next (Dec 23): its own entry, never the state's calendar. The wording is checked on made-up
+    // entries, so the real ones can change with the calendar.
+    {
+      const nv = await load('/src/model/next-vote.ts');
+      const rows = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'next-elections.json'), 'utf8')).places;
+      const { refuseNext, nextOf, registerProblem, earlyProblem } = await import(path.join(ROOT, 'scripts', 'next-votes.mjs'));
+      const line = (ballot, t) => { st.S.ballot = ballot; const n = nv.nextLine(t); return n ? `${n.lead} ${n.when}. ${n.rest}` : null; };
+      const src = { source: 'https://a.b/', confidence: 'verified' }, day = (date, what, over = {}) => ({ date, what, who: 'all', ...src, ...over });
+      // A ballot over places with these days, in a state with same-day registration (Illinois) or without (Texas).
+      const made = (t, places, stc = 'TX') => line({ ...open(stc, []), places: places.map((days) => ({ next_vote: nextOf({ checked: '2026-12-23', days }) })) }, t);
+      const real = Object.keys(INDEX.places).map((id) => [id, rows[id], line(open(INDEX.places[id].state, [id]), rows[id]?.checked || '2026-12-23')]);
+      check('next vote: each place’s page says its own day, or nothing when it has none or no entry yet, and every entry holds what it must', real.every(([, e, s]) => (e ? !refuseNext(e) && !!s === e.days.length > 0 : s === null)), real.filter(([, e, s]) => !!s !== !!(e && e.days.length)).map(([id]) => id).join(' '));
+      check('next vote: a statewide ballot says nothing, and neither does a place with no entry', Object.keys(INDEX.states).every((s) => line(open(s, []), '2026-12-23') === null) && line({ ...open('TX', []), places: [{}] }, '2026-12-23') === null);
+      const city = [day('2027-02-23', 'mayor and every ward’s alder', { register_by: '2027-01-26' }), day('2027-04-06', 'it’s for races no one won outright on Feb 23', { if_needed: true })];
+      check('next vote: the day, what’s on it and the day to register by, which goes once it has passed', made('2026-12-23', [city]) === 'You vote next Tue, Feb 23, 2027. Mayor and every ward’s alder. Register by Jan 26.' && !/Register/.test(made('2027-01-27', [city])), made('2026-12-23', [city]));
+      // Illinois closes mail, then online, and registers people where they vote through Election Day (the gate's review
+      // of #172: Chicago's line said "by Jan 26, or in person after that", with twelve days of online sign-ups left).
+      const says = (t, days, stc) => made(t, [days], stc).split('alder. ')[1] || '', split = [day('2027-02-23', 'every ward’s alder', { register_by: '2027-01-26', register_online: '2027-02-07' })], one = [day('2027-02-23', 'every ward’s alder', { register_by: '2027-01-26' })];
+      const told = [says('2027-01-26', split, 'IL'), says('2027-01-27', split, 'IL'), says('2027-02-07', split, 'IL'), says('2027-02-08', split, 'IL'), says('2027-02-23', split, 'IL'), says('2027-01-26', split), says('2027-01-27', split), says('2027-02-08', split), says('2027-01-26', one, 'IL'), says('2027-01-27', one, 'IL')];
+      check('next vote: each way to register says its own last day, only while it’s open, and a state that registers people where they vote keeps saying so', told.join('|') === ['Register by mail by Jan 26, online by Feb 7, or in person when you vote.', 'Register online by Feb 7, or in person when you vote.', 'Register online by Feb 7, or in person when you vote.', 'You can still register in person when you vote.', 'You can still register in person when you vote.', 'Register by mail by Jan 26, or online by Feb 7.', 'Register online by Feb 7.', '', 'Register by Jan 26, or in person when you vote.', 'You can still register in person when you vote.'].join('|'), told.join('|'));
+      const how = (s) => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'states', `${s}.json`), 'utf8'));
+      const wrong = Object.entries(rows).flatMap(([id, e]) => e.days.map((d) => [id, d.date, INDEX.places[id] && registerProblem(d, how(INDEX.places[id].state))])).filter(([, , w]) => w);
+      check('next vote: every place’s days to register by fit its state’s own rules', !wrong.length, wrong.map((w) => w.join(' ')).join('; '));
+      const [il, tx] = [how('IL'), how('TX')];
+      check('next vote: one day where the state closes mail and online apart is refused, and so is a day that isn’t the state’s count', /add register_online/.test(registerProblem(one[0], il)) && registerProblem(split[0], il) === null && /online registration closes 28 days/.test(registerProblem({ ...split[0], register_online: '2027-01-26' }, il)) && registerProblem(day('2027-11-02', 'x', { register_by: '2027-10-04' }), tx) === null && /mail registration closes 8 days/.test(registerProblem(day('2027-11-02', 'x', { register_by: '2027-10-25' }), tx)) && registerProblem(day('2027-11-02', 'x'), il) === null);
+      check('next vote: a runoff waits for the election before it, and then only "may" happen', made('2027-02-23', [city]) === 'You vote today. Mayor and every ward’s alder.' && made('2027-02-24', [city]) === 'There may be a runoff Tue, Apr 6. It’s for races no one won outright on Feb 23.' && made('2027-04-07', [city]) === null, made('2027-02-24', [city]));
+      const district = day('2027-08-03', 'the primary for city council districts', { who: 'part', register_by: '2027-07-26' }), fall = day('2027-11-02', 'city council', { register_by: '2027-10-25' });
+      check('next vote: a day only some of a city votes says so, comes second to one everyone votes, and keeps its own day to register by', made('2026-12-23', [[district]]).startsWith('Some voters here vote next Tue, Aug 3, 2027. The primary for city council districts.') && made('2026-12-23', [[district, fall]]) === 'You vote next Tue, Nov 2, 2027. City council. Register by Oct 25. Some voters here also vote Aug 3: the primary for city council districts. Register by Jul 26.' && made('2027-07-27', [[district, fall]]).endsWith('city council districts.'), made('2026-12-23', [[district, fall]]));
+      const primary = day('2027-05-18', 'the Democratic and Republican primaries for mayor', { who: 'party', register_by: '2027-05-03' });
+      check('next vote: a party primary never says "you vote": it says who picks, and the day everyone votes', made('2026-12-23', [[primary, fall]]) === 'The next election is Tue, May 18, 2027. The Democratic and Republican primaries for mayor. Only voters registered in a party pick its candidates. Everyone votes Nov 2. Register by May 3.' && made('2027-05-19', [[primary, fall]]).startsWith('You vote next Tue, Nov 2.'), made('2026-12-23', [[primary, fall]]));
+      // Texas's early voting ends the day before from Nov 2, 2027 (SB 2753), and four days before until then.
+      const ends = (date, early_end, state = 'TX') => earlyProblem({ date, early_end }, state), texas = Object.entries(rows).flatMap(([id, e]) => (/-tx$/.test(id) ? e.days : []).map((d) => earlyProblem(d, 'TX')));
+      check('next vote: Texas’s early voting ends the day before from Nov 2, 2027 by SB 2753, and the old rule’s Friday is refused from then', !texas.some(Boolean) && ends('2027-11-02', '2027-11-01') === null && /SB 2753/.test(ends('2027-11-02', '2027-10-29')) && ends('2027-05-01', '2027-04-27') === null && /four days before/.test(ends('2027-05-01', '2027-04-30')) && ends('2027-04-06', '2027-04-04', 'DC') === null, texas.filter(Boolean).join('; '));
+      // Two places that vote the same day: only what's true of both is said.
+      const early = { early_start: '2027-10-21', early_end: '2027-11-01' }, late = day('2027-11-02', 'city council', { register_by: '2027-10-04', ...early });
+      check('next vote: over two places, a day to register or to vote early that isn’t both’s goes unsaid, and what is both’s stays', made('2026-12-23', [[late], [late]]).endsWith('City council. Early voting starts Oct 21. Register by Oct 4.') && made('2026-12-23', [[late], [{ ...late, register_by: '2027-10-05' }]]).endsWith('City council. Early voting starts Oct 21.') && made('2026-12-23', [[late], [fall]]).endsWith('2027. City council.') && made('2026-12-23', [[late], [{ ...late, who: 'party' }]]) === null, made('2026-12-23', [[late], [fall]]));
+      const link = { label: 'Your ballot', url: 'https://a.b/ballot' }, looks = (...ls) => { st.S.ballot = { ...open('TX', []), places: ls.map((lookup) => ({ next_vote: { days: [late], ...(lookup ? { lookup } : {}) } })) }; return nv.nextLine('2026-12-23').lookup; };
+      check('next vote: a ballot lookup shows only when every place on the ballot has that one', looks(link)?.url === link.url && looks(link, { ...link })?.url === link.url && looks(link, null) === null && looks(null, link) === null && looks(link, { ...link, url: 'https://a.b/other' }) === null);
+      check('next vote: a ballot over places whose next days differ says nothing; the same day with different races says it varies', made('2026-12-23', [[fall], city]) === null && made('2026-12-23', [[fall], [day('2027-11-02', 'mayor')]]).startsWith('You vote next Tue, Nov 2, 2027. What’s on it depends on where you live.'));
+      const mail = (m, t) => made(t, [[day('2027-11-02', 'city council', { early_start: '2027-10-01', mail: m })]]);
+      check('next vote: by mail, "can go out" where the calendar says ballots may be sent, and never "under way" on that day alone', /Ballots go out by mail Oct 1\./.test(mail('will', '2027-09-01')) && /Voting by mail is under way\./.test(mail('will', '2027-10-01')) && /Ballots can go out by mail from Oct 1\./.test(mail('may', '2027-09-01')) && /Ballots can go out by mail now\./.test(mail('may', '2027-10-01')), mail('may', '2027-10-01'));
+      const bad = (over) => refuseNext({ checked: '2026-12-23', days: [{ ...city[0], ...over }] });
+      check('next vote: a bad entry is refused: no source, a day that isn’t real, no word on who votes, a deadline after the election, nothing known and no reason', bad({}) === null && [bad({ source: 'the paper' }), bad({ date: '2027-02-30' }), bad({ who: 'some' }), bad({ register_by: '2027-03-01' }), bad({ register_online: '2027-03-01' }), bad({ register_by: undefined, register_online: '2027-02-07' }), bad({ dates_source: 'the state' }), bad({ early_end: '2027-02-22' }), bad({ early_start: '2027-02-22', early_end: '2027-02-08' }), refuseNext({ checked: '2026-12-23', days: [] }), refuseNext({ days: city })].every((x) => typeof x === 'string'));
+      const strip = (t, days) => { at(`?today=${t}&now=12:00`); const x = open('IL', ['chicago-il']); st.S.ballot = { ...x, places: x.places.map((p) => ({ ...p, next_vote: nextOf({ days }) })) }; return views.planstrip.planHTML().includes('class="plan-next"'); };
+      const shown = [strip('2026-12-23', city), strip('2026-11-04', city), strip('2026-10-30', city), strip('2026-12-23', [])];
+      check('next vote: on the ballot once counting is over, never before the election or while it’s counted, and never empty', shown.join() === 'true,false,false,false', shown.join());
+      st.S.ballot = b = open('TX', ['austin-tx']); bl.localize(b, '78702', null);
+    }
     // A date the registry isn't sure of names no date and never ends the count (every office's date is sure since Dec
     // 13, so the check makes Georgia's unsure).
     const ga = open('GA', ['atlanta-ga']);
@@ -1877,7 +1931,7 @@ function roundTrip(name, stCode, places, mutate) {
   // A row's column as words: main, sub, your pick (the model's own, so a link column reads as its office's name).
   const col = (id) => { const c = led.resColOf(st.S.ballot.byId.get(id)); return c ? [c.main, c.sub, c.area, c.pick].filter(Boolean).join(' ') : ''; };
   /* A ballot with the district questions answered for the races named, so they're rows. */
-  // These checks are the feed's rules on made-up counts, so the guide's own official endings (data/outcomes.json) come
+  // These checks are the feed's rules on made-up counts, so the guide's own official endings (data/outcomes/) come
   // off the ballot's items; `ended: true` keeps them, for the endings' own checks below.
   const withRows = (stc, places, ids, { ended = false } = {}) => {
     const b = open(stc, places);
@@ -1890,7 +1944,7 @@ function roundTrip(name, stCode, places, mutate) {
   try {
     {
       // Dec 23: Austin's District 1 read "Goodwin 34%, official" off November's count after Misael Ramos won its Dec 12
-      // runoff, and Austin's propositions showed Travis County's votes only. data/outcomes.json holds the official
+      // runoff, and Austin's propositions showed Travis County's votes only. data/outcomes/ holds the official
       // endings; the page shows them over the feed from the day each was made official, and what the feed says before it.
       at('?today=2026-12-23&now=12:00');
       st.S.view = 'ballot';
@@ -1906,6 +1960,11 @@ function roundTrip(name, stCode, places, mutate) {
       const o1 = txt(op.resultsHTML(D1, rm.resultOf(D1))), oa = op.resultsHTML(A, rm.resultOf(A));
       check('official endings: a runoff’s winner over November’s leader, in the row, the open row and against your pick', col(D1.id) === 'Ramos 57% runoff · official Your pick: Goodwin' && rm.compare(D1, rm.resultOf(D1)) === 'lost'
         && /^Official\. Ramos won\./.test(o1) && /Misael Ramos 3,468 56\.8%/.test(o1) && /No one got more than half the vote on Nov 3, so the top two went to a runoff on Dec 12\. Made official Dec 21\. See the official count/.test(o1) && !/10,191|Travis County last posted/.test(o1), `${col(D1.id)} | ${o1}`);
+      // A day that's only when the count was posted or due never reads as the day it was certified (Dec 23 review).
+      D1.outcome.as_of = true;
+      const oAs = txt(op.resultsHTML(D1, rm.resultOf(D1)));
+      check('official endings: a count whose certification day no page gives says "as of", never "Made official"', /The official count as of Dec 21\. See the official count/.test(oAs) && !/Made official/.test(oAs), oAs);
+      delete D1.outcome.as_of;
       check('official endings: a city measure shows the whole city’s votes, not one county’s', col(A.id) === 'Passed Yes 61% · official Your pick: Yes' && /^Did not pass Yes 36% · official/.test(col(D.id)) && rm.compare(A, rm.resultOf(A)) === 'won'
         && /222,003/.test(oa) && /142,337/.test(oa) && /href="https:\/\/services\.austintexas\.gov\/edims\/document\.cfm\?id=486401"/.test(oa) && !/crosses county lines|Travis/.test(oa), `${col(A.id)} | ${col(D.id)} | ${txt(oa)}`);
       rm.R.file = null; rm.R.failed = true;
@@ -1913,20 +1972,97 @@ function roundTrip(name, stCode, places, mutate) {
       useFile('TX', live);
       at('?today=2026-12-20&now=12:00');
       check('official endings: before the day it was made official, the feed’s own count', /^Goodwin 50% official/.test(col(D1.id)), col(D1.id));
-      const all = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'outcomes.json'), 'utf8')).rows;
-      const built = new Set(fs.readdirSync(path.join(ROOT, 'public', 'data')).filter((x) => /^(state|place)-.*\.json$/.test(x)).flatMap((x) => JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', x), 'utf8')).items.filter((i) => i.outcome).map((i) => i.id)));
-      check('official endings: every row of data/outcomes.json reaches a bundle', all.length > 0 && all.every((r) => built.has(r.id)), all.filter((r) => !built.has(r.id)).map((r) => r.id).join(', '));
+      const files = fs.readdirSync(path.join(ROOT, 'data', 'outcomes'));
+      const all = files.flatMap((f) => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'outcomes', f), 'utf8')).rows);
+      const built = new Map(fs.readdirSync(path.join(ROOT, 'public', 'data')).filter((x) => /^(state|place)-.*\.json$/.test(x)).flatMap((x) => JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', x), 'utf8')).items.filter((i) => i.outcome).map((i) => [i.id, i])));
+      check('official endings: every state has its file, and every row of data/outcomes/ reaches a bundle', Object.keys(read('index.json').states).every((s) => files.includes(`${s}.json`)) && files.every((f) => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'outcomes', f), 'utf8')).confidence === 'verified') && all.length > 1000 && all.every((r) => built.has(r.id)), all.filter((r) => !built.has(r.id)).map((r) => r.id).join(', '));
+      // The bar the page prints beside the count (55%, 60%, two-thirds): "Passed" never stands on a share short of it, nor
+      // "Did not pass" on one past it (the build only refuses a pass on fewer yes than no). A rule barOf can't read has no side.
+      const offBar = (i) => { const o = i.outcome, side = i.kind === 'measure' && o.for != null ? rm.sideOf(i, { measure: { yes: o.for, no: o.against } }) : null; return o.passed ? side === 'no' : side === 'yes'; };
+      const m85 = built.get('co-amendment-85'), high = [...built.values()].filter((i) => i.kind === 'measure' && i.outcome.for != null && rm.thresholdOf(i, {}) > 50);
+      check('official endings: every measure passed or failed by the bar the page prints for it', ![...built.values()].some(offBar) && high.length >= 10 && offBar({ ...m85, outcome: { ...m85.outcome, passed: true } }), `${[...built.values()].filter(offBar).map((i) => i.id).join(', ')} | ${high.length} above half`);
       const { refuseOutcome } = await import(path.join(ROOT, 'scripts', 'outcomes.mjs'));
       const row = (id, over = {}) => ({ ...all.find((r) => r.id === id), ...over });
       const bare = (it, over = {}) => ({ ...it, outcome: undefined, ...over });
       const refused = [[row(D1.id, { winners: ['Amber K. Goodwin'] }), bare(D1)], [row(D1.id, { votes: { 'Misael Ramos': 3468, 'A. Goodwin': 2641 } }), bare(D1)], [row(D1.id, { votes: undefined }), bare(D1)],
-        [row(D1.id, { source: null }), bare(D1)], [row(D1.id, { official_on: '2026-12-41' }), bare(D1)], [row(D1.id, { runoff: '2026-12-31' }), bare(D1)], [row(D1.id), D1], [row(D1.id), undefined],
-        [row(D1.id), bare(D1, { ranked_choice: true })], [row(D1.id), bare(D1, { winners: 3 })], [row(A.id, { passed: undefined }), bare(A)], [row(D.id, { passed: true }), bare(D)]];
-      check('official endings: a row with the wrong winner, name, date or source, or for a ranked-choice or many-seat race, is refused', refuseOutcome(row(D1.id), bare(D1)) === null && refuseOutcome(row(A.id), bare(A)) === null && refused.every(([r, it]) => !!refuseOutcome(r, it)),
+        [row(D1.id, { source: null }), bare(D1)], [row(D1.id, { official_on: '2026-12-41' }), bare(D1)], [row(D1.id, { as_of: 'yes' }), bare(D1)], [row(D1.id, { runoff: '2026-12-31' }), bare(D1)], [row(D1.id), D1], [row(D1.id), undefined],
+        [row(D1.id, { final_round: { 'Amber K. Goodwin': 9, 'Misael Ramos': 8 } }), bare(D1, { ranked_choice: true })], [row(D1.id, { other: 5000 }), bare(D1, { ranked_choice: true })], [row(D1.id), bare(D1, { winners: 3 })], [row(D1.id, { votes: undefined, unopposed: true }), bare(D1)], [row(D1.id, { parts: [{ name: 'Travis', source: 'https://a.b/' }] }), bare(D1)], [row(A.id, { no_totals: true }), bare(A)], [row(A.id, { note: { text: 'No source', source: null } }), bare(A)], [row(A.id, { passed: undefined }), bare(A)], [row(D.id, { passed: true }), bare(D)], [row(A.id, { options: ['Option 1'] }), bare(A)], [row(A.id, { options: ['Option 1', 'Option 2'], passed: false }), bare(A)], [row(D1.id, { options: ['Option 1', 'Option 2'] }), bare(D1)]];
+      check('official endings: a row with the wrong winner, name, date or source, too few winners, a last round someone else led or left out, or "unopposed" beside a rival, is refused', refuseOutcome(row(D1.id), bare(D1)) === null && refuseOutcome(row(A.id), bare(A)) === null && refused.every(([r, it]) => !!refuseOutcome(r, it)),
         refused.map(([r, it], i) => (refuseOutcome(r, it) ? '' : i)).filter((x) => x !== '').join(', '));
       at('?today=2026-12-23&now=12:00');
-      check('official endings: the menu says some numbers come from the official documents, only when a race shows one', /Some races show their final official count\. Open the race for its document\./.test(txt(led.menuHTML('toc'))) && (at('?today=2026-11-10&now=12:00'), !/final official count/.test(txt(led.menuHTML('toc')))));
+      check('official endings: the menu says some numbers come from the official documents, only when a race shows one', /(Some races show their|Every race here shows its) final official count\. Open (the race|one) for its document\./.test(txt(led.menuHTML('toc'))) && (at('?today=2026-11-10&now=12:00'), !/final official count/.test(txt(led.menuHTML('toc')))));
       delete p[D1.id]; delete p[A.id];
+    }
+    {
+      // The final pass over all 15 states (Dec 23): every kind of ending, on real ballots, with no results file read.
+      const ended = (s, places, ids = []) => { const b = withRows(s, places, ids, { ended: true }); rm.resetResults(s); rm.R.none = true; return (id) => b.byId.get(id); };
+      const openRow = (it) => txt(op.resultsHTML(it, rm.resultOf(it)));
+      at('?today=2026-12-23&now=12:00');
+      let it = ended('CA', ['dana-point-ca'], ['ca-assembly-74'])('ca-assembly-74');
+      st.S.b.picks[it.id] = 'Laurie Davies';
+      check('official endings: Assembly 74, where one county’s leader lost: the winner of the whole district', /^Farias 5\d% official$/.test(col(it.id).replace(/ Your pick.*/, '')) && /Official\. Farias won\./.test(openRow(it)) && !/county lines|Orange County/.test(openRow(it)), `${col(it.id)} | ${openRow(it)}`);
+      it = ended('CO', ['lakewood-co'])('jeffco-schools-5a');
+      check('official endings: Jeffco’s school measure passed in its recount', /^Passed Yes 50\.\d{1,2}% · official$/.test(col(it.id)) && !/50\.0+%/.test(col(it.id)) && /It passed\./.test(openRow(it)), `${col(it.id)} | ${openRow(it)}`);
+      let get = ended('CO', ['aurora-co'], ['arapahoe-county-judges']);
+      it = get('arapahoe-county-judges');
+      st.S.b.picks[`${it.id}|Colleen Clark`] = 'NO';
+      check('official endings: a line of judges, each with their own count and what you marked', col(it.id) === 'All 3 stay official' && /All 3 judges stay\./.test(openRow(it)) && /Colleen Clark You: remove 137,687 66\.2%/.test(openRow(it)) && /Judge Keep Keep %/.test(openRow(it)), `${col(it.id)} | ${openRow(it)}`);
+      const lost = { ...it, outcome: { ...it.outcome, judges: it.outcome.judges.map((j, i) => (i ? j : { ...j, passed: false, for: 9, against: 11 })) } };
+      check('official endings: a judge voted out is named, never folded into "stay"', rm.resCol(lost, rm.resultOf(lost)).main === '2 of 3 stay' && /Christina Marie Apostoli does not stay\. The other 2 do\./.test(openRow(lost)), openRow(lost));
+      it = get('co-amendment-85');
+      check('official endings: more yes than no, short of its bar, did not pass', /^Did not pass Yes 51% · needs 55% · official$/.test(col(it.id)) && /It did not pass\. It needed 55% yes\./.test(openRow(it)), `${col(it.id)} | ${openRow(it)}`);
+      get = ended('CA', ['san-francisco-ca'], ['sf-supervisor-10', 'sf-supervisor-6']);
+      it = get('sf-supervisor-10');
+      check('official endings: ranked choice says who won the last round, by how much, over the first round’s table', /^Ellington 65% final round · official$/.test(col(it.id)) && /Ellington won in the last round, 12,020 to 6,573 for Brookter\. The table shows the first round\./.test(openRow(it)), `${col(it.id)} | ${openRow(it)}`);
+      it = get('sf-supervisor-6');
+      check('official endings: ranked choice decided in its first round has no last round to tell', /^Dorsey 79% official$/.test(col(it.id)) && /Dorsey won with more than half of the votes in the first round\./.test(openRow(it)), `${col(it.id)} | ${openRow(it)}`);
+      it = ended('FL', ['orlando-fl'], ['fl-us-house-10'])('fl-us-house-10');
+      check('official endings: no opponent, so no votes, and no table of zeros', col(it.id) === 'Frost no opponent · official' && /Frost had no opponent, so there were no votes to count\./.test(openRow(it)) && !/<table/.test(op.resultsHTML(it, rm.resultOf(it))) && rm.compareNames(it, rm.resultOf(it), ['Maxwell Frost']) === 'won', `${col(it.id)} | ${openRow(it)}`);
+      it = ended('TX', ['san-antonio-tx'])('tx-scucisd-prop-a');
+      check('official endings: an office that gave no totals still says how it ended, over one county’s losing share', col(it.id) === 'Passed official' && /It passed\. The office’s notice gives no totals\./.test(openRow(it)) && /See the official notice/.test(openRow(it)) && !/<table/.test(op.resultsHTML(it, rm.resultOf(it))) && rm.compareNames(it, rm.resultOf(it), ['NO']) === 'lost', `${col(it.id)} | ${openRow(it)}`);
+      it = ended('TX', ['austin-tx'])('tx-aisd-at-large-9');
+      check('official endings: what the count alone doesn’t say is said, with its source', /Mathai won\./.test(openRow(it)) && /Cynthia Soliz conceded before the runoff, so Pamela Mathai takes the seat\. Source/.test(openRow(it)) && /austinisd\.org/.test(op.resultsHTML(it, rm.resultOf(it))), openRow(it));
+      it = ended('TX', ['dallas-tx'])('tx-dallas-uncontested-judges');
+      check('official endings: a box that elects every judge in it either way has a share, never "so far" and never a winner', /^Vote for All 69% official$/.test(col(it.id)) && /^Official\. Vote for All got 69%\. /.test(openRow(it)) && !/so far|won\b/.test(openRow(it)), `${col(it.id)} | ${openRow(it)}`);
+      it = ended('OR', ['portland-or'])('wmswcd-zone-5');
+      check('official endings: a district three counties count names all three', /^Riggsby 73% official$/.test(col(it.id)) && /Three offices count this race, and these are their three official counts added together\. Multnomah County’s count.*, Washington County’s count.* and Columbia County’s count/.test(openRow(it)), `${col(it.id)} | ${openRow(it)}`);
+      it = ended('CO', ['boulder-co'])('boulder-county-201');
+      st.S.b.picks[it.id] = 'YES';
+      check('official endings: a choice between two options names the one that got more votes, never "passed"', /^Option 2 52% · official/.test(col(it.id)) && /Option 2 got more votes\./.test(openRow(it)) && /Option 1: five districts .*69,991 47\.9%/.test(openRow(it)) && /Option 2: three districts, two countywide seats 76,103 52\.1%/.test(openRow(it)) && !/pass(ed)?\b\.? /i.test(openRow(it).replace(/Question 200 passed too/, '')) && rm.compareNames(it, rm.resultOf(it), ['YES']) === 'lost', `${col(it.id)} | ${openRow(it)}`);
+      const said = [rm.resCol(it, rm.resultOf(it)).pick, rm.dotLine(it, null)]; st.S.b.picks[it.id] = 'NO'; said.push(rm.resCol(it, rm.resultOf(it)).pick, rm.dotLine(it, null));
+      check('official endings: a pick beside a choice between two options is named by its option, never "Yes" or "No"', said[0] === 'Your pick: Option 1' && / · your pick Option 1$/.test(said[1]) && said[2] === 'Your pick' && / · your pick Option 2$/.test(said[3]), said.join(' | '));
+      delete st.S.b.picks[it.id];
+      it = ended('NY', ['callicoon-ny'])('delaware-town-council-vacancy');
+      check('official endings: a seat no one was on the ballot for names the write-in who won it', /^Mullally 86% · ?official$|^Mullally 86% official$/.test(col(it.id)) && /Mullally won\./.test(openRow(it)) && /Other names and write-ins 15 14\.4%/.test(openRow(it)) && /No one was on the ballot for this seat/.test(openRow(it)) && !/depend on your exact address/.test(op.openHTML(it)), `${col(it.id)} | ${openRow(it)}`);
+      get = ended('IL', ['chicago-il']);
+      const cook = st.S.ballot.items.find((x) => x.outcome?.parts?.[0].name === 'Chicago'), judge = st.S.ballot.items.find((x) => x.outcome?.needs);
+      check('official endings: Cook County’s two offices are both named, and the sum is said to be one', /Two offices count this race, and these are their two official counts added together\. Chicago’s count.* Suburban Cook County’s count/.test(openRow(cook)), openRow(cook));
+      it = get('il-chicago-south-works-quantum-spending-advisory');
+      check('official endings: one question three precincts each counted is said to be that, with one link to the document that holds them all', /^Did not pass Yes 22% · official$/.test(col(it.id)) && /Three precincts each voted on this question separately, and these are their three official counts added together\. See the official count/.test(openRow(it)) && (op.resultsHTML(it, rm.resultOf(it)).match(/<a /g) || []).length === 1, `${col(it.id)} | ${openRow(it)}`);
+      check('official endings: an Illinois judge’s 60% bar is beside the share', /^Stays Keep \d\d(\.\d)?% · needs 60% · official$/.test(col(judge.id)), col(judge.id));
+      const f = rm.figure(null), foot = txt(led.footResHTML()), menu = txt(led.menuHTML('toc'));
+      check('official endings: a state with no results file still leads with its certified counts, says which races aren’t here, and offers nothing to refresh', f.word === 'Official' && f.posted > 70 && f.links > 0 && /(races with no count here are on the offices’ own pages|One race with no count here is on its office’s own page)\./.test(f.explain) && /^Official · final counts$/.test(foot) && /Official Final counts/.test(menu) && !/Refresh/.test(foot + menu) && (await load('/src/views/planstrip.ts')).freshHTML() === '', `${f.word} ${f.posted}/${f.total} ${f.explain} | ${foot} | ${menu.slice(0, 160)}`);
+      const strip = async () => { const ps = await load('/src/views/planstrip.ts'), h = st.S.ballot.howto; return ps.doneStep(h, (await load('/src/model/plan.ts')).nextStep(h)).sub[0]; };
+      const ilSub = await strip();
+      {
+        const ps = await load('/src/views/planstrip.ts'), fg = await load('/src/views/figure.ts');
+        rm.R.none = false; // the first read still out
+        const fig = fg.figureHTML(), sub = await strip();
+        check('official endings: while the first read is out, no word for the whole ballot that could change when it lands', rm.resultsWaiting() && /^<div id="vz" hidden>/.test(fig) && !/counts here are official|official results\./.test(sub) && /^Checking results…$/.test(txt(led.footResHTML())), `${fig.slice(0, 80)} | ${sub}`);
+        rm.R.failed = true; // and failed
+        const ft = txt(led.footResHTML()), mn = txt(led.menuHTML('toc')), fr = txt(ps.freshHTML()), fx = txt(fg.figureHTML());
+        check('official endings: a first read that fails says so and keeps Refresh, beside the certified counts', /^Couldn’t check just now/.test(ft) && /Official Couldn’t check just now Refresh/.test(mn) && /^Couldn’t check the election office’s results just now\. Refresh$/.test(fr) && /Couldn’t check the election offices just now\. A race with no count here may have one on its office’s page\./.test(fx), `${ft} | ${mn.slice(0, 90)} | ${fr} | ${fx.slice(-200)}`);
+        rm.R.failed = false; rm.R.none = true;
+      }
+      const shorts = (s, id) => read(`state-${s}.json`).items.find((x) => x.id === id).candidates.map((c) => c.short);
+      check('names: a ticket goes by the name on top of it, and a surname keeps its small words', shorts('IL', 'il-governor').includes('Pritzker') && shorts('MD', 'md-governor').includes('Moore') && shorts('DC', 'dc-mayor').includes('Lewis George') && read('place-dallas-tx.json').items.some((x) => (x.candidates || []).some((c) => c.name === 'Beth Van Duyne' && c.short === 'Van Duyne')), shorts('MD', 'md-governor').join());
+      ended('WA', ['seattle-wa']);
+      check('official endings: the strip calls them the official results only when every race is here', (await strip()) === 'These are the official results.' && ilSub === 'The counts here are official. The rest are on the election offices’ own pages.', ilSub);
+      const waAsk = rl.wanted();
+      ended('IL', ['chicago-il']);
+      check('official endings: a ballot whose every race has ended asks no office for more; one with a gap still does', waAsk === null && rl.wanted() === 'IL' && rm.resultsWaiting() === false, `${waAsk} ${rl.wanted()}`);
+      at('?today=2026-11-04&now=12:00');
+      check('official endings: none shows before the day it was made official', st.S.ballot.items.every((x) => !rm.outcomeOf(x)), '');
     }
     at('?today=2026-11-03&now=21:42');
     st.S.view = 'ballot';
@@ -2561,6 +2697,195 @@ function roundTrip(name, stCode, places, mutate) {
   }
 }
 
+/* ---------- the results Worker's file, as the page reads it (Dec 24, 2026) ----------
+   The Worker (results-worker/, deployed apart from the site) writes the file and the page reads it, each by its own copy
+   of the rules, and the page sets the whole file aside over one word or number it doesn't know: every race then says the
+   offices couldn't be checked, on every phone. So the Worker's own builder makes each state's file here, from its real
+   maps with made-up votes, at each stage a count goes through, and the page must take every one of them. */
+{
+  const worker = (f) => import(path.join(ROOT, 'results-worker', 'src', f));
+  const [{ MAPS }, { buildStateFile }, { validateResultsFile }, rm] = [await worker('maps.gen.js'), await worker('merge.js'), await worker('schema.js'), await load('/src/model/results.ts')];
+  const guide = new Map(fs.readdirSync(DATA).filter((f) => /^(state|place)-.*\.json$/.test(f)).flatMap((f) => read(f).items.map((i) => [i.id, i])));
+  const night = '2026-11-04T05:00:00.000Z', weeks = '2026-12-10T12:00:00.000Z';
+  const stages = {
+    'nothing read yet': [night, () => ({ checked: true })],
+    'zeros': [night, (m) => ({ checked: true, record: { fetched: night, read: made(m, 0) } })],
+    'counting': [night, (m) => ({ checked: true, record: { fetched: night, read: made(m, 100) } })],
+    'complete': [weeks, (m) => ({ checked: true, record: { fetched: weeks, read: { ...made(m, 100), source_status: m.complete_marker?.flag } } })],
+    'official': [weeks, (m) => ({ checked: true, record: { fetched: weeks, read: { ...made(m, 100), official: true } } })],
+    'an office that stopped answering': [night, (m) => ({ checked: true, sched: { failing_since: night }, record: { fetched: night, read: made(m, 100) } })],
+    'an office that refuses us': [night, () => ({ checked: true, sched: { stopped: 'refused' } })],
+    'an office not checked yet': [night, (m) => ({ checked: false, record: { fetched: night, read: made(m, 100) } })],
+  };
+  const made = (m, n) => ({ source_updated: night, reporting: '1 of 2 precincts reporting', contests: (m.contests || []).map((c) => ({ feed_id: String(c.feed_id), feed_name: c.feed_name, reporting: null, choices: Object.keys(c.choices || {}).map((name, i) => ({ name, votes: n * (i + 1) })) })) });
+  const refused = [], strangers = new Set(), said = new Set();
+  let files = 0;
+  for (const state of new Set(MAPS.map((m) => m.state))) {
+    const maps = MAPS.filter((m) => m.state === state);
+    for (const [stage, [now, srcOf]] of Object.entries(stages)) {
+      const f = JSON.parse(JSON.stringify(buildStateFile({ state, maps, srcs: Object.fromEntries(maps.map((m) => [m.id, srcOf(m)])), mode: 'public', now })));
+      files++;
+      const own = validateResultsFile(f);
+      if (own.length || !rm.readable(f, state)) refused.push(`${state}, ${stage}: ${own[0] || 'the page can’t read it'}`);
+      for (const [id, x] of Object.entries(f.items)) {
+        said.add(x.status);
+        const it = guide.get(id), names = new Set(it?.kind === 'contest' ? it.candidates.map((c) => c.name) : []);
+        if (!it) strangers.add(id); else for (const c of x.candidates || []) if (!names.has(c.name)) strangers.add(`${id}: ${c.name}`);
+      }
+    }
+  }
+  check(`results file: the page reads every file the Worker can build (${files}: each state, from first zeros to official)`, files >= 50 && ['pending', 'counting', 'complete', 'official', 'link_only'].every((x) => said.has(x)) && !refused.length, `${refused.slice(0, 4).join(' | ')} [${[...said]}]`);
+  check('results file: every race and candidate it names is the guide’s own, by the same spelling', !strangers.size, [...strangers].slice(0, 6).join(' | '));
+}
+
+/* ---------- a ZIP on the edge of a city that votes again (the review of #178, Dec 25) ----------
+   60707 is Chicago's and Elmwood Park's, and only Chicago votes on Feb 23. The voter says "I'm not sure", so the state's
+   races open: the card names both towns, and the address it asks for settles which. The later ballot here is made up from
+   November's Chicago, so this runs with no later election on file. */
+{
+  const el = await load('/src/model/elections.ts'), mc = await load('/src/model/coverage.ts');
+  const nov = 'chicago-il', feb = 'chicago-il-2027-02-23', zip = '60707', day = '2026-12-25';
+  const idx = JSON.parse(JSON.stringify(INDEX));
+  const { county_fips, zip_outside, ...city } = idx.places[nov];
+  idx.later = { states: {}, places: { [feb]: { ...city, election: '2027-02-23', of: nov, census_place: 'Chicago', zip_outside: { [zip]: 'Elmwood Park, or another suburb' } } }, zips: { [zip]: [feb], 60614: [feb] } };
+  el.withLater(idx);
+  const il = bl.buildBallot(read('state-IL.json'), []);
+  const card = (away = [], t = day) => mc.ballotCoverage(il, idx, zip, t, away);
+  check('City’s edge: not sure which town, the card says the ZIP is split and never "in the guide now"', card().state === 'none' && card().shared?.places.join() === 'Chicago' && card().shared.outside === 'Elmwood Park, or another suburb', JSON.stringify(card()));
+  check('City’s edge: a voter who isn’t in the city is offered theirs instead, whichever election they said it on', [[feb], [nov], [nov, feb]].every((away) => card(away).state === 'none' && !card(away).shared && card(away).ask?.key === `z:${zip}`), JSON.stringify(card([nov])));
+  check('City’s edge: a ZIP only the later election lists still has its city', (() => { const x = JSON.parse(JSON.stringify(idx)); delete x.zips['60614']; return mc.ballotCoverage(il, x, '60614', day).state === 'landed'; })());
+  check('City’s edge: with two cities on the ZIP, not being in the one that marks it split never makes the other "in the guide now"', (() => {
+    const x = JSON.parse(JSON.stringify(idx)); x.zips[zip] = ['chicago-il', 'aurora-co'];
+    const c = mc.ballotCoverage(il, x, zip, day, [feb]);
+    return c.state === 'none' && c.shared?.places.join() === 'Aurora' && mc.ballotCoverage(il, x, zip, day, [feb, 'aurora-co']).shared === null;
+  })());
+  const at = (place) => ({ matched: '', state: 'IL', county: 'Cook', countyId: '17031', countyName: 'Cook County', place, cd: null, upper: null, lower: null, zip });
+  const from = (here, t = day, was = false) => el.lookupIndex(idx, here, was, t);
+  const goes = (here, place, t, was) => JSON.stringify(geo.ballotFor(from(here, t, was), here, at(place)));
+  check('City’s edge: on the state’s races, an address in the city opens its next election, by the city’s name alone', !idx.places[feb].county_fips && goes([], 'Chicago') === JSON.stringify({ to: [feb], out: false }), goes([], 'Chicago'));
+  check('City’s edge: an address in the suburb stays on the state’s races', goes([], 'Elmwood Park') === 'null' && goes([], null) === 'null', goes([], 'Elmwood Park'));
+  check('City’s edge: on the city’s ballot, the suburb’s address moves to the state’s races', goes([feb], 'Elmwood Park') === JSON.stringify({ to: [], out: true }), goes([feb], 'Elmwood Park'));
+  check('City’s edge: on November’s ballot, an address stays with November’s', goes([nov], 'Chicago') === 'null' && !!from([nov]).places[nov] && !from([nov]).places[feb]);
+  check('City’s edge: before November’s vote, or looking back at it, the state’s races read November’s', from([], '2026-10-28').zips[zip].join() === nov && from([], day, true).zips[zip].join() === nov && card([], '2026-10-28').shared === null);
+}
+
+/* ---------- an election after November's (Dec 25, 2026: Chicago's Feb 23 city election, data/elections/<day>/) ----------
+   Its ballot is a place of its own, beside November's. What names a ballot (a save link, a saved ballot) always opens that
+   one; what names where you live opens the election that is current. With no later election on file, nothing to test. */
+if (INDEX.later) {
+  const el = await load('/src/model/elections.ts');
+  const nov = 'chicago-il', feb = 'chicago-il-2027-02-23';
+  const raw = () => JSON.parse(JSON.stringify(INDEX));
+  const idx = el.withLater(raw());
+  const kept = { ballot: st.S.ballot, b: st.S.b };
+  check('Later: November’s index names no later place, so an older copy of the app reads what it always did', !INDEX.places[feb] && !!INDEX.later.places[feb] && !Object.values(INDEX.zips).flat().includes(feb));
+  check('Later: every id opens its own ballot, November’s and February’s', !!idx.places[nov] && !!idx.places[feb] && idx.places[feb].of === nov && idx.places[feb].election === '2027-02-23');
+  const zip = '60614';
+  const at = (here, was, t) => (el.lookupIndex(idx, here, was, t).zips[zip] || []).join();
+  check('Later: a Chicago ZIP opens February before and on the day, and stays there after it', ['2026-12-25', '2027-02-23', '2027-02-24', '2027-06-01'].every((t) => at(null, false, t) === feb), ['2026-12-25', '2027-02-23', '2027-02-24'].map((t) => at(null, false, t)).join(' '));
+  check('Later: through November’s Election Day, a ZIP opens November’s and nothing later is offered', at(null, false, '2026-10-28') === nov && at(null, false, '2026-11-03') === nov && at(null, false, '2026-11-04') === feb && !el.ahead(idx, '2026-11-03').length);
+  check('Later: on an open ballot, a ZIP or an address reads that ballot’s own election', at([nov], false, '2026-12-25') === nov && at([feb], false, '2026-12-25') === feb);
+  check('Later: the guide as it was before November’s election opens November’s', at(null, true, '2026-12-25') === nov);
+  check('Later: every other city opens the ballot it had', ['austin-tx', 'los-angeles-ca', 'washington-dc'].filter((id) => INDEX.places[id]).every((id) => el.currentId(idx, id, false, '2026-12-25') === id && !!el.lookupIndex(idx, null, false, '2026-12-25').places[id]));
+  check('Later: every ZIP November had still opens a ballot', Object.keys(INDEX.zips).every((z) => (el.lookupIndex(idx, null, false, '2026-12-25').zips[z] || []).length > 0));
+  check('Later: a city on the list opens its current ballot', el.currentId(idx, nov, false, '2026-12-25') === feb && el.currentId(idx, nov, true, '2026-12-25') === nov);
+  check('Later: the first page offers an election until its day is over', el.ahead(idx, '2027-02-23').some((x) => x.id === feb) && !el.ahead(idx, '2027-02-24').some((x) => x.id === feb));
+  check('Later: two elections never share a ballot', el.oneElection([feb, nov], '2027-02-24').join() === feb && el.oneElection([nov, feb], '2027-02-24').join() === nov);
+  check('Later: "I’m not sure" on a ZIP two cities share opens the election still ahead', el.oneElection(['aurora-co', 'denver-co-2027-04-06'], '2027-04-06').join() === 'denver-co-2027-04-06' && el.oneElection(['aurora-co', 'denver-co'], '2026-12-25').join() === 'aurora-co,denver-co' && !el.oneElection([]).length);
+  check('Later: the state’s file is that day’s', el.stateFile('IL', [feb]) === 'state-IL-2027-02-23.json' && el.stateFile('IL', [nov]) === 'state-IL.json' && el.stateFile('IL', []) === 'state-IL.json');
+  // Two later elections for one city: the next one ahead, then the last one past.
+  const two = raw();
+  two.later.places['chicago-il-2027-04-06'] = { ...two.later.places[feb], election: '2027-04-06' };
+  two.later.zips[zip] = [feb, 'chicago-il-2027-04-06'];
+  const t2 = el.withLater(two);
+  check('Later: a runoff takes the city’s ZIPs the day after the first vote', ['2027-02-23', '2027-02-24', '2027-04-07'].map((t) => el.lookupIndex(t2, null, false, t).zips[zip].join()).join(' ') === `${feb} chicago-il-2027-04-06 chicago-il-2027-04-06`);
+
+  const openLater = () => {
+    const ballot = bl.buildBallot(read('state-IL-2027-02-23.json'), [read(`place-${feb}.json`)]);
+    st.S.ballot = ballot; st.S.b = st.emptyBallotState('');
+    return ballot;
+  };
+  const b = openLater();
+  const wards = b.items.filter((i) => i.kind === 'contest' && /^Ward \d+\b/.test(i.district || ''));
+  const police = b.items.filter((i) => i.kind === 'contest' && /police/i.test(i.office));
+  check('Feb 23: mayor, clerk, treasurer, 50 wards and 22 police district councils, and nothing of November’s', wards.length === 50 && police.length === 22 && b.items.filter((i) => i.kind === 'contest').length === 75 && !Object.values(read(`place-${nov}.json`).items).some((x) => b.byId.has(x.id)), `${wards.length} ${police.length} ${b.items.length}`);
+  const cited = (i) => (i.kind === 'measure' ? /^https:/.test(i.official_text_url || '') : (i.sources || []).length > 0);
+  check('Feb 23: every contest and question names its source', b.items.every(cited), b.items.filter((i) => !cited(i)).map((i) => i.id).slice(0, 4).join());
+  const partied = b.endorsers.filter((e) => e.type === 'party');
+  check('Feb 23: no candidate runs under a party, so "A party" isn’t offered, though a ward’s Democrats made a pick', partied.some((e) => e.id === 'dems-45' && mods.lens.picksOnBallot(b, e.id) > 0) && mods.lens.partiesOnBallot(b).length === 0 && partied.every((e) => mods.lens.chipOf(e) === null), partied.map((e) => e.id).join());
+  check('Feb 23: the deadlines are Illinois’s for this vote', b.howto.election_date === '2027-02-23');
+
+  // The questions only some wards or precincts are asked.
+  const qs = b.items.filter((i) => i.only_in);
+  const some = qs.find((q) => q.only_in.some((x) => x.precincts)), whole = qs.find((q) => q.only_in.some((x) => !x.precincts));
+  const num = (d) => (/\d+/.exec(d || '') || [])[0];
+  const wardOf = (d) => wards.find((w) => num(w.district) === num(d));
+  const gk = b.groupOf[wards[0].id];
+  const listed = () => [...bl.entriesBySection().values()].flat();
+  check('Asked: with no ward yet, the questions wait in one line', qs.length > 0 && qs.every((q) => bl.askedHere(q) === 'unknown') && listed().filter((e) => e.t === 'asked').length === 1 && listed().find((e) => e.t === 'asked').ids.length === qs.length);
+  if (some) {
+    const row = some.only_in.find((x) => x.precincts); const w = wardOf(row.district);
+    st.S.b.districts = { [gk]: w.id };
+    check('Asked: the ward alone leaves a precinct’s question a maybe', bl.askedHere(some) === 'maybe' && bl.isMaybe(some.id) && !listed().some((e) => e.t === 'asked'));
+    st.S.b.asked = `${w.id}|${row.precincts[0]}`;
+    check('Asked: an address in the precinct is asked it', bl.askedHere(some) === 'yes' && !bl.isMaybe(some.id) && listed().some((e) => e.id === some.id));
+    st.S.b.asked = `${w.id}|00000`;
+    check('Asked: an address in another precinct isn’t', bl.askedHere(some) === 'no' && !listed().some((e) => e.id === some.id));
+    st.S.b.mine = [some.id];
+    check('Asked: the voter’s own "It’s on my ballot" stands over the address', bl.askedHere(some) === 'yes');
+    st.S.b.mine = []; st.S.b.notMine = [some.id]; st.S.b.asked = `${w.id}|${row.precincts[0]}`;
+    check('Asked: and so does "Not on my ballot"', bl.askedHere(some) === 'no' && listed().some((e) => e.t === 'notmine' && e.id === some.id));
+    const other = wards.find((x) => !some.only_in.some((y) => num(y.district) === num(x.district)));
+    st.S.b.notMine = []; st.S.b.districts = { [gk]: other.id };
+    check('Asked: another ward picked by hand leaves the old precinct behind', bl.askedHere(some) === 'no');
+    st.S.b.districts = { [gk]: 'none' };
+    check('Asked: a voter in none of the wards is asked none', qs.every((q) => bl.askedHere(q) === 'no'));
+  }
+  if (whole) { openLater(); st.S.b.districts = { [gk]: wardOf(whole.only_in.find((x) => !x.precincts).district).id }; check('Asked: a question the whole ward is asked needs no precinct', bl.askedHere(whole) === 'yes'); }
+
+  // A name that comes off the ballot after someone picked it.
+  const c0 = JSON.parse(JSON.stringify(b.items.find((i) => i.kind === 'contest' && i.candidates.length > 2)));
+  const [x, y, z] = c0.candidates.map((c) => c.name);
+  c0.off_ballot = [{ name: x, why: 'removed' }];
+  const s1 = st.emptyBallotState(''); s1.picks[c0.id] = x; s1.auto[c0.id] = ['a'];
+  const s2 = st.emptyBallotState(''); s2.picks[c0.id] = y;
+  const s3 = st.emptyBallotState(''); s3.picks[`${c0.id}|${x}`] = true; s3.picks[`${c0.id}|${y}`] = true; s3.picks[c0.id] = 'DONE';
+  const s4 = st.emptyBallotState(''); s4.ranks[c0.id] = [z, x, y];
+  const off = { items: [c0] };
+  check('Off the ballot: the pick goes, and says whose it was', st.dropOff(off, s1).join() === x && !s1.picks[c0.id] && !s1.auto[c0.id]);
+  check('Off the ballot: another pick stays', !st.dropOff(off, s2).length && s2.picks[c0.id] === y);
+  check('Off the ballot: one of several picks goes, the rest stay, and the race is open again', st.dropOff(off, s3).join() === x && !s3.picks[`${c0.id}|${x}`] && s3.picks[`${c0.id}|${y}`] === true && !s3.picks[c0.id]);
+  check('Off the ballot: a ranking closes up around the name', st.dropOff(off, s4).join() === x && s4.ranks[c0.id].join() === [z, y].join());
+  // A ranked race read the way the app reads a saved ballot, where unknown names drop out too.
+  const ranked = { items: [{ ...c0, ranked_choice: true, candidates: c0.candidates.filter((c) => c.name !== x) }] };
+  const s5 = st.emptyBallotState(''); s5.ranks[c0.id] = [z, x, y]; s5.picks[c0.id] = 'DONE';
+  const s6 = st.emptyBallotState(''); s6.ranks[c0.id] = [x]; s6.picks[c0.id] = 'DONE';
+  check('Off the ballot: a saved ranking says whose name went, and keeps the rest', st.settleSaved(ranked, s5).gone.join() === x && s5.ranks[c0.id].join() === [z, y].join());
+  check('Off the ballot: a ranking of only that name leaves the race open', st.settleSaved(ranked, s6).gone.join() === x && !s6.ranks[c0.id] && !s6.picks[c0.id]);
+
+  // A city's own election is only its voters'.
+  const chi = idx.places[feb];
+  const addr = (place, countyId = '17031') => ({ countyId, place });
+  check('Address: in Chicago is inside; Elmwood Park, or no town, is outside', !geo.outsideOf(chi, addr('Chicago')) && geo.outsideOf(chi, addr('Elmwood Park')) && geo.outsideOf(chi, addr(null)), JSON.stringify(chi.census_place));
+  check('Address: November’s Chicago ballot still takes all of its county', !geo.outsideOf(idx.places[nov], addr('Elmwood Park')));
+
+  // A save link says which ballot it is.
+  openLater(); st.S.b.picks[wards[0].id] = wards[0].candidates[0].name;
+  const h = head(st.encodeShare(st.S.ballot, st.S.b));
+  const back = st.decodeShare(st.S.ballot, h);
+  check('Later: a save link opens the election it was saved from, picks and all', h.places.join() === feb && back.state.picks[wards[0].id] === wards[0].candidates[0].name && !back.dropped, JSON.stringify(h.places));
+  // The day after: the live counts are November's, so its rows lead to the office instead of waiting on a file that never comes.
+  const rm = await load('/src/model/results.ts');
+  const loc = Object.getOwnPropertyDescriptor(globalThis, 'location');
+  Object.defineProperty(globalThis, 'location', { configurable: true, writable: true, value: { ...globalThis.location, search: '?today=2027-02-24' } });
+  const view = st.S.view; rm.resetResults(); openLater(); st.S.view = 'ballot';
+  const cols = st.S.ballot.items.map((i) => rm.noResCol(i));
+  check('Later: the day after, a row leads to the city’s count and never waits', !rm.resultsWaiting() && cols.every((c) => c && c.kind === 'link' && /^https:/.test(c.url)), JSON.stringify(cols[0]));
+  Object.defineProperty(globalThis, 'location', loc);
+  st.S.view = view; rm.resetResults();
+  st.S.ballot = kept.ballot; st.S.b = kept.b;
+}
+
 /* ---------- extension points: run when the ledger's model modules exist ---------- */
 const extra = path.join(ROOT, 'tests', 'model-ledger.mjs');
 if (fs.existsSync(extra)) {
@@ -2577,6 +2902,14 @@ await vite.close();
   const sc = spawnSync(process.execPath, [path.join(ROOT, 'tests', 'second-check.mjs')], { encoding: 'utf8' });
   const lines = `${sc.stdout}${sc.stderr}`.split('\n');
   check(`second check: ${(lines.find((l) => /^second-check tests:/.test(l)) || 'its suite did not finish').replace(/^second-check tests: /, '')}`, sc.status === 0, lines.filter((l) => /^FAIL/.test(l)).slice(0, 5).join(' | '));
+}
+
+/* The guide inside another page (tests/framed.mjs), run from here for the same reason. */
+{
+  const { spawnSync } = await import('node:child_process');
+  const fr = spawnSync(process.execPath, [path.join(ROOT, 'tests', 'framed.mjs')], { encoding: 'utf8' });
+  const lines = `${fr.stdout}${fr.stderr}`.split('\n');
+  check(`framed: ${lines.filter((l) => /^PASS/.test(l)).length} checks of the guide inside another page`, fr.status === 0, lines.filter((l) => /^FAIL/.test(l)).slice(0, 5).join(' | ') || 'its suite did not finish');
 }
 
 const failed = results.filter((r) => !r.ok);

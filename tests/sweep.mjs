@@ -25,6 +25,8 @@
  *      candidates, yes and no, skips, rankings with a reorder, mixed judge answers), then the
  *      cheat sheet and the print sheet must show every race, in order, each with exactly that
  *      choice: the pick and party, the marked seats, each rank, each judge's answer
+ *   8  the same ballot again as a friend back after the election: a save from launch week, opened on a later day,
+ *      still holds every pick, and each row shows the official result with the pick beside it and opens (comesBack)
  * MODE=full repeats 3 and 6 for each district choice (every member of every group at least once).
  *
  * The run fails, rather than passing quietly, when it would check nothing: WORKERS that is not
@@ -103,8 +105,9 @@ const kindOf = (it) => {
   return 'decision';
 };
 /* Mirrors the documented rules (PROGRESS.md "Decisions made"), not the code in src/. */
-async function oracle(st, placeIds) {
-  const sb = await getJSON(`state-${st}.json`);
+const strings = (v) => (typeof v === 'string' ? v : v && typeof v === 'object' ? Object.values(v).map(strings).join(' ') : '');
+async function oracle(st, placeIds, election = '') {
+  const sb = await getJSON(`state-${st}${election && `-${election}`}.json`);
   const pbs = await Promise.all(placeIds.map((id) => getJSON(`place-${id}.json`)));
   const byId = new Map();
   sb.items.forEach((i) => byId.set(i.id, i));
@@ -135,7 +138,8 @@ async function oracle(st, placeIds) {
   const seats = (m) => m.every((id) => SEAT.test((byId.get(id).district || '').trim())) && m.every((id) => scopeOf(id) && scopeOf(id) === scopeOf(m[0]));
   const groups = [...by].filter(([, m]) => m.length >= 2 && !seats(m)).map(([key, members]) => ({ key, members, sec: sectionOf(byId.get(members[0])) }));
   const here = pbs.flatMap((p) => [p.label, ...p.counties]).map((x) => x.replace(/\s*\(.*\)$/, '').replace(/\s+County$/i, '').toLowerCase());
-  return { items, byId, groups, kinds: Object.fromEntries(items.map((i) => [i.id, kindOf(i)])), titles: sheetTitles(items, here) };
+  const says = (id) => strings([byId.get(id), ...[sb, ...pbs].map((b) => b.endorsements[id])]);
+  return { items, byId, groups, says, kinds: Object.fromEntries(items.map((i) => [i.id, kindOf(i)])), titles: sheetTitles(items, here) };
 }
 /* Two seats of one district are one answer, and both show: "LD-32 Position 1" and "Position 2", a
    Dallas JP precinct's "Precinct 1, Place 1" and "Place 2". The same rule as the app's (model/maps.ts
@@ -152,6 +156,11 @@ function expected(o, answers) {
     if (a === undefined) { unanswered.push(g); g.members.forEach((m) => hidden.add(m)); }
     else if (a !== '*') g.members.filter((m) => m !== a && !sameSeat(o, a, m)).forEach((m) => hidden.add(m));
   }
+  // A question only some districts' ballots carry (`only_in`) shows once the answered district is one of them; until
+  // then, and under "Not sure", it waits in the one folded line.
+  const num = (d) => (/\d+/.exec(d || '') || [])[0];
+  const mine = Object.values(answers).map((a) => o.byId.get(a)).filter(Boolean);
+  for (const it of o.items) if (it.only_in && !it.only_in.some((x) => mine.some((c) => (c.district || '').startsWith(x.district.replace(/\d+$/, '')) && num(c.district) === num(x.district)))) hidden.add(it.id);
   const visible = o.items.filter((i) => !hidden.has(i.id));
   const perSec = {};
   for (const it of visible) {
@@ -399,24 +408,29 @@ const fails = [];
 const warns = [];
 function warn(ballot, what, detail = '') { warns.push({ ballot, what, detail }); console.log(`WARN  ${ballot}: ${what}${detail ? `  (${detail})` : ''}`); }
 function fail(ballot, what, detail = '') { fails.push({ ballot, what, detail }); console.log(`FAIL  ${ballot}: ${what}${detail ? `  (${detail})` : ''}`); }
-async function open(browser, ballot, R) {
+/* A phone at 380px that writes down every error and failed request of ours (page.errs). */
+async function phone(browser) {
   const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: W, height: 820 }, deviceScaleFactor: 1, hasTouch: true, isMobile: true });
+  if (BYPASS) await ctx.route((u) => u.origin === ORIGIN, (route) => route.continue({ headers: { ...route.request().headers(), 'x-vercel-protection-bypass': BYPASS } }));
+  // Vercel's visit counts (src/stats.ts) load on a Vercel preview or production: an empty script stands in, so a
+  // sweep never fetches the real one or counts as a visit, and a 404 before Web Analytics is on isn't an error.
+  await ctx.route((u) => u.pathname.startsWith('/_vercel/insights/'), (route) => route.fulfill({ status: 200, contentType: 'text/javascript', body: '' }));
+  const page = await ctx.newPage();
+  await page.addInitScript(PRESS);
+  page.errs = [];
+  // Only our own origin counts: another site's trouble is not a bug in the guide.
+  page.on('console', (m) => { if (m.type() === 'error' && (!m.location().url || m.location().url.startsWith(ORIGIN))) page.errs.push(`console: ${m.text().slice(0, 160)}`); });
+  page.on('pageerror', (e) => page.errs.push(`pageerror: ${e.message.slice(0, 160)}`));
+  page.on('requestfailed', (r) => { if (r.url().startsWith(ORIGIN)) page.errs.push(`requestfailed: ${r.url()}`); });
+  page.on('response', (r) => { if (r.url().startsWith(ORIGIN) && r.status() >= 400) page.errs.push(`HTTP ${r.status()}: ${r.url()}`); });
+  return { ctx, page };
+}
+async function open(browser, ballot, R) {
+  const { ctx, page } = await phone(browser);
   try {
-    if (BYPASS) await ctx.route((u) => u.origin === ORIGIN, (route) => route.continue({ headers: { ...route.request().headers(), 'x-vercel-protection-bypass': BYPASS } }));
-    // Vercel's visit counts (src/stats.ts) load on a Vercel preview or production: an empty script stands in, so a
-    // sweep never fetches the real one or counts as a visit, and a 404 before Web Analytics is on isn't an error.
-    await ctx.route((u) => u.pathname.startsWith('/_vercel/insights/'), (route) => route.fulfill({ status: 200, contentType: 'text/javascript', body: '' }));
-    const page = await ctx.newPage();
-    await page.addInitScript(PRESS);
-    page.errs = [];
-    // Only our own origin counts: another site's trouble is not a bug in the guide.
-    page.on('console', (m) => { if (m.type() === 'error' && (!m.location().url || m.location().url.startsWith(ORIGIN))) page.errs.push(`console: ${m.text().slice(0, 160)}`); });
-    page.on('pageerror', (e) => page.errs.push(`pageerror: ${e.message.slice(0, 160)}`));
-    page.on('requestfailed', (r) => { if (r.url().startsWith(ORIGIN)) page.errs.push(`requestfailed: ${r.url()}`); });
-    page.on('response', (r) => { if (r.url().startsWith(ORIGIN) && r.status() >= 400) page.errs.push(`HTTP ${r.status()}: ${r.url()}`); });
-    await page.goto(`${BASE}/?today=${TODAY}`, { waitUntil: 'domcontentloaded' });
+    await page.goto(ballot.election ? `${BASE}/?place=${ballot.placeIds[0]}&today=${dayFrom(ballot.election, -30)}` : `${BASE}/?today=${TODAY}`, { waitUntil: 'domcontentloaded' });
     await page.waitForSelector('#zip');
-    if (ballot.combo) { // a multi-place ZIP only exists behind the ZIP box: it asks as soon as it's typed
+    if (ballot.election) { /* a later election's ballot opens from its own link, as its page's button does */ } else if (ballot.combo) { // a multi-place ZIP only exists behind the ZIP box: it asks as soon as it's typed
       await page.fill('#zip', ballot.zip);
       await page.locator(`[data-act="choose-place"][data-ids="${ballot.placeIds.join('+')}"]`).click();
     } else {
@@ -513,11 +527,111 @@ async function sweepSplit(browser, ballot) {
   console.log(`${bad ? 'FAIL' : 'ok  '}  ${ballot.name}  split-ZIP chooser, ${((Date.now() - t0) / 1000).toFixed(1)}s`);
 }
 
+/* A friend comes back after the election, on every ballot: the phone they used in launch week, with every race on it
+   decided, opens the guide weeks or months later. The save is written out here in the shape the first release wrote
+   (Oct 19, 2026), never by today's code, so a rename in how picks are kept shows up as what it is: picks gone.
+   Then the page must open straight to that ballot with every race, each pick still kept and beside its result, the
+   winner or outcome the data holds, and every row must open. The results feed is absent, as it will be once its Worker
+   is retired: what shows is the guide's own official results (data/outcomes/). */
+const dayFrom = (day, n) => new Date(Date.parse(`${day}T12:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
+const LATER = ['2026-12-24', '2027-01-15', '2027-04-06', '2027-11-03'];
+const saveOf = (plan) => {
+  const picks = {}, ranks = {};
+  for (const [id, p] of Object.entries(plan)) {
+    if (p.t === 'skip') picks[id] = 'SKIP';
+    else if (p.t === 'pick') picks[id] = p.v;
+    else if (p.t === 'judges') p.answers.forEach(([n, v]) => { picks[`${id}|${n}`] = v; });
+    else if (p.t === 'seats') { p.names.forEach((n) => { picks[`${id}|${n}`] = 'PICK'; }); picks[id] = 'DONE'; }
+    else if (p.t === 'rank') { ranks[id] = p.final; picks[id] = 'DONE'; }
+  }
+  return { picks, ranks };
+};
+/* A measure that offered two choices, not yes and no, goes by each one's name ("Option 2" of "Option 2: three districts"). */
+const optionName = (e, first) => e.options[first ? 0 : 1].split(':')[0];
+/* What a row's result must say, from the race's own `outcome`: words that must all be in it, or null where the guide holds none yet. */
+function wantResult(it, day) {
+  const e = it.outcome;
+  if (!e || e.official_on > day) return null;
+  if (e.judges) { const n = e.judges.filter((j) => j.passed).length; return [n === e.judges.length ? `All ${n} stay` : `${n} of ${e.judges.length} stay`]; }
+  if (e.options) return [optionName(e, e.passed)];
+  if (it.kind === 'measure') return [e.passed ? 'Passed' : 'Did not pass'];
+  if (it.is_retention) return [e.no_totals ? (e.passed ? 'Passed' : 'Did not pass') : e.passed ? 'Stays' : 'Doesn\u2019t stay'];
+  return e.winners.map((n) => (it.candidates.find((c) => c.name === n) || {}).short || n.split(' ').pop());
+}
+/* Every race's row: its result and the pick beside it, then what it says once open. */
+const RESULTS = () => {
+  const words = (el) => (el ? el.textContent : '').replace(/\s+/g, ' ').trim();
+  const row = (id) => document.getElementById(`i-${id}`);
+  const out = {};
+  for (const id of [...document.querySelectorAll('.row[data-item]')].map((r) => r.dataset.item)) {
+    const col = row(id).querySelector('.vd');
+    out[id] = { main: words(col && col.querySelector('.m')), pick: words(col && col.querySelector('.p')) };
+    const b = row(id).querySelector('[data-act="row"]');
+    if (b && !row(id).classList.contains('is-open')) window.__press(b);
+    out[id].open = row(id).classList.contains('is-open') ? words(row(id)) : null;
+  }
+  return out;
+};
+/* What a bug leaves in the text, unless the race's own data says the word ("vague and undefined" in a wording note). */
+const JUNK = /\bundefined\b|\bNaN\b|\[object |\bnull\b/;
+async function comesBack(browser, ballot, o, R) {
+  const day = ballot.election ? dayFrom(ballot.election, 1) : LATER[hashStr(ballot.name) % LATER.length];
+  const where = `${ballot.name}, back on ${day}`;
+  const ex = expected(o, Object.fromEntries(o.groups.map((g) => [g.key, '*'])));
+  const plan = planFor(ex);
+  const key = `${ballot.st}|${ballot.placeIds.join('+') || '-'}`;
+  const zip = ballot.zip || Object.keys(zips).find((z) => zips[z].join() === ballot.placeIds.join()) || '';
+  const { picks, ranks } = saveOf(plan);
+  const save = { v: 1, last: { key, zip }, prefs: { parties: null, endorsedOnly: false, foldDecided: true, autoPick: false }, ballots: { [key]: {
+    zip, picks, ranks, auto: {}, noAuto: [], notes: {}, districts: Object.fromEntries(o.groups.map((g) => [g.key, '*'])), notMine: [], sources: null, planSeen: true, offerDismissed: null, addrNote: null, party: null, ticks: [] } } };
+  const { ctx, page } = await phone(browser);
+  const before = R.n;
+  try {
+    await ctx.route((u) => u.pathname.startsWith('/results/'), (route) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ election: '2026-11-03', state: ballot.st, generated: '2026-11-04T00:00:00Z', test: true, sources: [], items: {} }) }));
+    await page.addInitScript((v) => localStorage.setItem('vg2', v), JSON.stringify(save));
+    await page.goto(`${BASE}/?today=${day}`, { waitUntil: 'domcontentloaded' });
+    if (!(await page.waitForSelector('#plan', { timeout: 20000 }).catch(() => null))) { R.fail(where, 'a ballot saved on this phone does not open by itself'); return; }
+    await page.waitForFunction(() => !document.querySelector('.vd.wait'), null, { timeout: 5000 }).catch(() => {});
+    const kept = await page.evaluate((k) => { const b = JSON.parse(localStorage.getItem('vg2')).ballots[k] || {}; return { picks: b.picks || {}, ranks: b.ranks || {} }; }, key);
+    const lost = [...Object.keys(picks).filter((k) => kept.picks[k] !== picks[k]), ...Object.keys(ranks).filter((k) => String(kept.ranks[k]) !== String(ranks[k]))];
+    if (lost.length) R.fail(where, `${lost.length} saved picks are gone`, lost.slice(0, 4).join(', '));
+    // A section you finished may come back folded to its band; a tap opens it, and every race must be there then.
+    await page.evaluate(() => { for (let i = 0; i < 20; i++) { const b = document.querySelector('.sec [data-act="sec-count"][aria-expanded="false"]'); if (!b) break; window.__press(b); } });
+    await page.evaluate(OPEN_UNOPP);
+    const snap = await page.evaluate(SNAPSHOT, W);
+    const missing = ex.visible.filter((i) => !snap.ids.includes(i.id));
+    if (missing.length) R.fail(where, `${missing.length} races are not on the page`, missing.slice(0, 4).map((i) => i.id).join(', '));
+    if (snap.scrollWidth > W) R.fail(where, `sideways scroll (${snap.scrollWidth}px)`, snap.over.join(' | '));
+    const rows = await page.evaluate(RESULTS);
+    const wrong = [], unpicked = [], junk = [];
+    for (const [id, r] of Object.entries(rows)) {
+      const it = o.byId.get(id), want = wantResult(it, day), p = plan[id];
+      if (want && !want.every((w) => r.main.includes(w))) wrong.push(`${id}: "${r.main}", not "${want.join(', ')}"`);
+      if (want && p && p.t === 'pick') {
+        const mine = it.is_retention ? (p.v === 'YES' ? 'Keep' : 'Remove') : it.kind === 'measure' ? (it.outcome.options ? optionName(it.outcome, p.v === 'YES') : p.v === 'YES' ? 'Yes' : 'No') : (it.candidates.find((c) => c.name === p.v) || {}).short || p.v;
+        if (!(r.pick === 'Your pick' ? r.main.includes(mine) : r.pick === `Your pick: ${mine}`)) unpicked.push(`${id}: "${r.pick}", not "${mine}"`);
+      }
+      if (r.open === null) junk.push(`${id} does not open`); else if (JUNK.test(r.open) && !JUNK.test(o.says(id))) junk.push(`${id}: ...${r.open.slice(Math.max(0, r.open.search(JUNK) - 40)).slice(0, 80)}`);
+    }
+    if (wrong.length) R.fail(where, `${wrong.length} rows do not show the official result`, wrong.slice(0, 3).join(' | '));
+    if (unpicked.length) R.fail(where, `${unpicked.length} rows do not show the pick beside the result`, unpicked.slice(0, 3).join(' | '));
+    // The two pages after the ballot: What's next (My plan, before the vote) and Share the guide.
+    for (const [sel, id] of [['[data-act="cheat"]', 'cheat'], ['[data-act="view"][data-v="pass"]', 'pass']]) {
+      await page.locator(sel).first().evaluate((e) => window.__press(e));
+      const said = await page.waitForSelector(`#${id}`, { timeout: 5000 }).then((e) => e.textContent(), () => '');
+      if (said.length < 100 || JUNK.test(said)) junk.push(`the ${id} page says "${said.slice(0, 80)}"`);
+    }
+    if (junk.length) R.fail(where, `${junk.length} open rows or pages are broken`, junk.slice(0, 3).join(' | '));
+    if (page.errs.length) R.fail(where, 'console or network errors', page.errs.slice(0, 3).join(' | '));
+    if (R.n > before) await page.screenshot({ path: path.join(SHOTS, `FAIL-${ballot.name}-back.png`) }).catch(() => {});
+  } finally { await ctx.close().catch(() => {}); }
+}
+
 async function sweepBallot(browser, ballot) {
   if (ballot.split) return sweepSplit(browser, ballot);
   const t0 = Date.now();
   const R = { n: 0, fail: (b, w, d) => { R.n++; fail(b, w, d); } };
-  const o = await oracle(ballot.st, ballot.placeIds);
+  const o = await oracle(ballot.st, ballot.placeIds, ballot.election);
   const { ctx, page } = await open(browser, ballot, R);
   try {
 
@@ -574,6 +688,7 @@ async function sweepBallot(browser, ballot) {
     if (page.errs.length) R.fail(ballot.name, 'console or network errors', page.errs.slice(0, 3).join(' | '));
     if (R.n) await page.screenshot({ path: path.join(SHOTS, `FAIL-${ballot.name}.png`) }).catch(() => {});
   } finally { await ctx.close().catch(() => {}); }
+  await comesBack(browser, ballot, o, R);
   results.push({ name: ballot.name, items: o.items.length, groups: o.groups.length, ms: Date.now() - t0, failures: R.n });
   console.log(`${R.n ? 'FAIL' : 'ok  '}  ${ballot.name}  ${o.items.length} items, ${o.groups.length} district questions, ${((Date.now() - t0) / 1000).toFixed(1)}s`);
 }
@@ -586,6 +701,8 @@ const zips = index && typeof index.zips === 'object' && index.zips ? index.zips 
 const ballots = [];
 for (const st of Object.keys(states)) ballots.push({ name: `state-${st}`, st, placeIds: [] });
 for (const [id, p] of Object.entries(places)) ballots.push({ name: id, st: p.state, placeIds: [id] });
+// The elections after November's, each place's ballot on its own day (index.json's `later`).
+for (const [id, p] of Object.entries((index.later || { places: {} }).places)) ballots.push({ name: id, st: p.state, placeIds: [id], election: p.election });
 const combos = new Map();
 // A ZIP that one of its places marks as also reaching a town outside (zip_outside) never offers its places' races
 // together: the first page asks, with the outside town and "I'm not sure" both starting from the state's races

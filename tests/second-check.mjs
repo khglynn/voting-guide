@@ -53,6 +53,17 @@ const listedByOthers = new Set(GUIDE_PLACES.filter((id) => id !== 'webster-grove
 check('webster-groves-mo: no statewide Missouri race is new with it', !wgNew.some((id) => real.items.get(id)._statewide));
 check('webster-groves-mo: nothing another place lists is new with it', !wgNew.some((id) => listedByOthers.has(id)));
 check('webster-groves-mo: its facts carry no race another place lists', !gatherFacts('webster-groves-mo', real).some((f) => /^(contest|measure):/.test(f.id) && listedByOthers.has(f.id.split(':')[1].split('/')[0])));
+// When a place votes next: the day, its dates (on the page that has them) and the lookup, for a place that has one.
+{
+  const chi = gatherFacts('chicago-il', real), entry = real.next.get('chicago-il'), d = entry.days[0], fact = (id) => chi.find((f) => f.id === `place:chicago-il/next_vote/${id}`);
+  check('chicago-il: its next election day and what is on it, cited by the office\'s calendar', fact(d.date)?.says.election_day === d.date && fact(d.date).says.on_the_ballot === d.what && fact(d.date).cites.join() === d.source);
+  check('chicago-il: its days to register by mail and online are a fact of their own, on the page that gives them', fact(`${d.date}/dates`)?.says.last_day_to_register_by_mail === d.register_by && fact(`${d.date}/dates`).says.last_day_to_register_online === d.register_online && fact(`${d.date}/dates`).cites[0] === d.dates_source);
+  check('houston-tx: a state with no online sign-ups isn\'t said to have them', gatherFacts('houston-tx', real).filter((f) => f.id.endsWith('/dates')).every((f) => f.says.last_day_to_register_in_advance && !Object.keys(f.says).some((k) => k.includes('online'))));
+  check('chicago-il: where to see the next ballot is a link fact', fact('lookup')?.kind === 'link');
+  check('mobile-al: no day ahead, so no fact about one', real.next.get('mobile-al').days.length === 0 && !ids.some((id) => id.includes('/next_vote')));
+  const moved = { ...loadData(ROOT), next: new Map([...real.next, ['chicago-il', { ...entry, days: [{ ...d, register_online: '2027-02-08' }, ...entry.days.slice(1)] }]]) };
+  check('hash: a changed day to register by changes it; the day someone last looked doesn\'t', factsHash(gatherFacts('chicago-il', moved)) !== factsHash(chi) && factsHash(gatherFacts('chicago-il', { ...real, next: new Map([['chicago-il', { ...entry, checked: '2027-01-15' }]]) })) === factsHash(chi));
+}
 let threw = false;
 try { gatherFacts('nowhere-zz', real); } catch { threw = true; }
 check('a place that does not exist throws', threw);
@@ -197,7 +208,8 @@ r = run({}, ['--stale'], null);
 check('--stale: it checks that place again, asking only what changed', /changed since their check: newtown-tx/.test(r.out) && r.code === 1 && r.rec.counts.carried > 0, r.out);
 run({}, ['--fresh']); // back to a pass on the original data before the stale case below
 writeSite({ second: 'Bo Chan' });
-r = run();
+r = run({ FAKE_NAME: 'other-model' });
+check('run: the record keeps the model that read the rest, and each fact another one read names it', r.rec.model === 'fake-model' && r.rec.facts.filter((f) => f.model === 'other-model').length === r.rec.counts.facts - r.rec.counts.carried && r.rec.facts.filter((f) => f.model && f.model !== 'other-model').length === 0, JSON.stringify(r.rec.facts.map((f) => f.model)));
 check('run: a name the page doesn\'t have fails (exit 1) and is listed plainly', r.code === 1 && r.rec.verdict === 'fail' && r.rec.not_confirmed.includes('contest:newtown-mayor/Bo Chan') && /NOT SUPPORTED.*Bo Chan/.test(r.out), r.out);
 check('run: only the changed facts were asked again', r.rec.counts.carried > 0 && r.rec.counts.carried < r.rec.counts.facts);
 g = gate();
@@ -235,6 +247,7 @@ check('run --only: a sample leaves the record in data/ as it was', fs.readFileSy
 /* the gate's other answers */
 const passRec = JSON.parse(before);
 check('gate: a record by Claude is refused', /not a second model family/.test(recordProblem({ ...passRec, model: 'claude-opus-5-5' }, nf) || ''));
+check('gate: a fact read by Claude is refused, whoever read the rest', /"claude-opus-5-5", not a second model family/.test(recordProblem({ ...passRec, facts: passRec.facts.map((f, i) => (i ? f : { ...f, model: 'claude-opus-5-5' })) }, nf) || ''));
 check('gate: a "pass" that lists an unsupported fact is refused', /lists a fact that is not supported/.test(recordProblem({ ...passRec, facts: [{ ...passRec.facts[0], verdict: 'cant_tell' }] }, nf) || ''));
 check('gate: an unreadable record is refused', /not readable/.test(recordProblem(null, nf) || ''));
 check('gate: the passing record holds', recordProblem(passRec, nf) === null);

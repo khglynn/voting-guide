@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Quickly make your voting plan.</title>
-  <meta name="description" content="A plain-language guide to the Nov 3, 2026 general election ballot: how to vote, what's on your ballot, and who endorsed whom.">
+  <meta name="description" content="A plain-language guide to the Nov 3, 2026 general election: what was on your ballot, who endorsed whom, and how it landed.">
   <link rel="canonical" href="https://vote.kevinhg.com/">
   <meta name="theme-color" content="#EFE9DA" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#161D1A" media="(prefers-color-scheme: dark)">
@@ -23,10 +23,10 @@
 </head>
 <body>
   <a class="skip" href="#r-ballot">Skip to your ballot</a>
-  <!-- data-quiet: a part that shows a place, a race or a pick. Kevin's own count of visits (src/stats.ts) hears that
-       it was tapped and never what in it was. The first page's parts carry their own (src/views/mast.ts). -->
+  <!-- data-quiet: Kevin's own count of visits (src/stats.ts) hears that this part was tapped, never what in it was.
+       Every region is one but the foot, which is the same for everyone. -->
   <div id="app" class="screen-only">
-    <div id="r-mast"></div>
+    <div id="r-mast" data-quiet="The top of the page"></div>
     <div id="r-restore" data-quiet="A saved ballot"></div>
     <div id="r-plan" data-quiet="The next step"></div>
     <main id="r-ballot" tabindex="-1" data-quiet="The ballot"></main>
@@ -36,7 +36,7 @@
   </div>
   <div id="r-bar" data-quiet="The bar"></div>
   <div id="r-sheet" data-quiet="A sheet"></div>
-  <div id="r-print" class="print-only"></div>
+  <div id="r-print" class="print-only" data-quiet="The printed page"></div>
   <noscript><p style="padding:16px;font-family:Georgia,serif">This guide needs JavaScript. Official info for every state is at <a href="https://vote.gov/">vote.gov</a>.</p></noscript>
   <script type="module" src="/src/main.ts"></script>
 </body>

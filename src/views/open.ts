@@ -2,8 +2,8 @@
    the buttons to decide. One tap deeper ("Full details") is the reader. */
 import type { Candidate, Contest, Endorser, Item, Measure } from '../types';
 import { S } from '../state';
-import { status, isRCV, isMultiSeat, isMultiJudge, isPartisan, rankMax, ranksOf, ordinal, chosen, chosenIds, contestDistrict, sameSeat } from '../ballot';
-import { esc, fmtDate, hash, plural, host } from '../util';
+import { status, isRCV, isMultiSeat, isMultiJudge, isPartisan, rankMax, ranksOf, ordinal, chosen, chosenIds, contestDistrict, sameSeat, askedHere } from '../ballot';
+import { andList, esc, fmtDate, hash, plural, host } from '../util';
 import { lineup, weighedIn, orderCandidates, type Lineup } from '../model/tally';
 import { candidateReview, judicialReview, judgesLead, surveyLines, surveySentence, pollsFor, raceRatings, hasRatings, type Review } from '../model/judges';
 import { seatLabel, cheatTitle, thresholdLabel } from '../model/labels';
@@ -13,6 +13,7 @@ import { headsUp, headsHTML, addressCount } from './ledger';
 import { schoolOf } from '../model/address';
 import { mapSettles, seatless } from '../model/maps';
 import { outcomeOf, resultOf, hasNumbers, resOpen, shortOf, leaders, pct0, pct1, fmtTime, sourceName, countyLabel, statusWord, labelWords, sourceDown, R, resultsMode, resultsWaiting, officeFor, officeShort, officeText, sharesOnly, stateRow } from '../model/results';
+import { countOver } from '../model/plan';
 import { apRaceURL } from '../model/news';
 import type { ItemResult } from '../types';
 
@@ -61,6 +62,7 @@ function whereHTML(it: Item): string {
   if (it.kind !== 'contest') {
     if (b.onlyIn[it.id]) return `<p class="ob-meta">Only on ballots in ${esc(b.onlyIn[it.id].join(', '))}.</p>`;
     if (!b.mayApply.has(it.id)) return '';
+    if (it.only_in && askedHere(it) === 'yes') return `<p class="ob-meta">Only some ballots here ask this, and yours does. <button class="linkbtn" data-act="notmine" data-id="${esc(it.id)}" data-fk="nm-${esc(it.id)}">Not on my ballot</button></p>`;
     // Another district's measure: who votes on it, and a way to clear every one like it at once.
     const same = [...b.mayApply].filter((id) => id !== it.id && !S.b.notMine.includes(id) && (b.byId.get(id) as Measure | undefined)?.jurisdiction === it.jurisdiction);
     return mayHTML(it, it.jurisdiction, same.length, 'Hide all N for this area');
@@ -276,7 +278,7 @@ function listHTML(c: Contest, l: Lineup, only?: Candidate[]): string {
   const cands = only || orderCandidates(c, l);
   const chosen = (k: Candidate) => (isRCV(c) ? ranksOf(c.id).includes(k.name) : isMultiSeat(c) ? S.b.picks[`${c.id}|${k.name}`] === 'PICK' : S.b.picks[c.id] === k.name);
   const row = (k: Candidate) => `<li class="cl${chosen(k) ? ' on' : ''}">
-      <span class="cl-n"><b>${esc(k.name)}</b><span class="py">${esc([partyText(c, k), k.incumbent ? 'incumbent' : ''].filter(Boolean).join(', '))}</span>${backedBy(c, k, l)}${wordsLine(k)}</span>
+      <span class="cl-n"><b>${esc(k.name)}</b><span class="py">${esc([partyText(c, k), k.incumbent ? 'incumbent' : '', k.challenged ? 'challenged' : ''].filter(Boolean).join(', '))}</span>${backedBy(c, k, l)}${wordsLine(k)}</span>
       ${pickBtn(c, k, 'pick cl-b')}</li>`;
   const wi = cands.filter((k) => isWriteIn(k) && !chosen(k));
   // With endorsements off there's no grid, so each candidate's own words show in full (UX walk, Oct 20).
@@ -328,7 +330,7 @@ function raceHTML(c: Contest): string {
     const mineIdx = cands.findIndex((k) => (multi ? S.b.picks[`${c.id}|${k.name}`] === 'PICK' : S.b.picks[c.id] === k.name));
     const page = Math.min(S.ui.page[c.id] ?? (mineIdx >= 0 ? Math.floor(mineIdx / PAGE) : 0), pages - 1);
     shown = cands.slice(page * PAGE, page * PAGE + PAGE);
-    const cols = shown.map((k) => ({ key: k.name, head: k.short, sub: [partyText(c, k), k.incumbent ? 'incumbent' : ''].filter(Boolean).join(', '), mine: multi ? S.b.picks[`${c.id}|${k.name}`] === 'PICK' : S.b.picks[c.id] === k.name }));
+    const cols = shown.map((k) => ({ key: k.name, head: k.short, sub: [partyText(c, k), k.incumbent ? 'incumbent' : '', k.challenged ? 'challenged' : ''].filter(Boolean).join(', '), mine: multi ? S.b.picks[`${c.id}|${k.name}`] === 'PICK' : S.b.picks[c.id] === k.name }));
     const foot = shown.map((k) => `<td>${pickBtn(c, k)}</td>`).join('');
     body += gridHTML(c, l, cols, foot);
     if (pages > 1) {
@@ -354,8 +356,24 @@ function raceHTML(c: Contest): string {
     ${rcv ? rcvHeadHTML(c) : ''}${nonpartisan}
     ${raceRatingsHTML(c)}
     ${body}
+    ${rosterHTML(c)}
     ${othersHTML(c)}
     ${useGrid ? voicesHTML(c, shown) : ''}`;
+}
+/* Who can still come off this ballot, and who has (Candidate.challenged, Contest.off_ballot): by the election office's own
+   list, as of its day. Nothing once the polls close. */
+export function rosterHTML(c: Contest): string {
+  if (resultsMode()) return '';
+  const open = c.candidates.filter((k) => k.challenged).map((k) => k.name);
+  const off = (why: string): string[] => (c.off_ballot || []).filter((x) => x.why === why).map((x) => x.name);
+  const lines = [
+    open.length ? `<b>Challenged:</b> ${esc(andList(open))}. Someone objected to ${open.length === 1 ? 'this candidate’s' : 'these candidates’'} paperwork, and the election board hasn’t decided yet.` : '',
+    off('removed').length ? `<b>Taken off the ballot:</b> ${esc(andList(off('removed')))}.` : '',
+    off('withdrawn').length ? `<b>Dropped out:</b> ${esc(andList(off('withdrawn')))}.` : '',
+  ].filter(Boolean);
+  if (!lines.length) return '';
+  const src = c.sources[0];
+  return `<div class="roster">${lines.map((l) => `<p>${l}</p>`).join('')}${src ? `<p class="fine">${ext(src.url, src.name)}</p>` : ''}</div>`;
 }
 const listNames = (ks: Candidate[]): string => ks.length <= 1 ? (ks[0]?.short || '') : `${ks.slice(0, -1).map((k) => k.short).join(', ')} and ${ks[ks.length - 1].short}`;
 const ARROW_LEFT_OR_RIGHT = (fwd: boolean): string => (fwd ? ARROW : '<svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M12 3L6 9l6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>');
@@ -535,11 +553,11 @@ function measureHTML(m: Measure): string {
     </div>`;
 }
 
-/* ---------- info rows: the candidates depend on your exact address ---------- */
+/* ---------- info rows: the candidates depend on your exact address (until the office's count names who won) ---------- */
 function infoHTML(c: Contest): string {
   const sb = sampleBallot();
-  return `${c.office_explainer ? `<p class="ob-lede">${escP(c.office_explainer)}</p>` : ''}<p class="ob-meta">${escP(c.scope_plain)}</p>
-    <p class="ob-meta">The candidates depend on your exact address, so they aren’t in this guide.${sb ? ` ${ext(sb.url, sb.label)}.` : ''}</p>`;
+  return `${c.office_explainer ? `<p class="ob-lede">${escP(c.office_explainer)}</p>` : ''}<p class="ob-meta">${escP(c.scope_plain)}</p>${hasNumbers(resultOf(c)) ? '' : `
+    <p class="ob-meta">The candidates depend on your exact address, so they aren’t in this guide.${sb ? ` ${ext(sb.url, sb.label)}.` : ''}</p>`}`;
 }
 
 /* ---------- the foot of every open row ---------- */
@@ -584,12 +602,22 @@ function sourceLineHTML(r: ItemResult): string {
   const words = `${esc(labelWords(s))}${r.reporting ? ` “${esc(r.reporting.replace(/\.$/, ''))}.”` : ''}`;
   return `<p class="rs-src">${esc(when)}${words} ${officeLink(r, name)}</p>`;
 }
-/* Under an official ending the guide holds itself (data/outcomes.json): the runoff that decided it, and its document. */
+/* Under an official ending the guide holds itself (data/outcomes/): the runoff that decided it, the offices that each
+   count part of it (Cook's two; every county a district reaches) or the precincts that each counted the question, the
+   document, and a note last, since what it says can come after the count. */
+const COUNT_WORD = ['', '', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
 function outcomeHTML(it: Item): string {
   const e = outcomeOf(it)!;
   const day = (d: string): string => esc(fmtDate(d, { weekday: false }));
   const ran = 'runoff' in e && e.runoff ? `No one got more than half the vote on ${day(S.ballot!.howto.election_date)}, so the top two went to a runoff on ${day(e.runoff)}. ` : '';
-  return `<p class="rs-src">${ran}Made official ${day(e.official_on)}. ${ext(e.source, 'See the official count')}</p>`;
+  const made = e.as_of ? `The official count as of ${day(e.official_on)}.` : `Made official ${day(e.official_on)}.`, note = e.note ? ` ${esc(e.note.text)} ${ext(e.note.source, 'Source')}` : '';
+  if (e.parts) {
+    const n = COUNT_WORD[e.parts.length] || String(e.parts.length), N = n.charAt(0).toUpperCase() + n.slice(1);
+    // Parts that all stand in one document are precincts of one office, not offices.
+    const one = e.parts.every((p) => p.source === e.parts![0].source);
+    return `<p class="rs-src">${made} ${N} ${one ? 'precincts each voted on this question separately' : 'offices count this race'}, and these are their ${n} official counts added together. ${one ? ext(e.source, 'See the official count') : andList(e.parts.map((p) => ext(p.source, `${p.name}’s count`)))}.${note}</p>`;
+  }
+  return `<p class="rs-src">${ran}${made} ${ext(e.source, 'no_totals' in e && e.no_totals ? 'See the official notice' : 'See the official count')}${note && `.${note}`}</p>`;
 }
 /* A race across counties: every county's slice we hold, each with its own numbers, words and time, and the counties we
    don't hold, by name. Never a sum. */
@@ -612,9 +640,12 @@ function slicesHTML(it: Item, r: ItemResult): string {
   return `<p class="rs-src"><b>This race crosses county lines.</b> Each county posts its own count, and we don’t add them up.</p><ul class="rs-sl">${rows}${miss}</ul>`;
 }
 function tableHTML(it: Item, o: ReturnType<typeof resOpen>): string {
-  const head = it.kind === 'measure' ? 'Vote' : it.kind === 'contest' && it.is_retention ? 'Vote' : it.kind === 'contest' && isRCV(it) ? 'First choices' : 'Candidate';
-  const body = o.rows.map((x) => `<tr class="${x.mine ? 'mine' : ''}${x.other ? ' wi' : ''}"><td><span class="nm">${x.mine ? '<i class="tk" aria-hidden="true"></i>' : ''}${esc(x.name)}</span>${x.party ? `<span class="py">${esc(x.party)}</span>` : ''}${x.mine ? '<span class="rk">Your pick</span>' : ''}</td><td class="n">${x.votes.toLocaleString('en-US')}</td><td class="n">${esc(pct1(x.pct))}</td></tr>`).join('');
-  return `<table class="rtab"><thead><tr><th scope="col">${head}</th><th scope="col" class="n">Votes</th><th scope="col" class="n">Vote %</th></tr></thead><tbody>${body}</tbody></table>`;
+  // A winner no one ran against: no votes to list.
+  if (!o.rows.length) return '';
+  const judges = it.kind === 'contest' && isMultiJudge(it);
+  const head = judges ? 'Judge' : it.kind === 'measure' ? 'Vote' : it.kind === 'contest' && it.is_retention ? 'Vote' : it.kind === 'contest' && isRCV(it) ? (outcomeOf(it) ? 'First round' : 'First choices') : 'Candidate';
+  const body = o.rows.map((x) => `<tr class="${x.mine ? 'mine' : ''}${x.other ? ' wi' : ''}"><td><span class="nm">${x.mine ? '<i class="tk" aria-hidden="true"></i>' : ''}${esc(x.name)}</span>${x.party ? `<span class="py">${esc(x.party)}</span>` : ''}${x.mine ? `<span class="rk">${esc(x.said || 'Your pick')}</span>` : ''}</td><td class="n">${x.votes.toLocaleString('en-US')}</td><td class="n">${esc(pct1(x.pct))}</td></tr>`).join('');
+  return `<table class="rtab"><thead><tr><th scope="col">${head}</th><th scope="col" class="n">${judges ? 'Keep' : 'Votes'}</th><th scope="col" class="n">${judges ? 'Keep %' : 'Vote %'}</th></tr></thead><tbody>${body}</tbody></table>`;
 }
 export function resultsHTML(it: Item, r: ItemResult): string {
   const b = S.ballot!;
@@ -639,7 +670,7 @@ export function resultsHTML(it: Item, r: ItemResult): string {
     ${o.unmatched.length ? `<p class="rs-src">Also in the office’s count, not in this guide: ${esc(o.unmatched.join(', '))}.</p>` : ''}
     ${noteHTML(r)}
     ${outcomeOf(it) ? outcomeHTML(it) : spansCounties ? slicesHTML(it, r) : sourceLineHTML(r)}
-    ${rounds ? `<p class="rs-src">${ext(rounds, 'See the round-by-round count')}</p>` : ''}
+    ${rounds && !outcomeOf(it) ? `<p class="rs-src">${ext(rounds, 'See the round-by-round count')}</p>` : ''}
     ${apLine}</div>`;
 }
 /* A race the results file has nothing for, once the polls close (a state with no file yet, Colorado's amendments before
@@ -650,7 +681,8 @@ function noResultHTML(it: Item): string {
   const apLine = ap ? `<p class="rs-ap">${ext(ap, 'AP’s race calls')}</p>` : '';
   if (resultsWaiting()) return `<div class="rs" data-res="wait"><p class="rs-h">Checking the election office’s results…</p></div>`;
   const o = officeFor(it);
-  return `<div class="rs" data-res="none"><p class="rs-h">${esc(o ? 'This guide has no count for this race yet.' : 'This guide has no count for this race. Your election office posts it.')}</p>
+  const over = countOver(b.howto);
+  return `<div class="rs" data-res="none"><p class="rs-h">${esc(o ? (over ? 'This guide doesn’t have this race’s count. The election office does.' : 'This guide has no count for this race yet.') : 'This guide has no count for this race. Your election office posts it.')}</p>
     ${o ? officeBtn(o.url, o.text) : ''}${apLine}</div>`;
 }
 /* "Endorsement sources", one line under the count: who among your sources picked what, then the grid as today. */

@@ -4,7 +4,7 @@ import type { Contest, Endorsement, Endorser, HowTo, Item, Measure, PlaceBundle,
 import { S } from './state';
 import { localHowto, voterCounty } from './model/plan';
 import { todayISO } from './util';
-import { seatless, hasSeat } from './model/maps';
+import { seatless, hasSeat, districtKey } from './model/maps';
 
 export type SectionKey = 'federal' | 'state' | 'judicial' | 'county' | 'city' | 'school' | 'special_district' | 'measures';
 export const SECTIONS: [SectionKey, string][] = [
@@ -228,7 +228,7 @@ export function buildBallot(sb: StateBundle, places: PlaceBundle[]): Ballot {
   Object.keys(onlyIn).forEach((id) => mayApply.add(id));
   // A local measure for a school or special district that covers only part of the place
   // (Cy-Fair ISD on a downtown Houston ballot) may apply too, by its own scope.
-  for (const it of items) if (it.kind === 'measure' && !statewide.has(it.id) && !measureCovers(it, places)) mayApply.add(it.id);
+  for (const it of items) if (it.kind === 'measure' && !statewide.has(it.id) && (it.only_in || !measureCovers(it, places))) mayApply.add(it.id);
 
   const ends: Record<string, Record<string, Endorsement>> = {};
   const eById = new Map<string, Endorser>();
@@ -319,13 +319,33 @@ export type Entry =
   | { t: 'item'; id: string }
   | { t: 'question'; group: Group }
   | { t: 'groupline'; group: Group }
-  | { t: 'notmine'; id: string };
+  | { t: 'notmine'; id: string }
+  | { t: 'asked'; ids: string[] };
+
+/* A question only some districts' ballots carry (Measure.only_in: Chicago's ward and precinct questions, 40 of them on
+   Feb 23): whether this voter's does. The district is the one they picked or their address set; the precinct only an
+   address knows (S.b.asked, "<that race's id>|<precinct>"). Their own "It's on my ballot" or "not" stands over both.
+   "unknown": no district yet, so the question waits in one folded line instead of forty rows that may not be theirs. */
+export function askedHere(m: Measure, b = S.ballot!, s = S.b): 'yes' | 'no' | 'maybe' | 'unknown' {
+  if (!m.only_in || (s.mine || []).includes(m.id)) return 'yes';
+  if (s.notMine.includes(m.id)) return 'no';
+  const at = (id: string): string => { const c = b.byId.get(id); return c && c.kind === 'contest' ? districtKey(c.district || '') : ''; };
+  const want = new Map(m.only_in.map((x) => [districtKey(x.district), x]));
+  const g = b.groups.find((x) => x.members.some((id) => want.has(at(id))));
+  const ans = g && s.districts[g.key];
+  if (!g || !ans || ans === '*') return 'unknown';
+  const hit = ans === 'none' ? undefined : want.get(at(ans));
+  if (!hit) return 'no';
+  if (!hit.precincts) return 'yes';
+  const [id, precinct] = (s.asked || '').split('|');
+  return id !== ans ? 'maybe' : hit.precincts.includes(precinct) ? 'yes' : 'no';
+}
 
 /* Cached per ballot and per district answers: a render asks for this many times. */
 let entriesCache: { b: Ballot; sig: string; v: Map<SectionKey, Entry[]> } | null = null;
 export function entriesBySection(): Map<SectionKey, Entry[]> {
   const b = S.ballot!;
-  const sig = `${JSON.stringify(S.b.districts)}|${S.b.notMine.join(',')}`;
+  const sig = `${JSON.stringify(S.b.districts)}|${S.b.notMine.join(',')}|${(S.b.mine || []).join(',')}|${S.b.asked || ''}`;
   if (entriesCache && entriesCache.b === b && entriesCache.sig === sig) return entriesCache.v;
   const v = computeEntries(b);
   entriesCache = { b, sig, v };
@@ -335,6 +355,7 @@ function computeEntries(b: Ballot): Map<SectionKey, Entry[]> {
   const out = new Map<SectionKey, Entry[]>();
   const push = (s: SectionKey, e: Entry) => { out.set(s, [...(out.get(s) || []), e]); };
   const seenGroup = new Set<string>();
+  const waiting: string[] = [];
   for (const it of b.items) {
     const sec = sectionOf(it);
     const gk = b.groupOf[it.id];
@@ -350,8 +371,12 @@ function computeEntries(b: Ballot): Map<SectionKey, Entry[]> {
     }
     // A "may apply" race you said isn't yours, or one school district's race your address took off.
     if (S.b.notMine.includes(it.id)) { push(sec, { t: 'notmine', id: it.id }); continue; }
+    const asked = it.kind === 'measure' ? askedHere(it) : 'yes';
+    if (asked === 'no') continue;
+    if (asked === 'unknown') { waiting.push(it.id); continue; }
     push(sec, { t: 'item', id: it.id });
   }
+  if (waiting.length) push('measures', { t: 'asked', ids: waiting });
   return out;
 }
 
@@ -363,6 +388,8 @@ function computeEntries(b: Ballot): Map<SectionKey, Entry[]> {
    longer a maybe. */
 export function isMaybe(id: string): boolean {
   const b = S.ballot!;
+  const m = b.byId.get(id);
+  if (m && m.kind === 'measure' && m.only_in) { const a = askedHere(m); return a === 'maybe' || a === 'unknown'; }
   if (b.mayApply.has(id)) return !S.b.notMine.includes(id) && !(S.b.mine || []).includes(id);
   const g = b.groupOf[id];
   return !!g && S.b.districts[g] === '*';

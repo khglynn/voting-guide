@@ -93,6 +93,7 @@ export function thresholdLabel(text: string | null | undefined): string {
   const turnout = /one-third of (the )?voters/i.test(t);
   const tail = `${advisory ? ' Advisory only: the result doesn’t change any law.' : ''}${turnout ? ' At least one-third of the people voting in the election must also vote on it.' : ''}`;
   if (/^(a\s+)?(simple\s+)?majority\b/i.test(t)) return `Needs a simple majority to pass.${tail}`;
+  if (/^advisory only/i.test(t)) return 'Advisory only: the result doesn’t change any law.';
   const pct = t.match(/^(\d{2}(?:\.\d+)?)\s*(%|percent)/i);
   if (pct) return `Needs ${pct[1]}% yes to pass.${tail}`;
   if (/^two[- ]thirds\b/i.test(t)) return `Needs two-thirds yes to pass.${tail}`;

@@ -1,7 +1,7 @@
 /* Boot and input wiring. Flows live in app.ts, controls in actions.ts, drawing in render.ts. */
 import { reportError } from './errors'; // first, so it hears errors from everything after it
 import './styles.css';
-import { S, readSaved, persist, parseShareHead, leftBallot } from './state';
+import { S, readSaved, persist, parseShareHead, leftBallot, type Filled } from './state';
 import { stepKey, planKey, nearKey, nearKeyNow } from './views/planstrip';
 import { render, anchored } from './render';
 import { localize } from './ballot';
@@ -9,13 +9,15 @@ import { RAIL_AT, barAfter, endcapHTML } from './views/ledger';
 import { covCardHTML } from './views/coverage';
 import { afterPolls } from './model/plan';
 import { printTitle } from './views/mast';
-import { ensureIndex, openBallot, openChosen, zipTyped, offerResume, dismissResume, lookZip, viewed, repaintNear } from './app';
+import { ensureIndex, openBallot, openChosen, zipTyped, offerResume, dismissResume, lookZip, viewed, repaintNear, openFilled, dropSpot } from './app';
 import { A, runAddress, sendReport, reportInput, srcSearch, clearSearch, wiSearch, clearWi } from './actions';
 import { startStats, startOwnCount } from './stats';
 import { startResults, tickResults } from './results';
 import { startOffline, takeNext, otherWay } from './offline';
 import { doorKey, doorShown } from './views/mast';
 import { painted } from './native';
+import { framed, query } from './address';
+import { startFramed, touch as used } from './framed';
 
 /* ---------- taps: pointerdown for mouse and pen; touch fires on a still pointerup so a
    scroll never counts as a tap; click covers the keyboard. Tuned on phones in v2.1; the e2e
@@ -25,6 +27,7 @@ let touch: { el: HTMLElement; x: number; y: number; t: number; id: number } | nu
 function fire(el: HTMLElement): void {
   const fn = A[el.dataset.act || ''];
   if (!fn || (el as HTMLButtonElement).disabled) return;
+  used();
   lastTap = Date.now();
   el.classList.add('is-pressed');
   window.setTimeout(() => el.classList.remove('is-pressed'), 120);
@@ -80,6 +83,7 @@ document.addEventListener('submit', (e) => {
 });
 document.addEventListener('input', (e) => {
   const t = e.target as HTMLElement;
+  used();
   if (t.matches('.zip-input')) {
     const i = t as HTMLInputElement; i.value = i.value.replace(/\D/g, '').slice(0, 5); S.zip = i.value;
     zipTyped(S.zip);
@@ -90,6 +94,8 @@ document.addEventListener('input', (e) => {
   if (t.matches('[data-wi-q]')) wiSearch(t as HTMLInputElement);
 });
 document.addEventListener('keydown', (e) => {
+  // The app's tip sheet is open over ours (views/shelf.ts thanksHTML): the browser keeps Tab in it and Escape closes it alone.
+  if (document.querySelector('dialog[open]')) return;
   if (e.key === 'Tab' && (S.ui.reader || S.ui.sheet)) {
     // Keep Tab inside the open dialog: from the last control back to the first, and back. (Full details
     // behind the shelf is inert, so the shelf is the one.)
@@ -108,6 +114,7 @@ document.addEventListener('keydown', (e) => {
   const t = e.target as HTMLElement;
   if (t.matches?.('[data-src-q]') && (t as HTMLInputElement).value) { e.preventDefault(); clearSearch(); return; }
   if (t.matches?.('[data-wi-q]') && (t as HTMLInputElement).value) { e.preventDefault(); clearWi(); return; }
+  if (framed && (S.ui.sheet || S.ui.reader)) e.preventDefault(); // it closes this, and the page around the guide leaves it at that
   if (S.ui.sheet === 'shelf') A['sheet-close']({}, document.body);
   else if (S.ui.reader) A['reader-close']({}, document.body);
   else if (S.ui.sheet) A['sheet-close']({}, document.body);
@@ -183,11 +190,14 @@ window.addEventListener('hashchange', () => {
 /* ?place=<place id> or ?state=<ST>: the "Open your ... ballot" button on a place's or a state's own page
    (src/pages/site.ts, Oct 28). Opens the first page with that place chosen, the way the list of cities does. */
 let entry: { place: string } | { state: string } | null = null;
+/* Framed only, ?ballot=<place id>: that ballot itself, filled the way the first page would (app.ts openFilled). On the
+   guide's own address it does nothing, so no link can hand someone a ballot already filled in. */
+let fill: Filled | null = null;
 async function boot(): Promise<void> {
   try { const saved = readSaved(); S.prefs = { ...S.prefs, ...saved.prefs }; } catch { /* defaults */ }
   try {
-    const t = new URLSearchParams(location.search).get('try');
-    if (t && /^(fresh|aunt|straight|sources)$/.test(t)) S.tryMode = t;
+    const t = query().get('try');
+    if (t && /^(fresh|aunt|straight|sources|before)$/.test(t)) S.tryMode = t;
   } catch { /* ignore */ }
   try {
     // ?on=<source id>: a "Your source is in" reply's link (the workbench's vg source, Oct 28). Read once, then
@@ -206,6 +216,11 @@ async function boot(): Promise<void> {
     // ?saved: how the page asks the worker for the offline copy (offline.ts otherWay).
     if (q.has('place') || q.has('state') || q.has('saved')) { q.delete('place'); q.delete('state'); q.delete('saved'); const rest = q.toString(); history.replaceState(null, '', `${location.pathname}${rest ? `?${rest}` : ''}${location.hash}`); }
   } catch { /* ignore */ }
+  if (framed) {
+    const q = query();
+    const place = q.get('ballot') || '', zip = q.get('zip') || '', open = q.get('open') || '';
+    if (/^[a-z0-9][a-z0-9-]{1,79}$/.test(place)) fill = { place, zip: /^\d{5}$/.test(zip) ? zip : '', open: /^[a-z0-9][a-z0-9-]{1,79}$/.test(open) ? open : '' };
+  }
   render();
   const head = parseShareHead(location.hash);
   const next = takeNext(); // the ballot this page opened again to load (offline.ts otherWay)
@@ -223,6 +238,8 @@ async function boot(): Promise<void> {
   }
   // A save link above wins; then a page's button. A place or state the guide doesn't have is ignored, and the guide opens as it would without it.
   const go = entry; entry = null;
+  const at = fill; fill = null;
+  if (at && S.index!.places[at.place]) { await openFilled(at); return; }
   if (go && 'place' in go && S.index!.places[go.place]) { await openChosen([go.place], '', 'page'); return; }
   if (go && 'state' in go && S.index!.states[go.state]) { await openBallot(go.state, [], '', { door: true, how: 'page' }); return; }
   if (next && 'st' in next && S.index!.states[next.st]) { await openBallot(next.st, next.places.filter((p) => S.index!.places[p]), next.zip, next.door ? { door: true, how: 'zip' } : { how: 'returning' }); return; }
@@ -245,8 +262,8 @@ async function boot(): Promise<void> {
 document.addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch') document.documentElement.classList.add('touch'); }, { capture: true, passive: true });
 document.addEventListener('keydown', () => { document.documentElement.classList.remove('touch'); }, { capture: true });
 /* In the iPhone app, a page that got this far with nothing failing is a good copy of the site (native.ts). */
-const start = (): Promise<void> => boot().then(() => { if (!S.loadErr) painted(); });
-void start();
+const start = (): Promise<void> => boot().finally(dropSpot).then(() => { if (!S.loadErr) painted(); });
+if (framed) startFramed(start()); else void start();
 /* Results (Nov 3, Phase 1): the once-a-minute read of the results file while the tab is visible (src/results.ts). */
 startResults();
 /* A page opened from the offline copy looks for the signal coming back (src/offline.ts). */

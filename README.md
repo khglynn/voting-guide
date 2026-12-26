@@ -6,7 +6,7 @@ with the picks of the sources you trust beside each one, decide, and take a chea
 to the polls. The layout is "the ledger" (v3, Oct 19 2026); agent notes are in `AGENTS.md`. Static site: Vite + vanilla TypeScript, no framework, no cookies,
 no accounts. Visits are counted with Vercel's cookie-free Web Analytics, on Vercel's hosts only, and
 nothing personal goes with them (no ZIP, address, picks or contact; `src/stats.ts`). Kevin also counts them on
-his own site, with no outside company: screens, taps, the town and what broke, each visit deleted after 90 days,
+his own site, with no outside company: screens, which part of a page is tapped, the town and what broke, each visit deleted after 90 days,
 and never a place someone gave, a race they opened or a pick (same file). If the page breaks
 it sends a scrubbed crash report to Sentry (no address, no picks, no IP; `src/scrub.ts`). Live at
 https://vote.kevinhg.com.
@@ -52,27 +52,37 @@ it serves that commit. It never merges. After the review and the merge,
 `?today=2026-10-30` on the URL pretends it's that date, for checking the plan strip.
 `?try=fresh`, `aunt`, `straight` or `sources` shows that scenario on whatever ballot you
 open, with a banner, and never touches your saved picks.
+`?try=before` opens the whole guide as it was on Oct 30, 2026, four days before the election.
+It has a banner too, saves nothing, and its "See how it landed" shows today's results beside the
+picks. The first page links to it once the election is over. `npm run test:after` checks both.
 
 ## Add a place
 
 `data/` in this repo is the only copy of the research data: edit it here, and nothing
-else needs refreshing. The shapes of each file are in `scripts/build-data.mjs` and the
-check rules are in `scripts/check-data.mjs`. To add a place, drop in its files and run
-the checks:
+else needs refreshing (step 4 has the one exception). The shapes of each file are in
+`scripts/build-data.mjs` and the check rules are in `scripts/check-data.mjs`. To add a
+place, drop in its files and run the checks:
 
 1. `data/places/{place-id}.json`: label, state, counties, ZIPs, `contest_ids` (and
    optionally `measure_ids`). ZIPs that cross into another place make the app ask
    "Which of these is you?"
 2. `data/contests/{file}.json` and `data/measures/{file}.json` for the local items.
 3. `data/endorsers-{file}.json` and `data/endorsements-{file}.json`.
-4. `npm run check`, then `npm run build`, then `npm run test:e2e` and `npm run sweep`.
+4. `data/next-elections.json`: when the place votes next, from its own election office
+   (the fields are atop `scripts/next-votes.mjs`). It can wait: with no entry the page says
+   nothing about the next vote, and `npm run check` lists the place. A new place's entry is
+   edited here; the first 63 places' are written from the workbench, so change those there
+   (the same file says how), or the next run overwrites the edit.
+5. `npm run check`, then `npm run build`, then `npm run test:e2e` and `npm run sweep`.
    The sweep finds the new place by itself from `data/index.json`, so it is checked
    with no test edits.
+6. `node scripts/never-lose.mjs --update`, so nothing people save on the new ballot can be
+   dropped later without a check failing.
 
 The state must already have `data/states/{ST}.json`. Statewide items come from
 `data/contests/{st}-statewide.json` and `data/measures/{st}-statewide.json`.
 
-Two guards you may trip, both on purpose:
+Three guards you may trip, all on purpose:
 
 - **Addresses.** `scripts/check-addresses.mjs` fails on anything shaped like a street
   address, in any capitalization. A public office or polling place is allowed by adding
@@ -81,6 +91,10 @@ Two guards you may trip, both on purpose:
   the data. The check is a best-effort tripwire behind the real rule (nobody writes a
   person's address anywhere, and a reviewer reads what ships), not a complete detector;
   its known limits are listed at the top of the script.
+- **Saved picks.** A saved ballot and a save link point at ids and names in the data, so
+  renaming a race or a candidate, or dropping a ZIP or a source, silently loses what
+  people saved. `check-data` compares the data with `scripts/never-lose.json` and says
+  what would go. Keep the old id or spelling; `--update` lets one go on purpose.
 - **Data rules.** `scripts/check-data.mjs` blocks dates after the election, broken
   measure links, bad endorsement states and similar, and anything the build dropped (a
   nameless candidate, a race a place lists but no file defines, a build warning it has
@@ -108,8 +122,9 @@ collisions are detected from the measure text.
 
 ## Rules the code keeps
 
-- Every date shown comes from `data/states/{ST}.json`. The plan strip leads with the next
-  step and its date (never a countdown), computed for every voting model.
+- The plan strip leads with the next step and its date (never a countdown), computed for
+  every voting model from `data/states/{ST}.json`. The day a place votes next comes from
+  its own entry in `data/next-elections.json`, never the state's calendar.
 - No red or blue. Party is text only. Lean is a neutral five-step scale plus words. Color
   has one job each: gold = your pick, sage = your sources agree, clay = they disagree,
   dusk = the frame and official judge reviews.

@@ -270,24 +270,25 @@ if (!framed) {
   try {
     const how = (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined)?.type;
     const was = JSON.parse(window.sessionStorage.getItem(SPOT_KEY) || 'null') as (Spot & { key: string }) | null;
-    window.sessionStorage.removeItem(SPOT_KEY);
     if (was && typeof was.y === 'number' && (how === 'reload' || how === 'back_forward')) { kept = was; history.scrollRestoration = 'manual'; }
-    else if (history.scrollRestoration === 'manual') history.scrollRestoration = 'auto'; // left so by a load that didn't finish
+    else { window.sessionStorage.removeItem(SPOT_KEY); if (history.scrollRestoration === 'manual') history.scrollRestoration = 'auto'; } // left so by a load that didn't finish
   } catch { /* the browser's own try, as before */ }
   window.addEventListener('pagehide', () => {
+    if (kept) return; // going again before the ballot came: the spot written down last time still holds
     try {
-      // Reloaded again while the ballot was still loading: the same spot, for the next one.
-      const at = S.view === 'loading' ? kept : S.view === 'ballot' && S.ui.view === 'ballot' && S.ballot && !S.tryMode ? { key: S.ballot.key, ...spotNow() } : null;
-      if (at) window.sessionStorage.setItem(SPOT_KEY, JSON.stringify(at)); else window.sessionStorage.removeItem(SPOT_KEY);
+      if (S.view === 'ballot' && S.ui.view === 'ballot' && S.ballot && !S.tryMode) window.sessionStorage.setItem(SPOT_KEY, JSON.stringify({ key: S.ballot.key, ...spotNow() }));
+      else window.sessionStorage.removeItem(SPOT_KEY);
     } catch { /* ignore */ }
   });
 }
-/* The spot, once, if it's this ballot's. The browser's own scroll is back on when the page has finished loading: sooner,
-   and it could still move the page. */
+/* The spot, once, if it's this ballot's. It's erased here, once used, and not when it's read: a page reloaded before it
+   has finished loading may never hear that it's going (Safari). The browser's own scroll is back on when the page has
+   finished loading: sooner, and it could still move the page. */
 function takeSpot(key: string): Spot | null {
   const at = kept;
   if (!at) return null;
   kept = null;
+  try { window.sessionStorage.removeItem(SPOT_KEY); } catch { /* ignore */ }
   const on = (): void => { window.setTimeout(() => { try { history.scrollRestoration = 'auto'; } catch { /* ignore */ } }); };
   if (document.readyState === 'complete') on(); else window.addEventListener('load', on, { once: true });
   return at.key === key ? at : null;

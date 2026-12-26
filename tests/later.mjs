@@ -101,6 +101,28 @@ block('An address', async () => {
   quiet(page, 'An address'); await ctx.close();
 });
 
+block('The guide as it was', async () => {
+  // On November's ballot today, February's is a tap away. In the guide as it was on Oct 30 it isn't: going back to that
+  // day from it would show February's races under October's date.
+  const go = '.plan-next [data-act="other-ballot"]';
+  const now = await visit('/');
+  await now.page.fill('#zip', '60619'); await toBallot(now.page);
+  await now.page.tap('[data-act="other-ballot"]');
+  await now.page.waitForFunction(() => !document.querySelector('.elect') && document.querySelector('.plan-next'));
+  check('November’s ballot today opens February’s', !!(await now.page.$(go)));
+  quiet(now.page, 'November’s ballot today'); await now.ctx.close();
+  const { ctx, page } = await visit('/?try=before');
+  await page.fill('#zip', '60619'); await toBallot(page);
+  await page.tap('[data-act="see-landed"]');
+  await page.waitForSelector('.plan-next');
+  check('As it was, the results say when Chicago votes next, with no way to its ballot in there', /Feb 23, 2027/.test(await text(page, '.plan-next')) && !(await page.$(go)), await text(page, '.plan-next'));
+  await page.waitForTimeout(700);
+  await page.tap('[data-act="see-before"]');
+  await page.waitForSelector('[data-act="see-landed"]');
+  check('and Oct 30 is November’s ballot', (await rows(page)).length > 5 && (await rows(page)).every((x) => !/^il-chicago-2027-/.test(x)));
+  quiet(page, 'The guide as it was'); await ctx.close();
+});
+
 block('No ward yet', async () => {
   const { ctx, page } = await visit('/');
   await page.waitForSelector('.ahead:not(.ahead-wait)');

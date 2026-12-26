@@ -245,7 +245,7 @@ function turnDay(day: 'before' | 'after'): void {
   render();
   tickResults();
 }
-/* Framed only (address.ts): the row at the top of the screen, for a step to come back to. */
+/* The row at the top of the screen, for a step to come back to when framed (address.ts), and for a reload (below). */
 function spotNow(): Spot {
   for (const r of document.querySelectorAll<HTMLElement>('.ledger .row[id]')) {
     const b = r.getBoundingClientRect();
@@ -256,8 +256,49 @@ function spotNow(): Spot {
 function toSpot(at: Spot | null): void {
   window.scrollTo(0, at?.y || 0);
   const el = at?.id && at.y ? document.getElementById(at.id) : null;
-  if (el) window.scrollBy(0, el.getBoundingClientRect().top - at!.top!);
+  if (!el) return;
+  const now = el.getBoundingClientRect(), under = topEdge() + 4;
+  // Open and read partway down then, closed now: its own line, not the rows after it.
+  window.scrollBy(0, now.top - (at!.top! + now.height > under ? at!.top! : under));
 }
+
+/* A reload comes back to the row you were on. Opening a ballot starts it at the top, and the browser puts its own scroll
+   back at about the same moment, so whichever came last won (Dec 25, 2026: your place was lost about half the time). The
+   spot is written down for this tab as the page goes, and used by the first ballot that opens after a reload, or after
+   Back from another site; until then the browser is told to leave the scroll alone. A row's name and two heights,
+   never a pick. */
+const SPOT_KEY = 'vg-spot';
+let kept: (Spot & { key: string }) | null = null;
+if (!framed) {
+  try {
+    const how = (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined)?.type;
+    const was = JSON.parse(window.sessionStorage.getItem(SPOT_KEY) || 'null') as (Spot & { key: string }) | null;
+    if (was && typeof was.y === 'number' && (how === 'reload' || how === 'back_forward')) { kept = was; history.scrollRestoration = 'manual'; }
+    else { window.sessionStorage.removeItem(SPOT_KEY); if (history.scrollRestoration === 'manual') history.scrollRestoration = 'auto'; } // left so by a load that didn't finish
+  } catch { /* the browser's own try, as before */ }
+  window.addEventListener('pagehide', () => {
+    if (kept) return; // going again before the ballot came: the spot written down last time still holds
+    try {
+      if (S.view === 'ballot' && S.ui.view === 'ballot' && S.ballot && !S.tryMode) window.sessionStorage.setItem(SPOT_KEY, JSON.stringify({ key: S.ballot.key, ...spotNow() }));
+      else window.sessionStorage.removeItem(SPOT_KEY);
+    } catch { /* ignore */ }
+  });
+}
+/* The spot, once, if it's this ballot's. The browser's own scroll is back on when the page has finished loading: sooner,
+   and it could still move the page. */
+function takeSpot(key: string): Spot | null {
+  const at = kept;
+  if (!at) return null;
+  kept = null;
+  try { window.sessionStorage.removeItem(SPOT_KEY); } catch { /* ignore */ }
+  const on = (): void => { window.setTimeout(() => { try { history.scrollRestoration = 'auto'; } catch { /* ignore */ } }); };
+  if (document.readyState === 'complete') on(); else window.addEventListener('load', on, { once: true });
+  return at.key === key ? at : null;
+}
+/* The page has started, whatever it opened: a spot nothing used is let go, so it can't move a ballot opened later. Not
+   when the ballot didn't load: "Try again" still wants it. So does a second quick reload, since Safari calls off the
+   page's requests before it tells the page it's going, and that looks the same. */
+export function dropSpot(): void { if (!S.loadErr) takeSpot(''); }
 onBack((st, at) => {
   const day = query().get('try') === 'before' ? 'before' : 'after';
   if (asItWas() && S.tryMode !== day) turnDay(day);
@@ -471,7 +512,8 @@ async function loadBallot(st: string, ids: string[], zip: string, opts: OpenOpts
     else if (opts.share || opts.how) shown(ballot, opts.share ? 'shared' : opts.how!);
     if (opts.share) track('share', { act: 'opened' });
     if (!door) switchOnNow();
-    if (!door) window.scrollTo(0, 0);
+    const spot = takeSpot(ballot.key);
+    if (!door) toSpot(opts.how === 'returning' && !opts.share ? spot : null);
     if (S.pending) $('[data-fk="restore-yes"]')?.focus();
     watchAdds('load');
     lastCarried = carried;
@@ -1002,7 +1044,8 @@ export function offerResume(): void {
   const done = items.filter((i) => i.done).length;
   if (!done || done === items.length) return;
   S.ui.resume = true;
-  render(['restore']);
+  // Partway down after a reload, the note goes in above you and what you're reading stays put.
+  if (window.scrollY > 0) anchored(() => render(['restore'])); else render(['restore']);
 }
 export function dismissResume(): void {
   if (!S.ui.resume) return;

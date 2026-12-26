@@ -17,6 +17,7 @@
     "test:after": "node tests/after.mjs",
     "test:later": "node tests/later.mjs",
     "test:offline": "node tests/offline.mjs",
+    "test:reload": "node tests/reload.mjs",
     "sweep": "node tests/sweep.mjs",
     "shots": "node tests/shots.mjs",
     "playwright:install": "playwright install chromium",

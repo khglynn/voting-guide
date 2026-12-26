@@ -96,6 +96,55 @@ for (const [size, viewport] of [['phone', { width: 390, height: 844 }], ['laptop
   }
   await ctx.close();
 }
+// A second election: the ballot a Chicago ZIP opens after November is February's (data/elections/). Its spot is its own,
+// and never November's, which is still a link away.
+for (const [size, viewport] of [['phone', { width: 390, height: 844 }], ['laptop', { width: 1280, height: 860 }]]) for (const wait of [0, 1500]) {
+  const ctx = await browser.newContext({ viewport, serviceWorkers: 'block', ...(size === 'phone' ? { hasTouch: true, isMobile: true } : {}) });
+  if (BYPASS) await ctx.route((u) => u.origin === new URL(BASE).origin, (r) => r.continue({ headers: { ...r.request().headers(), 'x-vercel-protection-bypass': BYPASS } }));
+  let slow = 0;
+  await ctx.route((u) => u.origin !== new URL(BASE).origin || u.pathname.startsWith('/_vercel/') || u.pathname.startsWith('/results/'), (r) => r.abort());
+  await ctx.route('**/data/state-*.json', async (r) => { if (slow) await new Promise((done) => setTimeout(done, slow)); await r.fallback(); });
+  const page = await ctx.newPage(), name = `${engine}, ${size}, ${wait ? 'slow' : 'quick'} data, Chicago's February ballot`;
+  const settled = async () => { await page.waitForSelector('#plan', { timeout: 15000 }); await page.waitForTimeout(700); };
+  const again = async () => { await page.reload(); await settled(); return page.evaluate(atTop); };
+  const half = async () => { await page.evaluate(() => scrollTo(0, Math.round((document.documentElement.scrollHeight - innerHeight) / 2))); await page.waitForTimeout(200); return page.evaluate(atTop); };
+  const key = () => page.evaluate((k) => JSON.parse(localStorage.getItem(k)).last.key, KEY);
+  await page.goto(`${BASE}/?today=2026-12-25&now=12:00`);
+  await page.fill('#zip', '60619');
+  await page.waitForSelector('[data-act="setup-done"]');
+  await page.locator('[data-act="setup-done"]').first().click();
+  await settled();
+  slow = wait;
+  const feb = await key();
+  let was = await half(), now = await again();
+  check(`${name}: halfway down, the same row is at the top of the screen`, /2027-02-23/.test(feb) && was.y > 300 && near(was, now) && (await key()) === feb, JSON.stringify([feb, was, now]));
+  await page.evaluate(() => scrollTo(0, 0));
+  await page.locator('#i-il-chicago-2027-mayor > [data-act="row"]').click();
+  await page.waitForTimeout(750);
+  await page.locator('#i-il-chicago-2027-mayor [data-act="skip"]').click();
+  await page.waitForTimeout(750);
+  was = await half();
+  now = await again();
+  check(`${name}: with a race marked, the welcome back note is above and the row is the same`, near(was, now) && await page.evaluate(() => /Welcome back/.test(document.body.innerText)), JSON.stringify([was, now]));
+  if (wait) {
+    await page.reload({ waitUntil: 'commit' });
+    await page.waitForTimeout(700);
+    now = await again();
+    check(`${name}: reloaded twice, the second before the ballot came, still the same row`, near(was, now), JSON.stringify([was, now]));
+  }
+  // November's, from the same tab: its own spot, and February's never lands on it nor the other way round.
+  await page.locator('[data-act="other-ballot"]').first().click();
+  await page.waitForFunction(() => !document.querySelector('.elect') && document.querySelector('#plan'));
+  await page.waitForTimeout(700);
+  const nov = await key();
+  was = await half();
+  now = await again();
+  check(`${name}: November's ballot, after it, keeps its own spot`, nov !== feb && !/2027/.test(was.id) && near(was, now) && (await key()) === nov, JSON.stringify([nov, was, now]));
+  await page.evaluate(([k, to]) => { const s = JSON.parse(localStorage.getItem(k)); s.last.key = to; localStorage.setItem(k, JSON.stringify(s)); }, [KEY, feb]);
+  now = await again();
+  check(`${name}: a reload that opens the other election's ballot starts at its top`, (await key()) === feb && now.y === 0, JSON.stringify(now));
+  await ctx.close();
+}
 await browser.close();
 }
 console.log(`\n${all - bad} of ${all} passed.`);

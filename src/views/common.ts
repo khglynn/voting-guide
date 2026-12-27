@@ -66,6 +66,12 @@ export const HIDE = 'Hide races I’ve decided';
    ballot's head reads "Endorsements: Off". */
 export const SHOW_ENDS = 'Show endorsements';
 
+/* Where a bug or an idea about the guide itself goes (Kevin, Dec 27: one board for every site of his, where you can see
+   what came of it and back what others want). A plain link in a tab of its own, straight to the box; it carries nothing
+   from here, so it can't say which ballot or race was open. A wrong fact on a race still goes with that race, through
+   the report form, which the request pipeline reads. */
+export const BOARD_URL = 'https://feedback.kevinhg.com/vote/new?what=bug';
+
 /* Kevin's name, linked to his site (the foot's first line, How this guide works), and the coffee the
    shelf's Support offers: a plain link, so nothing third-party loads (Kevin, Oct 21: Support replaces
    the foot's coffee line). */

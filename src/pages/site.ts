@@ -360,7 +360,7 @@ function shell(s: Shell, a: Assets, footer: string): string {
 <meta property="og:url" content="${esc(url)}">
 <meta property="og:title" content="${esc(s.title)}">
 <meta property="og:description" content="${esc(s.description)}">
-<meta property="og:image" content="${ORIGIN}/og.jpg">
+<meta property="og:image" content="${ORIGIN}/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">

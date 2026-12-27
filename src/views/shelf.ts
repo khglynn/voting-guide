@@ -20,7 +20,7 @@ import { ahead } from '../model/elections';
 import { lastErrors, lastErrorId } from '../errors';
 import { inApp } from '../native';
 import { framed } from '../address';
-import { FORM, formURL, ext, isOpen, kevinLink, reportWhere, BUY_ME_A_COFFEE_URL, UNDERWAY_SRC, shelfAttrs, afterClose } from './common';
+import { FORM, formURL, ext, isOpen, kevinLink, reportWhere, BUY_ME_A_COFFEE_URL, UNDERWAY_SRC, shelfAttrs, afterClose, guidePage } from './common';
 
 export const SHELF_TITLE: Record<ShelfKind, string> = {
   cities: 'Cities in the guide', how: 'How this guide works', report: 'Report a problem', city: 'Request a city', support: inApp ? 'Say thanks' : 'Support the guide', source: 'Add a source',
@@ -114,7 +114,7 @@ export const requiredOf = (r: Shelf): string => (isFollow(r) ? 'reach' : r.kind 
 /* ---------- what a form sends along by itself ---------- */
 /* The page it was opened on, in the words the guide uses for its pages. */
 function pageName(): string {
-  const page = S.view !== 'ballot' || !S.ballot ? 'First page' : S.ui.view === 'cheat' ? 'My plan' : S.ui.view === 'pass' ? 'Help friends vote' : 'Your ballot';
+  const page = guidePage();
   return S.ui.reader ? `${page}, Full details` : page;
 }
 /* The browser in a few words, not the whole user agent: "Safari 18 on iPhone, 390px wide". The app a

@@ -553,7 +553,7 @@ ${list([
 ${list([
     'A request or a problem report goes to Kevin’s Google Form with what you typed, the page or race it’s about, and your place and ZIP code. You can add an email or phone number if you want an answer.',
     'A problem report also carries your browser and device type, your screen’s width, and any errors the page caught. The form lists all of it under “What’ll be sent” before you send.',
-    'A bug or an idea about the guide goes to <a href="https://feedback.kevinhg.com/vote" target="_blank" rel="noopener">Kevin’s board</a> with your words and nothing else: no name, no email, no ballot, no place. Once you send one, the board keeps a random number in a cookie of its own, so you can see what came of it. Others see an idea only once Kevin puts it up, reworded, never as you typed it.',
+    'On the web, “Bug or idea?” at the foot of the guide opens <a href="https://feedback.kevinhg.com/vote" target="_blank" rel="noopener">Kevin’s board</a> instead. It gets your words and which page you were on, like “My plan”: no name, no email, no ballot, no place. Once you send one, the board keeps a random number in a cookie of its own, so you can see what came of it. Others see an idea only once Kevin puts it up, reworded, never as you typed it.',
     'We use it to fix the guide and answer you.',
     `To have one deleted, <a href="/help">ask us</a>.`,
   ])}

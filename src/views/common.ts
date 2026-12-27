@@ -70,7 +70,8 @@ export const SHOW_ENDS = 'Show endorsements';
    what came of it and back what others want). A plain link in a tab of its own, straight to the box, with which of the
    guide's four pages it was tapped on and nothing else: never the place, the ballot or the race. A wrong fact on a race
    still goes with that race, through the report form, which the request pipeline reads. */
-export const boardUrl = (): string => `https://feedback.kevinhg.com/vote/new?what=bug&amp;at=${encodeURIComponent(guidePage())}`;
+export const BOARD_URL = 'https://next.kevinhg.com/vote';
+export const boardUrl = (): string => `${BOARD_URL}/new?what=bug&amp;at=${encodeURIComponent(guidePage())}`;
 
 /** Which page of the guide this is, as a report names it. */
 export const guidePage = (): string => (S.view !== 'ballot' || !S.ballot ? 'First page' : S.ui.view === 'cheat' ? 'My plan' : S.ui.view === 'pass' ? 'Help friends vote' : 'Your ballot');

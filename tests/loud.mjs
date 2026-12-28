@@ -14,7 +14,7 @@ export const loud = (page) => page.evaluate(() => {
   return body.innerHTML.replace(/<!--[\s\S]*?-->/g, '').replace(/\s+/g, ' ').trim();
 });
 /* And the only words in it: the skip link's, and the foot's where there is one. */
-export const onlyFoot = (html) => /^Skip to your ballot( Covers \d+ cities where Kevin HG’s friends live\. How this guide works · Report a problem · Request a city · Support)?$/
+export const onlyFoot = (html) => /^Skip to your ballot( Covers \d+ cities where Kevin HG’s friends live\. How this guide works · Bug or idea\? · Request a city · Support)?$/
   .test(html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').replace(/ ([.’])/g, '$1').trim());
 /* Its stand-in, for a page opened as vote.kevinhg.com: how it was loaded and what the page told it. */
 export const OWN = `(() => {

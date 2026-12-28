@@ -16,6 +16,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 import { loud, onlyFoot, OWN, told } from './loud.mjs';
+import { uncounted } from './uncounted.mjs';
 const { chromium } = await import(process.env.PW_PATH || 'playwright');
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -47,10 +48,8 @@ async function newPage(opts = {}) {
   // Nor in Kevin's Sentry: a check that throws on purpose must never file a crash report there. The crash
   // report checks catch the envelopes with page.route (catchCrash), which comes before this.
   await ctx.route(isSentry, (route) => route.abort());
-  // Nor in Vercel's visit counts (src/stats.ts): a run against a Vercel preview or production (BASE=...) gets
-  // an empty script, so it never fetches the real one (which sends nothing under a test browser anyway), and a
-  // 404 before Web Analytics is on can't show up as a console error. The visit-count checks answer it themselves.
-  await ctx.route((u) => u.pathname.startsWith('/_vercel/insights/'), (route) => route.fulfill({ status: 200, contentType: 'text/javascript', body: '' }));
+  // Nor in either count of visits. The visit-count checks answer for both themselves.
+  await uncounted(ctx);
   // Nor Kevin's form script's request status, nor a request's branch preview (src/model/adds.ts): the checks that
   // read them answer with fixtures (fakeAdds), which come before this.
   await ctx.route('https://script.google.com/macros/**', (route) => route.abort());

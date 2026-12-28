@@ -315,7 +315,7 @@ block('Kevin’s own count', async () => {
       await page.waitForFunction(() => !document.querySelector('#r-sheet .sheet-panel'));
     }
     await page.tap('.foot [data-act="cheat"]'); await page.waitForSelector('#cheat');
-    await note('ballot'); // the same foot
+    await note('My plan'); // the foot's "Bug or idea?" link names the page it's on
     await page.tap('.foot [data-v="pass"]'); await page.waitForSelector('#pass');
     await note('first page'); // no foot, as there: the page draws its own
     const said = await told(page);
@@ -340,7 +340,7 @@ block('Kevin’s own count', async () => {
     'Chicago’s, from the first page’s line': async (page) => { await page.tap('.ahead button'); },
   };
   const said = await Promise.all(Object.entries(walks).map(([who, open]) => walk(who, open)));
-  for (const [screen, by] of seen) check(`Kevin’s own count: outside its quiet parts, the ${screen} is the same for Chicago as for Austin, whatever is open or picked`, by.size === 1 && onlyFoot([...by.keys()][0]), [...by].map(([is, who]) => `${[...new Set(who)].join(' and ')}: ${is.slice(0, 600)}`).join(' || '));
+  for (const [screen, by] of seen) check(`Kevin’s own count: outside its quiet parts, “${screen}” is the same for Chicago as for Austin, whatever is open or picked`, by.size === 1 && onlyFoot([...by.keys()][0]), [...by].map(([is, who]) => `${[...new Set(who)].join(' and ')}: ${is.slice(0, 600)}`).join(' || '));
   // The same fixed words, with "Gave a ZIP" only from those who typed one.
   const plain = 'screen:  > step: Gave a ZIP > screen: The ballot > step: Saw their ballot > step: Opened a race > screen: Full details > screen: The ballot > screen: My plan > screen: Help friends vote';
   const names = Object.keys(walks);

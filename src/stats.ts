@@ -183,8 +183,9 @@ function tell(kind: 'step' | 'screen', name: string): void {
 /* How far this visit got, each step once: how many races someone opened is nobody's business either. */
 export function tellStep(name: OwnStep): void { if (!said.has(name)) { said.add(name); tell('step', name); } }
 export function tellScreen(name: OwnScreen): void { tell('screen', name); }
-/* The script takes a plain word after the address's # for a screen's name, and no link of the guide's has one, so
-   #chicago-il could only be someone's own. It goes before the script can read it; a save link isn't one, and stays. */
+/* The script takes a plain word after the address's # for a screen's name. The guide's own is the skip link's (#r-ballot),
+   whose jump is made by then, so any other, like #chicago-il, is someone's own. It goes before the script can read it; a
+   save link isn't a plain word, and stays. */
 function dropWord(): void {
   if (/^#[/!]?[a-z][\w/-]*$/i.test(location.hash)) history.replaceState(history.state, '', location.pathname + location.search);
 }

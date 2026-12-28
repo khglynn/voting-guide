@@ -43,6 +43,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { uncounted } from './uncounted.mjs';
 
 const { chromium } = await import(process.env.PW_PATH || 'playwright');
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -412,9 +413,7 @@ function fail(ballot, what, detail = '') { fails.push({ ballot, what, detail });
 async function phone(browser) {
   const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: W, height: 820 }, deviceScaleFactor: 1, hasTouch: true, isMobile: true });
   if (BYPASS) await ctx.route((u) => u.origin === ORIGIN, (route) => route.continue({ headers: { ...route.request().headers(), 'x-vercel-protection-bypass': BYPASS } }));
-  // Vercel's visit counts (src/stats.ts) load on a Vercel preview or production: an empty script stands in, so a
-  // sweep never fetches the real one or counts as a visit, and a 404 before Web Analytics is on isn't an error.
-  await ctx.route((u) => u.pathname.startsWith('/_vercel/insights/'), (route) => route.fulfill({ status: 200, contentType: 'text/javascript', body: '' }));
+  await uncounted(ctx);
   const page = await ctx.newPage();
   await page.addInitScript(PRESS);
   page.errs = [];
@@ -508,7 +507,7 @@ async function sweepSplit(browser, ballot) {
   let bad = 0;
   const no = (what, detail) => { bad++; fail(ballot.name, what, detail); };
   try {
-    await ctx.route((u) => u.pathname.startsWith('/_vercel/insights/'), (route) => route.fulfill({ status: 200, contentType: 'text/javascript', body: '' }));
+    await uncounted(ctx);
     const page = await ctx.newPage();
     await page.addInitScript(PRESS);
     await page.goto(`${BASE}/?today=${TODAY}`, { waitUntil: 'domcontentloaded' });

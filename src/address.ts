@@ -34,6 +34,10 @@ let heard: (st: Step, at: Spot | null) => void = () => {};
 let where: () => Spot = () => ({ y: window.scrollY });
 
 export const query = (): URLSearchParams => new URLSearchParams(framed ? search : location.search);
+/* ?try=example: the finished ballot to look at (model/example.ts). True for the whole visit, since every way out of it opens the
+   guide again; so whatever must never happen on it (a save, a count, a send) can ask here. A save link in the same address
+   is someone's own ballot, and wins. */
+export const onExample = !framed && typeof location !== 'undefined' && query().get('try') === 'example' && !/^#v[12]~/.test(location.hash);
 /* The step the page is on. */
 export const step = (): Step => (framed ? steps[steps.length - 1].state : (history.state as Step | null) || {});
 /* How many steps in from where the visit opened (framed only). */

@@ -164,8 +164,9 @@ export const S = {
     noteOpen: new Set(), reader: null, sheet: null, report: null, sheetFrom: null, sheetBack: null, addrOpen: false, addrBusy: false, addrMsg: null, addrFail: '', addrCounty: null, addrPoint: null, addrFound: null, addrMoved: null, addrWhich: null, addrMaps: [], addrMapsPending: false, saveOpen: false, copyFallback: null, bulk: null, bulkWhy: null, addrFilled: null, lensEmptied: false,
     setupFill: false, setupOnly: false, resume: false, covAsk: '', srcQ: '', wiQ: '',
   } as UI,
-  /* A visit that is never saved and never touches the picks this device has. ?try=fresh|aunt|straight|sources puts
-     a scenario on whatever ballot opens (`scenario` below). ?try=before is the guide as it was the Friday before the
+  /* A visit that is never saved and never touches the picks this device has. ?try=example is the finished ballot anyone
+     can look at (model/example.ts). ?try=fresh|aunt|straight|sources puts a scenario on whatever ballot opens
+     (`scenario` below), for trying the guide out ourselves. ?try=before is the guide as it was the Friday before the
      election, working as it did then; "See how it landed" on it turns this to `after`: today, with the picks made
      there beside the results (app.ts visitDay). `after` has no address of its own: a reload is an ordinary visit. */
   tryMode: null as string | null,
@@ -190,8 +191,9 @@ export const S = {
 };
 
 export const asItWas = (): boolean => S.tryMode === 'before' || S.tryMode === 'after';
-/* The four scenarios fill the ballot in for you, so they skip the first page's step 2; the guide as it was doesn't. */
-export const scenario = (): string | null => (S.tryMode && /^(fresh|aunt|straight|sources)$/.test(S.tryMode) ? S.tryMode : null);
+export const isExample = (): boolean => S.tryMode === 'example';
+/* The example and the four scenarios fill the ballot in for you, so they skip the first page's step 2; the guide as it was doesn't. */
+export const scenario = (): string | null => (S.tryMode && !asItWas() ? S.tryMode : null);
 
 /* ---------- saved state (localStorage, per ballot) ---------- */
 const KEY = 'vg2';
@@ -212,7 +214,7 @@ export function savedBallot(key: string): BallotState | null {
 let saveTimer: number | undefined;
 let savePending = false;
 export function persist(now = false): void {
-  if (S.tryMode) return; // a "try as" scenario never touches the real saved picks
+  if (S.tryMode) return; // the example, a scenario, the guide as it was: none touches the real saved picks
   // The first page saves nothing: someone who leaves before "Show my ballot" finds it again.
   const run = () => {
     if (S.view !== 'ballot') return;

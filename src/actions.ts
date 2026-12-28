@@ -2,7 +2,7 @@
    v2's pick vocabulary byte for byte (YES/NO/SKIP/DONE/PICK, candidate names, "id|name" keys),
    because the save link and saved picks depend on it. */
 import type { Contest, Item } from './types';
-import { S, persist, emptyBallotState, asItWas, type View, type Shelf, type ShelfKind } from './state';
+import { S, persist, emptyBallotState, asItWas, isExample, type View, type Shelf, type ShelfKind } from './state';
 import { status, sectionOf, rankMax, ordinal, chosenIds, entriesBySection, pageWalk, sameSeat, OTH_KEY, type SectionKey } from './ballot';
 import { toast, hideToast, copyText, announce, hash, plural, todayISO, topEdge } from './util';
 import { render, renderRow, renderSection, renderSummaries, renderOff, renderLens, flushLens, markBehind, renderBallot, renderAddr, rowEl, scrollRowIntoView, rowTop, holdRow, opensLow, anchored, $, withFocusKept } from './render';
@@ -752,15 +752,17 @@ A['sheet-close'] = () => {
    opens over the sheet it came from (all sources) and goes back to it; from the menu it takes the
    menu's place, as Quick picks does; over Full details, which waits behind it. */
 const cantSend = (how: string): void => {
-  toast(`This copy can’t send anything. ${how} at vote.kevinhg.com.`, { label: 'Open it', act: 'live' });
+  const [says, label] = isExample() ? ['Nothing is sent from the example ballot.', 'Start your own'] : [`This copy can’t send anything. ${how} at vote.kevinhg.com.`, 'Open it'];
+  toast(says, { label, act: 'live' });
   const t = $('.toast'); if (!t) return;
   t.inert = false; // Full details may still be open under it
   const go = t.querySelector('button'); // a link, since Safari can turn away a tab opened by a script
-  if (go) go.outerHTML = `<a href="${SITE}" target="_blank" rel="noopener" data-fk="toast-act">Open it</a>`;
+  if (go) go.outerHTML = `<a href="${isExample() ? location.pathname : SITE}"${isExample() ? '' : ' target="_blank" rel="noopener"'} data-fk="toast-act">${label}</a>`;
 };
 A.shelf = (d, el) => {
-  // Shown inside Kevin's own site, the page can't send. Said before anyone types, with the way to the guide that can.
-  if (framed && isForm((d.kind || 'report') as ShelfKind)) {
+  // Shown inside Kevin's own site, the page can't send, and a note from the example ballot would read as a voter's. Said
+  // before anyone types, with the way to the guide that can.
+  if ((framed || isExample()) && isForm((d.kind || 'report') as ShelfKind)) {
     if (S.ui.sheet) { S.ui.sheet = null; S.ui.sheetBack = null; render(['sheet']); flushLens(); } // a note over an open sheet is out of the keyboard's reach
     cantSend((d.kind || 'report') === 'report' ? 'Report it' : 'Ask');
     return;
@@ -911,7 +913,7 @@ A['cov-ask'] = async () => {
   const c = covOf();
   if (!c || !c.ask || c.state !== 'none' || S.ui.covAsk === 'sending') return;
   // The guide as it was, or a scenario, leaves nothing behind, a request to Kevin included.
-  if (framed) { cantSend('Ask'); return; }
+  if (framed || isExample()) { cantSend('Ask'); return; }
   if (S.tryMode) { toast('Nothing is sent from this visit. Open today’s guide to ask.'); return; }
   const ask = c.ask;
   S.ui.covAsk = 'sending';

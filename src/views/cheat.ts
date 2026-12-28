@@ -4,7 +4,7 @@
    on is its own step after it. Test hooks: #cheat and #r-print tables, tr[data-cs] rows. */
 import { figureHTML } from './figure';
 import type { Contest, Item } from '../types';
-import { S, encodeShare } from '../state';
+import { S, encodeShare, isExample } from '../state';
 import { SECTIONS, entriesBySection, status, decisionItems, unclaimed, isMultiJudge, isRCV, isMaybe, ranksOf, ordinal } from '../ballot';
 import { esc, fmtDate, todayISO } from '../util';
 import { cheatTitle, pickLabel } from '../model/labels';
@@ -117,7 +117,7 @@ function whatsNextHTML(forPrint: boolean): string {
   const h = b.howto;
   const where = b.places.length ? b.places.map((p) => p.label).join(' or ') : b.stateName;
   return `<div class="cheat">${forPrint ? '' : '<span class="sheet-top" aria-hidden="true"></span><span class="sheet-fill" aria-hidden="true"></span><span class="sheet-bot" aria-hidden="true"></span>'}
-    <div class="cheat-head"><p class="kick">${esc(where)}${S.b.zip ? `, ${esc(S.b.zip)}` : ''}. After the ${esc(fmtDate(h.election_date, { weekday: false }))} election</p>
+    <div class="cheat-head"><p class="kick">${isExample() ? 'Example ballot. ' : ''}${esc(where)}${S.b.zip ? `, ${esc(S.b.zip)}` : ''}. After the ${esc(fmtDate(h.election_date, { weekday: false }))} election</p>
       ${forPrint ? '<h2 id="cs-p">What’s next</h2>' : '<div class="step cs-step"><h2 id="cs-h">What’s next</h2></div>'}
       <p class="sub">Your ballot, and the dates that still matter.</p>
       <div class="remind">${countLines(h).map((x) => `<p>${esc(x)}</p>`).join('')}</div></div>
@@ -219,7 +219,7 @@ export function cheatSectionHTML(): string {
     <div class="cheat-acts screen-only">
       <button class="cbtn dark" data-act="print" data-fk="cs-print">Print</button>
       <button class="cbtn" data-act="copy" data-fk="cs-copy">Copy as text</button>
-      <button class="cbtn wide" data-act="save-open" aria-expanded="${S.ui.saveOpen}" data-fk="cs-save">Save a link to my picks</button>
+      ${isExample() ? '' : `<button class="cbtn wide" data-act="save-open" aria-expanded="${S.ui.saveOpen}" data-fk="cs-save">Save a link to my picks</button>`}
     </div>
     ${S.ui.copyFallback ? `<label class="small screen-only" for="cf">Copy didn’t work here. Select this text and copy it.</label><textarea class="copy-fallback screen-only" id="cf" readonly>${esc(S.ui.copyFallback)}</textarea>` : ''}
     ${S.ui.saveOpen ? `<div class="save screen-only">

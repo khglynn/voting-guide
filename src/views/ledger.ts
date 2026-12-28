@@ -5,7 +5,7 @@
      data-q="<group key>" on district questions, data-act on every control,
      .sec[data-sec] with .sec-count, .unopp .disc for unopposed races, .bar-txt in the bar. */
 import type { Contest, HeadsUp, Item, Measure, PlaceBundle } from '../types';
-import { S, type BallotState } from '../state';
+import { S, isExample, type BallotState } from '../state';
 import {
   SECTIONS, type SectionKey, type Entry, type Group, entriesBySection, status, isDecision, sectionOf, decisionItems, isMultiJudge, isMaybe,
   OTH_KEY, otherSchools, othOpen, unclaimed, pageWalk, contestDistrict, sameSeat,
@@ -751,15 +751,16 @@ export let barAfter: boolean | null = null;
 export function barHTML(): string {
   if (!S.ballot) return '';
   barAfter = afterPolls(S.ballot.howto);
+  const example = isExample();
   // My plan (4) and Help friends vote (5): the left button goes back one step, always (Kevin, Oct 28: "the left
   // button always goes back one step"); the green one goes on, and on the last step shares the guide, the
   // step's own action (actions.ts A['share-guide']).
   if (S.ui.view !== 'ballot') {
     const last = S.ui.view === 'pass';
-    const go = last ? (messages().fam ? '<button class="fcta" data-act="share-guide" data-fk="bar-share">Share the guide</button>' : '')
+    const go = example ? OWN : last ? (messages().fam ? '<button class="fcta" data-act="share-guide" data-fk="bar-share">Share the guide</button>' : '')
       : S.tryMode === 'before' && !barAfter ? '<button class="fcta" data-act="see-landed" data-fk="bar-landed">See how it landed</button>' // as the page says (cheat.ts)
       : `<button class="fcta" data-act="view" data-v="pass" data-fk="bar-pass">${afterPolls(S.ballot.howto) ? 'Share the guide' : 'Help friends vote'}</button>`;
-    return `<div class="foot screen-only" role="region" aria-label="Navigation"><div class="foot-in two">
+    return `<div class="foot screen-only" role="region" aria-label="Navigation">${example ? exampleFoot() : ''}<div class="foot-in two">
       <button class="ftog" data-act="view" data-v="${last ? 'cheat' : 'ballot'}" data-fk="bar-back">${last ? (afterPolls(S.ballot.howto) ? 'Back to What’s next' : 'Back to my plan') : 'Back to the ballot'}</button>
       ${go}</div></div>`;
   }
@@ -768,10 +769,10 @@ export function barHTML(): string {
   // on the rows yet; the left button opens the menu, so it says so ("≡ On this ballot", GPT copy pass), and What's
   // next is where My plan was. `data-results` marks the bar for the tests.
   if (afterPolls(S.ballot.howto)) {
-    return `${rail}<div class="foot screen-only" role="region" aria-label="Results" data-results>${footResHTML()}
+    return `${rail}<div class="foot screen-only" role="region" aria-label="Results" data-results>${example ? exampleFoot('<button class="linkbtn fr-next" data-act="cheat" data-fk="bar-cheat">What’s next</button>') : footResHTML()}
     <div class="foot-in ends">
       <button class="menu-btn" data-act="toc" aria-haspopup="dialog" data-fk="bar-menu">${BURGER}<span class="bar-txt">On this ballot</span></button>
-      <button class="fcta" data-act="cheat" data-fk="bar-cheat">What’s next</button>
+      ${example ? OWN : '<button class="fcta" data-act="cheat" data-fk="bar-cheat">What’s next</button>'}
     </div></div>`;
   }
   // The one counting rule (ballot.ts): a district question is one race until it's answered.
@@ -798,6 +799,10 @@ const REFRESH = '<svg class="rf-i" viewBox="0 0 14 14" aria-hidden="true" focusa
 export const refreshBtn = (fk: string): string => `<button class="linkbtn fr-btn" data-act="results-refresh" data-fk="${fk}"${R.checking ? ' aria-busy="true"' : ''}>${REFRESH}${R.checking ? 'Checking…' : 'Refresh'}</button>`;
 const refreshIcon = (): string => `<button class="fr-rf" data-act="results-refresh" data-fk="bar-refresh" aria-label="${R.checking ? 'Checking for new results' : 'Refresh results'}"${R.checking ? ' aria-busy="true"' : ''}>${REFRESH}</button>`;
 const DOT = '<i class="fr-d" aria-hidden="true"> · </i>';
+/* The example ballot's bar (model/example.ts), the one thing always in sight on it: the line says what this is, and the green
+   button is always the way to a ballot of your own. A plain link, so the guide opens afresh. */
+const exampleFoot = (next = ''): string => `<div class="foot-res" data-kind="example"><span class="fr-line"><b class="fr-w">Example ballot</b><span class="fr-at">${DOT}nothing is saved</span></span>${next}</div>`;
+const OWN = '<a class="fcta" href="./" data-fk="example-out">Start your own</a>';
 export function footResHTML(): string {
   const f = footInfo();
   if (!f) return '';

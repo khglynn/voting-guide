@@ -172,7 +172,7 @@ b, strong { font-weight: 600; }
 .trybar { margin: 6px 0 0; padding: 6px 10px; background: var(--dusk-tint); color: var(--dusk-ink); font-size: 13.5px; }
 /* The guide as it was (?try=before) says so, with the way on to the results and the way out. */
 div.trybar { padding: 9px 12px; font-size: 15px; line-height: 1.4; }
-.trybar .nw, .look .nw { white-space: nowrap; }
+.trybar .nw, .look .nw, .where .nw { white-space: nowrap; }
 .try-acts { display: flex; flex-wrap: wrap; column-gap: 20px; }
 .try-acts a, .try-acts .linkbtn { display: inline-flex; align-items: center; min-height: 44px; margin: 0 0 -8px; padding: 0; color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .try-acts .linkbtn { font-weight: 600; }
@@ -182,7 +182,6 @@ div.trybar { padding: 9px 12px; font-size: 15px; line-height: 1.4; }
    goes on to step 1 or the results. --edge keeps every jump, the rail and the page's top clear of it. */
 .framed { --edge: 66px; }
 .framed .reader { --edge: 0px; }
-.framed .toast a { display: inline-flex; align-items: center; }
 #r-was { position: fixed; top: 0; left: 0; right: 0; height: var(--edge); z-index: 51; box-sizing: border-box; background: var(--dusk-tint); color: var(--dusk-ink); border-bottom: 1px solid var(--rule-2); }
 #r-was:empty { display: none; }
 .was-in { max-width: 640px; margin: 0 auto; padding: 7px 16px 0; font-size: 14.5px; line-height: 19px; }
@@ -248,7 +247,8 @@ div.trybar { padding: 9px 12px; font-size: 15px; line-height: 1.4; }
 .zip-h { --mx: 9px; --my: 27px; }
 .front .addr-cta { margin-top: 10px; font-size: 15.5px; }
 .look-wait, .ahead-wait { visibility: hidden; }
-.look { margin-top: 12px; font-size: 15.5px; line-height: 1.45; color: var(--ink-2); }
+.look { margin-top: 14px; font-size: 15.5px; line-height: 1.45; color: var(--ink-2); }
+.look-ex { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; color: var(--ink); }
 .look .linkbtn { display: inline; min-height: 0; margin: -8px 0; padding: 8px 0; color: var(--ink); }
 .door-place { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 44px; margin-top: 6px; font-size: 16px; color: var(--ink-2); }
 .door-place b { color: var(--ink); }
@@ -768,7 +768,7 @@ body:has(#r-bar > .foot) { --rmb-places-room: calc(var(--foot-h) + 22px); }
 
 /* ---------- toast ---------- */
 .toast { position: fixed; left: 12px; right: 12px; bottom: calc(var(--foot-h) + env(safe-area-inset-bottom, 0px) + 10px); z-index: 80; background: var(--paper-green); box-shadow: var(--lie); color: var(--on-dusk); border-radius: 3px; padding: 8px 6px 8px 14px; min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 14.5px; line-height: 1.35; max-width: 600px; margin: 0 auto; }
-.toast button, .framed .toast a { min-height: 44px; padding: 0 12px; color: var(--on-dusk); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; flex: none; }
+.toast button, .toast a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: var(--on-dusk); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; flex: none; }
 
 /* ---------- sheets: more sources, party chooser ---------- */
 .scrim, .scrim-gone { position: fixed; inset: 0; background: var(--scrim); z-index: 60; }
@@ -1309,6 +1309,10 @@ a.res-st { color: var(--ink); text-decoration: underline; text-decoration-color:
 .foot-res a.fr-go { color: var(--ink); }
 .fr-btn { gap: 5px; font-size: 13.5px; color: var(--ink); }
 .fr-btn .rf-i { width: 13px; height: 13px; flex: none; }
+/* The example ballot's line and button (views/ledger.ts exampleFoot). */
+.foot-res[data-kind="example"] { padding-right: 16px; }
+.fr-next { flex: none; margin: -4px 0; padding: 0; color: var(--ink); }
+a.fcta { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
 /* The menu once the polls close: where results stand first. */
 .nv-res { padding: 2px 0 10px; border-bottom: 1px solid var(--rule-2); }
 .nv-rw { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }

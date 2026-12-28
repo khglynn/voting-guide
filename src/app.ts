@@ -1409,8 +1409,13 @@ export function openExample(): Promise<boolean> {
   return openBallot(EXAMPLE.st, [EXAMPLE.place], '', { noSetup: true, example: true });
 }
 /* Out of the example, to the guide opened afresh at `at` (a place, a state, a save link, or the first page), so nothing of
-   the example comes along. */
-export function leaveExample(at = ''): void { location.assign(location.pathname + at); }
+   the example comes along. What led here (the list of cities) has let go of the ballot by then, and a browser can bring this
+   very page back on Back, as it was left: then it opens again. A save link's address takes this one's place, so Back is the
+   example and not the link once more. */
+export function leaveExample(at = ''): void {
+  window.addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); });
+  location[at.startsWith('#') ? 'replace' : 'assign'](location.pathname + at);
+}
 
 /* ---------- "try as": the example, and scenarios for feeling the guide, never saved ---------- */
 function applyScenario(kind: string): void {

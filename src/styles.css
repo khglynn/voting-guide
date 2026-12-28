@@ -200,7 +200,7 @@ div.trybar { padding: 9px 12px; font-size: 15px; line-height: 1.4; }
 .mast-top { display: flex; align-items: center; justify-content: space-between; min-height: 30px; }
 .dateline { font-family: var(--f-display); font-weight: 600; font-variation-settings: "wdth" 88; letter-spacing: .015em; font-size: 13.5px; color: var(--muted); }
 .place { font-family: var(--f-display); font-weight: 800; font-size: clamp(44px, 15vw, 60px); line-height: .98; letter-spacing: -.01em; font-variation-settings: "wdth" 78; color: var(--print); margin-top: 4px; overflow-wrap: anywhere; }
-.place:focus { outline: none; }
+.place:focus, #pass-h:focus { outline: none; }
 .front .place { font-size: clamp(40px, 12vw, 52px); text-wrap: balance; }
 .where { margin-top: 8px; font-size: 15.5px; color: var(--ink-2); display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 6px; }
 .phone a, a[href^="tel:"] { white-space: nowrap; }

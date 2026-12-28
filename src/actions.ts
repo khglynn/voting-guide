@@ -751,7 +751,7 @@ A['sheet-close'] = () => {
    paywalled source's "Send it to us", the statewide-only note and the first page's "not covered". It
    opens over the sheet it came from (all sources) and goes back to it; from the menu it takes the
    menu's place, as Quick picks does; over Full details, which waits behind it. */
-const cantSend = (how: string): void => {
+const cantSend = (how = ''): void => {
   const [says, label] = isExample() ? ['Nothing is sent from the example ballot.', 'Start your own'] : [`This copy can’t send anything. ${how} at vote.kevinhg.com.`, 'Open it'];
   toast(says, { label, act: 'live' });
   const t = $('.toast'); if (!t) return;
@@ -943,11 +943,13 @@ A['shelf-share'] = async () => {
   if (S.ballot && S.view === 'ballot') {
     S.ui.report = null;
     S.ui.sheet = null;
-    // Focus lands on the bar's Share the guide either way (Codex, Oct 28: the usual path left it behind).
-    if (S.ui.view !== 'pass') { go('pass'); focusFk('bar-share'); return; }
+    // Focus lands on the bar's Share the guide either way (Codex, Oct 28: the usual path left it behind), or on the page's
+    // name where the bar has none (the example ballot's).
+    const toShare = (): void => focusFk($('[data-fk="bar-share"]') ? 'bar-share' : 'pass-h');
+    if (S.ui.view !== 'pass') { go('pass'); toShare(); return; }
     render(['sheet']);
     glideTo($('#pass'), 0);
-    focusFk('bar-share');
+    toShare();
     return;
   }
   const nav = navigator as Navigator & { share?: (d: ShareData) => Promise<void> };
@@ -1216,7 +1218,7 @@ A['setup-done'] = async () => { await showBallot(); };
 /* "Change" on the place line, after the place question: ask it again. */
 A.rechoose = () => { rechoose(); };
 A['saved-open'] = () => { openSaved(); };
-A['addr-open'] = () => { S.ui.addrOpen = true; S.ui.addrMsg = null; S.ui.addrFail = ''; S.ui.addrWhich = null; glide(['.addrbox', '.door-where'], () => renderAddr()); const i = $('#addr-in'); if (i) { i.scrollIntoView({ block: 'center' }); i.focus({ preventScroll: true }); } };
+A['addr-open'] = () => { if (isExample()) { cantSend(); return; } S.ui.addrOpen = true; S.ui.addrMsg = null; S.ui.addrFail = ''; S.ui.addrWhich = null; glide(['.addrbox', '.door-where'], () => renderAddr()); const i = $('#addr-in'); if (i) { i.scrollIntoView({ block: 'center' }); i.focus({ preventScroll: true }); } };
 A['addr-close'] = () => { S.ui.addrOpen = false; S.ui.addrMsg = null; S.ui.addrFail = ''; S.ui.addrWhich = null; glide(['.addrbox', '.door-where'], () => renderAddr()); repaintNear(false); focusFk($('[data-fk="addr-again"]') ? 'addr-again' : 'addr-open'); };
 /* "Not it? Try again" beside what the Census found, and "None of these" under several matches: the
    form again, with what you typed. */

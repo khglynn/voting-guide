@@ -1,4 +1,4 @@
-/* The example ballot, vote.kevinhg.com/?try=example (Dec 28, 2026): one finished ballot to look at, for someone who arrives
+/* The example ballot, vote.kevinhg.com/?try=example (Dec 28, 2026): one filled-in ballot to look at, for someone who arrives
    with no ZIP to type. The first page links to it (views/mast.ts), and another site can. Never call it a "sample ballot"
    on the page: that is what an election office sends voters, and the guide links to those.
 
@@ -11,8 +11,8 @@
    candidates of both parties, and two of the picks lost. Austin's papers agree on more names, but all thirteen are one party's.
    Chicago's own ballot is live until Feb 23, 2027.
 
-   What it never does: save, count as a visit, or send anything (`isExample`, address.ts `onExample`). It holds this one
-   ballot; any other asked for on it opens in the guide itself (app.ts leaveExample). */
+   What it never does: save, count as a visit, or take an address or a message to send (`isExample`, address.ts
+   `onExample`). It holds this one ballot; any other asked for on it opens in the guide itself (app.ts leaveExample). */
 import { S } from '../state';
 import { planAgree, planJudges, applyFills, forgetUndo } from './bulk';
 

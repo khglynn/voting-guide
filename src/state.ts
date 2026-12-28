@@ -164,7 +164,7 @@ export const S = {
     noteOpen: new Set(), reader: null, sheet: null, report: null, sheetFrom: null, sheetBack: null, addrOpen: false, addrBusy: false, addrMsg: null, addrFail: '', addrCounty: null, addrPoint: null, addrFound: null, addrMoved: null, addrWhich: null, addrMaps: [], addrMapsPending: false, saveOpen: false, copyFallback: null, bulk: null, bulkWhy: null, addrFilled: null, lensEmptied: false,
     setupFill: false, setupOnly: false, resume: false, covAsk: '', srcQ: '', wiQ: '',
   } as UI,
-  /* A visit that is never saved and never touches the picks this device has. ?try=example is the finished ballot anyone
+  /* A visit that is never saved and never touches the picks this device has. ?try=example is the filled-in ballot anyone
      can look at (model/example.ts). ?try=fresh|aunt|straight|sources puts a scenario on whatever ballot opens
      (`scenario` below), for trying the guide out ourselves. ?try=before is the guide as it was the Friday before the
      election, working as it did then; "See how it landed" on it turns this to `after`: today, with the picks made

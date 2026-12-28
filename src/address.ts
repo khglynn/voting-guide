@@ -34,7 +34,7 @@ let heard: (st: Step, at: Spot | null) => void = () => {};
 let where: () => Spot = () => ({ y: window.scrollY });
 
 export const query = (): URLSearchParams => new URLSearchParams(framed ? search : location.search);
-/* ?try=example: the finished ballot to look at (model/example.ts). True for the whole visit, since every way out of it opens the
+/* ?try=example: the filled-in ballot to look at (model/example.ts). True for the whole visit, since every way out of it opens the
    guide again; so whatever must never happen on it (a save, a count, a send) can ask here. A save link in the same address
    is someone's own ballot, and wins. */
 export const onExample = !framed && typeof location !== 'undefined' && query().get('try') === 'example' && !/^#v[12]~/.test(location.hash);

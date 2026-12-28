@@ -7,7 +7,7 @@
    Five questions: does the first page say the election is over, before its data has even arrived; does ?try=before
    open the whole guide on Oct 30 and lead to the results with the same picks; is nothing about that visit saved;
    does the browser's Back button agree with what the page says; and does the example ballot (?try=example) say what it is, leave
-   your own ballot alone, and count and send nothing. The day is pinned to Dec 24, so this passes any day. */
+   your own ballot alone, count nothing and take nothing to send. The day is pinned to Dec 24, so this passes any day. */
 const { chromium } = await import(process.env.PW_PATH || 'playwright');
 const BASE = (process.env.BASE || 'http://localhost:4173').replace(/\/$/, '');
 const BYPASS = process.env.VERCEL_AUTOMATION_BYPASS_SECRET || '';
@@ -153,7 +153,7 @@ const onExample = (page) => page.waitForSelector('.vz-dots .d');
   check('First page: the example ballot is one tap away, in sight and big enough for a thumb', door.says === 'See an example ballot' && door.h >= 44 && door.bottom < 820, JSON.stringify(door));
   await page.tap('[data-fk="example"]');
   await onExample(page);
-  check('The example: a finished Denver ballot, results beside its picks', (await text(page, 'h1')) === 'Denver' && (await text(page, '.vz-head')) === 'Your 30 picks: 28 won · 2 lost' && (await page.$$('.ledger .row[data-item]:not([data-undecided])')).length > 20, await text(page, '.vz-head'));
+  check('The example: a filled-in Denver ballot, results beside its picks', (await text(page, 'h1')) === 'Denver' && (await text(page, '.vz-head')) === 'Your 30 picks: 28 won · 2 lost' && (await page.$$('.ledger .row[data-item]:not([data-undecided])')).length > 20, await text(page, '.vz-head'));
   check('The example: says what it is and whose picks they are', (await text(page, '.trybar p')) === EXAMPLE_SAYS, await text(page, '.trybar p'));
   const bar = async () => [await text(page, '.foot .fr-line'), await text(page, '.foot .fcta')].join(' | ');
   const said = [await bar()];
@@ -194,10 +194,21 @@ const onExample = (page) => page.waitForSelector('.vz-dots .d');
   await page.tap('#vz [data-act="fig-hide"]');
   await page.tap('[data-act="district-change"]');
   await page.waitForTimeout(400);
+  const asks = await page.$$eval('[data-act="addr-open"], #addr-in', (els) => els.length);
+  check('A district question opened again on the example never asks for an address', !!(await page.$('.row.is-open .dq')) && !asks && !/Depends on your address/.test(await text(page, '#r-ballot')), `${asks} ${await text(page, '.row.is-open')}`);
   check('The example can be changed while you look', (await page.$('[data-act="district-change"]')) !== null && (await page.$('#vz.is-hidden')) !== null);
   await page.tap('#r-trust [data-fk="help-city"]');
   await page.waitForSelector('.toast.show');
   check('The example: a form is turned away before anyone types, with the way to your own', /^Nothing is sent from the example ballot\. ?Start your own$/.test(await text(page, '.toast.show')) && !(await page.$('.sheet-panel.shelf')), await text(page, '.toast.show'));
+  await page.tap('.ledger .row[data-item] [data-act="row"]');
+  await page.tap('.row.is-open [data-act="note"]');
+  check('A note on the example isn’t promised to be saved', (await page.$eval('.row.is-open textarea[data-note]', (e) => e.placeholder)) === 'Only you see this.');
+  await page.fill('.row.is-open textarea[data-note]', 'Not kept');
+  await page.tap('#r-trust [data-fk="help-support"]');
+  await page.waitForSelector('[data-act="shelf-share"]');
+  await page.tap('[data-act="shelf-share"]');
+  await page.waitForSelector('#pass');
+  check('Support’s way to share, on the example: focus lands on the page it opens', (await page.evaluate(() => document.activeElement?.id)) === 'pass-h', await page.evaluate(() => document.activeElement?.outerHTML.slice(0, 80)));
   await page.evaluate(() => window.dispatchEvent(new Event('pagehide'))); // what's waiting to be saved would go now
   await page.waitForTimeout(400);
   check('None of it touched anything saved on the phone, and nothing was sent', (await everything(page)) === mine && !posts.length, posts.join(' '));
@@ -213,6 +224,27 @@ const onExample = (page) => page.waitForSelector('.vz-dots .d');
   // Every other ballot asked for on the example opens in the guide itself, where it can be saved.
   const { ctx, page } = await visit('/?try=example');
   await onExample(page);
+  // Back to it from the browser's memory (which these browsers keep off): the page as it was left, brought back. The way out
+  // answers 204, so the page stays, and then it's told what a browser would tell it.
+  for (const [out, sel] of [['a city', '[data-ids="austin-tx"]'], ['a state’s races', '[data-act="choose-state"][data-st="TX"]']]) {
+    let left = 0;
+    const stay = (r) => { left++; return r.fulfill({ status: 204 }); };
+    await page.route(/\?(place|state)=/, stay);
+    await page.tap('[data-fk="browse"]');
+    await page.waitForSelector(`.sheet-panel.shelf ${sel}`);
+    check(`The list of cities on the example promises nothing is saved (${out})`, (await text(page, '.sheet-panel.shelf .sh-lede')) === 'Pick a place to open its ballot.', await text(page, '.sheet-panel.shelf .sh-lede'));
+    await page.tap(`.sheet-panel.shelf ${sel}`);
+    await page.waitForTimeout(400);
+    await page.unroute(/\?(place|state)=/, stay);
+    await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })));
+    await page.waitForTimeout(400);
+    await onExample(page);
+    await page.tap('.foot [data-act="cheat"]', { timeout: 5000 }).catch(() => {});
+    await page.waitForTimeout(300);
+    check(`Back to the example after ${out}: whole, and it works`, left === 1 && !!(await page.$('#cheat')) && !(await page.$('.sheet-panel')) && !/Opening the ballot/.test(await text(page, '#r-mast')), `${left} ${await text(page, '#r-mast')}`);
+    await page.goto(`${BASE}/?try=example`);
+    await onExample(page);
+  }
   await page.tap('[data-fk="browse"]');
   await page.waitForSelector('.sheet-panel.shelf [data-ids="austin-tx"]');
   await page.tap('.sheet-panel.shelf [data-ids="austin-tx"]');
@@ -224,10 +256,16 @@ const onExample = (page) => page.waitForSelector('.vz-dots .d');
   await page.evaluate((h) => { location.hash = h; }, LINK);
   await page.waitForFunction(() => document.querySelector('h1')?.textContent === 'Austin' && document.querySelector('#plan'));
   check('So does a save link opened over it', (await query(page)) === '' && !(await page.$('.trybar')));
+  await page.goBack();
+  await onExample(page);
+  check('and Back from it is the example, not the link once more', (await query(page)) === '?try=example' && (await text(page, 'h1')) === 'Denver' && !(await page.evaluate(() => location.hash)));
   await page.goto('about:blank');
   await page.goto(`${BASE}/?try=example${LINK}`);
   await page.waitForSelector('#plan');
   check('A save link in the example’s own address is someone’s ballot, and wins', (await text(page, 'h1')) === 'Austin' && !(await page.$('.trybar')));
+  await page.reload();
+  await page.waitForSelector('#plan, .vz-dots');
+  check('and a reload is still their ballot', (await query(page)) === '' && (await text(page, 'h1')) === 'Austin', `${await query(page)} ${await text(page, 'h1')}`);
   quiet(page, 'Out of the example');
   await ctx.close();
 }

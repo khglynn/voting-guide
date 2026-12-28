@@ -215,8 +215,10 @@ async function boot(): Promise<void> {
     const place = q.get('place'), st = q.get('state');
     if (place && /^[a-z0-9][a-z0-9-]{1,79}$/.test(place)) entry = { place };
     else if (st && /^[A-Z]{2}$/.test(st)) entry = { state: st };
-    // ?saved: how the page asks the worker for the offline copy (offline.ts otherWay).
-    if (q.has('place') || q.has('state') || q.has('saved')) { q.delete('place'); q.delete('state'); q.delete('saved'); const rest = q.toString(); history.replaceState(null, '', `${location.pathname}${rest ? `?${rest}` : ''}${location.hash}`); }
+    // ?saved: how the page asks the worker for the offline copy (offline.ts otherWay). ?try=example beside a save link: the
+    // link won (address.ts), so a reload has to be that ballot too.
+    const lost = !onExample && q.get('try') === 'example';
+    if (q.has('place') || q.has('state') || q.has('saved') || lost) { if (lost) q.delete('try'); q.delete('place'); q.delete('state'); q.delete('saved'); const rest = q.toString(); history.replaceState(null, '', `${location.pathname}${rest ? `?${rest}` : ''}${location.hash}`); }
   } catch { /* ignore */ }
   if (framed) {
     const q = query();

@@ -81,6 +81,7 @@ const rest = (page, ms = 120) => page.waitForTimeout(ms);
   await press(tip.page, '[data-fk="help-support"]'); await rest(tip.page, 300);
   const thanks = await tip.page.innerText('.sheet-panel.shelf');
   check('in the app, Support is Say thanks: a place for the app’s own tip, and no coffee link', /Say thanks/.test(foot) && /^Say thanks/.test(thanks) && !!(await tip.page.$('.sheet-panel.shelf tip-jar')) && !(await tip.page.$('a[href*="buymeacoffee"]')) && !/coffee/i.test(thanks), thanks.slice(0, 200));
+  check('in the app the foot keeps Report a problem, and nothing in it goes to the board', /Report a problem/.test(foot) && !/Bug or idea/.test(foot) && !(await tip.page.$('a[href*="next.kevinhg.com"]')), foot);
   check('and nothing there could read as money for a campaign', !/support|donat|contribut|fund|back us/i.test(foot + thanks), foot + thanks);
   check('with no tip to sell, no empty box and nothing pointing at one', (await tip.page.$eval('tip-jar', (el) => el.offsetHeight)) === 0 && !/tip/i.test(thanks));
   check('the link to share it is big enough for a thumb', (await tip.page.$eval('[data-fk="shelf-share"]', (el) => el.offsetHeight)) >= 44);

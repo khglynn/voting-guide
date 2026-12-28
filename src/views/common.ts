@@ -66,6 +66,17 @@ export const HIDE = 'Hide races I’ve decided';
    ballot's head reads "Endorsements: Off". */
 export const SHOW_ENDS = 'Show endorsements';
 
+/* Where a bug or an idea about the guide itself goes (Kevin, Dec 27: "all my sites need bug report spots"): the one
+   board all his sites share, where you can see what came of it and back what others want. A plain link in a tab of its
+   own, straight to the box, with which of the guide's four pages it was tapped on and nothing else: never the place, the
+   ballot or the race. A wrong fact on a race still goes with that race, through the report form, which the request
+   pipeline reads. */
+export const BOARD_URL = 'https://next.kevinhg.com/vote';
+export const boardUrl = (): string => `${BOARD_URL}/new?what=bug&amp;at=${encodeURIComponent(guidePage())}`;
+
+/** Which page of the guide this is, as a report names it. */
+export const guidePage = (): string => (S.view !== 'ballot' || !S.ballot ? 'First page' : S.ui.view === 'cheat' ? 'My plan' : S.ui.view === 'pass' ? 'Help friends vote' : 'Your ballot');
+
 /* Kevin's name, linked to his site (the foot's first line, How this guide works), and the coffee the
    shelf's Support offers: a plain link, so nothing third-party loads (Kevin, Oct 21: Support replaces
    the foot's coffee line). */

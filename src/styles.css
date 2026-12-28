@@ -1067,7 +1067,7 @@ dialog.tip-sheet::backdrop { background: var(--scrim); }
 @media print { .pile { display: none; } }
 .voted-head .kick { font-family: var(--f-display); font-size: 22px; font-weight: 800; font-variation-settings: "wdth" 78; color: var(--gold-ink); margin-top: 6px; }
 
-/* ---------- the foot: two quiet lines, each link opening the shelf ---------- */
+/* ---------- the foot: two quiet lines; each link opens the shelf, and Bug or idea? the board ---------- */
 .trust { padding-top: 28px; padding-bottom: 12px; font-size: 15px; }
 .door-foot .trust { padding-top: 0; padding-bottom: 0; }
 .foot-line { line-height: 1.65; text-wrap: pretty; }

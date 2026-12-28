@@ -218,6 +218,13 @@ const rfVals = (page) => page.$$eval('.sheet-panel.shelf [data-rf]', (els) => Ob
 const SEND = '.sheet-panel.shelf button[type="submit"]';
 /* The shelf's "We'll send along" list, as it reads. */
 const alongOf = (page) => page.$$eval('.sheet-panel.shelf .rp-along li', (els) => els.map((e) => e.textContent.replace(/\s+/g, ' ').trim()));
+// The report form for the page as a whole: in How this guide works since Dec 27, when the foot's own link became the board's.
+const openReport = async (page, foot = '#r-trust', press = (s) => tap(page, s)) => {
+  await press(`${foot} [data-fk="help-how"]`);
+  await page.waitForSelector('.sheet-panel.shelf[data-kind="how"]');
+  await press('.sheet-panel.shelf [data-fk="how-report"]');
+  await page.waitForSelector('.sheet-panel.shelf[data-kind="report"]');
+};
 /* What a post carries, decoded, to look for anything that must never go along. */
 const postText = (p) => [...p.values()].join('\n');
 
@@ -273,10 +280,10 @@ async function mapsSettled(page, timeout = 10000) {
     && (await page.$eval('.front [data-act="addr-open"]', (e) => { const r = document.createRange(); r.selectNodeContents(e); return new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size; })) === 1, await text(page, '.front [data-act="addr-open"]'));
   const fine = await page.$$eval('.front .door-foot .foot-line', (els) => els.map((e) => e.textContent.replace(/\s+/g, ' ').trim()));
   const cities = new Set(Object.entries(await page.evaluate(() => fetch('/data/index.json').then((r) => r.json()).then((i) => i.places))).map(([id, p]) => (p.state === 'DC' ? 'DC' : /^nyc-/.test(id) ? 'NYC' : /^austin-(williamson-|hays-)?tx$/.test(id) ? 'Austin' : id))).size;
-  check('First page: the small print is two lines: the cities, then the four things you can do (Kevin, Oct 21 evening: Support takes the coffee line\'s place)', fine.length === 2 && fine[0] === `Covers ${cities} cities where Kevin HG’s friends live.` && fine[1] === 'How this guide works · Report a problem · Request a city · Support', `${fine.join(' / ')} (index says ${cities})`);
-  check('First page: Kevin HG links to kevinhg.com, the one link out in the small print', (await text(page, '.door-foot .fine a[href="https://kevinhg.com"]')) === 'Kevin HG' && (await page.$$('.door-foot .fine a')).length === 1);
+  check('First page: the small print is two lines: the cities, then the four things you can do (Kevin, Oct 21 evening: Support takes the coffee line\'s place)', fine.length === 2 && fine[0] === `Covers ${cities} cities where Kevin HG’s friends live.` && fine[1] === 'How this guide works · Bug or idea? · Request a city · Support', `${fine.join(' / ')} (index says ${cities})`);
+  check('First page: Kevin HG links to kevinhg.com, and Bug or idea? to his board, the two links out in the small print', (await text(page, '.door-foot .fine a[href="https://kevinhg.com"]')) === 'Kevin HG' && (await text(page, '.door-foot .fine a[href="https://next.kevinhg.com/vote/new?what=bug&at=First%20page"][target="_blank"]')) === 'Bug or idea?' && (await page.$$('.door-foot .fine a')).length === 2);
   const doorKinds = await page.$$eval('.door-foot .fine [data-act="shelf"]', (els) => els.map((e) => `${e.dataset.fk}=${e.dataset.kind}`));
-  check('First page: the city count and the four links each open the shelf (Oct 21)', doorKinds.join('|') === 'browse=cities|help-how=how|help-report=report|help-city=city|help-support=support', doorKinds.join('|'));
+  check('First page: the city count and three of the four links each open the shelf (Oct 21)', doorKinds.join('|') === 'browse=cities|help-how=how|help-city=city|help-support=support', doorKinds.join('|'));
   check('First page: nothing in all caps', (await upperCased(page)).length === 0);
   const pile = await page.$eval('.pile', async (p) => {
     const img = p.querySelector('img'); img.loading = 'eager'; await img.decode().catch(() => {});
@@ -351,10 +358,10 @@ async function mapsSettled(page, timeout = 10000) {
   check('"Show my ballot": the ballot, nothing filled with the switch off', /^0 of \d+ decided$/.test(await text(page, '.bar-txt')) && !(await page.$('.toast:not([hidden])')), await text(page, '.bar-txt'));
   check('"Show my ballot": the sources chosen on the first page', (await text(page, '.picks-line span')) === 'Endorsements: Newspapers and guides, progressive groups', await text(page, '.picks-line span'));
   check('"Show my ballot": the ballot is saved once it shows', /austin-tx/.test((await savedVG(page)) || ''));
-  check('The foot: two quiet lines, the first page’s, with Kevin HG the one link out (Kevin, Oct 21)', (await page.$$eval('#r-trust .foot-line', (els) => els.map((e) => e.textContent.replace(/\s+/g, ' ').trim()))).join(' / ') === `Covers ${cities} cities where Kevin HG’s friends live. / How this guide works · Report a problem · Request a city · Support`
-    && (await text(page, '#r-trust .foot-line a[href="https://kevinhg.com"]')) === 'Kevin HG' && (await page.$$('#r-trust .foot-line a')).length === 1 && !(await page.$('#app .how-bd, #app .browse-list')), await text(page, '#r-trust'));
+  check('The foot: two quiet lines, the first page’s, with Kevin HG and his board the two links out (Kevin, Oct 21 and Dec 27)', (await page.$$eval('#r-trust .foot-line', (els) => els.map((e) => e.textContent.replace(/\s+/g, ' ').trim()))).join(' / ') === `Covers ${cities} cities where Kevin HG’s friends live. / How this guide works · Bug or idea? · Request a city · Support`
+    && (await text(page, '#r-trust .foot-line a[href="https://kevinhg.com"]')) === 'Kevin HG' && (await page.$$('#r-trust .foot-line a')).length === 2 && !(await page.$('#app .how-bd, #app .browse-list')), await text(page, '#r-trust'));
   const footKinds = await page.$$eval('#r-trust [data-act="shelf"]', (els) => els.map((e) => `${e.dataset.fk}=${e.dataset.kind}:${e.getAttribute('aria-haspopup')}`));
-  check('The foot: the city count and its four links each open the shelf, as a dialog', footKinds.join('|') === 'browse=cities:dialog|help-how=how:dialog|help-report=report:dialog|help-city=city:dialog|help-support=support:dialog', footKinds.join('|'));
+  check('The foot: the city count and three of its links each open the shelf, as a dialog', footKinds.join('|') === 'browse=cities:dialog|help-how=how:dialog|help-city=city:dialog|help-support=support:dialog', footKinds.join('|'));
   check('The bar: the gold line runs along its bottom edge', (await page.$eval('.foot', (e) => e.lastElementChild && e.lastElementChild.className)) === 'bar');
   // How this guide works: the shelf, its text, and "When we last checked each state’s rules" opening inside it.
   await tap(page, '#r-trust [data-fk="help-how"]');
@@ -736,7 +743,8 @@ async function mapsSettled(page, timeout = 10000) {
   check('Denver: the cheat sheet keeps the note', /Read the Blue Book first/.test(await text(page, '#cheat')));
   check('Denver: the cheat sheet ends, then offers Help friends vote as its own step', !(await page.$('#pass')) && !!(await page.$('#cheat [data-act="view"][data-v="pass"]')));
   check('My plan: ends with the same foot as the ballot', (await text(page, '#r-trust [data-fk="help-how"]')) === 'How this guide works' && (await page.getAttribute('#r-trust [data-fk="help-support"]', 'data-kind')) === 'support' && /^Covers \d+ cities where Kevin HG’s friends live\.$/.test(await text(page, '#r-trust .foot-line')), await text(page, '#r-trust .foot-line'));
-  await tap(page, '#r-trust [data-fk="help-report"]');
+  check('My plan: Bug or idea? says it was tapped on My plan, and nothing about the ballot', (await page.getAttribute('#r-trust [data-fk="help-board"]', 'href')) === 'https://next.kevinhg.com/vote/new?what=bug&at=My%20plan', await page.getAttribute('#r-trust [data-fk="help-board"]', 'href'));
+  await openReport(page);
   await page.waitForSelector('.sheet-panel.shelf[data-kind="report"]');
   check('My plan: its Report a problem sends along that it came from My plan', (await alongOf(page))[0] === 'Page: My plan', (await alongOf(page)).join(' | '));
   await tap(page, '.sheet-panel.shelf [data-fk="sheet-x"]');
@@ -1531,8 +1539,8 @@ async function mapsSettled(page, timeout = 10000) {
   await page.waitForSelector('.addrbox .addr-found', { timeout: 8000 });
   await page.evaluate(() => history.replaceState(history.state, '', `${location.pathname}${location.search}#v1~TX~austin-tx~78704~zz9pick`));
   const NEVER = /testing lane|test one|zz9pick|v1~/i;
-  // The foot's Report a problem: one line, a note, a way back, and the list of what goes along.
-  await tap(page, '#r-trust [data-fk="help-report"]');
+  // Report a problem for the page as a whole, from How this guide works: one line, a note, a way back, and the list of what goes along.
+  await openReport(page);
   await page.waitForSelector('.sheet-panel.shelf[data-kind="report"]');
   await settle(page);
   let v = await rfVals(page);
@@ -1582,7 +1590,7 @@ async function mapsSettled(page, timeout = 10000) {
   check('Report a problem: nothing typed is saved in the guide or in its link', !/Sunday early voting/.test((await savedVG(page)) || '') && !/Sunday/.test(await page.evaluate(() => decodeURIComponent(location.href))));
   await tap(page, '[data-fk="report-done"]');
   await settle(page);
-  check('Report a problem: Done closes it, focus back on Report a problem', !(await page.$('.sheet-panel.shelf')) && !(await page.$('#app[inert]')) && (await focusedFk(page)) === 'help-report', await focusedFk(page));
+  check('Report a problem: Done closes it, focus back on the foot’s How link', !(await page.$('.sheet-panel.shelf')) && !(await page.$('#app[inert]')) && (await focusedFk(page)) === 'help-how', await focusedFk(page));
   // Request a city: which city (required), the ZIP and a way back (both optional), and a shorter list.
   await tap(page, '#r-trust [data-fk="help-city"]');
   await page.waitForSelector('.sheet-panel.shelf[data-kind="city"]');
@@ -1669,7 +1677,7 @@ async function mapsSettled(page, timeout = 10000) {
   await page.evaluate(() => { setTimeout(() => { throw new Error("A test error, on purpose: https://example.test/p?address=12%20O'Test%20Lane#v1~zz9pick"); }, 0); });
   await page.waitForTimeout(100);
   page.errors = page.errors.filter((e) => !/on purpose/.test(e));
-  await tap(page, '#r-trust [data-fk="help-report"]');
+  await openReport(page);
   await page.waitForSelector('.sheet-panel.shelf[data-kind="report"]');
   const errAlong = await alongOf(page);
   check('Report a problem: the last error the page caught goes along, its URL cut at the query', /^Error the page caught: Error: A test error, on purpose: https:\/\/example\.test\/p( \(.*\))? at \d{2}:\d{2}$/.test(errAlong.at(-1) || '') && !NEVER.test(errAlong.join('\n')) && !/Lane|address=/.test(errAlong.join('\n')), errAlong.at(-1));
@@ -1686,7 +1694,7 @@ async function mapsSettled(page, timeout = 10000) {
   await page.addInitScript(() => { Object.defineProperty(navigator, 'share', { configurable: true, value: async (d) => { window.__shared = d; } }); });
   await page.goto(`${BASE}/?today=${TODAY}`);
   await page.waitForSelector('#zip');
-  await page.click('.door-foot [data-fk="help-report"]');
+  await openReport(page, '.door-foot', (s) => page.click(s));
   await page.waitForSelector('.sheet-panel.shelf[data-kind="report"]');
   await settle(page);
   let a = await alongOf(page);
@@ -1695,7 +1703,7 @@ async function mapsSettled(page, timeout = 10000) {
   await settle(page);
   await page.fill('#zip', '78704');
   await page.waitForSelector('.door-place', { timeout: 15000 });
-  await tap(page, '.door-foot [data-fk="help-report"]');
+  await openReport(page, '.door-foot');
   await page.waitForSelector('.sheet-panel.shelf');
   a = await alongOf(page);
   check('Report a problem on the first page: with a ZIP, the place and the ZIP', a[0] === 'Page: First page' && a[1] === 'Place: Austin, 78704', a.join(' | '));
@@ -4938,7 +4946,7 @@ const ADDRESS = /testing lane|testing%20lane|testing\+lane|test one/i;
     await page.waitForTimeout(300);
     const ex = ((crash[0] || { event: {} }).event.exception?.values || []).at(-1) || {};
     check('Crash reports: a crash inside a tap, caught by the tap handler, still reaches Sentry', crash.length === 1 && ex.value === 'On purpose: printing broke' && ex.mechanism && ex.mechanism.type === 'generic' && ex.mechanism.handled === true, JSON.stringify(ex).slice(0, 300));
-    await tap(page, '#r-trust [data-fk="help-report"]');
+    await openReport(page);
     await page.waitForSelector('.sheet-panel.shelf[data-kind="report"]');
     const along = await alongOf(page);
     const id = (crash[0] || { head: {} }).head.event_id || 'none';

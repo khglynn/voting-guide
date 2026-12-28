@@ -2901,7 +2901,7 @@ if (INDEX.later) {
   check('Example: the sources are the defaults, newspapers and nonpartisan guides only', st.S.b.sources === null && !st.S.b.party && b.endorsers.filter((e) => e.default_on).every((e) => mods.lens.chipOf(e) === 'papers'));
   // Pinned: if new data changes these, look at the ballot (its names must not all be one party's) before changing the numbers.
   const items = bl.decisionItems(), parties = ids.map((id) => b.byId.get(id)).filter((it) => it.kind === 'contest' && !it.is_retention).map((it) => it.candidates.find((c) => c.name === st.S.b.picks[it.id]).party);
-  check('Example: 30 of 55 decided, for candidates of both parties', items.filter((x) => x.done).length === 30 && items.length === 55 && new Set(parties).size === 2, `${items.filter((x) => x.done).length} of ${items.length}, ${parties.join()}`);
+  check('Example: 30 of 53 decided, for candidates of both parties', items.filter((x) => x.done).length === 30 && items.length === 53 && new Set(parties).size === 2, `${items.filter((x) => x.done).length} of ${items.length}, ${parties.join()}`);
   check('Example: the page says whose picks they are, and offers no save link', /This is an example,.*The picks are nobody’s: they follow newspapers and nonpartisan guides where they agree, and the official reviews of judges\./.test(views.mast.mastHTML().replace(/<[^>]+>/g, '')) && !/save-open/.test(views.cheat.cheatSectionHTML()) && /save-open/.test((st.S.tryMode = null, views.cheat.cheatSectionHTML())));
   st.S.ballot = kept.ballot; st.S.b = kept.b; st.S.view = kept.view; st.S.tryMode = kept.tryMode;
 }

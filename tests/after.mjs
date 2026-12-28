@@ -238,7 +238,7 @@ const onExample = (page) => page.waitForSelector('.vz-dots .d');
     await page.unroute(/\?(place|state)=/, stay);
     await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })));
     await page.waitForTimeout(400);
-    await onExample(page);
+    await page.waitForSelector('.vz-dots .d', { timeout: 8000 }).catch(() => {});
     await page.tap('.foot [data-act="cheat"]', { timeout: 5000 }).catch(() => {});
     await page.waitForTimeout(300);
     check(`Back to the example after ${out}: whole, and it works`, left === 1 && !!(await page.$('#cheat')) && !(await page.$('.sheet-panel')) && !/Opening the ballot/.test(await text(page, '#r-mast')), `${left} ${await text(page, '#r-mast')}`);

@@ -1,5 +1,6 @@
 /* The example ballot, vote.kevinhg.com/?try=example (Dec 28, 2026): one finished ballot to look at, for someone who arrives
-   with no ZIP to type. The first page links to it (views/mast.ts), and another site can.
+   with no ZIP to type. The first page links to it (views/mast.ts), and another site can. Never call it a "sample ballot"
+   on the page: that is what an election office sends voters, and the guide links to those.
 
    Whose picks: nobody's. The guide is nonpartisan and never recommends, and a ballot with names ticked can read as
    Kevin's, so the picks come only from two fills the guide already offers everyone: where the default sources (newspapers

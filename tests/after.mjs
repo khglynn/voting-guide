@@ -4,9 +4,10 @@
      npm run build && npx vite preview --port 4173     then
      npm run test:after                                (BASE=http://localhost:4173)
 
-   Four questions: does the first page say the election is over, before its data has even arrived; does ?try=before
-   open the whole guide on Oct 30 and lead to the results with the same picks; is nothing about that visit saved; and
-   does the browser's Back button agree with what the page says. The day is pinned to Dec 24, so this passes any day. */
+   Five questions: does the first page say the election is over, before its data has even arrived; does ?try=before
+   open the whole guide on Oct 30 and lead to the results with the same picks; is nothing about that visit saved;
+   does the browser's Back button agree with what the page says; and does the example ballot (?try=example) say what it is, leave
+   your own ballot alone, and count and send nothing. The day is pinned to Dec 24, so this passes any day. */
 const { chromium } = await import(process.env.PW_PATH || 'playwright');
 const BASE = (process.env.BASE || 'http://localhost:4173').replace(/\/$/, '');
 const BYPASS = process.env.VERCEL_AUTOMATION_BYPASS_SECRET || '';
@@ -74,7 +75,7 @@ const quiet = (page, name) => check(`${name}: nothing threw`, !page.bad.length, 
   await page.fill('#zip', '59601');
   await page.keyboard.press('Enter');
   await page.waitForSelector('.notice');
-  check('A ZIP the guide doesn’t cover still has cities to look at', /We don’t cover Montana yet\./.test(await text(page, '.notice')) && /^Just looking\? Open Austin, Chicago, Denver or any of \d+ cities\.$/.test(await text(page, '.look')), await text(page, '.look'));
+  check('A ZIP the guide doesn’t cover still has cities to look at', /We don’t cover Montana yet\./.test(await text(page, '.notice')) && /^Just looking\? See an example ballot Or open Austin, Chicago, Denver or any of \d+ cities\.$/.test(await text(page, '.look')), await text(page, '.look'));
   await ctx.close();
 }
 
@@ -137,6 +138,137 @@ const quiet = (page, name) => check(`${name}: nothing threw`, !page.bad.length, 
   await page.waitForFunction(() => /Nothing is sent from this visit/.test(document.body.textContent || ''));
   check('?try=before: asking for a city sends nothing and saves nothing', !posts.length && (await page.evaluate(() => localStorage.getItem('vg-asked'))) === null, posts.join(' '));
   quiet(page, 'A request from the guide as it was');
+  await ctx.close();
+}
+
+/* ---------- the example ballot ---------- */
+const EXAMPLE_SAYS = 'This is an example, to show how yours could look. The picks are nobody’s: they follow newspapers and nonpartisan guides where they agree, and the official reviews of judges.';
+const everything = (page) => page.evaluate(() => JSON.stringify(Object.entries(localStorage).sort()));
+const onExample = (page) => page.waitForSelector('.vz-dots .d');
+{
+  // A stranger: one tap from the first page, a look around, and out to a first page with nothing on it.
+  const { ctx, page } = await visit('/');
+  await page.waitForSelector('.res-list');
+  const door = await page.$eval('[data-fk="example"]', (a) => { const r = a.getBoundingClientRect(); return { h: Math.round(r.height), bottom: r.bottom, says: a.textContent }; });
+  check('First page: the example ballot is one tap away, in sight and big enough for a thumb', door.says === 'See an example ballot' && door.h >= 44 && door.bottom < 820, JSON.stringify(door));
+  await page.tap('[data-fk="example"]');
+  await onExample(page);
+  check('The example: a finished Denver ballot, results beside its picks', (await text(page, 'h1')) === 'Denver' && (await text(page, '.vz-head')) === 'Your 30 picks: 28 won · 2 lost' && (await page.$$('.ledger .row[data-item]:not([data-undecided])')).length > 20, await text(page, '.vz-head'));
+  check('The example: says what it is and whose picks they are', (await text(page, '.trybar p')) === EXAMPLE_SAYS, await text(page, '.trybar p'));
+  const bar = async () => [await text(page, '.foot .fr-line'), await text(page, '.foot .fcta')].join(' | ');
+  const said = [await bar()];
+  await page.evaluate(() => window.scrollTo(0, 3000));
+  await page.tap('.foot [data-act="cheat"]');
+  await page.waitForSelector('#cheat');
+  said.push(await bar());
+  check('The example: What’s next has no save link, and says whose sheet it is', !(await page.$('[data-act="save-open"]')) && /^Example ballot\. Denver\./.test(await text(page, '#cheat .kick')), await text(page, '#cheat .kick'));
+  await page.tap('#cheat [data-v="pass"]');
+  await page.waitForSelector('#pass');
+  said.push(await bar());
+  check('The example: on every page of it the bar says so, with the way to your own', said.length === 3 && said.every((x) => x === 'Example ballot · nothing is saved | Start your own'), said.join(' || '));
+  await page.tap('[data-fk="example-out"]');
+  await page.waitForSelector('.res-list');
+  check('Start your own: the first page, clean', (await query(page)) === '' && (await page.inputValue('#zip')) === '' && !(await page.$('.trybar')) && !(await page.$('.door-saved')));
+  check('The example left nothing on the phone', (await everything(page)) === '[]', await everything(page));
+  quiet(page, 'A stranger’s look at the example');
+  await ctx.close();
+}
+{
+  // Someone with a ballot of their own (Denver's too, so the example's would land on it) uses everything on the example, then goes back.
+  const { ctx, page } = await visit('/?today=2026-10-19');
+  await page.fill('#zip', '80205');
+  await page.waitForSelector('.su-src');
+  await page.tap('[data-act="setup-done"]');
+  await page.waitForSelector('#plan');
+  await page.waitForTimeout(500);
+  await page.goto(`${BASE}/`);
+  await page.waitForSelector('#plan');
+  await page.waitForTimeout(500);
+  const mine = await everything(page);
+  check('(their own Denver ballot is saved)', /CO\|denver-co/.test(mine) && /80205/.test(mine));
+  const posts = [];
+  page.on('request', (r) => { if (r.method() !== 'GET') posts.push(r.url()); });
+  await page.goto(`${BASE}/?try=example`);
+  await onExample(page);
+  check('Someone with a ballot of their own sees the example, not theirs', (await text(page, '.vz-head')) === 'Your 30 picks: 28 won · 2 lost' && !/80205/.test(await text(page, '#r-mast')));
+  await page.tap('#vz [data-act="fig-hide"]');
+  await page.tap('[data-act="district-change"]');
+  await page.waitForTimeout(400);
+  check('The example can be changed while you look', (await page.$('[data-act="district-change"]')) !== null && (await page.$('#vz.is-hidden')) !== null);
+  await page.tap('#r-trust [data-fk="help-city"]');
+  await page.waitForSelector('.toast.show');
+  check('The example: a form is turned away before anyone types, with the way to your own', /^Nothing is sent from the example ballot\. ?Start your own$/.test(await text(page, '.toast.show')) && !(await page.$('.sheet-panel.shelf')), await text(page, '.toast.show'));
+  await page.evaluate(() => window.dispatchEvent(new Event('pagehide'))); // what's waiting to be saved would go now
+  await page.waitForTimeout(400);
+  check('None of it touched anything saved on the phone, and nothing was sent', (await everything(page)) === mine && !posts.length, posts.join(' '));
+  await page.tap('[data-fk="example-out"]');
+  await page.waitForSelector('#plan');
+  check('Start your own opens the ballot they already have', (await query(page)) === '' && /80205/.test(await text(page, '#r-mast')) && !(await page.$('.trybar')));
+  await page.waitForTimeout(500);
+  check('and it’s exactly as it was', (await everything(page)) === mine);
+  quiet(page, 'Someone with a ballot of their own');
+  await ctx.close();
+}
+{
+  // Every other ballot asked for on the example opens in the guide itself, where it can be saved.
+  const { ctx, page } = await visit('/?try=example');
+  await onExample(page);
+  await page.tap('[data-fk="browse"]');
+  await page.waitForSelector('.sheet-panel.shelf [data-ids="austin-tx"]');
+  await page.tap('.sheet-panel.shelf [data-ids="austin-tx"]');
+  await page.waitForSelector('.door-place');
+  check('A city from the list leaves the example for the guide itself', /^Austin, Texas/.test(await text(page, '.door-place')) && !(await page.$('.trybar')) && (await query(page)) === '', await text(page, '.door-place'));
+  const LINK = '#v1~TX~austin-tx~78704~~~~';
+  await page.goto(`${BASE}/?try=example`);
+  await onExample(page);
+  await page.evaluate((h) => { location.hash = h; }, LINK);
+  await page.waitForFunction(() => document.querySelector('h1')?.textContent === 'Austin' && document.querySelector('#plan'));
+  check('So does a save link opened over it', (await query(page)) === '' && !(await page.$('.trybar')));
+  await page.goto('about:blank');
+  await page.goto(`${BASE}/?try=example${LINK}`);
+  await page.waitForSelector('#plan');
+  check('A save link in the example’s own address is someone’s ballot, and wins', (await text(page, 'h1')) === 'Austin' && !(await page.$('.trybar')));
+  quiet(page, 'Out of the example');
+  await ctx.close();
+}
+{
+  // No signal: the example says so in its own place, never on a first page that would save nothing.
+  let down = true;
+  const { ctx, page } = await visit('/?try=example', (p) => p.route('**/data/place-denver-co.json', (r) => (down ? r.abort() : r.continue())));
+  await page.waitForSelector('[data-act="retry"]');
+  check('The example, when it can’t load: says so, with Try again and no ZIP box', /^We couldn’t load that ballot\./.test(await text(page, '.zip-err')) && !(await page.$('#zip')) && (await text(page, '.trybar p')) === EXAMPLE_SAYS);
+  down = false;
+  await page.tap('[data-act="retry"]');
+  await onExample(page);
+  check('and Try again opens it', (await text(page, '.vz-head')) === 'Your 30 picks: 28 won · 2 lost');
+  await ctx.close();
+}
+{
+  // Neither count hears of it (stats.ts): the build served as vote.kevinhg.com, both counts' scripts answered here.
+  const HOST = 'https://vote.kevinhg.com';
+  const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 380, height: 820 }, hasTouch: true, isMobile: true });
+  const asked = [];
+  await ctx.route('**/*', async (r) => {
+    const u = new URL(r.request().url());
+    if (u.origin === HOST && !u.pathname.startsWith('/_vercel/')) return r.fulfill({ response: await ctx.request.get(`${BASE}${u.pathname}${u.search}`, { headers: BYPASS ? { 'x-vercel-protection-bypass': BYPASS } : {} }) });
+    asked.push(u.hostname + u.pathname);
+    return r.fulfill({ contentType: 'text/javascript', body: '' });
+  });
+  // `va` is the visit count's own queue: with it there already, an event would be written down whatever the host.
+  await ctx.addInitScript(() => { window.told = []; window.va = (...a) => window.told.push(a); window.beads = (...a) => window.told.push(a); });
+  const page = await ctx.newPage();
+  await page.goto(`${HOST}/?try=example`);
+  await onExample(page);
+  await page.tap('.ledger .row [data-act="row"]');
+  await page.waitForSelector('.row.is-open');
+  await page.tap('.foot [data-act="cheat"]');
+  await page.waitForSelector('#cheat');
+  await page.waitForTimeout(2500); // both load once the page has gone idle
+  check('The example is in neither visit count: no script, no ballot, no screen, no step', !asked.length && !(await page.evaluate(() => window.told.length)), `${asked.join()} ${await page.evaluate(() => JSON.stringify(window.told))}`);
+  await page.tap('[data-fk="example-out"]');
+  await page.waitForSelector('.res-list');
+  await page.waitForTimeout(2500);
+  check('and Start your own is a visit like any other', asked.some((x) => /^vote\.kevinhg\.com\/_vercel\//.test(x)) && asked.some((x) => /beads\.js$/.test(x)) && (await page.evaluate(() => JSON.stringify(window.told))).includes('"start"'), asked.join());
   await ctx.close();
 }
 await browser.close();

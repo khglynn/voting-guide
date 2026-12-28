@@ -34,7 +34,7 @@ import { framed, onExample } from './address';
 export interface Events {
   /* A ballot shown: its state code, never its place; and how it opened (the ZIP box, an address, a save
      link, this device's saved ballot, the list of cities, or a place's or state's own page: its "Open your
-     ... ballot" button, Oct 28). Every ballot counts by its state: some
+     ... ballot" button, Oct 28; also a city picked from the list on the example ballot). Every ballot counts by its state: some
      places, and every set of several places (DC's wards, Aurora and Denver), come from exactly one ZIP
      in the index, so a place would name the ZIP someone typed. Any ZIP in a state opens at least its
      statewide ballot, so a state never does. */

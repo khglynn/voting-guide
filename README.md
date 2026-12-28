@@ -50,6 +50,8 @@ it serves that commit. It never merges. After the review and the merge,
 --self-test` check the scripts' own decisions; CI runs both.
 
 `?today=2026-10-30` on the URL pretends it's that date, for checking the plan strip.
+`?try=example` is a finished Denver ballot anyone can look at, linked from the first page: its picks follow
+newspapers, nonpartisan guides and official judge reviews, and it saves, counts and sends nothing.
 `?try=fresh`, `aunt`, `straight` or `sources` shows that scenario on whatever ballot you
 open, with a banner, and never touches your saved picks.
 `?try=before` opens the whole guide as it was on Oct 30, 2026, four days before the election.

@@ -2886,6 +2886,26 @@ if (INDEX.later) {
   st.S.ballot = kept.ballot; st.S.b = kept.b;
 }
 
+/* ---------- the example ballot (?try=example, src/model/example.ts): whose picks it shows ---------- */
+{
+  const { EXAMPLE, fillExample } = await load('/src/model/example.ts');
+  const { FILL_SOURCES } = await load('/src/model/tally.ts');
+  const kept = { ballot: st.S.ballot, b: st.S.b, view: st.S.view, tryMode: st.S.tryMode };
+  const b = open(EXAMPLE.st, [EXAMPLE.place]);
+  st.S.view = 'ballot'; st.S.tryMode = 'example';
+  fillExample();
+  const ids = [...new Set(Object.keys(st.S.b.picks).map((k) => k.split('|')[0]))];
+  check('Example: every question an address answers has an answer on this ballot, and its name is the ballot’s', b.groups.length === Object.keys(EXAMPLE.districts).length
+    && b.groups.every((g) => g.members.includes(EXAMPLE.districts[g.key])) && [...EXAMPLE.mine, ...EXAMPLE.notMine].every((id) => b.byId.has(id)) && views.mast.placeName(b) === EXAMPLE.name, b.groups.map((g) => g.key).join());
+  check('Example: every pick is one of the guide’s own two fills, never one by hand', ids.length > 0 && ids.every((id) => { const w = st.S.b.auto[id] || ''; return w.startsWith(FILL_SOURCES) || (w === 'Filled in from the judges’ review' && b.byId.get(id).is_retention); }), JSON.stringify(st.S.b.auto));
+  check('Example: the sources are the defaults, newspapers and nonpartisan guides only', st.S.b.sources === null && !st.S.b.party && b.endorsers.filter((e) => e.default_on).every((e) => mods.lens.chipOf(e) === 'papers'));
+  // Pinned: if new data changes these, look at the ballot (its names must not all be one party's) before changing the numbers.
+  const items = bl.decisionItems(), parties = ids.map((id) => b.byId.get(id)).filter((it) => it.kind === 'contest' && !it.is_retention).map((it) => it.candidates.find((c) => c.name === st.S.b.picks[it.id]).party);
+  check('Example: 30 of 55 decided, for candidates of both parties', items.filter((x) => x.done).length === 30 && items.length === 55 && new Set(parties).size === 2, `${items.filter((x) => x.done).length} of ${items.length}, ${parties.join()}`);
+  check('Example: the page says whose picks they are, and offers no save link', /This is an example,.*The picks are nobody’s: they follow newspapers and nonpartisan guides where they agree, and the official reviews of judges\./.test(views.mast.mastHTML().replace(/<[^>]+>/g, '')) && !/save-open/.test(views.cheat.cheatSectionHTML()) && /save-open/.test((st.S.tryMode = null, views.cheat.cheatSectionHTML())));
+  st.S.ballot = kept.ballot; st.S.b = kept.b; st.S.view = kept.view; st.S.tryMode = kept.tryMode;
+}
+
 /* ---------- extension points: run when the ledger's model modules exist ---------- */
 const extra = path.join(ROOT, 'tests', 'model-ledger.mjs');
 if (fs.existsSync(extra)) {

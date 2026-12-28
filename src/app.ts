@@ -153,9 +153,13 @@ export function resetUI(): void {
   u.open.delete('voted');
   resetCompare();
 }
+/* Where the ballot was when My plan, What's next or the share page opened over it: their own "Back to the ballot" goes there,
+   as the browser’s Back does (Kevin, Nov 15, of another site: "it jumps me to the top of the page, which is already jarring"). */
+let leftAt: (Spot & { key: string }) | null = null;
 export function go(view: View, push = true): void {
   if (S.ui.view === view) return;
   if (push && isBehind({ vg: view })) { back(); return; }
+  if (S.ui.view === 'ballot' && S.ballot) leftAt = { key: S.ballot.key, ...spotNow() };
   S.ui.view = view;
   S.ui.reader = null; S.ui.sheet = null; S.ui.sheetBack = null;
   hideToast(); // a toast belongs to the view it was raised on
@@ -163,7 +167,7 @@ export function go(view: View, push = true): void {
   render();
   viewed();
   if (view === 'cheat') render(['print']);
-  window.scrollTo(0, 0);
+  toSpot(view === 'ballot' && leftAt?.key === S.ballot?.key ? leftAt : null);
   if (view === 'pass') void loadInvolved().then(() => { if (S.ui.view === 'pass') render(['pass']); });
 }
 export function openReader(id: string, push = true): void {

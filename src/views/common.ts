@@ -1,7 +1,7 @@
 /* Small render helpers shared by every view. */
 import type { Endorser, Lean } from '../types';
 import { S, type ShelfKind } from '../state';
-import { esc, host } from '../util';
+import { curly, esc, host } from '../util';
 import { hasPaywallNote, isBlocked } from '../model/lens';
 import { afterPolls, resultsLead } from '../model/plan';
 
@@ -246,7 +246,7 @@ export function deshout(text: string): string {
   }
   return out + fix(text.slice(last), last === 0);
 }
-export const escP = (s: string | null | undefined): string => esc(deshout(s || ''));
+export const escP = (s: string | null | undefined): string => esc(curly(deshout(s || '')));
 
 /* ---------- skimmable prose ----------
    Long research prose is split for display only: into sentences, into a lead plus "More",

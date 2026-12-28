@@ -5,6 +5,7 @@ import type { Contest, Item, Measure } from '../types';
 import type { Ballot } from '../ballot';
 import { S } from '../state';
 import { isMultiJudge, isMultiSeat, isRCV, ranksOf } from '../ballot';
+import { curly } from '../util';
 
 /* Parentheticals that add nothing a voter needs on a one-line row. Anything else (a vacancy
    name, a court's county) stays, because it is often the only thing that tells two rows apart. */
@@ -104,10 +105,10 @@ export function thresholdLabel(text: string | null | undefined): string {
 /* ---------- row titles ---------- */
 export interface RowTitle { title: string; sub: string | null }
 export function rowTitle(it: Item): RowTitle {
-  if (it.kind === 'measure') return { title: measureName(it), sub: measureLine(it) || null };
+  if (it.kind === 'measure') return { title: curly(measureName(it)), sub: curly(measureLine(it) || '') || null };
   if (it.is_retention && !isMultiJudge(it) && it.candidates[0]) return { title: it.candidates[0].name, sub: courtOf(it) };
   if (it.is_retention) return { title: courtOf(it), sub: `${it.candidates.length} judges` };
-  return { title: cleanOffice(it.office), sub: seatLabel(it) };
+  return { title: curly(cleanOffice(it.office)), sub: seatLabel(it) };
 }
 
 /* The title on the cheat sheet and in the copied text: one line, unique on this ballot. */
@@ -121,7 +122,7 @@ export function cheatTitle(it: Item): string {
 }
 function baseCheatTitle(it: Item): string {
   if (it.kind === 'measure') {
-    const n = measureName(it);
+    const n = curly(measureName(it));
     const jur = jurisdictionShort(it);
     return it.level !== 'state' && jur && !n.toLowerCase().includes(jur.split(' ')[0].toLowerCase()) && n.length <= 24 ? `${n} (${jur})` : n;
   }

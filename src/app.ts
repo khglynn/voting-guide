@@ -314,6 +314,7 @@ onBack((st, at) => {
   const fromReader = S.ui.reader;
   S.ui.reader = st.reader || null;
   S.ui.sheet = null; S.ui.sheetBack = null;
+  if (view !== 'ballot' && S.ui.view === 'ballot') leftAt = { key: S.ballot.key, ...spotNow() }; // Forward, off the ballot again
   if (view !== S.ui.view) { S.ui.view = view; render(); toSpot(at); }
   else { render(['sheet']); if (at && !fromReader) toSpot(at); }
   viewed();

@@ -8,7 +8,7 @@ import { curly, esc, fmtDay, host } from '../util';
 import { rowTitle, courtOf, choiceShort } from '../model/labels';
 import { judicialReview, evalState, surveyLines, surveySentence, strengthOf, hasRatings } from '../model/judges';
 import { explainsOnly } from '../model/lens';
-import { ext, escP, sourceLean, srcLink, confLabel, wordsSrc } from './common';
+import { ext, escP, sourceLean, srcLink, confLabel, wordsHTML, wordsSrc } from './common';
 import { sectionTitle } from './ledger';
 import { rcvURL, reportRowAttrs, raceRatingsHTML } from './open';
 import { sectionOf } from '../ballot';
@@ -35,7 +35,7 @@ function ownWords(c: Candidate): string {
     }
     return '<p class="fine">We haven’t looked up their own words yet.</p>';
   }
-  return c.own_words.map((o) => `<figure class="pq${o.is_quote ? '' : ' para'}"><blockquote>${o.is_quote ? (/["“”]/.test(o.text) ? esc(curly(o.text)) : `“${esc(curly(o.text))}”`) : escP(o.text)}</blockquote>
+  return c.own_words.map((o) => `<figure class="pq${o.is_quote ? '' : ' para'}"><blockquote>${wordsHTML(o)}</blockquote>
     <figcaption>${o.is_quote ? 'In their words' : 'Paraphrased by us'}${o.source ? `. ${wordsSrc(o)}` : ''}</figcaption></figure>`).join('');
 }
 function backers(it: Item, name: string): { mine: Endorser[]; others: Endorser[] } {
@@ -140,7 +140,7 @@ function measureRead(m: Measure): string {
     ${sec('What each source said', sourcesSaid(m), 'Your sources come first.')}
     ${sec('Guides that explain without picking', guides(m))}
     ${m.explainers.length ? sec('News explainers', links(m.explainers.map((e) => ({ name: e.title ? `${e.source}: ${e.title}` : e.source, url: e.url })))) : ''}
-    ${m.official_title ? sec('The ballot language, word for word', `<p class="fine ballot-lang">${esc(m.official_title)}</p>`) : ''}
+    ${m.official_title ? sec('The ballot language, word for word', `<p class="fine ballot-lang">${esc(curly(m.official_title))}</p>`) : ''}
     ${sec('Official links', links([m.official_text_url ? { name: 'Official text', url: m.official_text_url } : null, m.official_guide_url ? { name: 'Official voter guide', url: m.official_guide_url } : null].filter((x): x is { name: string; url: string } => !!x)))}`;
 }
 function judgeRead(c: Contest): string {

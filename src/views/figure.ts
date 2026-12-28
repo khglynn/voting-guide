@@ -11,7 +11,7 @@
 import { S } from '../state';
 import { esc, load, save } from '../util';
 import { countOver } from '../model/plan';
-import { rowTitle } from '../model/labels';
+import { rowTitle, shortTitle } from '../model/labels';
 import { figure, allFromDocs, unread, countLine, splitLine, dotLine, checkedLine, sourceLines, outcomeNote, R, resultsMode, resultsWaiting, anyPick, anyChoice, selName, viewFor, type Dot, type Figure, type CmpSel } from '../model/results';
 import { CHIPS, emptyNote, partiesOnBallot, chipMembers } from '../model/lens';
 import { planAgree, planParty } from '../model/bulk';
@@ -148,7 +148,7 @@ function standHTML(f: Figure): string {
       const c = resColOf(it);
       const v = !c ? '' : c.kind === 'link' && c.url ? ext(c.url, c.main, 'st-go')
         : c.kind === 'num' ? `<b>${esc(c.main)}</b>${c.sub ? `<small>${esc(c.sub)}</small>` : ''}${c.area ? `<small>${esc(c.area)}</small>` : ''}` : `<span class="st-none">${esc(c.main)}</span>`;
-      return `<li><button class="st-t" data-act="goto" data-id="${esc(d.id)}" data-fk="st-go-${esc(d.id)}">${esc(t.title)}${t.sub ? `<small>${esc(it.kind === 'measure' && it.short_title ? it.short_title : t.sub)}</small>` : it.kind === 'measure' && it.short_title ? `<small>${esc(it.short_title)}</small>` : ''}</button><span class="st-v">${v}</span></li>`;
+      return `<li><button class="st-t" data-act="goto" data-id="${esc(d.id)}" data-fk="st-go-${esc(d.id)}">${esc(t.title)}${t.sub ? `<small>${esc(it.kind === 'measure' && it.short_title ? shortTitle(it) : t.sub)}</small>` : it.kind === 'measure' && it.short_title ? `<small>${esc(shortTitle(it))}</small>` : ''}</button><span class="st-v">${v}</span></li>`;
     }).join('');
     return `<div class="st-sec" data-sec="${sec}"><h4 class="st-h"><button class="linkbtn" data-act="jump" data-to="${sec}" data-fk="st-${sec}">${esc(sectionTitle(sec))}</button></h4>
       <ul class="st-list">${lines}</ul>${more ? `<p class="st-more"><button class="linkbtn" data-act="jump" data-to="${sec}" data-fk="st-more-${sec}">${more === 1 ? '1 more race' : `${more} more races`} in ${esc(sectionTitle(sec))}</button></p>` : ''}</div>`;

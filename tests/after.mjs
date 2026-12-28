@@ -325,6 +325,20 @@ const onExample = (page) => page.waitForSelector('.vz-dots .d');
   await page.tap('.foot [data-v="ballot"]');
   await page.waitForSelector('#i-tx-governor');
   check('What’s next, then Back to the ballot: your place is kept', was > 100 && Math.abs((await at()) - was) <= 2, `${was} then ${await at()}`);
+  // There again, back by the browser, on to another row, and Forward: the newer place, not the first.
+  await page.tap('.foot [data-act="cheat"]');
+  await page.waitForSelector('#cheat');
+  await page.goBack();
+  await page.waitForSelector('#i-tx-governor');
+  await page.waitForTimeout(300); // the browser's own scroll, on its way back
+  await page.evaluate(() => window.scrollBy(0, 150));
+  const newer = await at();
+  await page.goForward();
+  await page.waitForSelector('#cheat');
+  await page.tap('.foot [data-v="ballot"]');
+  await page.waitForSelector('#i-tx-governor');
+  check('Back, on to another row, Forward, Back to the ballot: the newer place', Math.abs(newer - (was - 150)) <= 2 && Math.abs((await at()) - newer) <= 2, `${was}, ${newer}, then ${await at()}`);
+  await page.evaluate(() => window.scrollBy(0, -150));
   await page.tap('#i-tx-governor [data-act="row"]');
   await page.waitForTimeout(700); // past the window in which a second tap is taken for the first one's echo
   await page.tap('#i-tx-governor [data-act="reader"]');

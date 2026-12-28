@@ -30,7 +30,7 @@ import { BOARD_URL, escP, FORM, telHTML } from '../views/common';
 import { PRIVACY } from '../views/shelf';
 
 export const ORIGIN = 'https://vote.kevinhg.com';
-/* The guide's name in breadcrumbs, structured data, og:site_name, the 404's title, robots.txt and llms.txt: the
+/* The guide's name in structured data, og:site_name, the 404's title, robots.txt and llms.txt: the
    tagline (views/mast.ts, the home page's <title>) without its period, since it sits mid-line in most of them. */
 export const SITE_NAME = 'Quickly make your voting plan';
 /* The first step of a page's trail: short, so the trail stays on one line of a phone and nothing under it moves as the type arrives. */

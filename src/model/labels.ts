@@ -12,7 +12,7 @@ import { curly } from '../util';
 const QUIET_PAREN = /\s*\((?:non-?partisan|partisan|countywide|municipal court district|retention|unexpired term|[A-Z]{2,6})\)/gi;
 
 export function cleanOffice(office: string): string {
-  return office.replace(QUIET_PAREN, '').replace(/\s+judges? retention$/i, ' judges').replace(/\s{2,}/g, ' ').trim();
+  return curly(office.replace(QUIET_PAREN, '').replace(/\s+judges? retention$/i, ' judges').replace(/\s{2,}/g, ' ').trim());
 }
 
 /* "Circuit Court of Cook County: retain Judge Lewis Nixon?" -> "Circuit Court of Cook County".
@@ -72,14 +72,15 @@ export function measureTag(m: Measure): string | null {
 /* "Ballot Issue 2G" stays; "Cypress-Fairbanks ISD Proposition A" stays; a long advisory
    question title is the number itself. */
 export function measureName(m: Measure): string {
-  return m.number.trim();
+  return curly(m.number.trim());
 }
-const jurisdictionShort = (m: Measure): string => m.jurisdiction.replace(/\s*\([^)]*\)/g, '').replace(/\.\s.*$/, '').split(':')[0].trim();
+/* "Park bonds": the short name a measure goes by, where the data gives one. */
+export const shortTitle = (m: Measure): string => curly(m.short_title || '');
+const jurisdictionShort = (m: Measure): string => curly(m.jurisdiction).replace(/\s*\([^)]*\)/g, '').replace(/\.\s.*$/, '').split(':')[0].trim();
 
 /* One plain line about what a measure does, for the row under its number. */
 export function measureLine(m: Measure): string {
-  const s = m.short_title || m.plain_summary || m.official_title || '';
-  return s.trim();
+  return curly((m.short_title || m.plain_summary || m.official_title || '').trim());
 }
 
 /* What it takes to pass, read as a rule, never from an incidental number: text that leads with
@@ -105,10 +106,10 @@ export function thresholdLabel(text: string | null | undefined): string {
 /* ---------- row titles ---------- */
 export interface RowTitle { title: string; sub: string | null }
 export function rowTitle(it: Item): RowTitle {
-  if (it.kind === 'measure') return { title: curly(measureName(it)), sub: curly(measureLine(it) || '') || null };
+  if (it.kind === 'measure') return { title: measureName(it), sub: measureLine(it) || null };
   if (it.is_retention && !isMultiJudge(it) && it.candidates[0]) return { title: it.candidates[0].name, sub: courtOf(it) };
   if (it.is_retention) return { title: courtOf(it), sub: `${it.candidates.length} judges` };
-  return { title: curly(cleanOffice(it.office)), sub: seatLabel(it) };
+  return { title: cleanOffice(it.office), sub: seatLabel(it) };
 }
 
 /* The title on the cheat sheet and in the copied text: one line, unique on this ballot. */
@@ -122,7 +123,7 @@ export function cheatTitle(it: Item): string {
 }
 function baseCheatTitle(it: Item): string {
   if (it.kind === 'measure') {
-    const n = curly(measureName(it));
+    const n = measureName(it);
     const jur = jurisdictionShort(it);
     return it.level !== 'state' && jur && !n.toLowerCase().includes(jur.split(' ')[0].toLowerCase()) && n.length <= 24 ? `${n} (${jur})` : n;
   }

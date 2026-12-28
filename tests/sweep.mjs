@@ -184,6 +184,8 @@ function expected(o, answers) {
 const hashStr = (s) => { let h = 2166136261; for (const ch of s) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
 const ordinal = (n) => `${n}${n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th'}`;
 const squash = (s) => String(s).replace(/\s+/g, ' ').trim();
+// A race's title is compared with its quotes straight: the data types them so, and the page curls them for show.
+const straight = (s) => s.replace(/[‘’]/g, "'").replace(/[“”]/g, '"');
 function planFor(ex) {
   const plan = {};
   for (const it of ex.decisions) {
@@ -297,7 +299,7 @@ function compareSheet(R, where, label, got, want) {
   const diffs = [];
   for (let i = 0; i < Math.max(got.length, want.length); i++) {
     const g = got[i], w = want[i];
-    const same = g && w && !g.blank && g.t === w.t && g.v === w.v && g.ranks.join('\n') === w.ranks.join('\n') && g.judges.join('\n') === w.judges.join('\n');
+    const same = g && w && !g.blank && straight(g.t) === straight(w.t) && g.v === w.v && g.ranks.join('\n') === w.ranks.join('\n') && g.judges.join('\n') === w.judges.join('\n');
     if (!same) diffs.push(`row ${i + 1}: want "${w ? show(w) : '(no row)'}" got "${g ? show(g) + (g.blank ? ' (blank)' : '') : '(no row)'}"`);
   }
   if (got.length !== want.length) R.fail(where, `${label} has ${got.length} rows, the picks need ${want.length}`);

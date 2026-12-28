@@ -309,6 +309,52 @@ const onExample = (page) => page.waitForSelector('.vz-dots .d');
   check('and Start your own is a visit like any other', asked.some((x) => /^vote\.kevinhg\.com\/_vercel\//.test(x)) && asked.some((x) => /beads\.js$/.test(x)) && (await page.evaluate(() => JSON.stringify(window.told))).includes('"start"'), asked.join());
   await ctx.close();
 }
+/* ---------- what the final check found (Dec 28) ---------- */
+{
+  const { ctx, page } = await visit('/');
+  await page.waitForSelector('.res-list');
+  check('First page of results: one question, so no step number', (await text(page, 'label[for="zip"]')) === 'Where do you vote?', await text(page, 'label[for="zip"]'));
+  await page.goto(`${BASE}/#v1~TX~austin-tx~78704~~~~`);
+  await page.waitForSelector('#i-tx-governor');
+  // Down the ballot, over to What's next, and back by the page's own button: the row you left, where you left it.
+  await page.evaluate(() => window.scrollTo(0, document.getElementById('i-tx-governor').getBoundingClientRect().top + window.scrollY - 200));
+  const at = () => page.evaluate(() => Math.round(document.getElementById('i-tx-governor')?.getBoundingClientRect().top ?? -1));
+  const was = await at();
+  await page.tap('.foot [data-act="cheat"]');
+  await page.waitForSelector('#cheat');
+  await page.tap('.foot [data-v="ballot"]');
+  await page.waitForSelector('#i-tx-governor');
+  check('What’s next, then Back to the ballot: your place is kept', was > 100 && Math.abs((await at()) - was) <= 2, `${was} then ${await at()}`);
+  await page.tap('#i-tx-governor [data-act="row"]');
+  await page.waitForTimeout(700); // past the window in which a second tap is taken for the first one's echo
+  await page.tap('#i-tx-governor [data-act="reader"]');
+  await page.waitForSelector('.reader .rd');
+  const full = await text(page, '.reader');
+  check('Full details after the election: how it ended comes first, and that the rest was written before', /^Official\. Hinojosa won\. This page was written before the election\.$/.test(await text(page, '.rd-res')) && !/Now held by/.test(full), await text(page, '.rd-res'));
+  check('Full details: dates in words, never 2026-10-09', /· Oct \d+, 2026/.test(full) && !/\b2026-\d\d-\d\d\b/.test(full), (full.match(/.{30}\b2026-\d\d-\d\d\b/) || [''])[0]);
+  check('Full details: the research’s straight quotes are set curly, like the page’s own', !/[a-z]'[a-z]/.test(await text(page, '.reader .lede')) && /’/.test(await text(page, '.reader .lede')), await text(page, '.reader .lede'));
+  quiet(page, 'Austin, down the ballot and back');
+  await ctx.close();
+}
+{
+  // The judges' header has two or three lines. Its paper is the middle of a picture (18% of air above, 20% below) that has to reach past them all.
+  const { ctx, page } = await visit('/?try=before&place=austin-tx');
+  await page.waitForSelector('.door-place');
+  await page.tap('[data-act="setup-done"]');
+  await page.waitForSelector('#sec-judicial .sec-sub');
+  const seen = [];
+  for (const width of [390, 320]) {
+    await page.setViewportSize({ width, height: 820 });
+    await page.waitForTimeout(100);
+    seen.push(await page.evaluate(() => {
+      const h = document.querySelector('#sec-judicial > .sec-h'), p = getComputedStyle(h, '::before'), box = h.getBoundingClientRect(), words = h.querySelector('.sec-l').getBoundingClientRect();
+      const top = box.top + parseFloat(p.top), tall = parseFloat(p.height);
+      return [words.top - (top + tall * 0.18), top + tall * 0.8 - words.bottom].map(Math.round);
+    }));
+  }
+  check('The judges’ header: every line of it is on the paper, with room', seen.flat().every((x) => x >= 6), JSON.stringify(seen));
+  await ctx.close();
+}
 await browser.close();
 console.log(`\n${passed} of ${passed + failed} checks passed.`);
 process.exit(failed ? 1 : 0);

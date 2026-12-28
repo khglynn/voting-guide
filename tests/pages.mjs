@@ -49,9 +49,11 @@ const { fmtDate } = await vite.ssrLoadModule('/src/util.ts');
 const results = [];
 const check = (name, ok, extra = '') => { results.push({ name, ok }); console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${!ok && extra ? `  (${extra})` : ''}`); };
 const TODAY = '2026-10-28';
-const norm0 = (x) => String(x || '').replace(/\s+/g, ' ').trim();
+/* A page sets the data's straight quotes curly (util.curly), so the two are compared with both straight. */
+const straight = (s) => s.replace(/[‘’]/g, "'").replace(/[“”]/g, '"');
+const norm0 = (x) => straight(String(x || '')).replace(/\s+/g, ' ').trim();
 const A = site.PLACEHOLDER;
-const unesc = (s) => s.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+const unesc = (s) => straight(s).replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 const textOf = (html) => unesc(html.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ');
 const bodyOf = (html) => html.split('<body')[1] || '';
 const ldOf = (html) => { const m = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/); return m ? JSON.parse(m[1]) : null; };
@@ -80,7 +82,7 @@ for (const id of placeIds) {
   const ballot = bl.buildBallot(stateOf(pb), [pb]);
   st8.S.ballot = ballot;
   const text = textOf(bodyOf(p.html));
-  const missing = ballot.items.filter((it) => !text.includes(labels.rowTitle(it).title.replace(/\s+/g, ' ')));
+  const missing = ballot.items.filter((it) => !text.includes(norm0(labels.rowTitle(it).title)));
   if (missing.length) bad.items.push(`${id}: ${missing.slice(0, 3).map((it) => labels.rowTitle(it).title).join(' | ')}${missing.length > 3 ? ` +${missing.length - 3}` : ''}`);
   if (!text.includes(`Election Day: ${fmtDate(pb.election || '2026-11-03')}`) || (ballot.howto.early_in_person.available && ballot.howto.early_in_person.start && !text.includes('voting: '))) bad.dates.push(id);
   // Structured data: it parses, and it says what the page is.

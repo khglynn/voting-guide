@@ -25,7 +25,7 @@ import { buildBallot, sectionOf, SECTIONS, type Ballot, type SectionKey } from '
 import { S } from '../state';
 import { cleanOffice, rowTitle } from '../model/labels';
 import { applyDated, clock, closeOf, isMailState, localHowto, PLAIN_TIME, zonesFor } from '../model/plan';
-import { esc, fmtDate, plural } from '../util';
+import { esc, fmtDate, fmtDay, plural } from '../util';
 import { BOARD_URL, escP, FORM, telHTML } from '../views/common';
 import { PRIVACY } from '../views/shelf';
 
@@ -33,6 +33,8 @@ export const ORIGIN = 'https://vote.kevinhg.com';
 /* The guide's name in breadcrumbs, structured data, og:site_name, the 404's title, robots.txt and llms.txt: the
    tagline (views/mast.ts, the home page's <title>) without its period, since it sits mid-line in most of them. */
 export const SITE_NAME = 'Quickly make your voting plan';
+/* The first step of a page's trail: short, so the trail stays on one line of a phone and nothing under it moves as the type arrives. */
+const HOME: [string, string] = ['Voting guide', '/'];
 const ELECTION = 'Nov 3, 2026';
 
 export interface SiteData {
@@ -92,10 +94,6 @@ function countiesLine(p: PlaceBundle): string | null {
   if (names.length === 1) return /county|city$/i.test(p.counties[0]) ? p.counties[0].replace(/\s*\([^)]*\)/g, '').trim() : `${names[0]} County`;
   return `${listWords(names)} counties`;
 }
-const year = (iso: string): string => {
-  const [y, m, d] = iso.split('-').map(Number);
-  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
-};
 // A date past the build day counts as the build day: dropping it instead fell back to an older date (a re-check that
 // re-dated rows to the day after the tests' fixed day turned Austin's lastmod into Oct 16, Oct 29).
 const newest = (dates: (string | null | undefined)[], cap: string): string => {
@@ -301,7 +299,7 @@ const PAGE_CSS = `
 .pg .pg-top{padding-top:14px}
 .pg-crumbs{font-size:14px;color:var(--muted)}.pg-crumbs a{color:inherit}
 .pg .place{font-size:clamp(38px,12vw,56px);margin-top:10px}
-.pg-lede{margin-top:12px;font-size:18px;color:var(--ink-2)}
+.pg-lede{margin-top:12px;font-size:18px;color:var(--ink-2)}.pg-lede a{display:inline-block}
 .pg .pad{margin-top:20px}
 .pg .bigbtn{text-decoration:none;padding:0 12px;text-align:center}
 .pg-h2{font-family:var(--f-display);font-size:26px;font-weight:800;line-height:1.05;font-variation-settings:"wdth" 78;color:var(--print);margin-top:30px}
@@ -387,7 +385,7 @@ ${s.body}
 /* `checked`: when the state's dates and rules were last verified (its last_verified), the facts most of a page is. */
 function footerHTML(d: SiteData, checked: string | null): string {
   const states = Object.keys(d.index.states).sort((a, b) => d.index.states[a].name.localeCompare(d.index.states[b].name));
-  return `${checked ? `<p>Your state's voting dates and rules last checked: ${esc(year(checked))}. Every fact in the guide links to its source.</p>` : '<p>Every fact in the guide links to its source.</p>'}
+  return `${checked ? `<p>Your state’s voting dates and rules last checked: ${esc(fmtDay(checked))}. Every fact in the guide links to its source.</p>` : '<p>Every fact in the guide links to its source.</p>'}
 <p>Nonpartisan: the guide never tells you how to vote. Made by ${ext('https://kevinhg.com', 'Kevin HG')}.</p>
 <p>No account needed. No ads or cookies. We count visits without identifying you.</p>
 <p><b>All states in the guide:</b></p>
@@ -405,7 +403,7 @@ export function placePage(d: SiteData, id: string, a: Assets, today: string): Pa
   if ((p0.dated || []).some((x) => namedField.test(x.path))) throw new Error(`${id}: a name the guide keys on (its own, its counties') is dated, so no page can say it`);
   // Dated text out first (undated), then the plan as of the build date, for the whole place (no voter's county).
   const later = p0.election ? d.index.later!.places[id] : null;
-  const E = p0.election ? year(p0.election) : ELECTION;
+  const E = p0.election ? fmtDay(p0.election) : ELECTION;
   const sb0 = p0.election ? d.later![`${p0.state}-${p0.election}`] : d.states[p0.state];
   const sh = undated(sb0.howto);
   const p = undated(p0);
@@ -432,7 +430,7 @@ export function placePage(d: SiteData, id: string, a: Assets, today: string): Pa
   // What isn't settled about who's on it, said here as the ballot says it.
   const still = later && !over ? (p.heads_up || []).filter((x) => x.applies_to === 'ballot' && x.until_close).map((x) => `\n<p>${esc(x.text)}</p>`).join('') : '';
   const body = `
-${nextId ? `<p class="pg-lede"><b>${esc(short)} votes next on ${esc(year(laterPlaces(d)[nextId].election!))}.</b> <a href="${esc(placePath(nextId))}">See that ballot</a></p>
+${nextId ? `<p class="pg-lede"><b>${esc(short)} votes next on ${esc(fmtDay(laterPlaces(d)[nextId].election!))}.</b> <a href="${esc(placePath(nextId))}">See that ballot</a></p>
 ` : ''}<p class="pg-lede">${over ? `The ${E} election is over. See how the ${what} on ${esc(short)} ballots landed, in plain English.` : `See the ${what} on ${esc(short)} ballots, plus when and where to vote, in plain English.`}${later ? ' Only people who live in the city vote in this one.' : counties ? ` Covers ${esc(counties)}.` : ''}</p>${still}
 <div class="pad">
 <span class="sheet-top" aria-hidden="true"></span><span class="sheet-fill" aria-hidden="true"></span><span class="sheet-bot" aria-hidden="true"></span>
@@ -454,7 +452,7 @@ ${later ? (d.places[p0.of!] ? `<p><a href="${esc(placePath(p0.of!))}">See how ${
   const path = placePath(id);
   const html = shell({
     path, title, description, h1: short, kicker: `${stName}: ${E} ballot`, lastmod, body,
-    crumbs: [[SITE_NAME, '/'], [stName, statePath(d, p.state)], [short, null]],
+    crumbs: [HOME, [stName, statePath(d, p.state)], [short, null]],
     about: { '@type': 'Place', name, containedInPlace: { '@type': 'AdministrativeArea', name: stName } },
   }, a, footerHTML(d, sb.howto.last_verified));
   return { path, file: `${id}.html`, title, description, lastmod, html, kind: 'place', name: later ? `${name}, ${E}` : name, summary };
@@ -499,7 +497,7 @@ ${h.official_site && h.official_site.url && h.official_site.name ? `<p>Official 
   const path = statePath(d, st);
   const html = shell({
     path, title, description, h1: s.name, kicker: `${ELECTION} ballot`, lastmod, body,
-    crumbs: [[SITE_NAME, '/'], [s.name, null]],
+    crumbs: [HOME, [s.name, null]],
     about: { '@type': 'AdministrativeArea', name: s.name },
   }, a, footerHTML(d, sb.howto.last_verified));
   return { path, file: `${path.slice(1)}.html`, title, description, lastmod, html, kind: 'state', name: s.name, summary: over ? `statewide ${what} and how they landed, key dates and ID rules` : `statewide ${what}, key dates, ID rules and where to vote` };
@@ -519,15 +517,15 @@ export function homeExtras(d: SiteData): { jsonLd: string; noscript: string } {
     }],
   }).replace(/</g, '\\u003c');
   const list = byState(d).map((st) => `<li><a href="${esc(statePath(d, st))}">${esc(d.index.states[st].name)}</a>: ${d.index.states[st].places.map((id) => `<a href="${esc(placePath(id))}">${esc(pageLabel(d, id))}</a>`).join(', ')}</li>`).join('');
-  const next = Object.entries(laterPlaces(d)).map(([id, p]) => `<li><a href="${esc(placePath(id))}">${esc(placeName(p))}, ${esc(year(p.election!))}</a></li>`).join('');
+  const next = Object.entries(laterPlaces(d)).map(([id, p]) => `<li><a href="${esc(placePath(id))}">${esc(placeName(p))}, ${esc(fmtDay(p.election!))}</a></li>`).join('');
   const noscript = `<noscript><div style="padding:16px;font-family:Georgia,serif;max-width:640px"><p>Turn on JavaScript to build your ballot. Find official voting info for every state at <a href="https://vote.gov/">vote.gov</a>.</p><p>You can still read about the ballot where you live:</p><ul>${next}${list}</ul></div></noscript>`;
   return { jsonLd: ld, noscript };
 }
 export function notFoundPage(d: SiteData, a: Assets, today: string): string {
   return shell({
     path: '/404', title: `Page not found: ${SITE_NAME}`, description: 'We could not find that page in the guide.', h1: 'Page not found', kicker: `${ELECTION} ballot`,
-    lastmod: today, crumbs: [[SITE_NAME, '/'], ['Page not found', null]], about: null,
-    body: `<p class="pg-lede">We couldn't find that page in the guide.</p><p style="margin-top:18px"><a class="bigbtn" href="/">Open the guide</a></p>`,
+    lastmod: today, crumbs: [HOME, ['Page not found', null]], about: null,
+    body: `<p class="pg-lede">We couldn’t find that page in the guide.</p><p style="margin-top:18px"><a class="bigbtn" href="/">Open the guide</a></p>`,
   }, { ...a, js: null }, footerHTML(d, null)).replace(/<link rel="canonical"[^>]*>\n/, '<meta name="robots" content="noindex">\n').replace(/<script type="application\/ld\+json">[^<]*<\/script>\n/, '');
 }
 /* The two plain pages the App Store asks an app for (Dec 23): /privacy, whose first list is the guide's own (How this guide
@@ -536,7 +534,7 @@ export function aboutPages(d: SiteData, a: Assets, today: string): { path: strin
   const list = (xs: string[]): string => `<ul class="pg-bul">${xs.map((x) => `<li>${x}</li>`).join('')}</ul>`;
   const page = (path: string, title: string, description: string, h1: string, body: string) => ({
     path, file: `${path.slice(1)}.html`,
-    html: shell({ path, title: `${title}: ${SITE_NAME}`, description, h1, kicker: 'The voting guide and its iPhone app', lastmod: today, body, crumbs: [[SITE_NAME, '/'], [h1, null]], about: null }, { ...a, js: null }, footerHTML(d, null))
+    html: shell({ path, title: `${title}: ${SITE_NAME}`, description, h1, kicker: 'The voting guide and its iPhone app', lastmod: today, body, crumbs: [HOME, [h1, null]], about: null }, { ...a, js: null }, footerHTML(d, null))
       .replace(/<script type="application\/ld\+json">[^<]*<\/script>\n/, ''),
   });
   return [

@@ -7,7 +7,7 @@ import type { Contest, Item } from '../types';
 import { S, encodeShare, isExample } from '../state';
 import { SECTIONS, entriesBySection, status, decisionItems, unclaimed, isMultiJudge, isRCV, isMaybe, ranksOf, ordinal } from '../ballot';
 import { esc, fmtDate, todayISO } from '../util';
-import { cheatTitle, pickLabel } from '../model/labels';
+import { cheatTitle, pickLabel, shortTitle } from '../model/labels';
 import { nextStep, afterPolls } from '../model/plan';
 import { hoursLine, nextBodyHTML, countLines } from './planstrip';
 import { nextLine } from '../model/next-vote';
@@ -145,7 +145,7 @@ export function cheatText(): string {
       continue;
     }
     if (l.question) { out.push(`${l.title}: ____ (${Q_SUB.toLowerCase()})`); continue; }
-    const short = it && it.kind === 'measure' && it.short_title ? ` (${it.short_title})` : '';
+    const short = it && it.kind === 'measure' && it.short_title ? ` (${shortTitle(it)})` : '';
     out.push(`${l.title}${short}: ${l.label || '____'}${l.maybe ? ` (${MAYBE.toLowerCase()})` : ''}`);
     if (it && it.kind === 'contest' && isMultiJudge(it)) {
       it.candidates.forEach((c) => { const v = S.b.picks[`${it.id}|${c.name}`]; out.push(`  ${c.name}: ${v === 'YES' ? 'Yes' : v === 'NO' ? 'No' : '____'}`); });
@@ -174,7 +174,7 @@ function tableHTML(forPrint: boolean): string {
     const ranks = rankedList(it);
     // The title stays a plain text node (tests read it that way). The whole line is the tap
     // target; the "Change" button stays for keyboards and screen readers, shown only on focus.
-    const short = it && it.kind === 'measure' && it.short_title ? `<span class="cs-sub">${esc(it.short_title)}</span>` : '';
+    const short = it && it.kind === 'measure' && it.short_title ? `<span class="cs-sub">${esc(shortTitle(it))}</span>` : '';
     const maybe = l.maybe ? `<span class="cs-sub cs-if">${MAYBE}</span>` : '';
     const title = (extra = '') => `<th scope="row">${esc(l.title)}${short}${extra}${l.note ? `<span class="cs-note">Note: ${esc(l.note)}</span>` : ''}${go ? `<button class="cs-go"${go}>Change<span class="vh"> ${esc(l.title)}</span></button>` : ''}</th>`;
     if (it && it.kind === 'contest' && isRCV(it) && (ranks.length || !l.label)) {

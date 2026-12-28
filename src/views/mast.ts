@@ -176,7 +176,7 @@ function padHTML(saved: boolean, picks = true): string {
       <span class="sheet-top" aria-hidden="true"></span><span class="sheet-fill" aria-hidden="true"></span><span class="sheet-bot" aria-hidden="true"></span>
       ${saved ? `<div data-part="saved">${savedLineHTML()}</div>` : ''}
       <form class="zipform" data-form="zip" novalidate>
-        <label for="zip" class="step su-h zip-h"><span class="step-n" aria-hidden="true">1</span>Where do you vote?</label>
+        <label for="zip" class="step su-h zip-h">${picks ? '<span class="step-n" aria-hidden="true">1</span>' : ''}Where do you vote?</label>
         ${zipRowHTML()}
       </form>
       <div class="door-where" data-part="where">${whereHTML()}${picks ? look : ''}</div>

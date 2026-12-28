@@ -11,7 +11,7 @@ import {
   OTH_KEY, otherSchools, othOpen, unclaimed, pageWalk, contestDistrict, sameSeat,
 } from '../ballot';
 import { andList, esc, hash, plural } from '../util';
-import { rowTitle, measureTag, courtGroup, cleanOffice, optionLabel } from '../model/labels';
+import { rowTitle, measureTag, courtGroup, cleanOffice, optionLabel, shortTitle } from '../model/labels';
 import { verdict, type Verdict } from '../model/tally';
 import { canUndo } from '../model/bulk';
 import { FOUND_ONLY, CHECKING, addressKinds } from '../model/address';
@@ -122,11 +122,11 @@ function titleHTML(it: Item, tags = ''): string {
   if (it.kind === 'measure') {
     // The number, then the measure's short name ("Park bonds"); a long summary is cut to a lead.
     const tag = measureTag(it);
-    const name = it.short_title ? it.short_title : leadRest(r.sub || r.title, 40)[0];
+    const name = it.short_title ? shortTitle(it) : leadRest(r.sub || r.title, 40)[0];
     // A short title is a name, so it is never clipped; a summary lead still is.
     const named = it.short_title ? ' named' : '';
     if (tag && tag.length <= 4) return `<span class="ttl is-m"><span class="num">${esc(tag)}</span><span class="t"><span class="t-sum${named}">${esc(name)}</span>${tags}</span></span>`;
-    const sub = it.short_title || (r.sub ? leadRest(r.sub, 40)[0] : '');
+    const sub = shortTitle(it) || (r.sub ? leadRest(r.sub, 40)[0] : '');
     return `<span class="ttl is-m-long"><span class="t"><b>${esc(r.title)}</b>${sub ? `<small class="t-sum${named}">${esc(sub)}</small>` : ''}${tags}</span></span>`;
   }
   return `<span class="ttl"><span class="t"><b>${esc(r.title)}</b>${r.sub ? `<small>${esc(r.sub)}</small>` : ''}${tags}</span></span>`;
@@ -440,7 +440,7 @@ function rowsHTML(sec: SectionKey, entries: Entry[]): string {
         // The district's name, with its own scope note under it when it covers only part of the
         // place ("northwest Harris County, including part of northwest Houston").
         const note = b.mayApply.has(it.id) ? (it.jurisdiction.match(/\(([^)]*)\)/) || [])[1] : '';
-        out.push(`<li class="subhd">${esc(it.jurisdiction.replace(/\s*\([^)]*\)/g, ''))}${note ? `<small>${esc(note.charAt(0).toUpperCase() + note.slice(1))}</small>` : ''}</li>`);
+        out.push(`<li class="subhd">${escP(it.jurisdiction.replace(/\s*\([^)]*\)/g, ''))}${note ? `<small>${escP(note.charAt(0).toUpperCase() + note.slice(1))}</small>` : ''}</li>`);
       }
     }
     if (hiddenByOnly(e, sec)) return;

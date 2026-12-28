@@ -6,7 +6,7 @@
 import type { HowTo, HelpAction, OfficeLine, PlaceEarly } from '../types';
 import { S, asItWas } from '../state';
 import { nextLine, type NextLine } from '../model/next-vote';
-import { esc, fmtDate, todayISO, host, hash } from '../util';
+import { esc, fmtDate, fmtDay, todayISO, host, hash } from '../util';
 import { nextStep, registrationAlert, registerAction, isMailState, applyDated, countyKey, apStateURL, officialLines, COUNTING_HEAD, COUNTING_SUB, DONE_HEAD, DONE_SUB, DONE_OFFICIAL, DONE_PART, type Step } from '../model/plan';
 import { ext, isOpen, bulletsHTML, leadBulletsHTML, escP, srcLink, sentences, telHTML, wordCount, deshout } from './common';
 import { queryOf, textOf, best, type Item } from '../model/search';
@@ -351,7 +351,7 @@ function whatIfHTML(h: HowTo): string {
       <button type="button" class="linkbtn s-q-x" data-act="wi-q-x" data-fk="wi-q-x" aria-label="Clear search"${q ? '' : ' hidden'}>Clear</button>
     </form>
     <div class="wi-res" id="wi-res">${whatIfBody(h)}</div>
-    <p class="meta">Checked ${esc(h.last_verified || '')}. Official info: ${ext(h.official_site.url, h.official_site.name)}.</p>
+    <p class="meta">${h.last_verified ? `Checked ${esc(fmtDay(h.last_verified))}. ` : ''}Official info: ${ext(h.official_site.url, h.official_site.name)}.</p>
   </div>`;
 }
 

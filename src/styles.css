@@ -22,6 +22,12 @@
 @font-face { font-family: "Source Serif 4"; font-style: normal; font-weight: 400; font-display: swap; src: url("@fontsource-variable/source-serif-4/files/source-serif-4-latin-opsz-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: "Source Serif 4"; font-style: normal; font-weight: 600; font-display: swap; src: url("@fontsource-variable/source-serif-4/files/source-serif-4-latin-ext-opsz-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: "Source Serif 4"; font-style: normal; font-weight: 600; font-display: swap; src: url("@fontsource-variable/source-serif-4/files/source-serif-4-latin-opsz-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+/* What stands in for them until they arrive: a phone’s or a Mac’s own type, as wide as ours is at 16 and 17px, so few lines wrap
+   differently once they do (Dec 28: Denver's own page moved 0.33 at 360px, where 0.1 is a pass). */
+@font-face { font-family: "Archivo stand-in"; font-weight: 600 800; src: local("HelveticaNeue-CondensedBold"), local("ArialNarrow-Bold"), local("Arial Narrow Bold"); }
+@font-face { font-family: "Source Serif stand-in"; font-weight: 400; src: local("Georgia"); size-adjust: 103.5%; }
+@font-face { font-family: "Source Serif stand-in"; font-weight: 600; src: local("Georgia-Bold"), local("Georgia Bold"); size-adjust: 90.5%; }
+@font-face { font-family: "Source Serif stand-in"; font-style: italic; font-weight: 400; src: local("Georgia-Italic"), local("Georgia Italic"); size-adjust: 94.5%; }
 :root {
   --bone: #EFE9DA; --paper: #F7F3E8;
   --ink: #1F2623; --ink-2: #3B433F; --muted: #5C645F; --faint: #6E756F;
@@ -45,8 +51,8 @@
      piece uses it, so the piece's own box cuts them all along the same two straight lines and the tear
      runs the full width (Kevin, Oct 28: "the little notches"). Phones keep 640px. */
   --tear: max(640px, 125%);
-  --f-display: "Archivo", "Arial Narrow", "Helvetica Neue", sans-serif;
-  --f-body: "Source Serif 4", "Source Serif Pro", Georgia, serif;
+  --f-display: "Archivo", "Archivo stand-in", "Arial Narrow", "Helvetica Neue", sans-serif;
+  --f-body: "Source Serif 4", "Source Serif stand-in", Georgia, serif;
   --edge: env(safe-area-inset-top, 0px); /* the clock and the island, in the iPhone app and on a Home Screen; 0 in a browser */
   --g: max(16px, env(safe-area-inset-left, 0px));
   --foot-h: 68px;
@@ -147,7 +153,7 @@ b, strong { font-weight: 600; }
 .mini.quiet { border-color: transparent; background: none; font-weight: 400; text-decoration: underline; text-underline-offset: 3px; padding: 0 6px; color: var(--ink-2); }
 .mini.on { background: var(--gold); border-color: var(--gold); color: #1F2623; box-shadow: var(--lie); }
 .row-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: center; }
-.heads { margin-top: 12px; padding: 10px 12px; background: var(--dusk-tint); border-left: 3px solid var(--dusk-2); font-size: 14.5px; line-height: 1.42; }
+.heads { margin-top: 12px; text-wrap: pretty; padding: 10px 12px; background: var(--dusk-tint); border-left: 3px solid var(--dusk-2); font-size: 14.5px; line-height: 1.42; }
 .heads.warn { background: var(--clay-tint); border-left-color: var(--clay); }
 .heads p { display: inline; }
 .notice { margin: 12px auto 0; padding: 12px 14px; background: var(--paper); border-left: 3px solid var(--dusk-2); }
@@ -176,7 +182,7 @@ div.trybar { padding: 9px 12px; font-size: 15px; line-height: 1.4; }
 .try-acts { display: flex; flex-wrap: wrap; column-gap: 20px; }
 .try-acts a, .try-acts .linkbtn { display: inline-flex; align-items: center; min-height: 44px; margin: 0 0 -8px; padding: 0; color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .try-acts .linkbtn { font-weight: 600; }
-.mast div.trybar { margin-bottom: 12px; }
+.mast div.trybar { margin-bottom: 18px; }
 
 /* Inside Kevin's own site (views/strip.ts, framed.ts): one strip along the top, in the banner's own colors, says what this is and
    goes on to step 1 or the results. --edge keeps every jump, the rail and the page's top clear of it. */
@@ -379,7 +385,7 @@ div.trybar { padding: 9px 12px; font-size: 15px; line-height: 1.4; }
 .pd-end { white-space: nowrap; }
 .pdates li.past { color: var(--muted); }
 .pd-d { font-weight: 600; font-variant-numeric: tabular-nums; }
-.pd-more { background: none; border: 0; padding: 4px 2px; margin: -4px -2px; font: inherit; font-size: .9em; color: var(--gold-ink); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; min-height: 32px; }
+.pd-more { background: none; border: 0; padding: 4px 2px; margin: -4px -2px; font: inherit; font-size: .9em; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; min-height: 32px; }
 .pd-x { display: block; margin-top: 4px; color: var(--ink-2); font-size: .95em; line-height: 1.45; }
 .passed { font-size: 12.5px; font-style: italic; }
 .bul { list-style: disc; padding-left: 20px; display: grid; gap: 4px; margin-top: 6px; }
@@ -416,8 +422,11 @@ div.trybar { padding: 9px 12px; font-size: 15px; line-height: 1.4; }
 .ledger { max-width: 640px; margin: 0 auto; }
 .sec { margin-top: 6px; }
 .sec-h { margin: 0; position: relative; padding: 18px 0 20px; overflow: hidden; overflow: clip; display: flex; align-items: stretch; }
-.sec-h::before { content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: 640px; background: var(--strip) right center / 100% 100% no-repeat; pointer-events: none; }
-.sec { --strip: var(--r-strip-a); }
+.sec-h::before { content: ""; position: absolute; top: var(--strip-y); height: var(--strip-h); right: 0; width: 640px; background: var(--strip) right center / 100% 100% no-repeat; pointer-events: none; }
+/* The strip's paper is the middle 62% of its picture, which stretches to the header's height. So for a header taller than one line
+   (the judges' two and three) the picture grows by more than the header does, and the paper still reaches past the words
+   (Dec 28: "Judges" was cut off by its own paper). At one line these are 0 and 100%. */
+.sec { --strip: var(--r-strip-a); --strip-y: min(0px, 29px - 29%); --strip-h: max(100%, 161.3% - 61.3px); }
 .sec[data-sec="state"], .sec[data-sec="school"] { --strip: var(--r-strip-b); }
 .sec[data-sec="judicial"], .sec[data-sec="special_district"] { --strip: var(--r-strip-c); }
 .sec[data-sec="county"], .sec[data-sec="measures"] { --strip: var(--r-strip-d); }
@@ -438,7 +447,7 @@ div.trybar { padding: 9px 12px; font-size: 15px; line-height: 1.4; }
 .sec.folded .sec-sub { font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sec.folded + .sec.folded { margin-top: -22px; }
 .sec.folded + .sec:not(.folded) { margin-top: -10px; }
-.sec-tools { padding: 0 16px 6px var(--g); }
+.sec-tools { padding: 0 16px 14px var(--g); }
 .sec-tools .heads:first-child { margin-top: 0; }
 .jr { font-size: 14.5px; color: var(--ink-2); line-height: 1.45; }
 .jr-more { margin-top: 6px; display: grid; gap: 6px; }
@@ -517,10 +526,9 @@ div.trybar { padding: 9px 12px; font-size: 15px; line-height: 1.4; }
 /* Where a jump lands (the menu, Next up, My plan's lines, a band): a short wash that fades. */
 .row.land > .row-hd { position: relative; isolation: isolate; }
 .row.land > .row-hd::before { content: ""; position: absolute; top: 0; bottom: 0; left: -6px; right: -6px; z-index: -1; background: var(--dusk-tint); opacity: 0; animation: land 1s ease-out; pointer-events: none; }
-.sec.land > .sec-h::after { content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: 640px; background: var(--on-dusk); opacity: 0; pointer-events: none;
-  -webkit-mask: var(--strip) right center / 100% 100% no-repeat; mask: var(--strip) right center / 100% 100% no-repeat; animation: land-band 1s ease-out; }
+.sec.land > .sec-h::after { --wash: .3; content: ""; position: absolute; top: 22%; bottom: 24%; right: 0; width: 640px; background: radial-gradient(closest-side, var(--on-dusk), transparent); opacity: 0; pointer-events: none; animation: land-band 1s ease-out; } /* a glow, never cut to the paper by a mask: iPhones dropped the paper itself while they made one, and the words went white on cream (Dec 28) */
 @keyframes land { 15% { opacity: 1; } to { opacity: 0; } }
-@keyframes land-band { 15% { opacity: .2; } to { opacity: 0; } }
+@keyframes land-band { 15% { opacity: var(--wash, .2); } to { opacity: 0; } }
 /* "No endorsements": the column stays, empty and quiet. */
 .vd.blank { border-left-color: var(--rule); }
 /* With endorsements off, an undecided row's verdict column is empty: the title takes its room instead
@@ -682,6 +690,7 @@ div.trybar { padding: 9px 12px; font-size: 15px; line-height: 1.4; }
 .deeper small { display: block; font-size: 13px; color: var(--muted); line-height: 1.3; }
 .deeper svg { width: 18px; height: 18px; flex: none; }
 .ob > .deeper:last-child, .ob-gone > .deeper:last-child { border-bottom: 0; margin-bottom: -20px; }
+.dq { padding-top: 16px; }
 .dq-h { font-family: var(--f-display); font-size: 22px; font-weight: 800; line-height: 1.06; color: var(--print); font-variation-settings: "wdth" 78; }
 .dq .ob-lede { margin-top: 4px; }
 .dq-help { font-size: 14px; color: var(--muted); margin-top: 10px; }
@@ -918,7 +927,9 @@ dialog.tip-sheet::backdrop { background: var(--scrim); }
 .rd .num { display: block; font-family: var(--f-display); font-size: 15px; font-weight: 700; font-variation-settings: "wdth" 88; color: var(--muted); margin-bottom: 4px; }
 .rd .lede { font-size: 17.5px; }
 .rd .facts { margin-top: 10px; font-size: 14.5px; color: var(--muted); line-height: 1.5; }
+.rd-res { margin-top: 14px; padding: 10px 12px; background: var(--dusk-tint); border-left: 3px solid var(--dusk-2); font-size: 15px; line-height: 1.45; text-wrap: pretty; }
 .rd p + p { margin-top: 10px; }
+.rd p + .rd-res { margin-top: 14px; }
 .rd-sec { margin-top: 28px; padding-top: 14px; border-top: 1.5px solid var(--ink); }
 .rd-sec > h3 { font-family: var(--f-display); font-size: 24px; font-weight: 800; line-height: 1.04; font-variation-settings: "wdth" 78; color: var(--print); }
 .rd-sec > .sub { font-size: 14px; color: var(--muted); margin-top: 3px; }
@@ -1044,10 +1055,11 @@ dialog.tip-sheet::backdrop { background: var(--scrim); }
 .msg p { font-size: 15px; line-height: 1.45; white-space: pre-line; overflow-wrap: anywhere; }
 .msg .copy { margin-top: 6px; min-height: 44px; padding: 0 2px; font-weight: 600; font-size: 14.5px; display: inline-flex; align-items: center; gap: 6px; text-decoration: underline; text-underline-offset: 3px; }
 .msg .copy svg { width: 15px; height: 15px; }
+.ways { margin-top: 12px; }
 .ways .grp { padding: 10px 0; border-top: 1px solid var(--rule); }
 .ways li { padding: 6px 0; }
 .ways .w-act { display: block; font-size: 14.5px; color: var(--ink-2); margin-top: 2px; }
-.w-note { margin-top: 12px; font-size: 14px; color: var(--muted); font-style: italic; }
+.w-note { margin: 12px 0; font-size: 14px; color: var(--muted); font-style: italic; }
 .study-tog { margin-top: 6px; font-size: 14.5px; }
 .study-cav { margin-top: 6px; font-size: 14.5px; color: var(--ink-2); }
 /* The crowd under the share page. The render's top 30% is empty air above the tallest head
@@ -1070,11 +1082,11 @@ dialog.tip-sheet::backdrop { background: var(--scrim); }
 /* ---------- the foot: two quiet lines; each link opens the shelf, and Bug or idea? the board ---------- */
 .trust { padding-top: 28px; padding-bottom: 12px; font-size: 15px; }
 .door-foot .trust { padding-top: 0; padding-bottom: 0; }
-.foot-line { line-height: 1.65; text-wrap: pretty; }
+.foot-line { line-height: 1.65; text-wrap: balance; }
 .foot-line .linkbtn { min-height: 0; margin-left: 0; margin-right: 0; padding: 0; }
 .foot-acts { margin-top: 2px; }
 /* A link's words stay together: on a phone the line breaks between links, at a dot. */
-.foot-acts .linkbtn { white-space: nowrap; }
+.foot-acts .linkbtn, .foot-acts span { white-space: nowrap; }
 /* How this guide works, in the shelf. */
 .how-bd > p { margin-top: 8px; }
 .how-bd > :first-child { margin-top: 12px; }

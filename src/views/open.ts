@@ -8,7 +8,7 @@ import { lineup, weighedIn, orderCandidates, type Lineup } from '../model/tally'
 import { candidateReview, judicialReview, judgesLead, surveyLines, surveySentence, pollsFor, raceRatings, hasRatings, type Review } from '../model/judges';
 import { seatLabel, cheatTitle, thresholdLabel } from '../model/labels';
 import { picksOnBallot } from '../model/lens';
-import { sourceLean, leanHTML, ext, clampP, escP, sampleBallot, isOpen, leadRest, wordsSrc, reportAttrs, paywallRowHTML, blockedRowHTML } from './common';
+import { sourceLean, leanHTML, ext, clampP, escP, sampleBallot, isOpen, leadRest, wordsHTML, wordsSrc, reportAttrs, paywallRowHTML, blockedRowHTML } from './common';
 import { headsUp, headsHTML, addressCount } from './ledger';
 import { schoolOf } from '../model/address';
 import { mapSettles, seatless } from '../model/maps';
@@ -268,7 +268,7 @@ function wordsLine(k: Candidate): string {
   const o = k.own_words[0];
   // A voter guide that only lists a write-in candidate is not their own words.
   if (o && isWriteIn(k) && /refers readers to VOTE411/i.test(o.text)) return '<span class="cl-w none">Write-in candidate. No statement found.</span>';
-  if (o) return `<span class="cl-w${o.is_quote ? ' q' : ''}">${o.is_quote ? (/["“”]/.test(o.text) ? esc(o.text) : `“${esc(o.text)}”`) : escP(o.text)}</span>`;
+  if (o) return `<span class="cl-w${o.is_quote ? ' q' : ''}">${wordsHTML(o)}</span>`;
   if (k.own_words_status === 'none_found') return `<span class="cl-w none">No campaign statement found${k.own_words_checked ? ` (checked ${esc(fmtShort(k.own_words_checked.on))})` : ''}.</span>`;
   return `<span class="cl-w none">${NOT_LOOKED}</span>`;
 }
@@ -299,7 +299,7 @@ function voicesHTML(c: Contest, cands: Candidate[]): string {
     if (o && isWriteIn(k) && /refers readers to VOTE411/i.test(o.text)) return `<p class="nostmt"><b>${esc(k.short)}:</b> Write-in candidate. No statement found.</p>`;
     if (o) {
       const quote = o.is_quote;
-      return `<figure class="pq${quote ? '' : ' para'}"><blockquote class="clamp">${quote ? (/["“”]/.test(o.text) ? esc(o.text) : `“${esc(o.text)}”`) : escP(o.text)}</blockquote>
+      return `<figure class="pq${quote ? '' : ' para'}"><blockquote class="clamp">${wordsHTML(o)}</blockquote>
         <figcaption><b>${esc(k.short)}</b>${quote ? '' : ', paraphrased by us'}${o.source ? `. ${wordsSrc(o)}` : ''}</figcaption></figure>`;
     }
     if (k.own_words_status === 'none_found') {

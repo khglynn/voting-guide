@@ -4,6 +4,12 @@ import { framed, query } from './address';
 export const esc = (s: unknown): string =>
   String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] as string));
 
+/* The research types straight quotes and the guide's own copy types curly ones, often a line apart: for show, all of them
+   curly. Never on a name or an id, which picks and links are matched by. */
+export const curly = (s: string): string => s
+  .replace(/(^|[\s([“‘—–/])"/g, '$1“').replace(/"/g, '”')
+  .replace(/(^|[\s([“—–/])'(?!\d)/g, '$1‘').replace(/'/g, '’');
+
 export const host = (u: string | null | undefined): string => {
   if (!u) return '';
   try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; }
@@ -19,6 +25,9 @@ export function fmtDate(iso: string | null | undefined, opts: { weekday?: boolea
   if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return '';
   return parse(iso).toLocaleDateString('en-US', { weekday: opts.weekday === false ? undefined : 'short', month: 'short', day: 'numeric', timeZone: 'UTC' });
 }
+/* The same day with its year and no weekday ("Oct 9, 2026"): when a source said something, or when we checked. Whatever isn't
+   a whole date stays as the data has it. */
+export const fmtDay = (iso: string): string => { const d = fmtDate(iso, { weekday: false }); return d ? `${d}, ${iso.slice(0, 4)}` : iso; };
 /* The election the guide is for. The ballots' data carries it too (election_date); this is for the moment before that
    data arrives. */
 export const ELECTION_DAY = '2026-11-03';

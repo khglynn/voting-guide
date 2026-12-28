@@ -352,6 +352,9 @@ async function run(engine) {
   await ballot(page);
   await page.waitForFunction(() => /%/.test(document.querySelector('#r-ballot')?.textContent || ''), null, { timeout: 15_000 }).catch(() => {});
   await page.waitForTimeout(800);
+  // WebKit, closed this soon after, can come back with the worker it had just dropped (about half the runs, Dec 28); the page
+  // drops it again, as it does for a phone that missed the first time.
+  for (let i = 0; i < 100 && !(await bare(page)); i++) await page.waitForTimeout(150);
   is('switched off: results show, and none are kept', (await counts(page)).length > 0 && await bare(page), JSON.stringify((await store(page)).names));
 
   /* ---------- the iPhone app ---------- */

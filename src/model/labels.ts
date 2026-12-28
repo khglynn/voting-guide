@@ -5,13 +5,14 @@ import type { Contest, Item, Measure } from '../types';
 import type { Ballot } from '../ballot';
 import { S } from '../state';
 import { isMultiJudge, isMultiSeat, isRCV, ranksOf } from '../ballot';
+import { curly } from '../util';
 
 /* Parentheticals that add nothing a voter needs on a one-line row. Anything else (a vacancy
    name, a court's county) stays, because it is often the only thing that tells two rows apart. */
 const QUIET_PAREN = /\s*\((?:non-?partisan|partisan|countywide|municipal court district|retention|unexpired term|[A-Z]{2,6})\)/gi;
 
 export function cleanOffice(office: string): string {
-  return office.replace(QUIET_PAREN, '').replace(/\s+judges? retention$/i, ' judges').replace(/\s{2,}/g, ' ').trim();
+  return curly(office.replace(QUIET_PAREN, '').replace(/\s+judges? retention$/i, ' judges').replace(/\s{2,}/g, ' ').trim());
 }
 
 /* "Circuit Court of Cook County: retain Judge Lewis Nixon?" -> "Circuit Court of Cook County".
@@ -71,14 +72,15 @@ export function measureTag(m: Measure): string | null {
 /* "Ballot Issue 2G" stays; "Cypress-Fairbanks ISD Proposition A" stays; a long advisory
    question title is the number itself. */
 export function measureName(m: Measure): string {
-  return m.number.trim();
+  return curly(m.number.trim());
 }
-const jurisdictionShort = (m: Measure): string => m.jurisdiction.replace(/\s*\([^)]*\)/g, '').replace(/\.\s.*$/, '').split(':')[0].trim();
+/* "Park bonds": the short name a measure goes by, where the data gives one. */
+export const shortTitle = (m: Measure): string => curly(m.short_title || '');
+const jurisdictionShort = (m: Measure): string => curly(m.jurisdiction).replace(/\s*\([^)]*\)/g, '').replace(/\.\s.*$/, '').split(':')[0].trim();
 
 /* One plain line about what a measure does, for the row under its number. */
 export function measureLine(m: Measure): string {
-  const s = m.short_title || m.plain_summary || m.official_title || '';
-  return s.trim();
+  return curly((m.short_title || m.plain_summary || m.official_title || '').trim());
 }
 
 /* What it takes to pass, read as a rule, never from an incidental number: text that leads with

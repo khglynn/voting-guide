@@ -34,7 +34,7 @@ export function trustHTML(inDoor = false): string {
       : `<a class="linkbtn" href="${boardUrl()}" target="_blank" rel="noopener" data-fk="help-board">Bug or idea?</a>`,
     `<button class="linkbtn" ${shelfAttrs({ kind: 'city', fk: 'help-city' })}>Request a city</button>`,
     `<button class="linkbtn" ${shelfAttrs({ kind: 'support', fk: 'help-support' })}>${inApp ? 'Say thanks' : 'Support'}</button>`,
-  ].join(' · ');
+  ].map((l, i, all) => (i < all.length - 1 ? `<span>${l} ·</span>` : l)).join(' '); // each dot stays with the link before it, so no line starts with one
   return `<footer class="trust${inDoor ? '' : ' wrap'}">${cover ? `<p class="fine foot-line">${cover}</p>` : ''}
     <p class="fine foot-line foot-acts">${links}</p>
   </footer>`;

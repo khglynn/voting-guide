@@ -8,4 +8,6 @@ The browser tests (`tests/e2e.mjs`, `sweep.mjs`, `perf.mjs`, `shots.mjs`, `pages
 
 The example ballot (`?try=example`, `src/model/example.ts`): `[data-fk="example"]` (its link on the first page, in `.look`, the "Just looking?" part: under the button after the election, by the ZIP where step 2 shows), `.trybar` (what it is and whose picks) with `[data-fk="example-before"]`, `.foot-res[data-kind="example"]` (the bar's line, on every page of it) and `[data-fk="example-out"]` ("Start your own", the bar's green button). It has no `#plan`, no Change, no "Use my address" and no `[data-act="save-open"]`; `bar-cheat` is a link in the bar's line there.
 
+Full details (`src/views/reader.ts`): `.reader`, `[data-act="reader"]` and `reader-close`; once the polls close, `.rd-res` (how the race ended, and that the rest was written before the election).
+
 The offline copy (`src/offline.ts`): `.offline` (its one line), `[data-act="latest"]` in it ("Open the latest guide"), `[data-part="offline"]` on the first page, `<html data-kept>` (the release of the copy this page came from) and `<meta name="guide-release">`.

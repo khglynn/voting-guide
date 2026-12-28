@@ -2,7 +2,7 @@
    a 200-item ballot repaints one row, not the page. Focus survives every re-render through
    data-fk (keyboard and screen-reader flows depend on it); scroll survives through data-keep
    on scrolling boxes and an anchor row for anything that changes heights above you. */
-import { S } from './state';
+import { S, isExample } from './state';
 import { entriesBySection, sectionOf, type SectionKey } from './ballot';
 import { mastHTML, restoreHTML } from './views/mast';
 import { planHTML } from './views/planstrip';
@@ -27,7 +27,8 @@ const shown = (): boolean => !!S.ballot && S.view === 'ballot';
 const html: Record<Region, () => string> = {
   mast: mastHTML,
   restore: restoreHTML,
-  plan: () => (shown() && S.ui.view === 'ballot' ? planHTML() : ''),
+  // Not on the example ballot: someone looking around has no next step, so its picks and how they landed come first.
+  plan: () => (shown() && S.ui.view === 'ballot' && !isExample() ? planHTML() : ''),
   ballot: () => (shown() && S.ui.view === 'ballot' ? ballotHTML() : ''),
   cheat: () => (shown() && S.ui.view === 'cheat' ? cheatSectionHTML() : ''),
   pass: () => (shown() && S.ui.view === 'pass' ? passHTML() : ''),

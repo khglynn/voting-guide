@@ -28,13 +28,13 @@
    Kevin's own count (Dec 23), at the end of this file, is the second of the two, with rules of its own. */
 import type { BeforeSendEvent } from '@vercel/analytics';
 import { inApp } from './native';
-import { framed } from './address';
+import { framed, onExample } from './address';
 
 /* The dashboard's vocabulary. Keep names, keys and values stable. */
 export interface Events {
   /* A ballot shown: its state code, never its place; and how it opened (the ZIP box, an address, a save
      link, this device's saved ballot, the list of cities, or a place's or state's own page: its "Open your
-     ... ballot" button, Oct 28). Every ballot counts by its state: some
+     ... ballot" button, Oct 28; also a city picked from the list on the example ballot). Every ballot counts by its state: some
      places, and every set of several places (DC's wards, Aurora and Denver), come from exactly one ZIP
      in the index, so a place would name the ZIP someone typed. Any ZIP in a state opens at least its
      statewide ballot, so a state never does. */
@@ -89,8 +89,9 @@ export const plainData = (data: Record<string, unknown>): boolean =>
 /* On a Vercel host, events from before the script has loaded wait here (a save link and a returning
    visitor's ballot both open during boot, before the page goes idle), a few at most, and go once it
    has. Without this nearly every ballot would count as "zip". */
-// The iPhone app's page has the site's own name in its address, and isn't counted.
-const wanted = typeof location !== 'undefined' && !inApp && !framed && onVercel(location.hostname);
+// The iPhone app's page has the site's own name in its address, and isn't counted. Nor is the example ballot
+// (model/example.ts), by either count: nobody's ballot opened, and every number here is about ballots someone opened.
+const wanted = typeof location !== 'undefined' && !inApp && !framed && !onExample && onVercel(location.hostname);
 const EARLY = 20;
 const early: [EventName, Record<string, string>][] = [];
 let settled = false; // the chunk has loaded, or failed to
@@ -99,7 +100,7 @@ let settled = false; // the chunk has loaded, or failed to
    own queue on Vercel, and the e2e's stub everywhere else. Never throws. */
 export function track<K extends EventName>(name: K, data: Events[K]): void {
   try {
-    if (!plainData(data)) return;
+    if (onExample || !plainData(data)) return;
     const va = typeof window === 'undefined' ? undefined : window.va;
     if (typeof va === 'function') va('event', { name, data });
     else if (wanted && !settled && early.length < EARLY) early.push([name, { ...data }]);
@@ -162,7 +163,8 @@ function whenIdle(load: () => void): void {
    - Only on vote.kevinhg.com, and only the guide itself (main.ts): a place's own page has the place in its
      address, so pages/visit.ts never starts this one.
    - Never in the iPhone app, whose page has the site's own name (native.ts), nor in the copy inside Kevin's own site
-     (address.ts `framed`): the privacy lists there, /privacy and Apple's privacy answers all say so.
+     (address.ts `framed`): the privacy lists there, /privacy and Apple's privacy answers all say so. Nor on the example
+     ballot (`onExample`).
    With no signal the script just doesn't come: nothing waits for it, and the offline copy never holds it (another
    site's file, which sw.js leaves alone), so that visit isn't counted.
    Off switch: take startOwnCount() out of main.ts. */
@@ -170,7 +172,7 @@ export type OwnStep = 'Gave a ZIP' | 'Saw their ballot' | 'Opened a race';
 export type OwnScreen = '' | 'The ballot' | 'My plan' | 'Help friends vote' | 'Full details'; // '' is the first page
 declare global { interface Window { beads?: (kind: 'step' | 'screen', name: string) => void } }
 const OWN = 'https://gabby.kevinhg.com/api/beads.js';
-const own = typeof location !== 'undefined' && !inApp && !framed && location.hostname === 'vote.kevinhg.com';
+const own = typeof location !== 'undefined' && !inApp && !framed && !onExample && location.hostname === 'vote.kevinhg.com';
 const waiting: ['step' | 'screen', string][] = []; // said before the script is here (a saved ballot opens during boot)
 const said = new Set<OwnStep>();
 function tell(kind: 'step' | 'screen', name: string): void {

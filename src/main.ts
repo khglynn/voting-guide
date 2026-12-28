@@ -9,14 +9,14 @@ import { RAIL_AT, barAfter, endcapHTML } from './views/ledger';
 import { covCardHTML } from './views/coverage';
 import { afterPolls } from './model/plan';
 import { printTitle } from './views/mast';
-import { ensureIndex, openBallot, openChosen, zipTyped, offerResume, dismissResume, lookZip, viewed, repaintNear, openFilled, dropSpot } from './app';
+import { ensureIndex, openBallot, openChosen, zipTyped, offerResume, dismissResume, lookZip, viewed, repaintNear, openFilled, openExample, leaveExample, dropSpot } from './app';
 import { A, runAddress, sendReport, reportInput, srcSearch, clearSearch, wiSearch, clearWi } from './actions';
 import { startStats, startOwnCount } from './stats';
 import { startResults, tickResults } from './results';
 import { startOffline, takeNext, otherWay } from './offline';
 import { doorKey, doorShown } from './views/mast';
 import { painted } from './native';
-import { framed, query } from './address';
+import { framed, query, onExample } from './address';
 import { startFramed, touch as used } from './framed';
 
 /* ---------- taps: pointerdown for mouse and pen; touch fires on a still pointerup so a
@@ -183,6 +183,7 @@ window.setInterval(refreshDoor, 60_000);
 window.addEventListener('hashchange', () => {
   const head = parseShareHead(location.hash);
   if (!head || !S.index || !S.index.states[head.st]) return;
+  if (onExample) { leaveExample(location.hash); return; }
   void openBallot(head.st, head.places.filter((p) => S.index!.places[p]), head.zip, { share: head });
 });
 
@@ -197,7 +198,8 @@ async function boot(): Promise<void> {
   try { const saved = readSaved(); S.prefs = { ...S.prefs, ...saved.prefs }; } catch { /* defaults */ }
   try {
     const t = query().get('try');
-    if (t && /^(fresh|aunt|straight|sources|before)$/.test(t)) S.tryMode = t;
+    if (onExample) S.tryMode = 'example';
+    else if (t && /^(fresh|aunt|straight|sources|before)$/.test(t)) S.tryMode = t;
   } catch { /* ignore */ }
   try {
     // ?on=<source id>: a "Your source is in" reply's link (the workbench's vg source, Oct 28). Read once, then
@@ -213,8 +215,10 @@ async function boot(): Promise<void> {
     const place = q.get('place'), st = q.get('state');
     if (place && /^[a-z0-9][a-z0-9-]{1,79}$/.test(place)) entry = { place };
     else if (st && /^[A-Z]{2}$/.test(st)) entry = { state: st };
-    // ?saved: how the page asks the worker for the offline copy (offline.ts otherWay).
-    if (q.has('place') || q.has('state') || q.has('saved')) { q.delete('place'); q.delete('state'); q.delete('saved'); const rest = q.toString(); history.replaceState(null, '', `${location.pathname}${rest ? `?${rest}` : ''}${location.hash}`); }
+    // ?saved: how the page asks the worker for the offline copy (offline.ts otherWay). ?try=example beside a save link: the
+    // link won (address.ts), so a reload has to be that ballot too.
+    const lost = !onExample && q.get('try') === 'example';
+    if (q.has('place') || q.has('state') || q.has('saved') || lost) { if (lost) q.delete('try'); q.delete('place'); q.delete('state'); q.delete('saved'); const rest = q.toString(); history.replaceState(null, '', `${location.pathname}${rest ? `?${rest}` : ''}${location.hash}`); }
   } catch { /* ignore */ }
   if (framed) {
     const q = query();
@@ -225,6 +229,7 @@ async function boot(): Promise<void> {
   const head = parseShareHead(location.hash);
   const next = takeNext(); // the ballot this page opened again to load (offline.ts otherWay)
   if (next && !('st' in next)) entry = next;
+  if (onExample) { await openExample(); return; }
   try { await ensureIndex(); } catch {
     if (await otherWay(['index.json'], entry)) return; // the copy saved on this device opens instead
     S.loadErr = 'We couldn’t reach the guide’s data. Check your connection.';

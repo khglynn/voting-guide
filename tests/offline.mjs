@@ -208,6 +208,12 @@ async function run(engine) {
   await tap(page, '[data-act="saved-open"]');
   is('never opened: and it opens', await ballot(page) && await showsPick(page));
   is('no signal: nothing threw', !page.errors.length, page.errors.join(' | '));
+  // The example ballot (?try=example) is never saved, so with no signal it doesn't promise to be here next time.
+  const example = await page.context().newPage();
+  await example.goto(`${BASE}/?try=example`, { timeout: 30_000 });
+  await example.waitForSelector('.zip-err', { timeout: 15_000 }).catch(() => {});
+  is('no signal: the example says it isn’t here, and never that it will be', /^That ballot isn’t on your (phone|computer)\. Open it when you have a signal\.$/.test(await text(example, '.zip-err')) && !(await example.$('#zip')), await text(example, '.zip-err'));
+  await example.close();
 
   // The signal comes back while the page is open: that ballot can now be had.
   await signal(true);

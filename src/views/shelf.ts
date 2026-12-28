@@ -335,7 +335,7 @@ function citiesHTML(idx: Index): string {
   const states = Object.entries(idx.states).sort((a, b) => a[1].name.localeCompare(b[1].name));
   const onBallot = S.view === 'ballot' && !!S.ballot;
   const next = new Map(S.tryMode ? [] : ahead(idx).map(({ p }) => [p.of, fmtDate(p.election, { weekday: false })]));
-  return `<p class="sh-lede">${onBallot && !(framed && S.tryMode) ? 'Pick a place to open its ballot. The one you have open stays saved.' : 'Pick a place to open its ballot.'}</p>
+  return `<p class="sh-lede">Pick a place to open its ballot.${onBallot && !S.tryMode ? ' The one you have open stays saved.' : ''}</p>
     <ul class="browse-list">${states.map(([st, s]) => `<li><b>${esc(s.name)}</b>
       ${s.places.map((id) => `<button class="linkbtn" data-act="choose-place" data-from="browse" data-ids="${esc(id)}">${esc(idx.places[id].label)}${next.has(id) ? `, voting ${esc(next.get(id)!)}` : ''}</button>`).join('')}
       <button class="linkbtn" data-act="choose-state" data-from="browse" data-st="${esc(st)}">${s.places.length ? 'Elsewhere in the state: statewide races only' : 'Statewide races'}</button></li>`).join('')}</ul>`;

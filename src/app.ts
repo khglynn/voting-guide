@@ -1,9 +1,9 @@
 /* The app's flows: loading data, opening a ballot (saved picks, save links, the restore prompt),
-   the ZIP box, the Census address lookup, views and the browser's Back button, and the hidden
-   "try as" scenarios. */
+   the ZIP box, the Census address lookup, views and the browser's Back button, the example ballot and the
+   hidden "try as" scenarios. */
 import type { Index, PlaceBundle, StateBundle } from './types';
 import { resetCompare } from './model/results';
-import { S, emptyBallotState, noSections, persist, leaveLast, leftBallot, savedBallot, parseShareHead, decodeShare, normalizeRanks, settleSaved, scenario, asItWas, type BallotState, type Filled, type View } from './state';
+import { S, emptyBallotState, noSections, persist, leaveLast, leftBallot, savedBallot, parseShareHead, decodeShare, normalizeRanks, settleSaved, scenario, asItWas, isExample, type BallotState, type Filled, type View } from './state';
 import { buildBallot, localize, entriesBySection, status, isRCV, isMultiSeat, isMultiJudge, rankMax, decisionItems, chosenIds, sectionOf, sameSeat, type Ballot } from './ballot';
 import { zipState, censusLookup, settleAddress, ballotFor, whichPlace, outsideOf, zipPlaces, placeName, withPlace, tidyAddress, type GeoResult } from './geo';
 import { toast, hideToast, topEdge, andList, fmtDate } from './util';
@@ -14,6 +14,7 @@ import { KEPT, dataFile, orCopy, otherWay, notSaved, keepBallot } from './offlin
 import { render, renderBallot, renderAddr, anchored, atPlan, $ } from './render';
 import { setInvolved, type GetInvolved } from './views/pass';
 import { planAgree, applyFills, planParty, planSetup, forgetUndo, fillStands, canUndo } from './model/bulk';
+import { EXAMPLE, fillExample } from './model/example';
 import { addrSummary, localAnswers, mapNotes, lookupPasses, type MapResult } from './model/address';
 import { ballotMaps, fromTopo, answerAt, edgeOf, type FeatureCollection, type Topology } from './model/maps';
 import { partiesOnBallot, toggleChip, setSources, setParty, chipMembers, chipState, doorNone, noEndorsements, endsOff, CHIPS } from './model/lens';
@@ -400,7 +401,7 @@ export function cancelLoad(): void { loadSeq++; previewing = null; lookingUp = n
    settled. One that has its own keeps them. */
 type How = Events['ballot']['how'];
 /* far: the ballot's bundles come from a city request's preview at that base (openCityPreview), not the live guide. */
-type OpenOpts = { share?: ReturnType<typeof parseShareHead>; door?: boolean; noSetup?: boolean; how?: How; carry?: BallotState; far?: string; after?: () => void | Promise<void> };
+type OpenOpts = { share?: ReturnType<typeof parseShareHead>; door?: boolean; noSetup?: boolean; how?: How; carry?: BallotState; far?: string; example?: true; after?: () => void | Promise<void> };
 /* What `carry` brings: the picks for races on both ballots, counted the way saved picks are. */
 function carryOver(from: BallotState, to: BallotState, ballot: Ballot): number {
   const on = (k: string) => ballot.byId.has(k.split('|')[0]);
@@ -420,6 +421,8 @@ function shown(b: Ballot, how: How): void {
   tellStep('Saw their ballot');
 }
 export function openBallot(st: string, placeIds: string[], zip: string, opts: OpenOpts = {}): Promise<boolean> {
+  // The example visit saves nothing and holds only its own ballot: any other opens in the guide itself.
+  if (isExample() && !opts.example) { leaveExample(placeIds.length > 1 ? '' : placeIds.length ? `?place=${placeIds[0]}` : `?state=${st}`); return Promise.resolve(false); }
   const p = loadBallot(st, placeIds, zip, opts);
   previewing = p;
   return p;
@@ -1399,10 +1402,26 @@ export const filledAt = (): number => {
 };
 export function toFilled(): void { window.scrollTo(0, filledAt()); }
 
-/* ---------- "try as": scenarios for feeling the guide, never saved ---------- */
+/* ---------- the example ballot (model/example.ts) ---------- */
+/* Straight to it, filled by applyScenario below. Which files it needs is known, so they're asked for beside the index. */
+export function openExample(): Promise<boolean> {
+  for (const f of [stateFile(EXAMPLE.st, [EXAMPLE.place]), `place-${EXAMPLE.place}.json`]) void getJSON(f);
+  return openBallot(EXAMPLE.st, [EXAMPLE.place], '', { noSetup: true, example: true });
+}
+/* Out of the example, to the guide opened afresh at `at` (a place, a state, a save link, or the first page), so nothing of
+   the example comes along. What led here (the list of cities) has let go of the ballot by then, and a browser can bring this
+   very page back on Back, as it was left: then it opens again. A save link's address takes this one's place, so Back is the
+   example and not the link once more. */
+export function leaveExample(at = ''): void {
+  window.addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); });
+  location[at.startsWith('#') ? 'replace' : 'assign'](location.pathname + at);
+}
+
+/* ---------- "try as": the example, and scenarios for feeling the guide, never saved ---------- */
 function applyScenario(kind: string): void {
   const b = S.ballot!;
   S.b = emptyBallotState(S.b.zip);
+  if (kind === 'example') { fillExample(); return; }
   b.groups.forEach((g) => { S.b.districts[g.key] = g.members[0]; });
   if (kind === 'fresh') return;
   if (kind === 'sources') { toggleChip(b, 'progressive'); toggleChip(b, 'conservative'); return; }

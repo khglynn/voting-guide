@@ -154,6 +154,7 @@ const SCENES = [
   ['the plan', '', async (page) => { await press(page, '[data-act="reader-close"]'); await rest(page); await press(page, '[data-act="cheat"]'); await rest(page, 200); await top(page); }],
   ['help friends vote', '', async (page) => { await press(page, '[data-act="view"][data-v="pass"]'); await rest(page, 200); await top(page); }],
   ['after the election', '?today=2026-12-23', async (page) => { await page.waitForSelector('#plan', { timeout: 15000 }); }, true],
+  ['the example ballot', '?try=example', async (page) => { await page.waitForSelector('.vz-dots .d', { timeout: 15000 }); }],
 ];
 await Promise.all(IPHONES.map(async (p) => {
   let at = null;

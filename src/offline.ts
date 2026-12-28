@@ -217,7 +217,8 @@ export function offlineHTML(): string {
   return `<p class="offline" role="status">No signal. This is the copy saved on your ${esc(here())}.</p>`;
 }
 /* A ballot this page couldn't load and the copy doesn't have. */
-export const notSaved = (): string => (KEPT ? `That ballot isn’t saved on your ${here()} yet. Open it once when you have a signal, and it will be here after that.` : '');
+export const notSaved = (): string => (!KEPT ? '' : S.tryMode ? `That ballot isn’t on your ${here()}. Open it when you have a signal.` // keepBallot never saves one
+  : `That ballot isn’t saved on your ${here()} yet. Open it once when you have a signal, and it will be here after that.`);
 
 /* On a page from the copy: is the signal back? The same release means the page is today's already, so the line goes. A
    newer one is saved first, then offered; the page never changes under a voter. */

@@ -1,7 +1,7 @@
 /* An open row: what this race, measure or judge is, who among your sources weighed in, and
    the buttons to decide. One tap deeper ("Full details") is the reader. */
 import type { Candidate, Contest, Endorser, Item, Measure } from '../types';
-import { S } from '../state';
+import { S, isExample } from '../state';
 import { status, isRCV, isMultiSeat, isMultiJudge, isPartisan, rankMax, ranksOf, ordinal, chosen, chosenIds, contestDistrict, sameSeat, askedHere } from '../ballot';
 import { andList, esc, fmtDate, hash, plural, host } from '../util';
 import { lineup, weighedIn, orderCandidates, type Lineup } from '../model/tally';
@@ -38,6 +38,7 @@ export function censusSettles(c: Item): boolean {
 /* What a lookup can settle on this ballot: the Census's races, and the races one of the ballot's
    district maps names (a council seat, a trustee district, a county precinct's offices). */
 export function addressSettles(c: Item): boolean {
+  if (isExample()) return false; // no address is asked for there: a real one typed on it would go to the Census for nothing
   return censusSettles(c) || mapSettles(S.ballot!, c);
 }
 /* "Only on some ballots": who votes on it, then a way to find out: your address (where the Census
@@ -575,7 +576,7 @@ function footHTML(it: Item): string {
   ].filter(Boolean).join('');
   const auto = S.b.auto[it.id] && decided ? `<p class="filled">${esc(S.b.auto[it.id])}. <button class="linkbtn" data-act="clear" data-id="${esc(it.id)}">Clear it</button></p>` : '';
   return `${auto}<div class="ob-acts">${acts}</div>
-    ${noteOpen ? `<label class="note-ed"><span class="kick">Your note</span><textarea data-note="${esc(it.id)}" data-fk="note-${esc(it.id)}" rows="2" maxlength="500" placeholder="Only you see this. It saves as you type.">${esc(S.b.notes[it.id] || '')}</textarea></label>` : ''}
+    ${noteOpen ? `<label class="note-ed"><span class="kick">Your note</span><textarea data-note="${esc(it.id)}" data-fk="note-${esc(it.id)}" rows="2" maxlength="500" placeholder="Only you see this.${S.tryMode ? '' : ' It saves as you type.'}">${esc(S.b.notes[it.id] || '')}</textarea></label>` : ''}
     ${s === 'info' ? '' : `<button class="deeper" data-act="reader" data-id="${esc(it.id)}" data-fk="rd-${esc(it.id)}"><span><b>Full details</b><small>${it.kind === 'measure' ? 'The ballot wording, both sides, the cost, every source’s reason' : it.kind === 'contest' && it.is_retention ? 'The full review, the judge’s background, the links' : 'The candidates in their own words, every source’s reason, official links'}</small></span>${ARROW}</button>`}`;
 }
 

@@ -526,10 +526,9 @@ div.trybar { padding: 9px 12px; font-size: 15px; line-height: 1.4; }
 /* Where a jump lands (the menu, Next up, My plan's lines, a band): a short wash that fades. */
 .row.land > .row-hd { position: relative; isolation: isolate; }
 .row.land > .row-hd::before { content: ""; position: absolute; top: 0; bottom: 0; left: -6px; right: -6px; z-index: -1; background: var(--dusk-tint); opacity: 0; animation: land 1s ease-out; pointer-events: none; }
-.sec.land > .sec-h::after { content: ""; position: absolute; top: var(--strip-y); height: var(--strip-h); right: 0; width: 640px; background: var(--on-dusk); opacity: 0; pointer-events: none;
-  -webkit-mask: var(--strip) right center / 100% 100% no-repeat; mask: var(--strip) right center / 100% 100% no-repeat; animation: land-band 1s ease-out; }
+.sec.land > .sec-h::after { --wash: .3; content: ""; position: absolute; top: 22%; bottom: 24%; right: 0; width: 640px; background: radial-gradient(closest-side, var(--on-dusk), transparent); opacity: 0; pointer-events: none; animation: land-band 1s ease-out; } /* a glow, never cut to the paper by a mask: iPhones dropped the paper itself while they made one, and the words went white on cream (Dec 28) */
 @keyframes land { 15% { opacity: 1; } to { opacity: 0; } }
-@keyframes land-band { 15% { opacity: .2; } to { opacity: 0; } }
+@keyframes land-band { 15% { opacity: var(--wash, .2); } to { opacity: 0; } }
 /* "No endorsements": the column stays, empty and quiet. */
 .vd.blank { border-left-color: var(--rule); }
 /* With endorsements off, an undecided row's verdict column is empty: the title takes its room instead

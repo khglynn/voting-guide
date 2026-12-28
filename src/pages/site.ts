@@ -26,7 +26,7 @@ import { S } from '../state';
 import { cleanOffice, rowTitle } from '../model/labels';
 import { applyDated, clock, closeOf, isMailState, localHowto, PLAIN_TIME, zonesFor } from '../model/plan';
 import { esc, fmtDate } from '../util';
-import { escP, FORM, telHTML } from '../views/common';
+import { BOARD_URL, escP, FORM, telHTML } from '../views/common';
 import { PRIVACY } from '../views/shelf';
 
 export const ORIGIN = 'https://vote.kevinhg.com';
@@ -553,6 +553,7 @@ ${list([
 ${list([
     'A request or a problem report goes to Kevin’s Google Form with what you typed, the page or race it’s about, and your place and ZIP code. You can add an email or phone number if you want an answer.',
     'A problem report also carries your browser and device type, your screen’s width, and any errors the page caught. The form lists all of it under “What’ll be sent” before you send.',
+    `On the web, “Bug or idea?” at the foot of the guide opens <a href="${BOARD_URL}" target="_blank" rel="noopener">Kevin’s board</a> instead. It gets your words and which page you were on, like “My plan”: no name, no email, no ballot, no place. An AI, Anthropic’s Claude, reads it first. An idea it finds fine goes on the board for anyone to see, put in a few plain words. One it isn’t sure of waits for Kevin. Once you send one, the board keeps a random number in a cookie of its own, so you can see what came of it. What you typed is deleted 90 days after it’s settled.`,
     'We use it to fix the guide and answer you.',
     `To have one deleted, <a href="/help">ask us</a>.`,
   ])}

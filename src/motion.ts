@@ -33,6 +33,7 @@ const canAnimate = (el: Element | null | undefined): el is HTMLElement => !!el &
 const HUSKED = ['id', 'data-act', 'data-fk', 'data-keep', 'data-note', 'data-item', 'data-undecided', 'data-q'];
 function husk(el: HTMLElement): void {
   el.setAttribute('data-husk', '');
+  el.dataset.quiet = 'On its way out'; // a closing sheet stands beside its region, not in it (stats.ts)
   el.setAttribute('aria-hidden', 'true');
   el.inert = true;
   HUSKED.forEach((a) => el.removeAttribute(a));

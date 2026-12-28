@@ -9,7 +9,7 @@ import { zipState, censusLookup, settleAddress, ballotFor, whichPlace, outsideOf
 import { toast, hideToast, topEdge, andList, fmtDate } from './util';
 import { keepPrivate } from './errors';
 import { tickResults } from './results';
-import { track, type Events } from './stats';
+import { track, tellStep, tellScreen, type Events } from './stats';
 import { KEPT, dataFile, orCopy, otherWay, notSaved, keepBallot } from './offline';
 import { render, renderBallot, renderAddr, anchored, atPlan, $ } from './render';
 import { setInvolved, type GetInvolved } from './views/pass';
@@ -88,7 +88,7 @@ async function loadSites(id: string): Promise<boolean> {
   const stop = new AbortController();
   const timer = window.setTimeout(() => stop.abort(), SITES_TIMEOUT_MS);
   try {
-    const r = await fetch(`${BASE}data/sites/${id}.json`, { cache: 'no-cache', signal: stop.signal });
+    const r = await fetch(`${BASE}data/sites-${id}.json`, { cache: 'no-cache', signal: stop.signal });
     if (!r.ok || !putSites(id, await r.json())) return false;
   } catch { return false; } finally { window.clearTimeout(timer); }
   try { repaintNear(); } catch { /* the list is kept; the next paint shows it */ }
@@ -139,6 +139,7 @@ export function viewed(): void {
   if (name === lastView) return;
   lastView = name;
   track('view', { name });
+  tellScreen(({ start: '', ballot: 'The ballot', plan: 'My plan', share: 'Help friends vote', reader: 'Full details' } as const)[name]);
 }
 export function resetUI(): void {
   const u = S.ui;
@@ -416,6 +417,7 @@ let lastCarried = 0;
 /* A ballot shown, counted by its state code only (stats.ts Events: a place can name the ZIP typed). */
 function shown(b: Ballot, how: How): void {
   track('ballot', { state: b.st, how });
+  tellStep('Saw their ballot');
 }
 export function openBallot(st: string, placeIds: string[], zip: string, opts: OpenOpts = {}): Promise<boolean> {
   const p = loadBallot(st, placeIds, zip, opts);
@@ -583,7 +585,7 @@ export async function lookZip(v: string): Promise<void> {
    found (its place, its counts, a message about it), so the page never names a place for a ZIP
    that isn't in the box. */
 export function zipTyped(v: string): void {
-  if (v.length === 5) { void lookZip(v); return; }
+  if (v.length === 5) { tellStep('Gave a ZIP'); void lookZip(v); return; }
   if (S.view === 'start' && !S.zipChoice && !S.coverage && !S.zipErr && !S.loadErr) return;
   cancelLoad();
   chooserGeo = null;
@@ -1010,7 +1012,7 @@ export async function openCityPreview(): Promise<boolean> {
     // A new index, never a change to this one: lookupIndex keeps what it made of an index and hands it back.
     S.index = { ...S.index!, places: { ...S.index!.places, [id]: { ...idx.places[id], preview: true } } };
     farPlaces.set(id, base);
-    for (const f of idx.places[id].maps || []) if (typeof f === 'string' && /^maps\/[a-z0-9/._-]+$/.test(f)) farFiles.set(f, base);
+    for (const f of idx.places[id].maps || []) if (typeof f === 'string' && /^map-[a-z0-9._-]+$/.test(f)) farFiles.set(f, base);
   }
   const ok = await openBallot(a.st, ids, a.zip, { far: base, carry: S.b, noSetup: true });
   if (!ok) toast('Your city’s ballot didn’t open. Try again in a few minutes.');

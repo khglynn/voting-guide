@@ -5,13 +5,14 @@
    and tap a chip there, open the menu, and under "Hide races I've decided" a band's count and a pick) to paint; then a row and a pick at 1280px, with the rail;
    then a returning visitor's "Pick up where I left off".
    BASE=http://localhost:4173 node tests/perf.mjs     Targets (v2's): open about 1s, taps under 250ms. */
+import { uncounted } from './uncounted.mjs';
 const { chromium } = await import(process.env.PW_PATH || 'playwright');
 const BASE = (process.env.BASE || 'http://localhost:4173').replace(/\/$/, '');
 const browser = await chromium.launch();
 const out = [];
 for (const [name, zip] of [['Chicago', '60614'], ['Houston', '77002'], ['Aurora or Denver', '80247']]) {
   const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 380, height: 820 }, hasTouch: true, isMobile: true });
-  await ctx.route((u) => u.pathname.startsWith('/_vercel/insights/'), (route) => route.fulfill({ status: 200, contentType: 'text/javascript', body: '' })); // Vercel's visit counts never load here (src/stats.ts)
+  await uncounted(ctx);
   const page = await ctx.newPage();
   const cdp = await ctx.newCDPSession(page);
   await page.goto(`${BASE}/?today=2026-10-19`);
@@ -84,7 +85,7 @@ for (const [name, zip] of [['Chicago', '60614'], ['Houston', '77002'], ['Aurora 
 const wide = [];
 for (const [name, zip] of [['Chicago', '60614'], ['Houston', '77002']]) {
   const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 1280, height: 900 } });
-  await ctx.route((u) => u.pathname.startsWith('/_vercel/insights/'), (route) => route.fulfill({ status: 200, contentType: 'text/javascript', body: '' })); // Vercel's visit counts never load here (src/stats.ts)
+  await uncounted(ctx);
   const page = await ctx.newPage();
   const cdp = await ctx.newCDPSession(page);
   await page.goto(`${BASE}/?today=2026-10-19`);
@@ -110,7 +111,7 @@ for (const [name, zip] of [['Chicago', '60614'], ['Houston', '77002']]) {
 const resume = [];
 for (const [name, zip] of [['Chicago', '60614']]) {
   const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 380, height: 820 }, hasTouch: true, isMobile: true });
-  await ctx.route((u) => u.pathname.startsWith('/_vercel/insights/'), (route) => route.fulfill({ status: 200, contentType: 'text/javascript', body: '' })); // Vercel's visit counts never load here (src/stats.ts)
+  await uncounted(ctx);
   const page = await ctx.newPage();
   const cdp = await ctx.newCDPSession(page);
   await page.goto(`${BASE}/?today=2026-10-19`);
@@ -138,7 +139,7 @@ for (const [name, zip] of [['Chicago', '60614']]) {
 const res = [];
 {
   const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 380, height: 820 }, hasTouch: true, isMobile: true, timezoneId: 'America/Chicago' });
-  await ctx.route((u) => u.pathname.startsWith('/_vercel/insights/'), (route) => route.fulfill({ status: 200, contentType: 'text/javascript', body: '' }));
+  await uncounted(ctx);
   const items = {};
   for (const f of ['state-TX.json', 'place-houston-tx.json']) {
     const b = await (await fetch(`${BASE}/data/${f}`)).json();

@@ -11,7 +11,7 @@ import { afterPolls } from './model/plan';
 import { printTitle } from './views/mast';
 import { ensureIndex, openBallot, openChosen, zipTyped, offerResume, dismissResume, lookZip, viewed, repaintNear, openFilled, dropSpot } from './app';
 import { A, runAddress, sendReport, reportInput, srcSearch, clearSearch, wiSearch, clearWi } from './actions';
-import { startStats } from './stats';
+import { startStats, startOwnCount } from './stats';
 import { startResults, tickResults } from './results';
 import { startOffline, takeNext, otherWay } from './offline';
 import { doorKey, doorShown } from './views/mast';
@@ -270,6 +270,7 @@ startResults();
 startOffline();
 /* Visit counts (stats.ts): on the guide's Vercel hosts only, once the page has loaded and gone idle. */
 startStats();
+startOwnCount(); // Kevin's own, on vote.kevinhg.com only
 
 /* The bar's results line stays one line when the window changes width (views/ledger.ts fitFoot). */
 import { fitFoot } from './views/ledger';

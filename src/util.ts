@@ -101,6 +101,7 @@ export function toast(msg: string, action?: { label: string; act: string }): voi
     t = document.createElement('div');
     t.className = 'toast screen-only';
     t.setAttribute('role', 'status');
+    t.dataset.quiet = 'A message'; // it can name a pick, and its Undo takes one back (stats.ts)
     document.body.appendChild(t);
   }
   t.innerHTML = `<span class="toast-t">${esc(msg)}</span>${action ? `<button data-act="${esc(action.act)}" data-fk="toast-act">${esc(action.label)}</button>` : ''}`;
@@ -153,6 +154,7 @@ export function announce(msg: string): void {
     el.className = 'vh screen-only';
     el.setAttribute('aria-live', 'polite');
     el.setAttribute('aria-atomic', 'true');
+    el.dataset.quiet = 'Said aloud'; // as the toast is
     document.body.appendChild(el);
   }
   el.textContent = '';

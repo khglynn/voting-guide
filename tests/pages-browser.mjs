@@ -9,6 +9,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { uncounted } from './uncounted.mjs';
 
 const { chromium } = await import(process.env.PW_PATH || 'playwright');
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -71,23 +72,22 @@ const browser = await chromium.launch();
 async function newPage(opts = {}) {
   const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 380, height: 820 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true, ...opts });
   if (BYPASS) await ctx.route((u) => u.origin === new URL(BASE).origin, (route) => route.continue({ headers: { ...route.request().headers(), 'x-vercel-protection-bypass': BYPASS } }));
-  // The same fences as tests/e2e.mjs: nothing reaches Kevin's form, Sentry or Vercel's real visit counts.
+  // The same fences as tests/e2e.mjs: nothing reaches Kevin's form, Sentry or either count of visits.
   await ctx.route('https://docs.google.com/forms/**', (route) => route.abort());
   await ctx.route((u) => /(^|\.)sentry\.io$/i.test(u.hostname), (route) => route.abort());
-  const insights = [];
-  await ctx.route((u) => u.pathname.startsWith('/_vercel/insights/'), (route) => { insights.push(route.request().url()); return route.fulfill({ status: 200, contentType: 'text/javascript', body: '' }); });
+  const counts = await uncounted(ctx);
   await ctx.route('https://script.google.com/macros/**', (route) => route.abort());
   const page = await ctx.newPage();
   page.errors = [];
   page.on('console', (m) => { if (m.type() === 'error' && (!m.location().url || m.location().url.startsWith(new URL(BASE).origin))) page.errors.push(m.text()); });
   page.on('pageerror', (e) => page.errors.push(e.message));
-  return { ctx, page, insights };
+  return { ctx, page, counts };
 }
 const noErrors = (page, what) => check(`${what}: no console errors`, page.errors.length === 0, page.errors.slice(0, 3).join(' | '));
 const canonical = (page) => page.evaluate(() => document.querySelector('link[rel="canonical"]')?.getAttribute('href') || '');
 
 {
-  const { ctx, page, insights } = await newPage();
+  const { ctx, page, counts } = await newPage();
   // The button opens the app with no ?today=, so the clock is pinned to the day these checks were written (Nov 3): after
   // the polls close the first page leads with results, and a check run on another day would read another page.
   await page.clock.install({ time: new Date('2026-10-19T17:00:00Z') });
@@ -97,7 +97,7 @@ const canonical = (page) => page.evaluate(() => document.querySelector('link[rel
   check('Austin\'s page: nothing wider than a 380px phone', await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), String(await page.evaluate(() => document.documentElement.scrollWidth)));
   await page.screenshot({ path: path.join(SHOTS, 'austin-top.png') });
   await page.screenshot({ path: path.join(SHOTS, 'austin-full.png'), fullPage: true });
-  if (LOCAL) check('Austin\'s page: no visit-count script off the guide\'s Vercel hosts', insights.length === 0, insights.join(' '));
+  if (LOCAL) check('Austin\'s page: no visit-count script off the guide\'s own hosts', counts.length === 0, counts.join(' '));
   // The button: the first page, with Austin chosen, and ?place= gone from the address bar.
   await page.locator('a.bigbtn').first().tap();
   await page.waitForSelector('#zip', { timeout: 15000 });

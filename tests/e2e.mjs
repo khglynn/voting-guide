@@ -37,32 +37,37 @@ const check = (name, ok, extra = '') => { results.push({ name, ok, extra }); con
 
 /* The offline copy (tests/offline.mjs), the page as the iPhone app opens it (tests/app.mjs), the guide once its
    election is over (tests/after.mjs), the next one's ballot (tests/later.mjs) and your place after a reload
-   (tests/reload.mjs): suites of their own, on the build in dist/, so only on a local run. They go one after another
-   beside the checks below, never two at once, and the end of this file reads what each said. */
-const SUITES = [['offline', 'offline.mjs'], ['the iPhone app', 'app.mjs'], ['after the election', 'after.mjs'], ['the election after it', 'later.mjs'], ['a reload keeps your place', 'reload.mjs']];
+   (tests/reload.mjs): suites of their own, on the build in dist/, so only on a local run. The three that drive one
+   page at a time go beside the checks below, one after another. The other two open several pages at once, which took
+   frames from the motion checks when they ran beside them (Dec 31), so they wait until these are done. The end of this
+   file reads what each said. */
+const SUITES = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(BASE) ? [
+  { name: 'offline', file: 'offline.mjs', beside: true },
+  { name: 'the iPhone app', file: 'app.mjs' },
+  { name: 'after the election', file: 'after.mjs', beside: true },
+  { name: 'the election after it', file: 'later.mjs' },
+  { name: 'a reload keeps your place', file: 'reload.mjs', beside: true },
+] : [];
 let suite = null;
 // Stopped or crashed, this leaves no suite running (and holding its port).
 process.on('exit', () => suite?.kill());
 for (const [signal, code] of [['SIGINT', 130], ['SIGTERM', 143]]) process.once(signal, () => process.exit(code));
-const runSuite = (name, file) => new Promise((done) => {
+const runSuite = ({ file }) => new Promise((done) => {
   const t0 = Date.now();
   let out = '', err = '';
   suite = spawn(process.execPath, [path.join(ROOT, 'tests', file)], { stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, SHOTS_DIR: path.join(SHOTS, 'offline') } });
   suite.stdout.setEncoding('utf8').on('data', (d) => { out += d; });
   suite.stderr.setEncoding('utf8').on('data', (d) => { err += d; });
   suite.on('error', (e) => { err += `\n${e}\n`; });
-  suite.on('close', (status, signal) => done({ name, status, out: `${out}\n${err}${signal ? `\nError: stopped by ${signal}` : ''}`, secs: Math.round((Date.now() - t0) / 1000) }));
+  suite.on('close', (status, signal) => done({ status, out: `${out}\n${err}${signal ? `\nError: stopped by ${signal}` : ''}`, secs: Math.round((Date.now() - t0) / 1000) }));
 });
-const beside = (async () => {
-  const ran = [];
-  if (/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(BASE)) for (const [name, file] of SUITES) ran.push(await runSuite(name, file));
-  return ran;
-})();
+const ran = new Map();
+const beside = (async () => { for (const s of SUITES.filter((x) => x.beside)) ran.set(s, await runSuite(s)); })();
 
 const browser = await chromium.launch();
 async function newPage(opts = {}) {
   // No service worker in any check here (src/sw.js): a request one answers never reaches page.route. The offline
-  // copy has its own checks (tests/offline.mjs, run at the end).
+  // copy has its own checks (tests/offline.mjs).
   const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: W, height: 820 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true, ...opts });
   // The bypass header goes only to the site under test, never to the Census lookup.
   if (BYPASS) await ctx.route((u) => u.origin === new URL(BASE).origin, (route) => route.continue({ headers: { ...route.request().headers(), 'x-vercel-protection-bypass': BYPASS } }));
@@ -5411,13 +5416,15 @@ for (const [zip, label, county, place, x, y, first] of [
 
 await browser.close();
 
-/* The suites that ran beside these checks, in their own order: each is one check here. */
-for (const { name, status, out, secs } of await beside) {
+/* What the suites beside these checks said, and the two that waited for them. Each is one check here. */
+await beside;
+for (const s of SUITES) {
+  const { status, out, secs } = ran.get(s) || await runSuite(s);
   const lines = out.split('\n');
   for (const l of lines.filter((x) => /^SKIP/.test(x))) console.log(l);
   const none = status === 0 && lines.some((x) => /^SKIP/.test(x)) ? 'nothing to test' : 'its suite did not finish';
-  check(`${name}: ${lines.map((l) => l.match(/\d+ of \d+ (?:checks )?passed/)?.[0]).find(Boolean) || none}`, status === 0, lines.filter((l) => /^FAIL|Error/.test(l)).slice(0, 5).join(' | '));
-  console.log(`TIME  ${name}: ${secs}s, beside the checks above`);
+  check(`${s.name}: ${lines.map((l) => l.match(/\d+ of \d+ (?:checks )?passed/)?.[0]).find(Boolean) || none}`, status === 0, lines.filter((l) => /^FAIL|Error/.test(l)).slice(0, 5).join(' | '));
+  console.log(`TIME  ${s.name}: ${secs}s${s.beside ? ', beside the checks above' : ''}`);
 }
 const failed = results.filter((r) => !r.ok);
 console.log(`\n${results.length - failed.length} of ${results.length} checks passed.`);

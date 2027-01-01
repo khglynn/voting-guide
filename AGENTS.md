@@ -15,7 +15,7 @@ npx vite preview --port 4173       # then, against it:
 npm run test:model                 # contracts, no browser: save links, districts, lenses, verdicts, fills, the results file (~12s)
 npm run test:framed                # the guide inside another page, no browser (~5s)
 npm run test:second-check          # the second check: facts a new place brings, the gate, a fake model (~10s)
-npm run test:e2e                   # scripted taps at 380px (~17 min in CI, whose job stops at 25: keep additions short)
+npm run test:e2e                   # scripted taps at 380px (~8 min in CI, job stops at 25). Meant to be absent: turnsUp, not text
 npm run test:offline               # the offline copy: no signal, a second place, release A to B, the off switch (~1 min; the e2e runs it too)
 npm run sweep                      # every ballot checked against the data, then again as a friend back after the election; MODE=full: every district variant
 npm run test:later                 # the election after November on a phone; with none on file, nothing to test (~15s; the e2e runs it too)

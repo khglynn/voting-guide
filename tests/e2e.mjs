@@ -12,7 +12,7 @@
    tests/model.mjs; this file checks that the screens and taps carry them. */
 import fs from 'node:fs';
 import path from 'node:path';
-import { spawnSync } from 'node:child_process';
+import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 import { loud, onlyFoot, OWN, told } from './loud.mjs';
@@ -34,6 +34,28 @@ const isSentry = (u) => /(^|\.)sentry\.io$/i.test(u.hostname);
 
 const results = [];
 const check = (name, ok, extra = '') => { results.push({ name, ok, extra }); console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${extra ? `  (${extra})` : ''}`); };
+
+/* The offline copy (tests/offline.mjs), the page as the iPhone app opens it (tests/app.mjs), the guide once its
+   election is over (tests/after.mjs), the next one's ballot (tests/later.mjs) and your place after a reload
+   (tests/reload.mjs): suites of their own, on the build in dist/, so only on a local run. They go one after another
+   beside the checks below, never two at once, and the end of this file reads what each said. */
+const SUITES = [['offline', 'offline.mjs'], ['the iPhone app', 'app.mjs'], ['after the election', 'after.mjs'], ['the election after it', 'later.mjs'], ['a reload keeps your place', 'reload.mjs']];
+let suite = null;
+process.on('exit', () => suite?.kill()); // a crash up here leaves nothing running
+const runSuite = (name, file) => new Promise((done) => {
+  const t0 = Date.now();
+  let out = '';
+  const end = (status) => { suite = null; done({ name, status, out, secs: Math.round((Date.now() - t0) / 1000) }); };
+  suite = spawn(process.execPath, [path.join(ROOT, 'tests', file)], { stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, SHOTS_DIR: path.join(SHOTS, 'offline') } });
+  for (const s of [suite.stdout, suite.stderr]) s.setEncoding('utf8').on('data', (d) => { out += d; });
+  suite.on('error', (e) => { out += `\n${e}`; end(1); });
+  suite.on('close', end);
+});
+const beside = (async () => {
+  const ran = [];
+  if (/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(BASE)) for (const [name, file] of SUITES) ran.push(await runSuite(name, file));
+  return ran;
+})();
 
 const browser = await chromium.launch();
 async function newPage(opts = {}) {
@@ -92,6 +114,8 @@ async function openZip(page, zip, query = '') {
    off first, so they see the ballot as it always was. */
 const FILL_SW = '#setup [data-act="setup-fill"]';
 async function fillOff(page) {
+  // A "try as" ballot, and one whose election is over, have no such switch: nothing to turn off.
+  if (!(await turnsUp(page, FILL_SW))) return;
   // A ZIP still looking itself up repaints step 2 when it lands, which can swap the switch out from under
   // a tap (CI, Oct 20): try again until it reads off.
   for (let i = 0; i < 4; i++) {
@@ -135,7 +159,32 @@ async function next(page) {
 }
 const focusedFk = (page) => page.evaluate(() => document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.fk || '' : '');
 const linkHere = (url) => url.replace(/^https?:\/\/[^/]+/, BASE).replace('/#', `/?today=${TODAY}#`);
-const text = async (page, sel) => ((await page.textContent(sel).catch(() => '')) || '').replace(/\s+/g, ' ').trim();
+/* The words of something that should be there, or on its way: it gets Playwright's whole 30 seconds to come, then reads
+   as ''. For something that should not be there, use turnsUp, or the check sits out all 30 just to pass. */
+const text = async (page, sel) => ((await page.textContent(sel).catch((e) => {
+  if (e.name === 'TimeoutError') console.log(`WAITED  30 seconds for ${sel}, which never came. If it is meant to be absent, ask turnsUp instead.`);
+  return '';
+})) || '').replace(/\s+/g, ' ').trim();
+/* Something that should not be there: looks for it for LOOK milliseconds, so one that comes late is still caught, and
+   hands back what it says ('' when it never came). With `re`, only words that match count. The page raises a toast in
+   the same breath as the change it is about, and a toast that has faded keeps its words, so two seconds after the page
+   has settled is a long look. */
+const LOOK = 2000;
+async function turnsUp(page, sel, re = null) {
+  try {
+    const seen = await page.waitForFunction(([q, src, flags]) => {
+      for (const el of document.querySelectorAll(q)) {
+        const words = el.textContent.replace(/\s+/g, ' ').trim();
+        if (src === null || new RegExp(src, flags).test(words)) return words || '(there, with no words)';
+      }
+      return false;
+    }, [sel, re && re.source, re ? re.flags : ''], { timeout: LOOK });
+    return await seen.jsonValue();
+  } catch (e) {
+    if (e.name === 'TimeoutError') return '';
+    throw e;
+  }
+}
 /* Step 2's one line (Kevin, Oct 28): its link opens the sources sheet, which holds the counts now. */
 const ONE_LINE = 'Pick a group above, or choose individual sources.';
 /* The top of the sources sheet, opened from step 2's link (or the Edit sheet's): its counts and date, and
@@ -775,7 +824,8 @@ async function mapsSettled(page, timeout = 10000) {
   const withOn = await newPage();
   await withOn.page.goto(linkHere(link).replace('#', '&on=kim-monson-guide#'));
   await withOn.page.waitForSelector('[data-act="shared-keep"]', { timeout: 15000 });
-  check('?on= with a shared link: nothing switches while the banner asks', !/is on\./.test(await text(withOn.page, '.toast')));
+  const early = await turnsUp(withOn.page, '.toast', /is on\./);
+  check('?on= with a shared link: nothing switches while the banner asks', !early, early);
   await tap(withOn.page, '[data-act="shared-keep"]');
   const monson = Object.values(JSON.parse((await savedVG(withOn.page)) || '{"ballots":{}}').ballots || {}).some((b) => Array.isArray(b.sources) && b.sources.includes('kim-monson-guide'));
   check('?on= with a shared link: answering the banner switches it on, and the toast says both', monson && /^Using the picks from your link\. .* is on\. Its picks show beside your races\.$/.test(await text(withOn.page, '.toast')), await text(withOn.page, '.toast'));
@@ -955,7 +1005,8 @@ async function mapsSettled(page, timeout = 10000) {
   const btns = await page.$$eval('.addrbox .row-btns > *', (els) => els.map((e) => `${e.textContent.trim()}${e.classList.contains('dark') ? ' (dark)' : ''}`));
   check('Address box after a lookup: the sample ballot leads', btns.join('|') === 'Official sample ballot (dark)', btns.join('|'));
   check('Address box after a lookup: no question left offers Use my address', !(await page.$('.ledger [data-act="addr-open"]')));
-  check('Address box after a lookup: no toast, and nothing in the masthead', !/address/i.test(await text(page, '.toast')) && !/Set from|districts/i.test(await text(page, '.mast')), `${await text(page, '.toast')} | ${await text(page, '.mast')}`);
+  const said = await turnsUp(page, '.toast', /address/i);
+  check('Address box after a lookup: no toast, and nothing in the masthead', !said && !/Set from|districts/i.test(await text(page, '.mast')), `${said} | ${await text(page, '.mast')}`);
   await shot(page, '04d-address-found');
   // Not it? Try again: the form, with what was typed; Cancel brings the result back.
   await tap(page, '.addrbox [data-act="addr-again"]');
@@ -2501,7 +2552,8 @@ const LOOKED = thinPlaces(true);
   // A source this ballot doesn't have changes nothing and says nothing.
   const b = await newPage();
   await openBallot(b.page, '78704', '&on=no-such-source');
-  check('?on=: a source not on this ballot changes nothing', (await sourcesOf(b.page)).every((x) => x === null) && !/is on\./.test(await text(b.page, '.toast')), JSON.stringify(await sourcesOf(b.page)));
+  const said = await turnsUp(b.page, '.toast', /is on\./);
+  check('?on=: a source not on this ballot changes nothing', !said && (await sourcesOf(b.page)).every((x) => x === null), `${said} ${JSON.stringify(await sourcesOf(b.page))}`.trim());
   await b.ctx.close();
 }
 
@@ -4480,7 +4532,8 @@ const sample = (page, ms, sels) => page.evaluate(([ms, sels]) => new Promise((re
   await page.waitForSelector('.door-place', { timeout: 15000 });
   const found = 'Found: Test Three, Aurora, CO 80247 Not it? Try again';
   check('Address on the first page: Aurora, Colorado shows under the ZIP box, then what the Census found', /^Aurora, Colorado/.test(await text(page, '.door-place span')) && (await text(page, '.door-found')) === found, `${await text(page, '.door-place span')} | ${await text(page, '.door-found')}`);
-  check('Address on the first page: no toast; the address link steps aside', !/address|district/i.test(await text(page, '.toast')) && !(await page.$('.front [data-act="addr-open"]')), await text(page, '.toast'));
+  const said = await turnsUp(page, '.toast', /address|district/i);
+  check('Address on the first page: no toast; the address link steps aside', !said && !(await page.$('.front [data-act="addr-open"]')), said);
   check('Address on the first page: focus moves on to step 2', (await focusedFk(page)) === 'su-h', await focusedFk(page));
   await shot(page, '00e-address-found');
   // Not it? Try again: the form with what was typed, and the lookup again from there.
@@ -4616,7 +4669,8 @@ const sample = (page, ms, sels) => page.evaluate(([ms, sels]) => new Promise((re
     return route.fulfill({ status: 200, contentType: 'application/javascript', body: `${cb}(${JSON.stringify(answer)})` });
   });
   await openBallot(page, '20016');
-  check('DC ward: before a lookup, no address box', !(await page.$('.addrbox')), await text(page, '.addrbox'));
+  const box = await turnsUp(page, '.addrbox');
+  check('DC ward: before a lookup, no address box', !box, box);
   await page.evaluate(() => localStorage.clear());
   await openZip(page, '20016');
   await page.waitForSelector('.door-place', { timeout: 15000 });
@@ -4636,7 +4690,8 @@ const sample = (page, ms, sels) => page.evaluate(([ms, sels]) => new Promise((re
   await page.reload();
   await page.waitForSelector('#plan', { timeout: 15000 });
   await page.waitForTimeout(150);
-  check('DC ward: after a reload, no address box, as before the lookup', !(await page.$('.addrbox')) && !/test four|a test lookup/i.test((await savedVG(page)) || ''), await text(page, '.addrbox'));
+  const again = await turnsUp(page, '.addrbox');
+  check('DC ward: after a reload, no address box, as before the lookup', !again && !/test four|a test lookup/i.test((await savedVG(page)) || ''), again);
   noErrors(page, 'DC ward address');
   await ctx.close();
 }
@@ -5354,16 +5409,13 @@ for (const [zip, label, county, place, x, y, first] of [
 
 await browser.close();
 
-/* The offline copy (tests/offline.mjs), the page as the iPhone app opens it (tests/app.mjs), the guide once its
-   election is over (tests/after.mjs), the next one's ballot (tests/later.mjs) and your place after a reload (tests/reload.mjs): suites of their own, on the build in dist/, so only on a local run. */
-if (/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(BASE)) {
-  for (const [name, file] of [['offline', 'offline.mjs'], ['the iPhone app', 'app.mjs'], ['after the election', 'after.mjs'], ['the election after it', 'later.mjs'], ['a reload keeps your place', 'reload.mjs']]) {
-    const ran = spawnSync(process.execPath, [path.join(ROOT, 'tests', file)], { encoding: 'utf8', env: { ...process.env, SHOTS_DIR: path.join(SHOTS, 'offline') } });
-    const lines = `${ran.stdout}\n${ran.stderr}`.split('\n');
-    for (const l of lines.filter((x) => /^SKIP/.test(x))) console.log(l);
-    const none = ran.status === 0 && lines.some((x) => /^SKIP/.test(x)) ? 'nothing to test' : 'its suite did not finish';
-    check(`${name}: ${lines.map((l) => l.match(/\d+ of \d+ (?:checks )?passed/)?.[0]).find(Boolean) || none}`, ran.status === 0, lines.filter((l) => /^FAIL|Error/.test(l)).slice(0, 5).join(' | '));
-  }
+/* The suites that ran beside these checks, in their own order: each is one check here. */
+for (const { name, status, out, secs } of await beside) {
+  const lines = out.split('\n');
+  for (const l of lines.filter((x) => /^SKIP/.test(x))) console.log(l);
+  const none = status === 0 && lines.some((x) => /^SKIP/.test(x)) ? 'nothing to test' : 'its suite did not finish';
+  check(`${name}: ${lines.map((l) => l.match(/\d+ of \d+ (?:checks )?passed/)?.[0]).find(Boolean) || none}`, status === 0, lines.filter((l) => /^FAIL|Error/.test(l)).slice(0, 5).join(' | '));
+  console.log(`TIME  ${name}: ${secs}s, beside the checks above`);
 }
 const failed = results.filter((r) => !r.ok);
 console.log(`\n${results.length - failed.length} of ${results.length} checks passed.`);

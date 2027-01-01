@@ -41,15 +41,17 @@ const check = (name, ok, extra = '') => { results.push({ name, ok, extra }); con
    beside the checks below, never two at once, and the end of this file reads what each said. */
 const SUITES = [['offline', 'offline.mjs'], ['the iPhone app', 'app.mjs'], ['after the election', 'after.mjs'], ['the election after it', 'later.mjs'], ['a reload keeps your place', 'reload.mjs']];
 let suite = null;
-process.on('exit', () => suite?.kill()); // a crash up here leaves nothing running
+// Stopped or crashed, this leaves no suite running (and holding its port).
+process.on('exit', () => suite?.kill());
+for (const [signal, code] of [['SIGINT', 130], ['SIGTERM', 143]]) process.once(signal, () => process.exit(code));
 const runSuite = (name, file) => new Promise((done) => {
   const t0 = Date.now();
-  let out = '';
-  const end = (status) => { suite = null; done({ name, status, out, secs: Math.round((Date.now() - t0) / 1000) }); };
+  let out = '', err = '';
   suite = spawn(process.execPath, [path.join(ROOT, 'tests', file)], { stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, SHOTS_DIR: path.join(SHOTS, 'offline') } });
-  for (const s of [suite.stdout, suite.stderr]) s.setEncoding('utf8').on('data', (d) => { out += d; });
-  suite.on('error', (e) => { out += `\n${e}`; end(1); });
-  suite.on('close', end);
+  suite.stdout.setEncoding('utf8').on('data', (d) => { out += d; });
+  suite.stderr.setEncoding('utf8').on('data', (d) => { err += d; });
+  suite.on('error', (e) => { err += `\n${e}\n`; });
+  suite.on('close', (status, signal) => done({ name, status, out: `${out}\n${err}${signal ? `\nError: stopped by ${signal}` : ''}`, secs: Math.round((Date.now() - t0) / 1000) }));
 });
 const beside = (async () => {
   const ran = [];
